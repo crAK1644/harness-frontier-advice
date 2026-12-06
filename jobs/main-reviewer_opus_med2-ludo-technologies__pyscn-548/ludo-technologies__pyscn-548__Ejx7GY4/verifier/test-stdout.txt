@@ -1,0 +1,81 @@
+Updated 0 paths from 376d483
+{"Time":"2026-11-16T05:51:28.844764163Z","Action":"start","Package":"github.com/ludo-technologies/pyscn/internal/analyzer"}
+{"Time":"2026-11-16T05:51:28.853157583Z","Action":"run","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_AutofeatRepro"}
+{"Time":"2026-11-16T05:51:28.853226753Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_AutofeatRepro","Output":"=== RUN   TestDedupe_AutofeatRepro\n"}
+{"Time":"2026-11-16T05:51:28.853268713Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_AutofeatRepro","Output":"--- PASS: TestDedupe_AutofeatRepro (0.00s)\n"}
+{"Time":"2026-11-16T05:51:28.853286733Z","Action":"pass","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_AutofeatRepro","Elapsed":0}
+{"Time":"2026-11-16T05:51:28.853294633Z","Action":"run","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_EqualRangeKeepsFirst"}
+{"Time":"2026-11-16T05:51:28.853299683Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_EqualRangeKeepsFirst","Output":"=== RUN   TestDedupe_EqualRangeKeepsFirst\n"}
+{"Time":"2026-11-16T05:51:28.853306723Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_EqualRangeKeepsFirst","Output":"--- PASS: TestDedupe_EqualRangeKeepsFirst (0.00s)\n"}
+{"Time":"2026-11-16T05:51:28.853325033Z","Action":"pass","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_EqualRangeKeepsFirst","Elapsed":0}
+{"Time":"2026-11-16T05:51:28.853329273Z","Action":"run","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_ChainCollapses"}
+{"Time":"2026-11-16T05:51:28.853333763Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_ChainCollapses","Output":"=== RUN   TestDedupe_ChainCollapses\n"}
+{"Time":"2026-11-16T05:51:28.853349433Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_ChainCollapses","Output":"--- PASS: TestDedupe_ChainCollapses (0.00s)\n"}
+{"Time":"2026-11-16T05:51:28.853355243Z","Action":"pass","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_ChainCollapses","Elapsed":0}
+{"Time":"2026-11-16T05:51:28.853359413Z","Action":"run","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_DifferentFilesUntouched"}
+{"Time":"2026-11-16T05:51:28.853363703Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_DifferentFilesUntouched","Output":"=== RUN   TestDedupe_DifferentFilesUntouched\n"}
+{"Time":"2026-11-16T05:51:28.853368783Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_DifferentFilesUntouched","Output":"--- PASS: TestDedupe_DifferentFilesUntouched (0.00s)\n"}
+{"Time":"2026-11-16T05:51:28.853373553Z","Action":"pass","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_DifferentFilesUntouched","Elapsed":0}
+{"Time":"2026-11-16T05:51:28.853392103Z","Action":"run","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_GroupShrinksToSingleton"}
+{"Time":"2026-11-16T05:51:28.853396293Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_GroupShrinksToSingleton","Output":"=== RUN   TestDedupe_GroupShrinksToSingleton\n"}
+{"Time":"2026-11-16T05:51:28.853402953Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_GroupShrinksToSingleton","Output":"--- PASS: TestDedupe_GroupShrinksToSingleton (0.00s)\n"}
+{"Time":"2026-11-16T05:51:28.853408253Z","Action":"pass","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_GroupShrinksToSingleton","Elapsed":0}
+{"Time":"2026-11-16T05:51:28.853412443Z","Action":"run","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_DisjointSameFileBothKept"}
+{"Time":"2026-11-16T05:51:28.853417003Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_DisjointSameFileBothKept","Output":"=== RUN   TestDedupe_DisjointSameFileBothKept\n"}
+{"Time":"2026-11-16T05:51:28.853426633Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_DisjointSameFileBothKept","Output":"--- PASS: TestDedupe_DisjointSameFileBothKept (0.00s)\n"}
+{"Time":"2026-11-16T05:51:28.853431753Z","Action":"pass","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_DisjointSameFileBothKept","Elapsed":0}
+{"Time":"2026-11-16T05:51:28.853435923Z","Action":"run","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_EmptyAndNilGroups"}
+{"Time":"2026-11-16T05:51:28.853440143Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_EmptyAndNilGroups","Output":"=== RUN   TestDedupe_EmptyAndNilGroups\n"}
+{"Time":"2026-11-16T05:51:28.853444963Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_EmptyAndNilGroups","Output":"--- PASS: TestDedupe_EmptyAndNilGroups (0.00s)\n"}
+{"Time":"2026-11-16T05:51:28.853449593Z","Action":"pass","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_EmptyAndNilGroups","Elapsed":0}
+{"Time":"2026-11-16T05:51:28.853453893Z","Action":"run","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_RecomputesMetadataAfterSuppression"}
+{"Time":"2026-11-16T05:51:28.853459243Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_RecomputesMetadataAfterSuppression","Output":"=== RUN   TestDedupe_RecomputesMetadataAfterSuppression\n"}
+{"Time":"2026-11-16T05:51:28.853469033Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_RecomputesMetadataAfterSuppression","Output":"--- PASS: TestDedupe_RecomputesMetadataAfterSuppression (0.00s)\n"}
+{"Time":"2026-11-16T05:51:28.853475473Z","Action":"pass","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_RecomputesMetadataAfterSuppression","Elapsed":0}
+{"Time":"2026-11-16T05:51:28.853480543Z","Action":"run","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestGroupClonesWithStrategy_FiltersSuppressedClonePairs"}
+{"Time":"2026-11-16T05:51:28.853484763Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestGroupClonesWithStrategy_FiltersSuppressedClonePairs","Output":"=== RUN   TestGroupClonesWithStrategy_FiltersSuppressedClonePairs\n"}
+{"Time":"2026-11-16T05:51:28.853500503Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestGroupClonesWithStrategy_FiltersSuppressedClonePairs","Output":"--- PASS: TestGroupClonesWithStrategy_FiltersSuppressedClonePairs (0.00s)\n"}
+{"Time":"2026-11-16T05:51:28.853505633Z","Action":"pass","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestGroupClonesWithStrategy_FiltersSuppressedClonePairs","Elapsed":0}
+{"Time":"2026-11-16T05:51:28.853510663Z","Action":"run","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_Issue518Repro"}
+{"Time":"2026-11-16T05:51:28.853515683Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_Issue518Repro","Output":"=== RUN   TestCoveredGroups_Issue518Repro\n"}
+{"Time":"2026-11-16T05:51:28.853520603Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_Issue518Repro","Output":"--- PASS: TestCoveredGroups_Issue518Repro (0.00s)\n"}
+{"Time":"2026-11-16T05:51:28.853525263Z","Action":"pass","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_Issue518Repro","Elapsed":0}
+{"Time":"2026-11-16T05:51:28.853529463Z","Action":"run","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_ChainCollapses"}
+{"Time":"2026-11-16T05:51:28.853540693Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_ChainCollapses","Output":"=== RUN   TestCoveredGroups_ChainCollapses\n"}
+{"Time":"2026-11-16T05:51:28.853546403Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_ChainCollapses","Output":"--- PASS: TestCoveredGroups_ChainCollapses (0.00s)\n"}
+{"Time":"2026-11-16T05:51:28.853550893Z","Action":"pass","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_ChainCollapses","Elapsed":0}
+{"Time":"2026-11-16T05:51:28.853555223Z","Action":"run","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_PartialCoverageKeptBoth"}
+{"Time":"2026-11-16T05:51:28.853559623Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_PartialCoverageKeptBoth","Output":"=== RUN   TestCoveredGroups_PartialCoverageKeptBoth\n"}
+{"Time":"2026-11-16T05:51:28.853577723Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_PartialCoverageKeptBoth","Output":"--- PASS: TestCoveredGroups_PartialCoverageKeptBoth (0.00s)\n"}
+{"Time":"2026-11-16T05:51:28.853582423Z","Action":"pass","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_PartialCoverageKeptBoth","Elapsed":0}
+{"Time":"2026-11-16T05:51:28.853586663Z","Action":"run","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_DistinctMembersRequired"}
+{"Time":"2026-11-16T05:51:28.853590823Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_DistinctMembersRequired","Output":"=== RUN   TestCoveredGroups_DistinctMembersRequired\n"}
+{"Time":"2026-11-16T05:51:28.853595633Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_DistinctMembersRequired","Output":"--- PASS: TestCoveredGroups_DistinctMembersRequired (0.00s)\n"}
+{"Time":"2026-11-16T05:51:28.853601173Z","Action":"pass","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_DistinctMembersRequired","Elapsed":0}
+{"Time":"2026-11-16T05:51:28.853605473Z","Action":"run","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_NestedDistinctFilesSuppressed"}
+{"Time":"2026-11-16T05:51:28.853609863Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_NestedDistinctFilesSuppressed","Output":"=== RUN   TestCoveredGroups_NestedDistinctFilesSuppressed\n"}
+{"Time":"2026-11-16T05:51:28.853614693Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_NestedDistinctFilesSuppressed","Output":"--- PASS: TestCoveredGroups_NestedDistinctFilesSuppressed (0.00s)\n"}
+{"Time":"2026-11-16T05:51:28.853620263Z","Action":"pass","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_NestedDistinctFilesSuppressed","Elapsed":0}
+{"Time":"2026-11-16T05:51:28.853624563Z","Action":"run","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_StrongerInnerFindingKept"}
+{"Time":"2026-11-16T05:51:28.853628983Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_StrongerInnerFindingKept","Output":"=== RUN   TestCoveredGroups_StrongerInnerFindingKept\n"}
+{"Time":"2026-11-16T05:51:28.853634113Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_StrongerInnerFindingKept","Output":"--- PASS: TestCoveredGroups_StrongerInnerFindingKept (0.00s)\n"}
+{"Time":"2026-11-16T05:51:28.853638953Z","Action":"pass","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_StrongerInnerFindingKept","Elapsed":0}
+{"Time":"2026-11-16T05:51:28.853643163Z","Action":"run","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_E2EThroughGroupClonesWithStrategy"}
+{"Time":"2026-11-16T05:51:28.853647593Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_E2EThroughGroupClonesWithStrategy","Output":"=== RUN   TestCoveredGroups_E2EThroughGroupClonesWithStrategy\n"}
+{"Time":"2026-11-16T05:51:28.853652513Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_E2EThroughGroupClonesWithStrategy","Output":"--- PASS: TestCoveredGroups_E2EThroughGroupClonesWithStrategy (0.00s)\n"}
+{"Time":"2026-11-16T05:51:28.853657703Z","Action":"pass","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_E2EThroughGroupClonesWithStrategy","Elapsed":0}
+{"Time":"2026-11-16T05:51:28.853662023Z","Action":"run","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_OrderInvariance"}
+{"Time":"2026-11-16T05:51:28.853666373Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_OrderInvariance","Output":"=== RUN   TestCoveredGroups_OrderInvariance\n"}
+{"Time":"2026-11-16T05:51:28.853700633Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_OrderInvariance","Output":"--- PASS: TestCoveredGroups_OrderInvariance (0.00s)\n"}
+{"Time":"2026-11-16T05:51:28.853706163Z","Action":"pass","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestCoveredGroups_OrderInvariance","Elapsed":0}
+{"Time":"2026-11-16T05:51:28.853710473Z","Action":"run","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_E2EThroughConnectedGrouping"}
+{"Time":"2026-11-16T05:51:28.853714903Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_E2EThroughConnectedGrouping","Output":"=== RUN   TestDedupe_E2EThroughConnectedGrouping\n"}
+{"Time":"2026-11-16T05:51:28.853719783Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_E2EThroughConnectedGrouping","Output":"--- PASS: TestDedupe_E2EThroughConnectedGrouping (0.00s)\n"}
+{"Time":"2026-11-16T05:51:28.856007113Z","Action":"pass","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Test":"TestDedupe_E2EThroughConnectedGrouping","Elapsed":0}
+{"Time":"2026-11-16T05:51:28.856038133Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Output":"PASS\n"}
+{"Time":"2026-11-16T05:51:28.856840483Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Output":"ok  \tgithub.com/ludo-technologies/pyscn/internal/analyzer\t0.012s\n"}
+{"Time":"2026-11-16T05:51:28.856855853Z","Action":"pass","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Elapsed":0.012}
+Updated 1 path from 376d483
+SWE-rebench parser: parse_log_gotest
+SWE-rebench results:
+PASSED

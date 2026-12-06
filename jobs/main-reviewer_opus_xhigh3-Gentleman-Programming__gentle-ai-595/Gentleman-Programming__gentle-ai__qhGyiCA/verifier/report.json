@@ -1,0 +1,27 @@
+{
+  "log_parser": "parse_log_gotest",
+  "parsed_counts": {
+    "PASSED": 11,
+    "FAILED": 0,
+    "SKIPPED": 0,
+    "ERROR": 0
+  },
+  "fail_to_pass": {
+    "github.com/gentleman-programming/gentle-ai/internal/tui::TestInstallNavigationRoundTrips": "PASSED",
+    "github.com/gentleman-programming/gentle-ai/internal/tui::TestInstallNavigationRoundTrips/Pi-only_agents_fast_path_returns_to_agent_selection": "PASSED",
+    "github.com/gentleman-programming/gentle-ai/internal/tui::TestPiOnlyDependencyTreeBackRowReturnsToAgentSelection": "PASSED"
+  },
+  "pass_to_pass": {
+    "github.com/gentleman-programming/gentle-ai/internal/tui::TestInstallNavigationRoundTrips/OpenCode_SDD_multi_with_model_cache_returns_through_plugins_strict_TDD_model_picker_and_SDD_mode": "PASSED",
+    "github.com/gentleman-programming/gentle-ai/internal/tui::TestInstallNavigationRoundTrips/OpenCode_SDD_single_returns_through_plugins_strict_TDD_and_SDD_mode_to_preset": "PASSED",
+    "github.com/gentleman-programming/gentle-ai/internal/tui::TestInstallNavigationRoundTrips/custom_Engram_only_returns_from_review_to_component_selector": "PASSED",
+    "github.com/gentleman-programming/gentle-ai/internal/tui::TestInstallNavigationRoundTrips/custom_OpenCode_SDD_skills_returns_from_skill_picker_through_strict_TDD_and_SDD_mode_to_component_selector": "PASSED",
+    "github.com/gentleman-programming/gentle-ai/internal/tui::TestInstallNavigationRoundTrips/custom_SDD_skills_returns_from_skill_picker_through_strict_TDD_to_component_selector": "PASSED",
+    "github.com/gentleman-programming/gentle-ai/internal/tui::TestInstallNavigationRoundTrips/non-OpenCode_SDD_returns_through_strict_TDD_to_preset": "PASSED",
+    "github.com/gentleman-programming/gentle-ai/internal/tui::TestInstallNavigationRoundTrips/non-custom_minimal_with_OpenCode_returns_through_plugins_to_preset": "PASSED",
+    "github.com/gentleman-programming/gentle-ai/internal/tui::TestInstallNavigationRoundTrips/non-custom_minimal_without_OpenCode_returns_from_dependency_plan_to_preset": "PASSED"
+  },
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": true,
+  "resolved": true
+}

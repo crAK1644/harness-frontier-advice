@@ -1,0 +1,17 @@
+{"event": "elide", "step": 20, "elapsed": 524.51, "watermark": 10}
+{"event": "elide", "step": 30, "elapsed": 1624.03, "watermark": 20}
+{"event": "plan_trigger", "step": 37, "elapsed": 2129.32, "fallback": true}
+{"event": "elide", "step": 40, "elapsed": 2444.01, "watermark": 30}
+{"event": "elide", "step": 50, "elapsed": 3242.64, "watermark": 40}
+{"event": "nudge", "step": 52, "elapsed": 3268.51, "detector": "no_progress", "delivered": true}
+{"event": "elide", "step": 60, "elapsed": 3689.59, "watermark": 50}
+{"event": "elide", "step": 70, "elapsed": 4297.7, "watermark": 60}
+{"event": "elide", "step": 80, "elapsed": 5056.94, "watermark": 70}
+{"event": "elide", "step": 90, "elapsed": 5642.83, "watermark": 80}
+{"event": "elide", "step": 100, "elapsed": 6070.0, "watermark": 90}
+{"event": "elide", "step": 110, "elapsed": 6441.59, "watermark": 100}
+{"event": "gate", "step": 115, "elapsed": 6652.65, "reason": "errors", "rejected": true, "text": "Submission rejected by the pre-submit check. Fix these problems, then submit again:\n\nscim2_models/annotated.py: `import scim2_models.annotated` fails: ModuleNotFoundError: No module named 'pydantic'"}
+{"event": "elide", "step": 120, "elapsed": 6941.71, "watermark": 110}
+{"event": "gate", "step": 124, "elapsed": 7143.75, "reason": "", "rejected": false, "text": ""}
+{"event": "submit_pass", "step": 124, "elapsed": 7143.75, "diff_sha": "3aa194f65a42103bbdfc0bd54e328681dfba727a"}
+{"event": "exit", "step": 124, "elapsed": 7144.31, "exit_status": "Submitted", "cap": null}

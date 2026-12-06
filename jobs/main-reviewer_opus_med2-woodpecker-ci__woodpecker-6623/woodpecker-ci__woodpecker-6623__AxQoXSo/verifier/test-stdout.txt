@@ -1,0 +1,12 @@
+Updated 0 paths from 99dc90ca1
+{"ImportPath":"go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/kubernetes [go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/kubernetes.test]","Action":"build-output","Output":"# go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/kubernetes [go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/kubernetes.test]\n"}
+{"ImportPath":"go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/kubernetes [go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/kubernetes.test]","Action":"build-output","Output":"pipeline/backend/kubernetes/waitstep_test.go:191:6: TestWaitStepFailsOnMissingPodOfRegularStep redeclared in this block\n"}
+{"ImportPath":"go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/kubernetes [go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/kubernetes.test]","Action":"build-output","Output":"\tpipeline/backend/kubernetes/waitstep_test.go:176:6: other declaration of TestWaitStepFailsOnMissingPodOfRegularStep\n"}
+{"ImportPath":"go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/kubernetes [go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/kubernetes.test]","Action":"build-fail"}
+{"Time":"2026-11-16T07:44:41.38857591Z","Action":"start","Package":"go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/kubernetes"}
+{"Time":"2026-11-16T07:44:41.388649029Z","Action":"output","Package":"go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/kubernetes","Output":"FAIL\tgo.woodpecker-ci.org/woodpecker/v3/pipeline/backend/kubernetes [build failed]\n"}
+{"Time":"2026-11-16T07:44:41.388669443Z","Action":"fail","Package":"go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/kubernetes","Elapsed":0,"FailedBuild":"go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/kubernetes [go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/kubernetes.test]"}
+Updated 1 path from 99dc90ca1
+SWE-rebench parser: parse_log_gotest
+SWE-rebench results:
+FAILED

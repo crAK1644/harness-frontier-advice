@@ -1,0 +1,143 @@
+{
+    "id": "9db83e23-ee23-42a0-8d2f-798574fa1867",
+    "task_name": "ibragim-badertdinov/rest-sh__restish-337",
+    "trial_name": "rest-sh__restish-337__T6az8Vx",
+    "trial_uri": "file:///Users/ayberkkarataban/CMPE586/jobs/main-rescuer1-rest-sh__restish-337/rest-sh__restish-337__T6az8Vx",
+    "task_id": {
+        "path": "tasks/swe-rebench-07-2026/rest-sh__restish-337"
+    },
+    "source": "swe-rebench-07-2026",
+    "task_checksum": "1bac06d8da6c15542298d3cdca02b58802aacf4becde338659b4cbddeaf18f33",
+    "config": {
+        "task": {
+            "path": "tasks/swe-rebench-07-2026/rest-sh__restish-337",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench-07-2026"
+        },
+        "trial_name": "rest-sh__restish-337__T6az8Vx",
+        "trials_dir": "jobs/main-rescuer1-rest-sh__restish-337",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 6.9,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.agent:HarnessAgent",
+            "import_path": null,
+            "model_name": "qwen3.8-flash-next",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "backend": "evren",
+                "mode": "harness",
+                "arm": "rescuer",
+                "resume_from": "jobs/main-harness-rest-sh__restish-337"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {
+                "sandbox_timeout_secs": 21600,
+                "sandbox_idle_timeout_secs": 3600
+            },
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "d5c7fffe-fcb0-4b54-b54f-0845b5686e8d",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "cmpe586-harness",
+        "version": "0.1.0",
+        "model_info": {
+            "name": "qwen3.8-flash-next",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 922386,
+        "n_cache_tokens": 632000,
+        "n_output_tokens": 21710,
+        "cost_usd": 0.0333806,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "exit_status": "Submitted",
+            "cap": null,
+            "n_calls": 47,
+            "arm": "rescuer",
+            "consults": 1,
+            "advisor_list_cost": 0.0254315,
+            "gate_rejections": 0,
+            "detectors_fired": [
+                "no_progress"
+            ],
+            "harness_dir": "jobs/main-rescuer1-rest-sh__restish-337/rest-sh__restish-337__T6az8Vx/agent/harness"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-23T07:32:15.523301Z",
+    "finished_at": "2026-11-23T07:43:54.109802Z",
+    "environment_setup": {
+        "started_at": "2026-11-23T07:32:15.594374Z",
+        "finished_at": "2026-11-23T07:32:19.138895Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-23T07:32:19.139001Z",
+        "finished_at": "2026-11-23T07:32:19.139094Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-23T07:32:19.139231Z",
+        "finished_at": "2026-11-23T07:43:07.061957Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-23T07:43:14.266528Z",
+        "finished_at": "2026-11-23T07:43:53.211619Z"
+    },
+    "step_results": null
+}

@@ -1,0 +1,136 @@
+Updated 4 paths from 292ff79d
+/tmp/test_patch.diff:141: trailing whitespace.
+			
+/tmp/test_patch.diff:144: trailing whitespace.
+  constraints = "<= 2.1.0" 
+/tmp/test_patch.diff:150: trailing whitespace.
+}			
+/tmp/test_patch.diff:36: new blank line at EOF.
++
+warning: 4 lines add whitespace errors.
+# github.com/gruntwork-io/terragrunt/internal/discovery_test [github.com/gruntwork-io/terragrunt/internal/discovery.test]
+internal/discovery/discovery_test.go:497:49: discovery.NewDiscovery(tmpDir).WithConfigFilenames undefined (type *"github.com/gruntwork-io/terragrunt/internal/discovery".Discovery has no field or method WithConfigFilenames)
+FAIL	github.com/gruntwork-io/terragrunt/internal/discovery [build failed]
+=== RUN   TestPackageHashLegacyZipSHA
+=== PAUSE TestPackageHashLegacyZipSHA
+=== RUN   TestPackageAuthenticationResult
+=== PAUSE TestPackageAuthenticationResult
+=== RUN   TestArchiveChecksumAuthentication
+=== PAUSE TestArchiveChecksumAuthentication
+=== RUN   TestNewMatchingChecksumAuthentication
+=== PAUSE TestNewMatchingChecksumAuthentication
+=== RUN   TestSignatureAuthentication
+=== PAUSE TestSignatureAuthentication
+=== RUN   TestSignatureAuthenticate
+=== PAUSE TestSignatureAuthenticate
+=== CONT  TestPackageHashLegacyZipSHA
+=== RUN   TestPackageHashLegacyZipSHA/testCase-0
+=== CONT  TestSignatureAuthenticate
+=== PAUSE TestPackageHashLegacyZipSHA/testCase-0
+=== RUN   TestSignatureAuthenticate/testCase-0
+=== PAUSE TestSignatureAuthenticate/testCase-0
+=== RUN   TestPackageHashLegacyZipSHA/testCase-1
+=== PAUSE TestPackageHashLegacyZipSHA/testCase-1
+=== RUN   TestSignatureAuthenticate/testCase-1
+=== PAUSE TestSignatureAuthenticate/testCase-1
+=== RUN   TestSignatureAuthenticate/testCase-2
+=== PAUSE TestSignatureAuthenticate/testCase-2
+=== RUN   TestSignatureAuthenticate/testCase-3
+=== PAUSE TestSignatureAuthenticate/testCase-3
+=== RUN   TestSignatureAuthenticate/testCase-4
+=== PAUSE TestSignatureAuthenticate/testCase-4
+=== RUN   TestSignatureAuthenticate/testCase-5
+=== PAUSE TestSignatureAuthenticate/testCase-5
+=== CONT  TestSignatureAuthentication
+=== RUN   TestSignatureAuthentication/testCase-0
+=== PAUSE TestSignatureAuthentication/testCase-0
+=== CONT  TestNewMatchingChecksumAuthentication
+=== RUN   TestNewMatchingChecksumAuthentication/testCase-0
+=== PAUSE TestNewMatchingChecksumAuthentication/testCase-0
+=== RUN   TestNewMatchingChecksumAuthentication/testCase-1
+=== PAUSE TestNewMatchingChecksumAuthentication/testCase-1
+=== RUN   TestNewMatchingChecksumAuthentication/testCase-2
+=== PAUSE TestNewMatchingChecksumAuthentication/testCase-2
+=== RUN   TestNewMatchingChecksumAuthentication/testCase-3
+=== PAUSE TestNewMatchingChecksumAuthentication/testCase-3
+=== CONT  TestArchiveChecksumAuthentication
+=== RUN   TestArchiveChecksumAuthentication/testCase-0
+=== PAUSE TestArchiveChecksumAuthentication/testCase-0
+=== RUN   TestArchiveChecksumAuthentication/testCase-1
+=== PAUSE TestArchiveChecksumAuthentication/testCase-1
+=== RUN   TestArchiveChecksumAuthentication/testCase-2
+=== PAUSE TestArchiveChecksumAuthentication/testCase-2
+=== RUN   TestArchiveChecksumAuthentication/testCase-3
+=== PAUSE TestArchiveChecksumAuthentication/testCase-3
+=== RUN   TestArchiveChecksumAuthentication/testCase-4
+=== PAUSE TestArchiveChecksumAuthentication/testCase-4
+=== CONT  TestPackageAuthenticationResult
+=== RUN   TestPackageAuthenticationResult/testCase-0
+=== PAUSE TestPackageAuthenticationResult/testCase-0
+=== RUN   TestPackageAuthenticationResult/testCase-1
+=== PAUSE TestPackageAuthenticationResult/testCase-1
+=== RUN   TestPackageAuthenticationResult/testCase-2
+=== PAUSE TestPackageAuthenticationResult/testCase-2
+=== RUN   TestPackageAuthenticationResult/testCase-3
+=== PAUSE TestPackageAuthenticationResult/testCase-3
+=== RUN   TestPackageAuthenticationResult/testCase-4
+=== PAUSE TestPackageAuthenticationResult/testCase-4
+=== CONT  TestPackageHashLegacyZipSHA/testCase-0
+=== CONT  TestSignatureAuthenticate/testCase-0
+=== CONT  TestSignatureAuthentication/testCase-0
+--- PASS: TestSignatureAuthentication (0.00s)
+    --- PASS: TestSignatureAuthentication/testCase-0 (0.00s)
+=== CONT  TestPackageHashLegacyZipSHA/testCase-1
+--- PASS: TestPackageHashLegacyZipSHA (0.00s)
+    --- PASS: TestPackageHashLegacyZipSHA/testCase-0 (0.00s)
+    --- PASS: TestPackageHashLegacyZipSHA/testCase-1 (0.00s)
+=== CONT  TestNewMatchingChecksumAuthentication/testCase-0
+=== CONT  TestSignatureAuthenticate/testCase-5
+=== CONT  TestSignatureAuthenticate/testCase-4
+=== CONT  TestSignatureAuthenticate/testCase-3
+=== CONT  TestSignatureAuthenticate/testCase-2
+=== CONT  TestSignatureAuthenticate/testCase-1
+=== CONT  TestArchiveChecksumAuthentication/testCase-0
+--- PASS: TestSignatureAuthenticate (0.00s)
+    --- PASS: TestSignatureAuthenticate/testCase-5 (0.00s)
+    --- PASS: TestSignatureAuthenticate/testCase-0 (0.00s)
+    --- PASS: TestSignatureAuthenticate/testCase-3 (0.00s)
+    --- PASS: TestSignatureAuthenticate/testCase-4 (0.00s)
+    --- PASS: TestSignatureAuthenticate/testCase-1 (0.00s)
+    --- PASS: TestSignatureAuthenticate/testCase-2 (0.00s)
+=== CONT  TestNewMatchingChecksumAuthentication/testCase-3
+=== CONT  TestNewMatchingChecksumAuthentication/testCase-2
+=== CONT  TestNewMatchingChecksumAuthentication/testCase-1
+--- PASS: TestNewMatchingChecksumAuthentication (0.00s)
+    --- PASS: TestNewMatchingChecksumAuthentication/testCase-0 (0.00s)
+    --- PASS: TestNewMatchingChecksumAuthentication/testCase-3 (0.00s)
+    --- PASS: TestNewMatchingChecksumAuthentication/testCase-2 (0.00s)
+    --- PASS: TestNewMatchingChecksumAuthentication/testCase-1 (0.00s)
+=== CONT  TestArchiveChecksumAuthentication/testCase-3
+=== CONT  TestArchiveChecksumAuthentication/testCase-4
+=== CONT  TestArchiveChecksumAuthentication/testCase-2
+=== CONT  TestArchiveChecksumAuthentication/testCase-1
+=== CONT  TestPackageAuthenticationResult/testCase-0
+=== CONT  TestPackageAuthenticationResult/testCase-3
+=== CONT  TestPackageAuthenticationResult/testCase-2
+=== CONT  TestPackageAuthenticationResult/testCase-1
+=== CONT  TestPackageAuthenticationResult/testCase-4
+--- PASS: TestPackageAuthenticationResult (0.00s)
+    --- PASS: TestPackageAuthenticationResult/testCase-0 (0.00s)
+    --- PASS: TestPackageAuthenticationResult/testCase-3 (0.00s)
+    --- PASS: TestPackageAuthenticationResult/testCase-2 (0.00s)
+    --- PASS: TestPackageAuthenticationResult/testCase-1 (0.00s)
+    --- PASS: TestPackageAuthenticationResult/testCase-4 (0.00s)
+--- PASS: TestArchiveChecksumAuthentication (0.00s)
+    --- PASS: TestArchiveChecksumAuthentication/testCase-0 (0.00s)
+    --- PASS: TestArchiveChecksumAuthentication/testCase-4 (0.00s)
+    --- PASS: TestArchiveChecksumAuthentication/testCase-3 (0.00s)
+    --- PASS: TestArchiveChecksumAuthentication/testCase-1 (0.00s)
+    --- PASS: TestArchiveChecksumAuthentication/testCase-2 (0.00s)
+PASS
+ok  	github.com/gruntwork-io/terragrunt/tf/getproviders	0.027s
+FAIL
+Updated 4 paths from 292ff79d
+SWE-rebench parser: parse_log_gotest
+SWE-rebench results:
+FAILED

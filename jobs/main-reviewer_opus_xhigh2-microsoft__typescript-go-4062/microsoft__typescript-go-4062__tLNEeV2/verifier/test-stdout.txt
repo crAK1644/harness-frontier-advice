@@ -1,0 +1,67 @@
+/tmp/test_patch.diff:7: trailing whitespace.
+//// [tests/cases/compiler/isolatedDeclarationsThisParameterWithCapturedGeneric.ts] ////
+/tmp/test_patch.diff:8: trailing whitespace.
+
+/tmp/test_patch.diff:9: trailing whitespace.
+//// [isolatedDeclarationsThisParameterWithCapturedGeneric.ts]
+/tmp/test_patch.diff:14: trailing whitespace.
+}
+/tmp/test_patch.diff:15: trailing whitespace.
+
+warning: squelched 52 whitespace errors
+warning: 57 lines add whitespace errors.
+{"Time":"2026-11-21T02:13:55.895813716Z","Action":"start","Package":"github.com/microsoft/typescript-go/internal/testrunner"}
+{"Time":"2026-11-21T02:13:55.908316661Z","Action":"run","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal"}
+{"Time":"2026-11-21T02:13:55.908364411Z","Action":"output","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal","Output":"=== RUN   TestLocal\n"}
+{"Time":"2026-11-21T02:13:55.908375751Z","Action":"output","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal","Output":"=== PAUSE TestLocal\n"}
+{"Time":"2026-11-21T02:13:55.90838054Z","Action":"pause","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal"}
+{"Time":"2026-11-21T02:13:55.90838518Z","Action":"cont","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal"}
+{"Time":"2026-11-21T02:13:55.90838946Z","Action":"output","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal","Output":"=== CONT  TestLocal\n"}
+{"Time":"2026-11-21T02:13:55.912410799Z","Action":"run","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts"}
+{"Time":"2026-11-21T02:13:55.912453038Z","Action":"output","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts","Output":"=== RUN   TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts\n"}
+{"Time":"2026-11-21T02:13:55.912464458Z","Action":"output","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts","Output":"=== PAUSE TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts\n"}
+{"Time":"2026-11-21T02:13:55.912469458Z","Action":"pause","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts"}
+{"Time":"2026-11-21T02:13:55.923372952Z","Action":"cont","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts"}
+{"Time":"2026-11-21T02:13:55.923391922Z","Action":"output","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts","Output":"=== CONT  TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts\n"}
+{"Time":"2026-11-21T02:13:56.010571353Z","Action":"run","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/error"}
+{"Time":"2026-11-21T02:13:56.010645032Z","Action":"output","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/error","Output":"=== RUN   TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/error\n"}
+{"Time":"2026-11-21T02:13:56.01114527Z","Action":"run","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/output"}
+{"Time":"2026-11-21T02:13:56.011190379Z","Action":"output","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/output","Output":"=== RUN   TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/output\n"}
+{"Time":"2026-11-21T02:13:56.017589736Z","Action":"run","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/sourcemap"}
+{"Time":"2026-11-21T02:13:56.017616006Z","Action":"output","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/sourcemap","Output":"=== RUN   TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/sourcemap\n"}
+{"Time":"2026-11-21T02:13:56.017647686Z","Action":"run","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/sourcemap_record"}
+{"Time":"2026-11-21T02:13:56.017652886Z","Action":"output","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/sourcemap_record","Output":"=== RUN   TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/sourcemap_record\n"}
+{"Time":"2026-11-21T02:13:56.017733224Z","Action":"run","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/type"}
+{"Time":"2026-11-21T02:13:56.017741144Z","Action":"output","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/type","Output":"=== RUN   TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/type\n"}
+{"Time":"2026-11-21T02:13:56.018247956Z","Action":"run","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/symbol"}
+{"Time":"2026-11-21T02:13:56.018257016Z","Action":"output","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/symbol","Output":"=== RUN   TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/symbol\n"}
+{"Time":"2026-11-21T02:13:56.02059651Z","Action":"run","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/union_ordering"}
+{"Time":"2026-11-21T02:13:56.02060856Z","Action":"output","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/union_ordering","Output":"=== RUN   TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/union_ordering\n"}
+{"Time":"2026-11-21T02:13:56.020716859Z","Action":"run","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/source_file_parent_pointers"}
+{"Time":"2026-11-21T02:13:56.020728288Z","Action":"output","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/source_file_parent_pointers","Output":"=== RUN   TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/source_file_parent_pointers\n"}
+{"Time":"2026-11-21T02:13:56.020795827Z","Action":"output","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal","Output":"--- PASS: TestLocal (0.02s)\n"}
+{"Time":"2026-11-21T02:13:56.020807227Z","Action":"output","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts","Output":"    --- PASS: TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts (0.10s)\n"}
+{"Time":"2026-11-21T02:13:56.020815737Z","Action":"output","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/error","Output":"        --- PASS: TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/error (0.00s)\n"}
+{"Time":"2026-11-21T02:13:56.020822707Z","Action":"pass","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/error","Elapsed":0}
+{"Time":"2026-11-21T02:13:56.020836767Z","Action":"output","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/output","Output":"        --- PASS: TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/output (0.01s)\n"}
+{"Time":"2026-11-21T02:13:56.020845917Z","Action":"pass","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/output","Elapsed":0.01}
+{"Time":"2026-11-21T02:13:56.020934145Z","Action":"output","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/sourcemap","Output":"        --- PASS: TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/sourcemap (0.00s)\n"}
+{"Time":"2026-11-21T02:13:56.020942435Z","Action":"pass","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/sourcemap","Elapsed":0}
+{"Time":"2026-11-21T02:13:56.020947285Z","Action":"output","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/sourcemap_record","Output":"        --- PASS: TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/sourcemap_record (0.00s)\n"}
+{"Time":"2026-11-21T02:13:56.020952115Z","Action":"pass","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/sourcemap_record","Elapsed":0}
+{"Time":"2026-11-21T02:13:56.020959325Z","Action":"output","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/type","Output":"        --- PASS: TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/type (0.00s)\n"}
+{"Time":"2026-11-21T02:13:56.020964215Z","Action":"pass","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/type","Elapsed":0}
+{"Time":"2026-11-21T02:13:56.020971285Z","Action":"output","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/symbol","Output":"        --- PASS: TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/symbol (0.00s)\n"}
+{"Time":"2026-11-21T02:13:56.020976695Z","Action":"pass","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/symbol","Elapsed":0}
+{"Time":"2026-11-21T02:13:56.020980965Z","Action":"output","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/union_ordering","Output":"        --- PASS: TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/union_ordering (0.00s)\n"}
+{"Time":"2026-11-21T02:13:56.020988605Z","Action":"pass","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/union_ordering","Elapsed":0}
+{"Time":"2026-11-21T02:13:56.020993344Z","Action":"output","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/source_file_parent_pointers","Output":"        --- PASS: TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/source_file_parent_pointers (0.00s)\n"}
+{"Time":"2026-11-21T02:13:56.021044814Z","Action":"pass","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts/source_file_parent_pointers","Elapsed":0}
+{"Time":"2026-11-21T02:13:56.021050534Z","Action":"pass","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal/isolatedDeclarationsThisParameterWithCapturedGeneric.ts","Elapsed":0.1}
+{"Time":"2026-11-21T02:13:56.021054864Z","Action":"pass","Package":"github.com/microsoft/typescript-go/internal/testrunner","Test":"TestLocal","Elapsed":0.02}
+{"Time":"2026-11-21T02:13:56.021062203Z","Action":"output","Package":"github.com/microsoft/typescript-go/internal/testrunner","Output":"PASS\n"}
+{"Time":"2026-11-21T02:13:56.022351639Z","Action":"output","Package":"github.com/microsoft/typescript-go/internal/testrunner","Output":"ok  \tgithub.com/microsoft/typescript-go/internal/testrunner\t0.126s\n"}
+{"Time":"2026-11-21T02:13:56.022392678Z","Action":"pass","Package":"github.com/microsoft/typescript-go/internal/testrunner","Elapsed":0.127}
+SWE-rebench parser: parse_log_gotest
+SWE-rebench results:
+PASSED

@@ -1,0 +1,143 @@
+{
+    "id": "282a6647-5eeb-44bc-84fb-16a0b154ee2f",
+    "task_name": "ibragim-badertdinov/docker__docker-agent-2992",
+    "trial_name": "docker__docker-agent-2992__YQGdH8h",
+    "trial_uri": "file:///Users/ayberkkarataban/CMPE586/jobs/main-review_placebo2-docker__docker-agent-2992/docker__docker-agent-2992__YQGdH8h",
+    "task_id": {
+        "path": "tasks/swe-rebench-07-2026/docker__docker-agent-2992"
+    },
+    "source": "swe-rebench-07-2026",
+    "task_checksum": "75dfc4439331c4c824c841c69e7b8e85ba7279ea3e0513422df5490034b71488",
+    "config": {
+        "task": {
+            "path": "tasks/swe-rebench-07-2026/docker__docker-agent-2992",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench-07-2026"
+        },
+        "trial_name": "docker__docker-agent-2992__YQGdH8h",
+        "trials_dir": "jobs/main-review_placebo2-docker__docker-agent-2992",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 6.9,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.agent:HarnessAgent",
+            "import_path": null,
+            "model_name": "qwen3.8-flash-next",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "backend": "evren",
+                "mode": "harness",
+                "arm": "review_placebo",
+                "resume_from": "jobs/main-harness-docker__docker-agent-2992"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {
+                "sandbox_timeout_secs": 21600,
+                "sandbox_idle_timeout_secs": 3600
+            },
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "a10330c6-775f-4316-8881-89b65d3d8cd9",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "cmpe586-harness",
+        "version": "0.1.0",
+        "model_info": {
+            "name": "qwen3.8-flash-next",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 2574597,
+        "n_cache_tokens": 1934400,
+        "n_output_tokens": 43005,
+        "cost_usd": 0.07262070000000004,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "exit_status": "Submitted",
+            "cap": null,
+            "n_calls": 100,
+            "arm": "review_placebo",
+            "consults": 1,
+            "advisor_list_cost": 0.0,
+            "gate_rejections": 0,
+            "detectors_fired": [
+                "no_progress"
+            ],
+            "harness_dir": "jobs/main-review_placebo2-docker__docker-agent-2992/docker__docker-agent-2992__YQGdH8h/agent/harness"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-12T01:24:01.518548Z",
+    "finished_at": "2026-11-12T01:37:15.056159Z",
+    "environment_setup": {
+        "started_at": "2026-11-12T01:24:01.548878Z",
+        "finished_at": "2026-11-12T01:24:04.281330Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-12T01:24:04.281529Z",
+        "finished_at": "2026-11-12T01:24:04.281694Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-12T01:24:04.281943Z",
+        "finished_at": "2026-11-12T01:36:50.316585Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-12T01:36:55.439332Z",
+        "finished_at": "2026-11-12T01:37:14.101007Z"
+    },
+    "step_results": null
+}

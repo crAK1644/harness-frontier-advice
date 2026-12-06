@@ -1,0 +1,145 @@
+{
+    "id": "497f9339-5b14-46fa-bbd9-c40e4eddc42c",
+    "task_name": "ibragim-badertdinov/agno-agi__agno-8148",
+    "trial_name": "agno-agi__agno-8148__EZn6AFn",
+    "trial_uri": "file:///Users/ayberkkarataban/CMPE586/jobs/main-reviewer_sonnet_max3-agno-agi__agno-8148/agno-agi__agno-8148__EZn6AFn",
+    "task_id": {
+        "path": "tasks/swe-rebench-07-2026/agno-agi__agno-8148"
+    },
+    "source": "swe-rebench-07-2026",
+    "task_checksum": "783f33c58685421bfe46799fc7d9fc9fc4cdaeffbd0c333e52adcf2c90dd5db9",
+    "config": {
+        "task": {
+            "path": "tasks/swe-rebench-07-2026/agno-agi__agno-8148",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench-07-2026"
+        },
+        "trial_name": "agno-agi__agno-8148__EZn6AFn",
+        "trials_dir": "jobs/main-reviewer_sonnet_max3-agno-agi__agno-8148",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 6.9,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.agent:HarnessAgent",
+            "import_path": null,
+            "model_name": "qwen3.8-flash-next",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "backend": "evren",
+                "mode": "harness",
+                "arm": "reviewer",
+                "advisor_model": "claude-sonnet-5-5",
+                "advisor_effort": "max",
+                "resume_from": "jobs/main-harness-agno-agi__agno-8148"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {
+                "sandbox_timeout_secs": 21600,
+                "sandbox_idle_timeout_secs": 3600
+            },
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "432fbef3-c6a6-4054-ab17-92ab54abb266",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "cmpe586-harness",
+        "version": "0.1.0",
+        "model_info": {
+            "name": "qwen3.8-flash-next",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 4500418,
+        "n_cache_tokens": 3617600,
+        "n_output_tokens": 57649,
+        "cost_usd": 0.09981159999999999,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "exit_status": "Submitted",
+            "cap": null,
+            "n_calls": 147,
+            "arm": "reviewer",
+            "consults": 2,
+            "advisor_list_cost": 0.8726155,
+            "gate_rejections": 0,
+            "detectors_fired": [
+                "no_progress"
+            ],
+            "harness_dir": "jobs/main-reviewer_sonnet_max3-agno-agi__agno-8148/agno-agi__agno-8148__EZn6AFn/agent/harness"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-20T01:13:45.904747Z",
+    "finished_at": "2026-11-20T01:31:17.477809Z",
+    "environment_setup": {
+        "started_at": "2026-11-20T01:13:45.937780Z",
+        "finished_at": "2026-11-20T01:13:48.658962Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-20T01:13:48.659053Z",
+        "finished_at": "2026-11-20T01:13:48.659133Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-20T01:13:48.659307Z",
+        "finished_at": "2026-11-20T01:31:05.086165Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-20T01:31:10.657918Z",
+        "finished_at": "2026-11-20T01:31:16.769477Z"
+    },
+    "step_results": null
+}

@@ -1,0 +1,27 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/tailscale__tailscale-19847",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "tailscale__tailscale-19847__adKMtFn",
+    "trials_dir": "jobs/main-harness-tailscale__tailscale-19847",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "68f35f8b-abff-4e25-8e12-aca554bb1357"
+}

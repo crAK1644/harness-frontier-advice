@@ -1,0 +1,37 @@
+{
+    "schema_version": 2,
+    "task": {
+        "name": "ibragim-badertdinov/cloudnative-pg__cloudnative-pg-10747",
+        "type": "package",
+        "digest": "sha256:2ef5a0f820302c2fe77faca79cc6d5dc8428cc65262bf3a7f04434f7b6822587",
+        "source": "ibragim-badertdinov/swe-rebench-07-2026"
+    },
+    "install_only": false,
+    "timeout_multiplier": 1.0,
+    "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+    },
+    "bridge_inputs": {},
+    "skills": [],
+    "environment": {
+        "type": "modal",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+    },
+    "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+    }
+}

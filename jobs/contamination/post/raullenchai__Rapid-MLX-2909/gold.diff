@@ -1,0 +1,373 @@
+diff --git a/apps/rapid-mac/Sources/Rapid/UI/ChatView.swift b/apps/rapid-mac/Sources/Rapid/UI/ChatView.swift
+index 1d55516b2b..5c25ffce6d 100644
+--- a/apps/rapid-mac/Sources/Rapid/UI/ChatView.swift
++++ b/apps/rapid-mac/Sources/Rapid/UI/ChatView.swift
+@@ -2498,10 +2498,30 @@ final class AutosizingTextView: NSTextView {
+     }
+ 
+     override func performDragOperation(_ sender: any NSDraggingInfo) -> Bool {
+-        if consumeFileDrop(from: sender.draggingPasteboard) { return true }
++        if consumeFileDrop(from: sender.draggingPasteboard) {
++            recordUITestFileDrop("performed")
++            return true
++        }
+         return super.performDragOperation(sender)
+     }
+ 
++    /// Test-only destination signal for distinguishing an XCUI gesture that
++    /// never reached the compose field from a product drop that was observed
++    /// but failed to render. Production launches do not set this path.
++    private func recordUITestFileDrop(_ phase: String) {
++        guard let path = ProcessInfo.processInfo.environment["RAPID_XCUI_DROP_EVENT_FILE"] else {
++            return
++        }
++        do {
++            try phase.write(toFile: path, atomically: true, encoding: .utf8)
++        } catch {
++            // This environment variable exists only in the native UI-test
++            // process. Losing its completion signal must fail closed: treating
++            // a consumed drop as a transport miss could attach the file twice.
++            fatalError("could not record completed UI-test file drop: \(error)")
++        }
++    }
++
+     /// Returns true when a file drop was consumed, regardless of whether the
+     /// attachment importer accepted its type. Unsupported files must still be
+     /// swallowed here so AppKit cannot insert their paths as fallback text.
+diff --git a/apps/rapid-mac/Tests/RapidUITests/Host/main.swift b/apps/rapid-mac/Tests/RapidUITests/Host/main.swift
+index e65f8ff403..ea657cf1c5 100644
+--- a/apps/rapid-mac/Tests/RapidUITests/Host/main.swift
++++ b/apps/rapid-mac/Tests/RapidUITests/Host/main.swift
+@@ -7,10 +7,14 @@ import AppKit
+ // macOS file-URL drag without depending on Finder's ambient window geometry.
+ final class FileDragView: NSView, NSDraggingSource {
+     let fileURL: URL
++    private let dropsFirstGesture: Bool
+     private var startedDragging = false
++    private var gestureCount = 0
++    private var dropsCurrentGesture = false
+ 
+-    init(fileURL: URL) {
++    init(fileURL: URL, dropsFirstGesture: Bool) {
+         self.fileURL = fileURL
++        self.dropsFirstGesture = dropsFirstGesture
+         super.init(frame: .zero)
+         setAccessibilityElement(true)
+         setAccessibilityRole(.button)
+@@ -34,11 +38,14 @@ final class FileDragView: NSView, NSDraggingSource {
+ 
+     override func mouseDown(with event: NSEvent) {
+         startedDragging = false
++        gestureCount += 1
++        dropsCurrentGesture = dropsFirstGesture && gestureCount == 1
+     }
+ 
+     override func mouseDragged(with event: NSEvent) {
+         guard !startedDragging else { return }
+         startedDragging = true
++        if dropsCurrentGesture { return }
+         let item = NSDraggingItem(pasteboardWriter: fileURL as NSURL)
+         item.setDraggingFrame(bounds, contents: NSWorkspace.shared.icon(forFile: fileURL.path))
+         beginDraggingSession(with: [item], event: event, source: self)
+@@ -48,6 +55,7 @@ final class FileDragView: NSView, NSDraggingSource {
+         _ session: NSDraggingSession,
+         sourceOperationMaskFor context: NSDraggingContext
+     ) -> NSDragOperation { .copy }
++
+ }
+ 
+ let app = NSApplication.shared
+@@ -67,7 +75,10 @@ if let path = ProcessInfo.processInfo.environment["RAPID_XCUI_DRAG_FILE"] {
+         defer: false
+     )
+     panel.title = "Drag attachment"
+-    panel.contentView = FileDragView(fileURL: URL(fileURLWithPath: path))
++    panel.contentView = FileDragView(
++        fileURL: URL(fileURLWithPath: path),
++        dropsFirstGesture: ProcessInfo.processInfo.environment["RAPID_XCUI_DROP_FIRST_GESTURE"] == "1"
++    )
+     panel.level = .floating
+     panel.makeKeyAndOrderFront(nil)
+     app.activate(ignoringOtherApps: true)
+diff --git a/apps/rapid-mac/Tests/RapidUITests/Tests/ChatAttachmentJourneyTests.swift b/apps/rapid-mac/Tests/RapidUITests/Tests/ChatAttachmentJourneyTests.swift
+index c65b3a2bf1..21822ba5a3 100644
+--- a/apps/rapid-mac/Tests/RapidUITests/Tests/ChatAttachmentJourneyTests.swift
++++ b/apps/rapid-mac/Tests/RapidUITests/Tests/ChatAttachmentJourneyTests.swift
+@@ -13,6 +13,70 @@ final class ChatAttachmentJourneyTests: XCTestCase {
+         executionTimeAllowance = 120
+     }
+ 
++    func testFileDropRetryPolicyIsBoundedAndCompletionAware() {
++        XCTAssertTrue(
++            FileDropRetryPolicy.shouldRetry(
++                completedDrop: false,
++                attempt: 1,
++                maximumAttempts: 2,
++                remainingTime: FileDropRetryPolicy.minimumRetryBudget
++            )
++        )
++        XCTAssertFalse(
++            FileDropRetryPolicy.shouldRetry(
++                completedDrop: false,
++                attempt: 2,
++                maximumAttempts: 2,
++                remainingTime: FileDropRetryPolicy.minimumRetryBudget
++            )
++        )
++        XCTAssertFalse(
++            FileDropRetryPolicy.shouldRetry(
++                completedDrop: true,
++                attempt: 1,
++                maximumAttempts: 2,
++                remainingTime: FileDropRetryPolicy.minimumRetryBudget
++            )
++        )
++        XCTAssertFalse(
++            FileDropRetryPolicy.shouldRetry(
++                completedDrop: false,
++                attempt: 1,
++                maximumAttempts: 2,
++                remainingTime: FileDropRetryPolicy.minimumRetryBudget - 0.001
++            )
++        )
++    }
++
++    func testDropEventFileClearIsIdempotent() throws {
++        let directory = FileManager.default.temporaryDirectory
++            .appendingPathComponent("rapid-drop-marker-\(UUID().uuidString)")
++        let marker = directory.appendingPathComponent("completed.txt")
++        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
++        defer { try? FileManager.default.removeItem(at: directory) }
++        try "performed".write(to: marker, atomically: true, encoding: .utf8)
++
++        try DropEventFile.clear(at: marker)
++        XCTAssertFalse(FileManager.default.fileExists(atPath: marker.path))
++        try DropEventFile.clear(at: marker)
++    }
++
++    func testDropEventFileCompletionFailsClosed() throws {
++        let directory = FileManager.default.temporaryDirectory
++            .appendingPathComponent("rapid-drop-completion-\(UUID().uuidString)")
++        let marker = directory.appendingPathComponent("completed.txt")
++        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
++        defer { try? FileManager.default.removeItem(at: directory) }
++
++        XCTAssertNil(try DropEventFile.completedPhase(at: marker))
++        try "performed".write(to: marker, atomically: true, encoding: .utf8)
++        XCTAssertEqual(try DropEventFile.completedPhase(at: marker), "performed")
++        try "entered".write(to: marker, atomically: true, encoding: .utf8)
++        XCTAssertThrowsError(try DropEventFile.completedPhase(at: marker)) { error in
++            XCTAssertEqual(error as? DropEventFile.EventError, .invalidPhase("entered"))
++        }
++    }
++
+     func testPickerAttachmentsStayWithTheirConversationAndWirePayload() throws {
+         continueAfterFailure = false
+         let harness = try RapidUITestHarness(
+@@ -100,11 +164,21 @@ final class ChatAttachmentJourneyTests: XCTestCase {
+         // to settle (exists + hittable) and re-issues the drop if it is lost, so
+         // the control is guaranteed before we send (#2481).
+         let imageChip = harness.element("ChatView.Attachment.Remove.\(image.lastPathComponent)")
+-        harness.dragFile(image, expectedChip: imageChip)
++        let recoveredAttempts = harness.dragFile(
++            image,
++            expectedChip: imageChip,
++            simulateMissedFirstGesture: true
++        )
++        XCTAssertEqual(recoveredAttempts, 2)
+         harness.send("Dragged photo", expectedRequestCount: 1)
+ 
+         let documentChip = harness.element("ChatView.Attachment.Remove.\(document.lastPathComponent)")
+-        harness.dragFile(document, expectedChip: documentChip)
++        let delayedChipAttempts = harness.dragFile(
++            document,
++            expectedChip: documentChip,
++            simulateChipVisibilityDelay: 3
++        )
++        XCTAssertEqual(delayedChipAttempts, 1)
+         harness.send("Dragged document", expectedRequestCount: 2)
+ 
+         let pdfChip = harness.element("ChatView.Attachment.Remove.\(pdf.lastPathComponent)")
+diff --git a/apps/rapid-mac/Tests/RapidUITests/Tests/RapidUITestHarness.swift b/apps/rapid-mac/Tests/RapidUITests/Tests/RapidUITestHarness.swift
+index 51df23f142..c4fe57f18e 100644
+--- a/apps/rapid-mac/Tests/RapidUITests/Tests/RapidUITestHarness.swift
++++ b/apps/rapid-mac/Tests/RapidUITests/Tests/RapidUITestHarness.swift
+@@ -56,6 +56,49 @@ struct MemoryConfirmationRetryPolicy {
+     }
+ }
+ 
++enum FileDropRetryPolicy {
++    static let minimumRetryBudget: TimeInterval = 3
++
++    static func shouldRetry(
++        completedDrop: Bool,
++        attempt: Int,
++        maximumAttempts: Int,
++        remainingTime: TimeInterval
++    ) -> Bool {
++        !completedDrop
++            && attempt < maximumAttempts
++            && remainingTime >= minimumRetryBudget
++    }
++}
++
++enum DropEventFile {
++    enum EventError: Error, Equatable {
++        case remainedAfterRemoval
++        case invalidPhase(String)
++    }
++
++    static func clear(at url: URL, fileManager: FileManager = .default) throws {
++        do {
++            try fileManager.removeItem(at: url)
++        } catch let error as CocoaError where error.code == .fileNoSuchFile {
++            // An absent marker is the required pre-drag state.
++        }
++        guard !fileManager.fileExists(atPath: url.path) else {
++            throw EventError.remainedAfterRemoval
++        }
++    }
++
++    static func completedPhase(
++        at url: URL,
++        fileManager: FileManager = .default
++    ) throws -> String? {
++        guard fileManager.fileExists(atPath: url.path) else { return nil }
++        let phase = try String(contentsOf: url, encoding: .utf8)
++        guard phase == "performed" else { throw EventError.invalidPhase(phase) }
++        return phase
++    }
++}
++
+ @MainActor
+ final class RapidUITestHarness {
+     let app: XCUIApplication
+@@ -66,6 +109,7 @@ final class RapidUITestHarness {
+     private let conversationStore: URL
+     private let sidecarAlias: String
+     private let sidecarPIDFile: URL
++    private let dropEventFile: URL
+     private var portReservation: Int32?
+     private var originalPasteboardItems: [[NSPasteboard.PasteboardType: Data]]?
+     private var ownedPasteboardChangeCount: Int?
+@@ -125,6 +169,7 @@ final class RapidUITestHarness {
+         let appURL = rapidMacRoot.appendingPathComponent("build/Rapid-MLX Desktop.app")
+         eventLog = testHome.appendingPathComponent("fake-events.jsonl")
+         sidecarPIDFile = testHome.appendingPathComponent("fake-sidecar.pid")
++        dropEventFile = testHome.appendingPathComponent("xcui-drop-event.txt")
+         sidecarAlias = fakeSettings["FAKE_VISION_CHAT"] == "1"
+             ? "qwen3-vl-2b-4bit"
+             : "fake-alias"
+@@ -146,6 +191,7 @@ final class RapidUITestHarness {
+             "CFFIXED_USER_HOME": testHome.path,
+             "RAPID_BIN": fakeSidecar,
+             "FAKE_EVENT_LOG": eventLog.path,
++            "RAPID_XCUI_DROP_EVENT_FILE": dropEventFile.path,
+             "RAPID_DESKTOP_PORT": String(reservedPort.port),
+             "RAPID_DESKTOP_NO_PORT_SWEEP": "1",
+         ].merging(fakeSettings) { _, fixture in fixture }
+@@ -273,22 +319,29 @@ final class RapidUITestHarness {
+     /// ``expectedChip`` is the remove control the drop must produce, fetched at
+     /// the call site via ``element(_:)`` (which keeps the query literal in the
+     /// test source for the xcui workflow contract). A landed drop is treated as
+-    /// one whose chip settles (exists and is hittable); the helper waits
+-    /// ``dropSettleTimeout`` for that and asserts if it never appears. The chip
+-    /// element is polled directly (``exists``/``isHittable``) — never
+-    /// dereferenced before it exists, so a not-yet-matched ``firstMatch``
+-    /// cannot throw. There is deliberately NO silent re-issue of the synthetic
+-    /// drag: a first drop that does not land despite the hittable gate is a
+-    /// real product defect the test should surface, not retry over (#2481).
++    /// one whose chip settles (exists and is hittable). The product's compose
++    /// destination emits a test-only marker after `performDragOperation`
++    /// consumes the drop. A gesture with no completion marker may be retried
++    /// once within the original settle budget. A consumed drop is never
++    /// retried: if its chip does not appear, the test still exposes the
++    /// product/AX regression. The
++    /// chip is never dereferenced before it exists, so a not-yet-matched
++    /// ``firstMatch`` cannot throw (#2481).
+     /// Callers without an expected chip (the unsupported-file negative case)
+     /// keep the original single-drop behaviour.
++    @discardableResult
+     func dragFile(
+         _ url: URL,
+         expectedChip chip: XCUIElement? = nil,
+-        dropSettleTimeout: TimeInterval = 10
+-    ) {
++        dropSettleTimeout: TimeInterval = 10,
++        simulateMissedFirstGesture: Bool = false,
++        simulateChipVisibilityDelay: TimeInterval = 0
++    ) -> Int {
+         let dragSource = XCUIApplication(bundleIdentifier: "com.rapidmlx.rapid-uitest-host")
+-        dragSource.launchEnvironment = ["RAPID_XCUI_DRAG_FILE": url.path]
++        dragSource.launchEnvironment = [
++            "RAPID_XCUI_DRAG_FILE": url.path,
++            "RAPID_XCUI_DROP_FIRST_GESTURE": simulateMissedFirstGesture ? "1" : "0",
++        ]
+         dragSource.launch()
+         defer { dragSource.terminate() }
+         let source = dragSource.descendants(matching: .any)
+@@ -308,11 +361,60 @@ final class RapidUITestHarness {
+ 
+         guard let chip = chip else {
+             source.click(forDuration: 1, thenDragTo: dropTarget)
+-            return
++            return 1
++        }
++        let settleDeadline = Date().addingTimeInterval(dropSettleTimeout)
++        let chipObservationStart = Date().addingTimeInterval(simulateChipVisibilityDelay)
++        let chipIsSettled = {
++            Date() >= chipObservationStart && chip.exists && chip.isHittable
++        }
++        let maximumAttempts = 2
++        for attempt in 1...maximumAttempts {
++            do {
++                try DropEventFile.clear(at: dropEventFile)
++            } catch {
++                XCTFail("could not clear UI-test drop marker before gesture: \(error)")
++                return attempt
++            }
++            source.click(forDuration: 1, thenDragTo: dropTarget)
++
++            // The drop-completion marker and the product render arrive
++            // independently. First wait briefly for either authoritative
++            // signal, then spend the rest of the original budget on an
++            // observed drop's chip.
++            _ = waitUntil(timeout: min(2, max(0, settleDeadline.timeIntervalSinceNow))) {
++                chipIsSettled()
++                    || FileManager.default.fileExists(atPath: self.dropEventFile.path)
++            }
++            if chipIsSettled() { return attempt }
++
++            let observedPhase: String?
++            do {
++                observedPhase = try DropEventFile.completedPhase(at: dropEventFile)
++            } catch {
++                XCTFail("could not read valid UI-test drop marker after gesture: \(error)")
++                return attempt
++            }
++            if FileDropRetryPolicy.shouldRetry(
++                completedDrop: observedPhase != nil,
++                attempt: attempt,
++                maximumAttempts: maximumAttempts,
++                remainingTime: settleDeadline.timeIntervalSinceNow
++            ) {
++                continue
++            }
++
++            let remaining = max(0, settleDeadline.timeIntervalSinceNow)
++            if waitUntil(timeout: remaining, condition: chipIsSettled) {
++                return attempt
++            }
++            XCTFail(
++                "dropped attachment chip did not settle within \(dropSettleTimeout)s "
++                    + "(drop phase: \(observedPhase ?? "not performed"), attempts: \(attempt))"
++            )
++            return attempt
+         }
+-        source.click(forDuration: 1, thenDragTo: dropTarget)
+-        XCTAssertTrue(waitUntil(timeout: dropSettleTimeout) { chip.exists && chip.isHittable },
+-                      "dropped attachment chip did not settle within \(dropSettleTimeout)s")
++        return maximumAttempts
+     }
+ 
+     func pasteImage(_ url: URL) throws {

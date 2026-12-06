@@ -1,0 +1,142 @@
+Updated 0 paths from 179fd52
+   Building harbor @ file:///harbor
+   Building harbor-rewardkit @ file:///harbor/packages/rewardkit
+      Built harbor-rewardkit @ file:///harbor/packages/rewardkit
+      Built harbor @ file:///harbor
+Uninstalled 2 packages in 1ms
+Installed 2 packages in 3ms
+============================= test session starts ==============================
+platform linux -- Python 3.13.14, pytest-9.0.2, pluggy-1.6.0 -- /harbor/.venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /harbor
+configfile: pyproject.toml
+plugins: anyio-4.12.1, hypothesis-6.155.0, asyncio-1.3.0, cov-7.0.0, xdist-3.8.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 38 items
+
+tests/unit/agents/installed/test_gemini_cli.py::TestGeminiCliSaveImage::test_save_image_creates_directory_and_file PASSED [  2%]
+tests/unit/agents/installed/test_gemini_cli.py::TestGeminiCliSaveImage::test_save_image_handles_jpeg PASSED [  5%]
+tests/unit/agents/installed/test_gemini_cli.py::TestGeminiCliSaveImage::test_save_image_with_image_index PASSED [  7%]
+tests/unit/agents/installed/test_gemini_cli.py::TestGeminiCliSaveImage::test_save_image_handles_invalid_base64 PASSED [ 10%]
+tests/unit/agents/installed/test_gemini_cli.py::TestGeminiCliSaveImage::test_save_image_handles_unsupported_mime_type PASSED [ 13%]
+tests/unit/agents/installed/test_gemini_cli.py::TestGeminiCliConvertTrajectory::test_convert_text_only_trajectory PASSED [ 15%]
+tests/unit/agents/installed/test_gemini_cli.py::TestGeminiCliConvertTrajectory::test_convert_trajectory_with_image_tool_call PASSED [ 18%]
+tests/unit/agents/installed/test_gemini_cli.py::TestGeminiCliConvertTrajectory::test_convert_trajectory_without_image_parts PASSED [ 21%]
+tests/unit/agents/installed/test_gemini_cli.py::TestGeminiCliConvertTrajectory::test_convert_empty_trajectory PASSED [ 23%]
+tests/unit/agents/installed/test_gemini_cli.py::TestResolveOAuthCredsPath::test_default_returns_none PASSED [ 26%]
+tests/unit/agents/installed/test_gemini_cli.py::TestResolveOAuthCredsPath::test_explicit_path_via_env PASSED [ 28%]
+tests/unit/agents/installed/test_gemini_cli.py::TestResolveOAuthCredsPath::test_explicit_path_via_extra_env PASSED [ 31%]
+tests/unit/agents/installed/test_gemini_cli.py::TestResolveOAuthCredsPath::test_explicit_path_missing_raises PASSED [ 34%]
+tests/unit/agents/installed/test_gemini_cli.py::TestResolveOAuthCredsPath::test_force_oauth_truthy_uses_home[1] PASSED [ 36%]
+tests/unit/agents/installed/test_gemini_cli.py::TestResolveOAuthCredsPath::test_force_oauth_truthy_uses_home[true] PASSED [ 39%]
+tests/unit/agents/installed/test_gemini_cli.py::TestResolveOAuthCredsPath::test_force_oauth_truthy_uses_home[TRUE] PASSED [ 42%]
+tests/unit/agents/installed/test_gemini_cli.py::TestResolveOAuthCredsPath::test_force_oauth_truthy_uses_home[yes] PASSED [ 44%]
+tests/unit/agents/installed/test_gemini_cli.py::TestResolveOAuthCredsPath::test_force_oauth_falsy_returns_none[0] PASSED [ 47%]
+tests/unit/agents/installed/test_gemini_cli.py::TestResolveOAuthCredsPath::test_force_oauth_falsy_returns_none[false] PASSED [ 50%]
+tests/unit/agents/installed/test_gemini_cli.py::TestResolveOAuthCredsPath::test_force_oauth_falsy_returns_none[FALSE] PASSED [ 52%]
+tests/unit/agents/installed/test_gemini_cli.py::TestResolveOAuthCredsPath::test_force_oauth_falsy_returns_none[no] PASSED [ 55%]
+tests/unit/agents/installed/test_gemini_cli.py::TestResolveOAuthCredsPath::test_force_oauth_missing_raises PASSED [ 57%]
+tests/unit/agents/installed/test_gemini_cli.py::TestResolveOAuthCredsPath::test_force_oauth_invalid_raises PASSED [ 60%]
+tests/unit/agents/installed/test_gemini_cli.py::TestResolveOAuthCredsPath::test_explicit_path_takes_precedence_over_force_oauth PASSED [ 63%]
+tests/unit/agents/installed/test_gemini_cli.py::TestGeminiRunAuth::test_uploads_oauth_creds_when_present PASSED [ 65%]
+tests/unit/agents/installed/test_gemini_cli.py::TestGeminiRunAuth::test_skips_chown_when_no_default_user PASSED [ 68%]
+tests/unit/agents/installed/test_gemini_cli.py::TestGeminiRunAuth::test_uses_api_key_when_no_oauth_creds PASSED [ 71%]
+tests/unit/agents/installed/test_gemini_cli.py::TestGeminiRunAuth::test_oauth_settings_include_selected_type FAILED [ 73%]
+tests/unit/agents/installed/test_gemini_cli.py::TestGeminiRunAuth::test_oauth_creds_copied_to_gemini_home FAILED [ 76%]
+tests/unit/agents/installed/test_gemini_cli.py::TestGeminiRunAuth::test_oauth_creds_chmod_600 PASSED [ 78%]
+tests/unit/agents/installed/test_gemini_cli.py::TestGeminiRunAuth::test_oauth_excludes_api_key_env_vars PASSED [ 81%]
+tests/unit/agents/installed/test_gemini_cli.py::TestGeminiRunAuth::test_oauth_preserves_project_location PASSED [ 84%]
+tests/unit/agents/installed/test_gemini_cli.py::TestGeminiRunAuth::test_oauth_staging_dir_created_before_upload PASSED [ 86%]
+tests/unit/agents/installed/test_gemini_cli.py::TestGeminiRunAuth::test_oauth_cleanup_removes_staging_and_creds PASSED [ 89%]
+tests/unit/agents/installed/test_gemini_cli.py::TestGeminiRunAuth::test_no_oauth_no_upload PASSED [ 92%]
+tests/unit/agents/installed/test_gemini_cli.py::TestGeminiRunAuth::test_no_oauth_forwards_all_auth_env_vars PASSED [ 94%]
+tests/unit/agents/installed/test_gemini_cli.py::TestGeminiRunAuth::test_oauth_no_vertex_env_vars FAILED [ 97%]
+tests/unit/agents/installed/test_gemini_cli.py::TestGeminiRunAuth::test_oauth_cleanup_on_exception PASSED [100%]
+
+=================================== FAILURES ===================================
+_________ TestGeminiRunAuth.test_oauth_settings_include_selected_type __________
+tests/unit/agents/installed/test_gemini_cli.py:537: in test_oauth_settings_include_selected_type
+    assert len(settings_calls) == 1, "Expected exactly one settings write command"
+E   AssertionError: Expected exactly one settings write command
+E   assert 0 == 1
+E    +  where 0 = len([])
+------------------------------ Captured log call -------------------------------
+DEBUG    harbor.utils.logger.harbor.agents.base:gemini_cli.py:693 Gemini CLI auth: using OAuth creds from /tmp/pytest-of-root/pytest-7/test_oauth_settings_include_se0/oauth_creds.json
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:293 Running command: mkdir -p /tmp/gemini-secrets ~/.gemini
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:323 Command outputs captured
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:293 Running command: chown agent /tmp/gemini-secrets /tmp/gemini-secrets/oauth_creds.json && chmod 700 /tmp/gemini-secrets && chmod 600 /tmp/gemini-secrets/oauth_creds.json
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:323 Command outputs captured
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:293 Running command: ln -sf /tmp/gemini-secrets/oauth_creds.json ~/.gemini/oauth_creds.json
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:323 Command outputs captured
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:293 Running command: . ~/.nvm/nvm.sh; gemini --yolo --model=gemini-3.1-pro-preview --prompt='do something' 2>&1 </dev/null | stdbuf -oL tee /logs/agent/gemini-cli.txt
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:323 Command outputs captured
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:293 Running command: src=$(find ~/.gemini/tmp -type f \( -name 'session-*.jsonl' -o -name 'session-*.json' \) -printf '%T@ %p\n' 2>/dev/null | sort -nr | head -n1 | awk '{print $2}'); if [ -n "$src" ]; then cp "$src" "/logs/agent/gemini-cli.trajectory.${src##*.}"; fi
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:323 Command outputs captured
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:293 Running command: rm -f ~/.gemini/oauth_creds.json /tmp/gemini-secrets/oauth_creds.json; rmdir /tmp/gemini-secrets 2>/dev/null || true
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:323 Command outputs captured
+___________ TestGeminiRunAuth.test_oauth_creds_copied_to_gemini_home ___________
+tests/unit/agents/installed/test_gemini_cli.py:567: in test_oauth_creds_copied_to_gemini_home
+    assert len(copy_calls) >= 1, (
+E   AssertionError: Expected at least one command copying creds to ~/.gemini/oauth_creds.json
+E   assert 0 >= 1
+E    +  where 0 = len([])
+------------------------------ Captured log call -------------------------------
+DEBUG    harbor.utils.logger.harbor.agents.base:gemini_cli.py:693 Gemini CLI auth: using OAuth creds from /tmp/pytest-of-root/pytest-7/test_oauth_creds_copied_to_gem0/oauth_creds.json
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:293 Running command: mkdir -p /tmp/gemini-secrets ~/.gemini
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:323 Command outputs captured
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:293 Running command: chown agent /tmp/gemini-secrets /tmp/gemini-secrets/oauth_creds.json && chmod 700 /tmp/gemini-secrets && chmod 600 /tmp/gemini-secrets/oauth_creds.json
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:323 Command outputs captured
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:293 Running command: ln -sf /tmp/gemini-secrets/oauth_creds.json ~/.gemini/oauth_creds.json
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:323 Command outputs captured
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:293 Running command: . ~/.nvm/nvm.sh; gemini --yolo --model=gemini-3.1-pro-preview --prompt='do something' 2>&1 </dev/null | stdbuf -oL tee /logs/agent/gemini-cli.txt
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:323 Command outputs captured
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:293 Running command: src=$(find ~/.gemini/tmp -type f \( -name 'session-*.jsonl' -o -name 'session-*.json' \) -printf '%T@ %p\n' 2>/dev/null | sort -nr | head -n1 | awk '{print $2}'); if [ -n "$src" ]; then cp "$src" "/logs/agent/gemini-cli.trajectory.${src##*.}"; fi
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:323 Command outputs captured
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:293 Running command: rm -f ~/.gemini/oauth_creds.json /tmp/gemini-secrets/oauth_creds.json; rmdir /tmp/gemini-secrets 2>/dev/null || true
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:323 Command outputs captured
+_______________ TestGeminiRunAuth.test_oauth_no_vertex_env_vars ________________
+tests/unit/agents/installed/test_gemini_cli.py:798: in test_oauth_no_vertex_env_vars
+    assert "GOOGLE_GENAI_USE_VERTEXAI" not in env, (
+E   AssertionError: GOOGLE_GENAI_USE_VERTEXAI should not be in env during OAuth run
+E   assert 'GOOGLE_GENAI_USE_VERTEXAI' not in {'GEMINI_CLI_TRUST_WORKSPACE': 'true', 'GOOGLE_APPLICATION_CREDENTIALS': '/path/to/creds', 'GOOGLE_GENAI_USE_VERTEXAI': 'true'}
+------------------------------ Captured log call -------------------------------
+DEBUG    harbor.utils.logger.harbor.agents.base:gemini_cli.py:693 Gemini CLI auth: using OAuth creds from /tmp/pytest-of-root/pytest-7/test_oauth_no_vertex_env_vars0/oauth_creds.json
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:293 Running command: mkdir -p /tmp/gemini-secrets ~/.gemini
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:323 Command outputs captured
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:293 Running command: chown agent /tmp/gemini-secrets /tmp/gemini-secrets/oauth_creds.json && chmod 700 /tmp/gemini-secrets && chmod 600 /tmp/gemini-secrets/oauth_creds.json
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:323 Command outputs captured
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:293 Running command: ln -sf /tmp/gemini-secrets/oauth_creds.json ~/.gemini/oauth_creds.json
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:323 Command outputs captured
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:293 Running command: . ~/.nvm/nvm.sh; gemini --yolo --model=gemini-3.1-pro-preview --prompt='do something' 2>&1 </dev/null | stdbuf -oL tee /logs/agent/gemini-cli.txt
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:323 Command outputs captured
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:293 Running command: src=$(find ~/.gemini/tmp -type f \( -name 'session-*.jsonl' -o -name 'session-*.json' \) -printf '%T@ %p\n' 2>/dev/null | sort -nr | head -n1 | awk '{print $2}'); if [ -n "$src" ]; then cp "$src" "/logs/agent/gemini-cli.trajectory.${src##*.}"; fi
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:323 Command outputs captured
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:293 Running command: rm -f ~/.gemini/oauth_creds.json /tmp/gemini-secrets/oauth_creds.json; rmdir /tmp/gemini-secrets 2>/dev/null || true
+DEBUG    harbor.utils.logger.harbor.agents.base:base.py:323 Command outputs captured
+-------------- generated xml file: /tmp/rebench-test-results.xml ---------------
+=========================== short test summary info ============================
+FAILED tests/unit/agents/installed/test_gemini_cli.py::TestGeminiRunAuth::test_oauth_settings_include_selected_type - AssertionError: Expected exactly one settings write command
+assert 0 == 1
+ +  where 0 = len([])
+FAILED tests/unit/agents/installed/test_gemini_cli.py::TestGeminiRunAuth::test_oauth_creds_copied_to_gemini_home - AssertionError: Expected at least one command copying creds to ~/.gemini/oauth_creds.json
+assert 0 >= 1
+ +  where 0 = len([])
+FAILED tests/unit/agents/installed/test_gemini_cli.py::TestGeminiRunAuth::test_oauth_no_vertex_env_vars - AssertionError: GOOGLE_GENAI_USE_VERTEXAI should not be in env during OAuth run
+assert 'GOOGLE_GENAI_USE_VERTEXAI' not in {'GEMINI_CLI_TRUST_WORKSPACE': 'true', 'GOOGLE_APPLICATION_CREDENTIALS': '/path/to/creds', 'GOOGLE_GENAI_USE_VERTEXAI': 'true'}
+========================= 3 failed, 35 passed in 0.59s =========================
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="38" time="0.592" timestamp="2026-11-13T03:25:03.813681+00:00" hostname="modal"><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestGeminiCliSaveImage" name="test_save_image_creates_directory_and_file" time="0.002" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestGeminiCliSaveImage" name="test_save_image_handles_jpeg" time="0.001" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestGeminiCliSaveImage" name="test_save_image_with_image_index" time="0.001" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestGeminiCliSaveImage" name="test_save_image_handles_invalid_base64" time="0.001" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestGeminiCliSaveImage" name="test_save_image_handles_unsupported_mime_type" time="0.001" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestGeminiCliConvertTrajectory" name="test_convert_text_only_trajectory" time="0.001" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestGeminiCliConvertTrajectory" name="test_convert_trajectory_with_image_tool_call" time="0.001" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestGeminiCliConvertTrajectory" name="test_convert_trajectory_without_image_parts" time="0.001" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestGeminiCliConvertTrajectory" name="test_convert_empty_trajectory" time="0.000" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestResolveOAuthCredsPath" name="test_default_returns_none" time="0.002" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestResolveOAuthCredsPath" name="test_explicit_path_via_env" time="0.001" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestResolveOAuthCredsPath" name="test_explicit_path_via_extra_env" time="0.001" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestResolveOAuthCredsPath" name="test_explicit_path_missing_raises" time="0.001" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestResolveOAuthCredsPath" name="test_force_oauth_truthy_uses_home[1]" time="0.001" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestResolveOAuthCredsPath" name="test_force_oauth_truthy_uses_home[true]" time="0.001" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestResolveOAuthCredsPath" name="test_force_oauth_truthy_uses_home[TRUE]" time="0.001" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestResolveOAuthCredsPath" name="test_force_oauth_truthy_uses_home[yes]" time="0.001" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestResolveOAuthCredsPath" name="test_force_oauth_falsy_returns_none[0]" time="0.001" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestResolveOAuthCredsPath" name="test_force_oauth_falsy_returns_none[false]" time="0.001" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestResolveOAuthCredsPath" name="test_force_oauth_falsy_returns_none[FALSE]" time="0.001" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestResolveOAuthCredsPath" name="test_force_oauth_falsy_returns_none[no]" time="0.004" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestResolveOAuthCredsPath" name="test_force_oauth_missing_raises" time="0.001" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestResolveOAuthCredsPath" name="test_force_oauth_invalid_raises" time="0.001" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestResolveOAuthCredsPath" name="test_explicit_path_takes_precedence_over_force_oauth" time="0.001" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestGeminiRunAuth" name="test_uploads_oauth_creds_when_present" time="0.004" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestGeminiRunAuth" name="test_skips_chown_when_no_default_user" time="0.003" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestGeminiRunAuth" name="test_uses_api_key_when_no_oauth_creds" time="0.003" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestGeminiRunAuth" name="test_oauth_settings_include_selected_type" time="0.003"><failure message="AssertionError: Expected exactly one settings write command&#10;assert 0 == 1&#10; +  where 0 = len([])">tests/unit/agents/installed/test_gemini_cli.py:537: in test_oauth_settings_include_selected_type
+    assert len(settings_calls) == 1, "Expected exactly one settings write command"
+E   AssertionError: Expected exactly one settings write command
+E   assert 0 == 1
+E    +  where 0 = len([])</failure></testcase><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestGeminiRunAuth" name="test_oauth_creds_copied_to_gemini_home" time="0.003"><failure message="AssertionError: Expected at least one command copying creds to ~/.gemini/oauth_creds.json&#10;assert 0 &gt;= 1&#10; +  where 0 = len([])">tests/unit/agents/installed/test_gemini_cli.py:567: in test_oauth_creds_copied_to_gemini_home
+    assert len(copy_calls) &gt;= 1, (
+E   AssertionError: Expected at least one command copying creds to ~/.gemini/oauth_creds.json
+E   assert 0 &gt;= 1
+E    +  where 0 = len([])</failure></testcase><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestGeminiRunAuth" name="test_oauth_creds_chmod_600" time="0.003" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestGeminiRunAuth" name="test_oauth_excludes_api_key_env_vars" time="0.003" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestGeminiRunAuth" name="test_oauth_preserves_project_location" time="0.004" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestGeminiRunAuth" name="test_oauth_staging_dir_created_before_upload" time="0.003" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestGeminiRunAuth" name="test_oauth_cleanup_removes_staging_and_creds" time="0.003" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestGeminiRunAuth" name="test_no_oauth_no_upload" time="0.002" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestGeminiRunAuth" name="test_no_oauth_forwards_all_auth_env_vars" time="0.002" /><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestGeminiRunAuth" name="test_oauth_no_vertex_env_vars" time="0.003"><failure message="AssertionError: GOOGLE_GENAI_USE_VERTEXAI should not be in env during OAuth run&#10;assert 'GOOGLE_GENAI_USE_VERTEXAI' not in {'GEMINI_CLI_TRUST_WORKSPACE': 'true', 'GOOGLE_APPLICATION_CREDENTIALS': '/path/to/creds', 'GOOGLE_GENAI_USE_VERTEXAI': 'true'}">tests/unit/agents/installed/test_gemini_cli.py:798: in test_oauth_no_vertex_env_vars
+    assert "GOOGLE_GENAI_USE_VERTEXAI" not in env, (
+E   AssertionError: GOOGLE_GENAI_USE_VERTEXAI should not be in env during OAuth run
+E   assert 'GOOGLE_GENAI_USE_VERTEXAI' not in {'GEMINI_CLI_TRUST_WORKSPACE': 'true', 'GOOGLE_APPLICATION_CREDENTIALS': '/path/to/creds', 'GOOGLE_GENAI_USE_VERTEXAI': 'true'}</failure></testcase><testcase classname="tests.unit.agents.installed.test_gemini_cli.TestGeminiRunAuth" name="test_oauth_cleanup_on_exception" time="0.003" /></testsuite></testsuites>Updated 1 path from 179fd52
+SWE-rebench parser: parse_log_pytest
+SWE-rebench results:
+FAILED

@@ -1,0 +1,11 @@
+Selected strategy: _ModalDirect
+Running command: apt-get update && apt-get install -y nodejs npm
+Command outputs captured
+Running command: set -euo pipefail; if command -v apk &> /dev/null; then  npm install -g @anthropic-ai/claude-code@2.1.308; else  curl -fsSL https://downloads.claude.ai/claude-code-releases/bootstrap.sh | bash -s -- 2.1.308; fi && echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc && export PATH="$HOME/.local/bin:$PATH" && claude --version
+Command outputs captured
+Running command: mkdir -p $CLAUDE_CONFIG_DIR/debug $CLAUDE_CONFIG_DIR/projects/-app $CLAUDE_CONFIG_DIR/shell-snapshots $CLAUDE_CONFIG_DIR/statsig $CLAUDE_CONFIG_DIR/todos $CLAUDE_CONFIG_DIR/skills && if [ -d ~/.claude/skills ]; then cp -r ~/.claude/skills/. $CLAUDE_CONFIG_DIR/skills/ 2>/dev/null || true; fi
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH"; claude_code_instruction_0e7357b92f424f478bb7e152065e8a19="$CLAUDE_CODE_INSTRUCTION_0E7357B92F424F478BB7E152065E8A19"; unset CLAUDE_CODE_INSTRUCTION_0E7357B92F424F478BB7E152065E8A19; printf "%s" "$claude_code_instruction_0e7357b92f424f478bb7e152065e8a19" | claude --verbose --output-format=stream-json --effort xhigh --max-turns 150 --disallowedTools WebSearch,WebFetch --permission-mode=bypassPermissions --print 2>&1 | tee /logs/agent/claude-code.txt
+Command outputs captured
+Wrote Claude Code trajectory to /Users/ayberkkarataban/CMPE586/jobs/sonnet-kubernetes-sigs__kueue-11559/kubernetes-sigs__kueue-11559__9mg4Pco/agent/trajectory.json
+Collecting main service artifacts

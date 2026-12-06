@@ -1,0 +1,143 @@
+{
+    "id": "e2c35eeb-1704-4add-8c98-727e6a5f8edd",
+    "task_name": "ibragim-badertdinov/HKUDS__nanobot-4048",
+    "trial_name": "HKUDS__nanobot-4048__RjMQb7z",
+    "trial_uri": "file:///Users/ayberkkarataban/CMPE586/jobs/main-plan_placebo1-HKUDS__nanobot-4048/HKUDS__nanobot-4048__RjMQb7z",
+    "task_id": {
+        "path": "tasks/swe-rebench-07-2026/HKUDS__nanobot-4048"
+    },
+    "source": "swe-rebench-07-2026",
+    "task_checksum": "0c27e59e283a64cf48c958148197492fb418cd2d202a42c7075d5fba1bb7fbc3",
+    "config": {
+        "task": {
+            "path": "tasks/swe-rebench-07-2026/HKUDS__nanobot-4048",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench-07-2026"
+        },
+        "trial_name": "HKUDS__nanobot-4048__RjMQb7z",
+        "trials_dir": "jobs/main-plan_placebo1-HKUDS__nanobot-4048",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 6.9,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.agent:HarnessAgent",
+            "import_path": null,
+            "model_name": "qwen3.8-flash-next",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "backend": "evren",
+                "mode": "harness",
+                "arm": "plan_placebo",
+                "resume_from": "jobs/main-harness-HKUDS__nanobot-4048"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {
+                "sandbox_timeout_secs": 21600,
+                "sandbox_idle_timeout_secs": 3600
+            },
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "d142da2a-311f-4f44-8d42-f38b713c538f",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "cmpe586-harness",
+        "version": "0.1.0",
+        "model_info": {
+            "name": "qwen3.8-flash-next",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 1725039,
+        "n_cache_tokens": 1228800,
+        "n_output_tokens": 43106,
+        "cost_usd": 0.05824510000000001,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "exit_status": "Submitted",
+            "cap": null,
+            "n_calls": 57,
+            "arm": "plan_placebo",
+            "consults": 1,
+            "advisor_list_cost": 0.0,
+            "gate_rejections": 0,
+            "detectors_fired": [
+                "no_progress"
+            ],
+            "harness_dir": "jobs/main-plan_placebo1-HKUDS__nanobot-4048/HKUDS__nanobot-4048__RjMQb7z/agent/harness"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-26T00:51:40.222567Z",
+    "finished_at": "2026-11-26T01:30:34.479722Z",
+    "environment_setup": {
+        "started_at": "2026-11-26T00:51:40.249264Z",
+        "finished_at": "2026-11-26T00:51:42.944015Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-26T00:51:42.944239Z",
+        "finished_at": "2026-11-26T00:51:42.944401Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-26T00:51:42.944693Z",
+        "finished_at": "2026-11-26T01:30:28.295184Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-26T01:30:30.333399Z",
+        "finished_at": "2026-11-26T01:30:33.208044Z"
+    },
+    "step_results": null
+}

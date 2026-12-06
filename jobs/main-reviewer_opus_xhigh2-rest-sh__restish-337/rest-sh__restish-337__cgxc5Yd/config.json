@@ -1,0 +1,31 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/rest-sh__restish-337",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "rest-sh__restish-337__cgxc5Yd",
+    "trials_dir": "jobs/main-reviewer_opus_xhigh2-rest-sh__restish-337",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "arm": "reviewer",
+            "advisor_model": "claude-opus-5-5",
+            "advisor_effort": "xhigh",
+            "resume_from": "jobs/main-harness-rest-sh__restish-337"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "51987a99-69dc-402d-bed9-2ddb419f4e33"
+}

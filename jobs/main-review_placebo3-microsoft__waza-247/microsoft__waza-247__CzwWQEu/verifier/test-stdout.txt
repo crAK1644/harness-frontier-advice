@@ -1,0 +1,153 @@
+Updated 0 paths from 355002d7
+{"Time":"2026-11-13T04:54:32.959048682Z","Action":"start","Package":"github.com/microsoft/waza/cmd/waza"}
+{"Time":"2026-11-13T04:54:32.9965275Z","Action":"run","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_WorkspaceRootPathChecksAllSkills"}
+{"Time":"2026-11-13T04:54:32.99655438Z","Action":"output","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_WorkspaceRootPathChecksAllSkills","Output":"=== RUN   TestCheckCommand_WorkspaceRootPathChecksAllSkills\n"}
+{"Time":"2026-11-13T04:54:33.187855675Z","Action":"output","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_WorkspaceRootPathChecksAllSkills","Output":"--- PASS: TestCheckCommand_WorkspaceRootPathChecksAllSkills (0.19s)\n"}
+{"Time":"2026-11-13T04:54:33.187954154Z","Action":"pass","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_WorkspaceRootPathChecksAllSkills","Elapsed":0.19}
+{"Time":"2026-11-13T04:54:33.188009714Z","Action":"run","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_WorkspaceSingleSkill"}
+{"Time":"2026-11-13T04:54:33.188018584Z","Action":"output","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_WorkspaceSingleSkill","Output":"=== RUN   TestCheckCommand_WorkspaceSingleSkill\n"}
+{"Time":"2026-11-13T04:54:33.190511739Z","Action":"output","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_WorkspaceSingleSkill","Output":"--- PASS: TestCheckCommand_WorkspaceSingleSkill (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.190541039Z","Action":"pass","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_WorkspaceSingleSkill","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.190551669Z","Action":"run","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_WorkspaceMultiSkill"}
+{"Time":"2026-11-13T04:54:33.190556429Z","Action":"output","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_WorkspaceMultiSkill","Output":"=== RUN   TestCheckCommand_WorkspaceMultiSkill\n"}
+{"Time":"2026-11-13T04:54:33.193038914Z","Action":"output","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_WorkspaceMultiSkill","Output":"--- PASS: TestCheckCommand_WorkspaceMultiSkill (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.193056314Z","Action":"pass","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_WorkspaceMultiSkill","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.193062004Z","Action":"run","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_WorkspaceByName"}
+{"Time":"2026-11-13T04:54:33.193066894Z","Action":"output","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_WorkspaceByName","Output":"=== RUN   TestCheckCommand_WorkspaceByName\n"}
+{"Time":"2026-11-13T04:54:33.194659926Z","Action":"output","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_WorkspaceByName","Output":"--- PASS: TestCheckCommand_WorkspaceByName (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.194672616Z","Action":"pass","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_WorkspaceByName","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.194677976Z","Action":"run","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_ExplicitPathStillWorks"}
+{"Time":"2026-11-13T04:54:33.194682396Z","Action":"output","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_ExplicitPathStillWorks","Output":"=== RUN   TestCheckCommand_ExplicitPathStillWorks\n"}
+{"Time":"2026-11-13T04:54:33.199196305Z","Action":"output","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_ExplicitPathStillWorks","Output":"--- PASS: TestCheckCommand_ExplicitPathStillWorks (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.199213695Z","Action":"pass","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_ExplicitPathStillWorks","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.199219595Z","Action":"run","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_WorkspaceWithSeparatedEval"}
+{"Time":"2026-11-13T04:54:33.199224325Z","Action":"output","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_WorkspaceWithSeparatedEval","Output":"=== RUN   TestCheckCommand_WorkspaceWithSeparatedEval\n"}
+{"Time":"2026-11-13T04:54:33.200663944Z","Action":"output","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_WorkspaceWithSeparatedEval","Output":"--- PASS: TestCheckCommand_WorkspaceWithSeparatedEval (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.200675773Z","Action":"pass","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_WorkspaceWithSeparatedEval","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.200681253Z","Action":"run","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_WorkspaceByNameNestedSkillWithSeparatedEval"}
+{"Time":"2026-11-13T04:54:33.200688923Z","Action":"output","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_WorkspaceByNameNestedSkillWithSeparatedEval","Output":"=== RUN   TestCheckCommand_WorkspaceByNameNestedSkillWithSeparatedEval\n"}
+{"Time":"2026-11-13T04:54:33.20239654Z","Action":"output","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_WorkspaceByNameNestedSkillWithSeparatedEval","Output":"--- PASS: TestCheckCommand_WorkspaceByNameNestedSkillWithSeparatedEval (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.20241317Z","Action":"pass","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_WorkspaceByNameNestedSkillWithSeparatedEval","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.20242483Z","Action":"run","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_ExplicitNestedPathWithSeparatedEval"}
+{"Time":"2026-11-13T04:54:33.20243293Z","Action":"output","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_ExplicitNestedPathWithSeparatedEval","Output":"=== RUN   TestCheckCommand_ExplicitNestedPathWithSeparatedEval\n"}
+{"Time":"2026-11-13T04:54:33.204047467Z","Action":"output","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_ExplicitNestedPathWithSeparatedEval","Output":"--- PASS: TestCheckCommand_ExplicitNestedPathWithSeparatedEval (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.208257983Z","Action":"pass","Package":"github.com/microsoft/waza/cmd/waza","Test":"TestCheckCommand_ExplicitNestedPathWithSeparatedEval","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.208268603Z","Action":"output","Package":"github.com/microsoft/waza/cmd/waza","Output":"PASS\n"}
+{"Time":"2026-11-13T04:54:33.210010219Z","Action":"output","Package":"github.com/microsoft/waza/cmd/waza","Output":"ok  \tgithub.com/microsoft/waza/cmd/waza\t0.251s\n"}
+{"Time":"2026-11-13T04:54:33.210023829Z","Action":"pass","Package":"github.com/microsoft/waza/cmd/waza","Elapsed":0.251}
+{"Time":"2026-11-13T04:54:33.596740732Z","Action":"start","Package":"github.com/microsoft/waza/internal/workspace"}
+{"Time":"2026-11-13T04:54:33.602322582Z","Action":"run","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_SingleSkillInCWD"}
+{"Time":"2026-11-13T04:54:33.602378702Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_SingleSkillInCWD","Output":"=== RUN   TestDetectContext_SingleSkillInCWD\n"}
+{"Time":"2026-11-13T04:54:33.884029866Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_SingleSkillInCWD","Output":"--- PASS: TestDetectContext_SingleSkillInCWD (0.28s)\n"}
+{"Time":"2026-11-13T04:54:33.884059636Z","Action":"pass","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_SingleSkillInCWD","Elapsed":0.28}
+{"Time":"2026-11-13T04:54:33.884067005Z","Action":"run","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_SingleSkillWalkUp"}
+{"Time":"2026-11-13T04:54:33.884073005Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_SingleSkillWalkUp","Output":"=== RUN   TestDetectContext_SingleSkillWalkUp\n"}
+{"Time":"2026-11-13T04:54:33.885025738Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_SingleSkillWalkUp","Output":"--- PASS: TestDetectContext_SingleSkillWalkUp (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.885033188Z","Action":"pass","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_SingleSkillWalkUp","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.885037568Z","Action":"run","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_MultiSkillWithSkillsDir"}
+{"Time":"2026-11-13T04:54:33.885041358Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_MultiSkillWithSkillsDir","Output":"=== RUN   TestDetectContext_MultiSkillWithSkillsDir\n"}
+{"Time":"2026-11-13T04:54:33.885626884Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_MultiSkillWithSkillsDir","Output":"--- PASS: TestDetectContext_MultiSkillWithSkillsDir (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.885637164Z","Action":"pass","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_MultiSkillWithSkillsDir","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.885642733Z","Action":"run","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_MultiSkillNestedCategories"}
+{"Time":"2026-11-13T04:54:33.885646663Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_MultiSkillNestedCategories","Output":"=== RUN   TestDetectContext_MultiSkillNestedCategories\n"}
+{"Time":"2026-11-13T04:54:33.886910843Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_MultiSkillNestedCategories","Output":"--- PASS: TestDetectContext_MultiSkillNestedCategories (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.886920163Z","Action":"pass","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_MultiSkillNestedCategories","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.886924833Z","Action":"run","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_MultiSkillSiblingDirs"}
+{"Time":"2026-11-13T04:54:33.886928773Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_MultiSkillSiblingDirs","Output":"=== RUN   TestDetectContext_MultiSkillSiblingDirs\n"}
+{"Time":"2026-11-13T04:54:33.889617132Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_MultiSkillSiblingDirs","Output":"--- PASS: TestDetectContext_MultiSkillSiblingDirs (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.889627832Z","Action":"pass","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_MultiSkillSiblingDirs","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.889632432Z","Action":"run","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_EmptyDir"}
+{"Time":"2026-11-13T04:54:33.889636591Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_EmptyDir","Output":"=== RUN   TestDetectContext_EmptyDir\n"}
+{"Time":"2026-11-13T04:54:33.889641841Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_EmptyDir","Output":"--- PASS: TestDetectContext_EmptyDir (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.889646141Z","Action":"pass","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_EmptyDir","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.889651011Z","Action":"run","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_SeparatedConvention"}
+{"Time":"2026-11-13T04:54:33.889654781Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_SeparatedConvention","Output":"=== RUN   TestFindEval_SeparatedConvention\n"}
+{"Time":"2026-11-13T04:54:33.890591144Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_SeparatedConvention","Output":"--- PASS: TestFindEval_SeparatedConvention (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.890600444Z","Action":"pass","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_SeparatedConvention","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.890604834Z","Action":"run","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_NestedSubdir"}
+{"Time":"2026-11-13T04:54:33.890609104Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_NestedSubdir","Output":"=== RUN   TestFindEval_NestedSubdir\n"}
+{"Time":"2026-11-13T04:54:33.891379758Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_NestedSubdir","Output":"--- PASS: TestFindEval_NestedSubdir (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.891393327Z","Action":"pass","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_NestedSubdir","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.891397667Z","Action":"run","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_Colocated"}
+{"Time":"2026-11-13T04:54:33.891401887Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_Colocated","Output":"=== RUN   TestFindEval_Colocated\n"}
+{"Time":"2026-11-13T04:54:33.892201232Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_Colocated","Output":"--- PASS: TestFindEval_Colocated (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.892210211Z","Action":"pass","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_Colocated","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.892214291Z","Action":"run","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_PriorityOrder"}
+{"Time":"2026-11-13T04:54:33.892218161Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_PriorityOrder","Output":"=== RUN   TestFindEval_PriorityOrder\n"}
+{"Time":"2026-11-13T04:54:33.89365458Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_PriorityOrder","Output":"--- PASS: TestFindEval_PriorityOrder (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.893663949Z","Action":"pass","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_PriorityOrder","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.893668349Z","Action":"run","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_NotFound"}
+{"Time":"2026-11-13T04:54:33.893672809Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_NotFound","Output":"=== RUN   TestFindEval_NotFound\n"}
+{"Time":"2026-11-13T04:54:33.893965147Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_NotFound","Output":"--- PASS: TestFindEval_NotFound (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.893973987Z","Action":"pass","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_NotFound","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.893978597Z","Action":"run","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindSkill_Found"}
+{"Time":"2026-11-13T04:54:33.893983417Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindSkill_Found","Output":"=== RUN   TestFindSkill_Found\n"}
+{"Time":"2026-11-13T04:54:33.89484936Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindSkill_Found","Output":"--- PASS: TestFindSkill_Found (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.8948584Z","Action":"pass","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindSkill_Found","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.89486281Z","Action":"run","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindSkill_NotFound"}
+{"Time":"2026-11-13T04:54:33.89486691Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindSkill_NotFound","Output":"=== RUN   TestFindSkill_NotFound\n"}
+{"Time":"2026-11-13T04:54:33.895413936Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindSkill_NotFound","Output":"--- PASS: TestFindSkill_NotFound (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.895422266Z","Action":"pass","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindSkill_NotFound","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.895426336Z","Action":"run","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_MixedLayouts"}
+{"Time":"2026-11-13T04:54:33.895430476Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_MixedLayouts","Output":"=== RUN   TestFindEval_MixedLayouts\n"}
+{"Time":"2026-11-13T04:54:33.896988763Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_MixedLayouts","Output":"--- PASS: TestFindEval_MixedLayouts (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.896997603Z","Action":"pass","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_MixedLayouts","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.897001783Z","Action":"run","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_SkillsDirHidden"}
+{"Time":"2026-11-13T04:54:33.897005694Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_SkillsDirHidden","Output":"=== RUN   TestDetectContext_SkillsDirHidden\n"}
+{"Time":"2026-11-13T04:54:33.897913306Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_SkillsDirHidden","Output":"--- PASS: TestDetectContext_SkillsDirHidden (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.897923636Z","Action":"pass","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_SkillsDirHidden","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.897928266Z","Action":"run","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_SkillNotInContext"}
+{"Time":"2026-11-13T04:54:33.897932696Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_SkillNotInContext","Output":"=== RUN   TestFindEval_SkillNotInContext\n"}
+{"Time":"2026-11-13T04:54:33.897937606Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_SkillNotInContext","Output":"--- PASS: TestFindEval_SkillNotInContext (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.897942495Z","Action":"pass","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_SkillNotInContext","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.897947806Z","Action":"run","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestTryParseSkill_NoFrontmatter_FallsBackToDirName"}
+{"Time":"2026-11-13T04:54:33.897951735Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestTryParseSkill_NoFrontmatter_FallsBackToDirName","Output":"=== RUN   TestTryParseSkill_NoFrontmatter_FallsBackToDirName\n"}
+{"Time":"2026-11-13T04:54:33.898381207Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestTryParseSkill_NoFrontmatter_FallsBackToDirName","Output":"--- PASS: TestTryParseSkill_NoFrontmatter_FallsBackToDirName (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.898420137Z","Action":"pass","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestTryParseSkill_NoFrontmatter_FallsBackToDirName","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.898427887Z","Action":"run","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestTryParseSkill_EmptyFrontmatterName_FallsBackToDirName"}
+{"Time":"2026-11-13T04:54:33.898432877Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestTryParseSkill_EmptyFrontmatterName_FallsBackToDirName","Output":"=== RUN   TestTryParseSkill_EmptyFrontmatterName_FallsBackToDirName\n"}
+{"Time":"2026-11-13T04:54:33.898926703Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestTryParseSkill_EmptyFrontmatterName_FallsBackToDirName","Output":"--- PASS: TestTryParseSkill_EmptyFrontmatterName_FallsBackToDirName (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.898934233Z","Action":"pass","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestTryParseSkill_EmptyFrontmatterName_FallsBackToDirName","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.899026092Z","Action":"run","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_WithCustomSkillsDir"}
+{"Time":"2026-11-13T04:54:33.899032092Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_WithCustomSkillsDir","Output":"=== RUN   TestDetectContext_WithCustomSkillsDir\n"}
+{"Time":"2026-11-13T04:54:33.89993345Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_WithCustomSkillsDir","Output":"--- PASS: TestDetectContext_WithCustomSkillsDir (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.89994813Z","Action":"pass","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_WithCustomSkillsDir","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.89995283Z","Action":"run","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_WithCustomEvalsDir"}
+{"Time":"2026-11-13T04:54:33.89995988Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_WithCustomEvalsDir","Output":"=== RUN   TestFindEval_WithCustomEvalsDir\n"}
+{"Time":"2026-11-13T04:54:33.900982587Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_WithCustomEvalsDir","Output":"--- PASS: TestFindEval_WithCustomEvalsDir (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.901006196Z","Action":"pass","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestFindEval_WithCustomEvalsDir","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.901012776Z","Action":"run","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_GitHubSkillsDir"}
+{"Time":"2026-11-13T04:54:33.901274834Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_GitHubSkillsDir","Output":"=== RUN   TestDetectContext_GitHubSkillsDir\n"}
+{"Time":"2026-11-13T04:54:33.901933284Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_GitHubSkillsDir","Output":"--- PASS: TestDetectContext_GitHubSkillsDir (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.901943504Z","Action":"pass","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_GitHubSkillsDir","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.901948654Z","Action":"run","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_BothSkillsDirs"}
+{"Time":"2026-11-13T04:54:33.901953244Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_BothSkillsDirs","Output":"=== RUN   TestDetectContext_BothSkillsDirs\n"}
+{"Time":"2026-11-13T04:54:33.902917221Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_BothSkillsDirs","Output":"--- PASS: TestDetectContext_BothSkillsDirs (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.902929761Z","Action":"pass","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_BothSkillsDirs","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.902934181Z","Action":"run","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_GitHubSkillsDirDedup"}
+{"Time":"2026-11-13T04:54:33.902938061Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_GitHubSkillsDirDedup","Output":"=== RUN   TestDetectContext_GitHubSkillsDirDedup\n"}
+{"Time":"2026-11-13T04:54:33.903848309Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_GitHubSkillsDirDedup","Output":"--- PASS: TestDetectContext_GitHubSkillsDirDedup (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.903860719Z","Action":"pass","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_GitHubSkillsDirDedup","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.903865529Z","Action":"run","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_GitHubSkillsDirWithCustomOverride"}
+{"Time":"2026-11-13T04:54:33.903869279Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_GitHubSkillsDirWithCustomOverride","Output":"=== RUN   TestDetectContext_GitHubSkillsDirWithCustomOverride\n"}
+{"Time":"2026-11-13T04:54:33.904852261Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_GitHubSkillsDirWithCustomOverride","Output":"--- PASS: TestDetectContext_GitHubSkillsDirWithCustomOverride (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.904870971Z","Action":"pass","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_GitHubSkillsDirWithCustomOverride","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.904877201Z","Action":"run","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_GitHubSkillsDirCustomPathNoDuplicateScan"}
+{"Time":"2026-11-13T04:54:33.904881661Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_GitHubSkillsDirCustomPathNoDuplicateScan","Output":"=== RUN   TestDetectContext_GitHubSkillsDirCustomPathNoDuplicateScan\n"}
+{"Time":"2026-11-13T04:54:33.905905832Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_GitHubSkillsDirCustomPathNoDuplicateScan","Output":"--- PASS: TestDetectContext_GitHubSkillsDirCustomPathNoDuplicateScan (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.905916392Z","Action":"pass","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestDetectContext_GitHubSkillsDirCustomPathNoDuplicateScan","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.905923572Z","Action":"run","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestSamePath"}
+{"Time":"2026-11-13T04:54:33.905928482Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestSamePath","Output":"=== RUN   TestSamePath\n"}
+{"Time":"2026-11-13T04:54:33.90620605Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestSamePath","Output":"--- PASS: TestSamePath (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.906352619Z","Action":"pass","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestSamePath","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.906365909Z","Action":"run","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestMergeSkillsByName"}
+{"Time":"2026-11-13T04:54:33.906372289Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestMergeSkillsByName","Output":"=== RUN   TestMergeSkillsByName\n"}
+{"Time":"2026-11-13T04:54:33.906380909Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestMergeSkillsByName","Output":"--- PASS: TestMergeSkillsByName (0.00s)\n"}
+{"Time":"2026-11-13T04:54:33.906385609Z","Action":"pass","Package":"github.com/microsoft/waza/internal/workspace","Test":"TestMergeSkillsByName","Elapsed":0}
+{"Time":"2026-11-13T04:54:33.906389929Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Output":"PASS\n"}
+{"Time":"2026-11-13T04:54:33.908005256Z","Action":"output","Package":"github.com/microsoft/waza/internal/workspace","Output":"ok  \tgithub.com/microsoft/waza/internal/workspace\t0.311s\n"}
+{"Time":"2026-11-13T04:54:33.908022246Z","Action":"pass","Package":"github.com/microsoft/waza/internal/workspace","Elapsed":0.311}
+Updated 2 paths from 355002d7
+SWE-rebench parser: parse_log_gotest
+SWE-rebench results:
+PASSED

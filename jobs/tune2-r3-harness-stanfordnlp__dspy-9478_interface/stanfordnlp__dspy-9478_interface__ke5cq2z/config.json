@@ -1,0 +1,31 @@
+{
+    "task": {
+        "path": "tasks/tuning/stanfordnlp__dspy-9478_interface",
+        "source": "tuning"
+    },
+    "trial_name": "stanfordnlp__dspy-9478_interface__ke5cq2z",
+    "trials_dir": "jobs/tune2-r3-harness-stanfordnlp__dspy-9478_interface",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "overrides": {
+                "elide_every": 20,
+                "elide_keep": 10
+            }
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "9c63f61c-ba87-4db3-b92e-7fe9b869684b"
+}

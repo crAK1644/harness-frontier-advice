@@ -1,0 +1,83 @@
+{
+  "mode": "harness",
+  "backend": "evren",
+  "model": "qwen3.8-flash-next",
+  "model_kwargs": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 0.0,
+    "chat_template_kwargs": {
+      "preserve_thinking": true
+    }
+  },
+  "provider": null,
+  "command_timeout": 300,
+  "uname": {
+    "system": "Linux",
+    "release": "4.19.0-gvisor",
+    "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+    "machine": "x86_64"
+  },
+  "go": {},
+  "cmd_env": "PAGER=cat MANPAGER=cat LESS=-R PIP_PROGRESS_BAR=off TQDM_DISABLE=1",
+  "versions": {
+    "mini-swe-agent": "2.4.6",
+    "harbor": "0.25.0",
+    "harness": "0.1.0"
+  },
+  "instruction_sha": "ca1f8c8ef1d0696bb03a06d5a0a93dea3b0fe7ab5f3c5aec6a381e703f914bf9",
+  "arm": "plan_placebo",
+  "config": {
+    "step_limit": 150,
+    "cost_limit": 1.0,
+    "wall_time_limit_seconds": 14400,
+    "max_consecutive_format_errors": 3,
+    "workflow": true,
+    "elision": true,
+    "detectors": true,
+    "gate": true,
+    "budget": true,
+    "budget_time": false,
+    "arm": "plan_placebo",
+    "elide_every": 10,
+    "elide_keep": 0,
+    "elide_reasoning": true,
+    "context_window": 262144,
+    "max_nudges": 3,
+    "nudge_thresholds": {},
+    "max_gate_rejections": 2,
+    "max_consults": 2,
+    "gate_timeout": 300,
+    "max_untracked_files": 1000,
+    "max_untracked_mb": 50
+  },
+  "code_sha256": {
+    "texts.py": "077d83e6dad29c9905e19a5a96360d65e341976e9ab6ceb77b0e6a073ccf6e2b",
+    "rules.py": "e888a80c3089d2459beead1d676b06d043b20d6114c616901b3e6001b1db3165",
+    "loop.py": "96bb58e879448fc5a9e1a7b6acb032d7ca7c9d8af724d9ad516477f051003c15"
+  },
+  "base": "fc64da1f21efafc8b49373707aa5f0fcc0a406a0",
+  "repo": "/codex-lb",
+  "n_tracked": 1481,
+  "baseline_diff_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+  "baseline_untracked": {},
+  "resumed_from": "jobs/main-harness-Soju06__codex-lb-744/Soju06__codex-lb-744__ZYtku2i/agent/harness",
+  "trigger": {
+    "event": "plan_trigger",
+    "step": 16,
+    "elapsed": 1056.66,
+    "fallback": false,
+    "action": 0,
+    "command": "cd /codex-lb && cat <<'EOF' > app/core/clients/codex_version.py\nfrom __future__ import annotations\n\nimport json\nimport logging\nimport re\nimport threading\nimport time\nfrom collections.abc import Awaitable, Callable\nfrom dataclasses import dataclass\nfrom pathlib import Path\n\nimport aiohttp\nimport anyio\n\nfrom app.core.config.settings import get_settings\nfrom app.core.types import JsonValue\n\nlogger = logging.getLogger(__name__)\n\n# ``api.github.com`` is anonymously rate-limited (HTTP 403) on shared/CI egress IPs,\n# so the npm registry is kept as a secondary source: it publishes the same version and\n# is not rate-limited the same way.\n_GITHUB_RELEASES_URL = \"https://api.github.com/repos/openai/codex/releases/latest\"\n_NPM_PACKAGE_URL = \"https://registry.npmjs.org/@openai/codex/latest\"\n_FETCH_TIMEOUT_SECONDS = 10.0\n_VERSION_RE = re.compile(r\"^\\d+\\.\\d+\\.\\d+$\")\n# A persisted version only survives as a fallback while it stays reasonably recent.\n_PERSISTED_TTL_SECONDS = 30 * 24 * 3600.0\n_VERSION_KEY = \"version\"\n_FETCHED_AT_KEY = \"fetched_at\"\n\n\ndef normalize_version(value: object) -> str | None:\n    \"\"\"Return ``value`` when it is a plain ``major.minor.patch`` version string.\"\"\"\n    if not isinstance(value, str):\n        return None\n    candidate = value.strip()\n    if not _VERSION_RE.match(candidate):\n        return None\n    return candidate\n\n\ndef _version_sort_key(version: str) -> tuple[int, int, int]:\n    major, minor, patch = (int(part) for part in version.split(\".\"))\n    return major, minor, patch\n\n\n@dataclass(frozen=True, slots=True)\nclass _PersistedVersion:\n    version: str\n    fetched_at: float\n\n\nVersionFetcher = Callable[[aiohttp.ClientSession], Awaitable[str | None]]\n\n\nasync def _fetch_github_release_version(session: aiohttp.ClientSession) -> str | None:\n    try:\n        headers = {\"Accept\": \"application/vnd.github+json\"}\n        async with session.get(_GITHUB_RELEASES_URL, headers=headers) as resp:\n            if resp.status != 200:\n                logger.warning(\"GitH"
+  },
+  "exit_status": "Submitted",
+  "n_calls": 49,
+  "cost": 0.044771200000000004,
+  "tokens": {
+    "prompt": 1675934,
+    "cached": 1312000,
+    "completion": 41889
+  },
+  "advisor_cost": 0.0
+}

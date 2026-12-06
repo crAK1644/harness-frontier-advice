@@ -1,0 +1,18 @@
+{
+    "task": {
+        "path": "tasks/tuning/mailgun__mailgun-go-420",
+        "source": "tuning"
+    },
+    "trial_name": "mailgun__mailgun-go-420__8JZdC98",
+    "trials_dir": "jobs/oracle-pinned-1105",
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "dc141c4c-9b7f-49a0-8e03-c3d5790ec486"
+}

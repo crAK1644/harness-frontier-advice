@@ -1,0 +1,380 @@
+diff --git a/cookbook/providers/azure_openai/knowledge.py b/cookbook/providers/azure_openai/knowledge.py
+index 284239c06c5..13bb5e764c6 100644
+--- a/cookbook/providers/azure_openai/knowledge.py
++++ b/cookbook/providers/azure_openai/knowledge.py
+@@ -18,10 +18,5 @@
+ )
+ knowledge_base.load(recreate=False)  # Comment out after first run
+ 
+-agent = Agent(
+-    model=AzureOpenAIChat(id="gpt-4o"),
+-    knowledge=knowledge_base,
+-    show_tool_calls=True,
+-    debug_mode=True
+-)
++agent = Agent(model=AzureOpenAIChat(id="gpt-4o"), knowledge=knowledge_base, show_tool_calls=True, debug_mode=True)
+ agent.print_response("How to make Thai curry?", markdown=True)
+diff --git a/cookbook/providers/mistral/structured_output.py b/cookbook/providers/mistral/structured_output.py
+index c9c91e8b29a..74e3488c260 100644
+--- a/cookbook/providers/mistral/structured_output.py
++++ b/cookbook/providers/mistral/structured_output.py
+@@ -5,6 +5,7 @@
+ from pydantic import BaseModel, Field
+ from phi.agent import Agent, RunResponse  # noqa
+ from phi.model.mistral import MistralChat
++from phi.tools.duckduckgo import DuckDuckGo
+ 
+ mistral_api_key = os.getenv("MISTRAL_API_KEY")
+ 
+@@ -25,13 +26,15 @@ class MovieScript(BaseModel):
+         id="mistral-large-latest",
+         api_key=mistral_api_key,
+     ),
++    tools=[DuckDuckGo()],
+     description="You help people write movie scripts.",
+     response_model=MovieScript,
+-    # debug_mode=True,
++    show_tool_calls=True,
++    debug_mode=True,
+ )
+ 
+ # Get the response in a variable
+ # json_mode_response: RunResponse = json_mode_agent.run("New York")
+ # pprint(json_mode_response.content)
+ 
+-json_mode_agent.print_response("New York")
++json_mode_agent.print_response("Find a cool movie idea about London and write it.")
+diff --git a/cookbook/teams/01_hn_team.py b/cookbook/teams/01_hn_team.py
+index 96840c3e2a8..7194a1b4173 100644
+--- a/cookbook/teams/01_hn_team.py
++++ b/cookbook/teams/01_hn_team.py
+@@ -3,11 +3,22 @@
+ 2. Run: `python cookbook/teams/01_hn_team.py` to run the agent
+ """
+ 
++from typing import List
++
++from pydantic import BaseModel
++
+ from phi.agent import Agent
+ from phi.tools.hackernews import HackerNews
+ from phi.tools.duckduckgo import DuckDuckGo
+ from phi.tools.newspaper4k import Newspaper4k
+ 
++
++class Article(BaseModel):
++    title: str
++    summary: str
++    reference_links: List[str]
++
++
+ hn_researcher = Agent(
+     name="HackerNews Researcher",
+     role="Gets top stories from hackernews.",
+@@ -37,6 +48,7 @@
+         "Then, ask the web searcher to search for each story to get more information.",
+         "Finally, provide a thoughtful and engaging summary.",
+     ],
++    response_model=Article,
+     show_tool_calls=True,
+     markdown=True,
+ )
+diff --git a/cookbook/tools/reddit_tools.py b/cookbook/tools/reddit_tools.py
+index 2bfca342b5e..d45a234406f 100644
+--- a/cookbook/tools/reddit_tools.py
++++ b/cookbook/tools/reddit_tools.py
+@@ -23,6 +23,7 @@
+    - password: Your Reddit account password
+ 
+ """
++
+ from phi.agent import Agent
+ from phi.tools.reddit import RedditTools
+ 
+diff --git a/cookbook/tools/trello_tools.py b/cookbook/tools/trello_tools.py
+index d6d168d70e2..845721a9a42 100644
+--- a/cookbook/tools/trello_tools.py
++++ b/cookbook/tools/trello_tools.py
+@@ -38,6 +38,6 @@
+ )
+ 
+ agent.print_response(
+-"Create a board called ai-agent and inside it create list called 'todo' and 'doing' and inside each of them create card called 'create agent'",
++    "Create a board called ai-agent and inside it create list called 'todo' and 'doing' and inside each of them create card called 'create agent'",
+     stream=True,
+ )
+diff --git a/phi/agent/agent.py b/phi/agent/agent.py
+index e005c271a24..b583cb68918 100644
+--- a/phi/agent/agent.py
++++ b/phi/agent/agent.py
+@@ -1991,8 +1991,13 @@ def run(
+ 
+         # If a response_model is set, return the response as a structured output
+         if self.response_model is not None and self.parse_response:
++            # Set show_tool_calls=False if we have response_model
++            self.show_tool_calls = False
++            logger.debug("Setting show_tool_calls=False as response_model is set")
++
+             # Set stream=False and run the agent
+             logger.debug("Setting stream=False as response_model is set")
++
+             run_response: RunResponse = next(
+                 self._run(
+                     message=message,
+@@ -2036,6 +2041,7 @@ def run(
+                             self.run_response.content_type = self.response_model.__name__
+                     else:
+                         logger.warning("Failed to convert response to response_model")
++
+                 except Exception as e:
+                     logger.warning(f"Failed to convert response to output model: {e}")
+             else:
+@@ -2306,6 +2312,10 @@ async def arun(
+ 
+         # If a response_model is set, return the response as a structured output
+         if self.response_model is not None and self.parse_response:
++            # Set show_tool_calls=False if we have a response_model
++            self.show_tool_calls = False
++            logger.debug("Setting show_tool_calls=False as response_model is set")
++
+             # Set stream=False and run the agent
+             logger.debug("Setting stream=False as response_model is set")
+             run_response = await self._arun(
+@@ -2331,8 +2341,7 @@ async def arun(
+                     structured_output = None
+                     try:
+                         structured_output = self.response_model.model_validate_json(run_response.content)
+-                    except ValidationError as exc:
+-                        logger.warning(f"Failed to convert response to pydantic model: {exc}")
++                    except ValidationError:
+                         # Check if response starts with ```json
+                         if run_response.content.startswith("```json"):
+                             run_response.content = run_response.content.replace("```json\n", "").replace("\n```", "")
+@@ -2348,6 +2357,9 @@ async def arun(
+                         if self.run_response is not None:
+                             self.run_response.content = structured_output
+                             self.run_response.content_type = self.response_model.__name__
++                    else:
++                        logger.warning("Failed to convert response to response_model")
++
+                 except Exception as e:
+                     logger.warning(f"Failed to convert response to output model: {e}")
+             else:
+@@ -2816,6 +2828,7 @@ def print_response(
+                             _response_content += resp.content
+                         if resp.extra_data is not None and resp.extra_data.reasoning_steps is not None:
+                             reasoning_steps = resp.extra_data.reasoning_steps
++
+                     response_content_stream = Markdown(_response_content) if self.markdown else _response_content
+ 
+                     panels = [status]
+diff --git a/phi/document/chunking/semantic.py b/phi/document/chunking/semantic.py
+index 2a6ee94fbc1..8fa7485cf56 100644
+--- a/phi/document/chunking/semantic.py
++++ b/phi/document/chunking/semantic.py
+@@ -9,7 +9,7 @@
+ try:
+     from chonkie import SemanticChunker
+ except ImportError:
+-    logger.warning("`chonkie` is required for semantic chunking, please install using `pip install chonkie`")
++    logger.warning("`chonkie` is required for semantic chunking, please install using `pip install chonkie[all]`")
+ 
+ 
+ class SemanticChunking(ChunkingStrategy):
+diff --git a/phi/embedder/sentence_transformer.py b/phi/embedder/sentence_transformer.py
+index b97f3593d52..bb0fee06dbb 100644
+--- a/phi/embedder/sentence_transformer.py
++++ b/phi/embedder/sentence_transformer.py
+@@ -27,7 +27,7 @@ def get_embedding(self, text: Union[str, List[str]]) -> List[float]:
+         model = SentenceTransformer(model_name_or_path=self.model)
+         embedding = model.encode(text)
+         try:
+-            return embedding
++            return embedding  # type: ignore
+         except Exception as e:
+             logger.warning(e)
+             return []
+diff --git a/phi/playground/router.py b/phi/playground/router.py
+index b6ee8d0e838..d7d34617970 100644
+--- a/phi/playground/router.py
++++ b/phi/playground/router.py
+@@ -144,6 +144,7 @@ def agent_run(
+             for file in files:
+                 if file.content_type == "application/pdf":
+                     from phi.document.reader.pdf import PDFReader
++
+                     contents = file.file.read()
+                     pdf_file = BytesIO(contents)
+                     pdf_file.name = file.filename
+@@ -152,6 +153,7 @@ def agent_run(
+                         agent.knowledge.load_documents(file_content)
+                 elif file.content_type == "text/csv":
+                     from phi.document.reader.csv_reader import CSVReader
++
+                     contents = file.file.read()
+                     csv_file = BytesIO(contents)
+                     csv_file.name = file.filename
+@@ -160,6 +162,7 @@ def agent_run(
+                         agent.knowledge.load_documents(file_content)
+                 elif file.content_type == "application/vnd.openxmlformats-officedocument.wordprocessingml.document":
+                     from phi.document.reader.docx import DocxReader
++
+                     contents = file.file.read()
+                     docx_file = BytesIO(contents)
+                     docx_file.name = file.filename
+@@ -168,6 +171,7 @@ def agent_run(
+                         agent.knowledge.load_documents(file_content)
+                 elif file.content_type == "text/plain":
+                     from phi.document.reader.text import TextReader
++
+                     contents = file.file.read()
+                     text_file = BytesIO(contents)
+                     text_file.name = file.filename
+@@ -519,6 +523,7 @@ async def agent_run(
+             for file in files:
+                 if file.content_type == "application/pdf":
+                     from phi.document.reader.pdf import PDFReader
++
+                     contents = await file.read()
+                     pdf_file = BytesIO(contents)
+                     pdf_file.name = file.filename
+@@ -527,6 +532,7 @@ async def agent_run(
+                         agent.knowledge.load_documents(file_content)
+                 elif file.content_type == "text/csv":
+                     from phi.document.reader.csv_reader import CSVReader
++
+                     contents = await file.read()
+                     csv_file = BytesIO(contents)
+                     csv_file.name = file.filename
+@@ -535,6 +541,7 @@ async def agent_run(
+                         agent.knowledge.load_documents(file_content)
+                 elif file.content_type == "application/vnd.openxmlformats-officedocument.wordprocessingml.document":
+                     from phi.document.reader.docx import DocxReader
++
+                     contents = await file.read()
+                     docx_file = BytesIO(contents)
+                     docx_file.name = file.filename
+@@ -543,6 +550,7 @@ async def agent_run(
+                         agent.knowledge.load_documents(file_content)
+                 elif file.content_type == "text/plain":
+                     from phi.document.reader.text import TextReader
++
+                     contents = await file.read()
+                     text_file = BytesIO(contents)
+                     text_file.name = file.filename
+diff --git a/phi/tools/slack.py b/phi/tools/slack.py
+index 342ccd6f141..bf0bc73dbdd 100644
+--- a/phi/tools/slack.py
++++ b/phi/tools/slack.py
+@@ -78,15 +78,15 @@ def get_channel_history(self, channel: str, limit: int = 100) -> str:
+         try:
+             response = self.client.conversations_history(channel=channel, limit=limit)
+             messages = [
+-            {
+-                "text": msg.get("text", ""),
+-                "user": "webhook" if msg.get("subtype") == "bot_message" else msg.get("user", "unknown"),
+-                "ts": msg.get("ts", ""),
+-                "sub_type": msg.get("subtype", "unknown"),
+-                "attachments": msg.get("attachments", []) if msg.get("subtype") == "bot_message" else "n/a"
+-            }
+-            for msg in response.get("messages", [])
+-        ]
++                {
++                    "text": msg.get("text", ""),
++                    "user": "webhook" if msg.get("subtype") == "bot_message" else msg.get("user", "unknown"),
++                    "ts": msg.get("ts", ""),
++                    "sub_type": msg.get("subtype", "unknown"),
++                    "attachments": msg.get("attachments", []) if msg.get("subtype") == "bot_message" else "n/a",
++                }
++                for msg in response.get("messages", [])
++            ]
+             return json.dumps(messages)
+         except SlackApiError as e:
+             logger.error(f"Error getting channel history: {e}")
+diff --git a/phi/utils/string.py b/phi/utils/string.py
+index 3823e00f691..8f8e910cd38 100644
+--- a/phi/utils/string.py
++++ b/phi/utils/string.py
+@@ -1,4 +1,6 @@
+ import hashlib
++import json
++from typing import Optional, Dict, Any
+ 
+ 
+ def hash_string_sha256(input_string):
+@@ -15,3 +17,62 @@ def hash_string_sha256(input_string):
+     hex_digest = sha256_hash.hexdigest()
+ 
+     return hex_digest
++
++
++def extract_valid_json(content: str) -> Optional[Dict[str, Any]]:
++    """
++    Extract the first valid JSON object from a string and return the JSON object
++    along with the rest of the string without the JSON.
++
++    Args:
++        content (str): The input string containing potential JSON data.
++
++    Returns:
++        Tuple[Optional[Dict[str, Any]], str]:
++            - Extracted JSON dictionary if valid, else None.
++            - The rest of the string without the extracted JSON.
++    """
++    search_start = 0
++    while True:
++        # Find the next opening brace
++        start_idx = content.find("{", search_start)
++        if start_idx == -1:
++            # No more '{' found; stop searching
++            return None
++
++        # Track brace depth
++        brace_depth = 0
++        # This will store the end of the matching closing brace once found
++        end_idx = None
++
++        for i in range(start_idx, len(content)):
++            char = content[i]
++            if char == "{":
++                brace_depth += 1
++            elif char == "}":
++                brace_depth -= 1
++
++            # If brace_depth returns to 0, we’ve found a potential JSON substring
++            if brace_depth == 0:
++                end_idx = i
++                break
++
++        # If we never returned to depth 0, it means we couldn't find a matching '}'
++        if end_idx is None:
++            return None
++
++        # Extract the candidate substring
++        candidate = content[start_idx : end_idx + 1]
++
++        # Try to parse it
++        try:
++            parsed = json.loads(candidate)
++            # If parsed successfully, check if it's a dict
++            if isinstance(parsed, dict):
++                return parsed
++        except json.JSONDecodeError:
++            # Not valid JSON, keep going
++            pass
++
++        # Move just past the current opening brace to look for another candidate
++        search_start = start_idx + 1
+diff --git a/pyproject.toml b/pyproject.toml
+index 1cf3bea9bcd..1290a759d3a 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -107,7 +107,7 @@ check_untyped_defs = true
+ no_implicit_optional = true
+ warn_unused_configs = true
+ plugins = ["pydantic.mypy"]
+-exclude = ["phienv*", "aienv*", "scratch*", "wip*", "tmp*", "cookbook/assistants/examples/*", "phi/assistant/openai/*"]
++exclude = ["phienv*", "aienv*", "scratch*", "wip*", "tmp*", "cookbook/assistants/examples/*", "phi/assistant/openai/*", "tests/*"]
+ 
+ [[tool.mypy.overrides]]
+ module = [

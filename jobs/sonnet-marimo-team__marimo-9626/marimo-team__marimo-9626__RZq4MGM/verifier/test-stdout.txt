@@ -1,0 +1,57 @@
+Updated 1 path from f51fa3e82
+   Building marimo @ file:///marimo
+      Built marimo @ file:///marimo
+Uninstalled 1 package in 0.55ms
+Installed 1 package in 2ms
+============================= test session starts ==============================
+platform linux -- Python 3.13.14, pytest-9.0.3, pluggy-1.6.0 -- /marimo/.venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default' -> database=DirectoryBasedExampleDatabase(PosixPath('/marimo/.hypothesis/examples'))
+rootdir: /marimo
+configfile: pyproject.toml
+plugins: anyio-4.14.1, hypothesis-6.102.6, inline-snapshot-0.29.4, asyncio-1.3.0, codecov-0.7.0, cov-7.1.0, picked-0.5.1, rerunfailures-16.4, sugar-1.1.1, timeout-2.4.0, xdist-3.8.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+timeout: 120.0s
+timeout method: signal
+timeout func_only: False
+collecting ... collected 32 items
+
+tests/_session/test_file_change_handler.py::test_edit_mode_reload_strategy_lazy PASSED [  3%]
+tests/_session/test_file_change_handler.py::test_edit_mode_reload_strategy_autorun PASSED [  6%]
+tests/_session/test_file_change_handler.py::test_edit_mode_reload_no_deletions_lazy_no_control_request PASSED [  9%]
+tests/_session/test_file_change_handler.py::test_edit_mode_reload_with_deleted_cells[lazy] PASSED [ 12%]
+tests/_session/test_file_change_handler.py::test_edit_mode_reload_with_deleted_cells[autorun] PASSED [ 15%]
+tests/_session/test_file_change_handler.py::test_edit_mode_reload_sends_config_changes PASSED [ 18%]
+tests/_session/test_file_change_handler.py::test_edit_mode_reload_sends_name_changes PASSED [ 21%]
+tests/_session/test_file_change_handler.py::test_edit_mode_reload_sends_code_changes PASSED [ 25%]
+tests/_session/test_file_change_handler.py::test_edit_mode_reload_multiple_cells_mixed_configs PASSED [ 28%]
+tests/_session/test_file_change_handler.py::test_reload_detects_config_only_changes PASSED [ 31%]
+tests/_session/test_file_change_handler.py::test_reload_detects_disabled_config_change PASSED [ 34%]
+tests/_session/test_file_change_handler.py::test_reload_detects_name_only_changes PASSED [ 37%]
+tests/_session/test_file_change_handler.py::test_reload_no_changes_returns_empty PASSED [ 40%]
+tests/_session/test_file_change_handler.py::test_reload_detects_only_changed_cell_in_multi_cell PASSED [ 43%]
+tests/_session/test_file_change_handler.py::test_reload_preserves_cell_manager_and_document_identity PASSED [ 46%]
+tests/_session/test_file_change_handler.py::test_reload_advances_version_monotonically PASSED [ 50%]
+tests/_session/test_file_change_handler.py::test_file_change_coordinator_preserves_document_identity PASSED [ 53%]
+tests/_session/test_file_change_handler.py::test_run_mode_reload_strategy PASSED [ 56%]
+tests/_session/test_file_change_handler.py::test_file_change_coordinator_handles_change PASSED [ 59%]
+tests/_session/test_file_change_handler.py::test_file_change_coordinator_skips_own_writes PASSED [ 62%]
+tests/_session/test_file_change_handler.py::test_file_change_coordinator_handles_syntax_errors PASSED [ 65%]
+tests/_session/test_file_change_handler.py::test_file_change_coordinator_skips_conflict_markers PASSED [ 68%]
+tests/_session/test_file_change_handler.py::test_file_change_coordinator_skips_various_conflict_markers[<<<<<<<] PASSED [ 71%]
+tests/_session/test_file_change_handler.py::test_file_change_coordinator_skips_various_conflict_markers[<<<<<<< HEAD] PASSED [ 75%]
+tests/_session/test_file_change_handler.py::test_file_change_coordinator_skips_various_conflict_markers[<<<<<<< branch/name] PASSED [ 78%]
+tests/_session/test_file_change_handler.py::test_file_change_coordinator_skips_various_conflict_markers[<<<<<<< some-branch-with-dashes] PASSED [ 81%]
+tests/_session/test_file_change_handler.py::test_file_change_coordinator_allows_non_conflict_content[import marimo\napp = marimo.App()\n\n@app.cell\ndef cell1():\n    #    <<<<<<< HEAD\n    x = 1\n    return x\n] PASSED [ 84%]
+tests/_session/test_file_change_handler.py::test_file_change_coordinator_allows_non_conflict_content[import marimo\napp = marimo.App()\n\n@app.cell\ndef cell1():\n    marker = "<<<<<<< HEAD"\n    x = 1\n    return x\n] PASSED [ 87%]
+tests/_session/test_file_change_handler.py::test_file_change_coordinator_allows_non_conflict_content[import marimo\napp = marimo.App()\n\n@app.cell\ndef cell1():\n    x = 1\n    return x\n] PASSED [ 90%]
+tests/_session/test_file_change_handler.py::test_file_change_coordinator_recovers_after_conflict_resolved PASSED [ 93%]
+tests/_session/test_file_change_handler.py::test_file_change_coordinator_path_mismatch PASSED [ 96%]
+tests/_session/test_file_change_handler.py::test_file_change_coordinator_config_only_change PASSED [100%]
+
+-------------- generated xml file: /tmp/rebench-test-results.xml ---------------
+============================== 32 passed in 1.30s ==============================
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="32" time="1.079" timestamp="2026-11-07T20:16:28.921431+00:00" hostname="modal"><testcase classname="tests._session.test_file_change_handler" name="test_edit_mode_reload_strategy_lazy" time="0.017" /><testcase classname="tests._session.test_file_change_handler" name="test_edit_mode_reload_strategy_autorun" time="0.012" /><testcase classname="tests._session.test_file_change_handler" name="test_edit_mode_reload_no_deletions_lazy_no_control_request" time="0.018" /><testcase classname="tests._session.test_file_change_handler" name="test_edit_mode_reload_with_deleted_cells[lazy]" time="0.011" /><testcase classname="tests._session.test_file_change_handler" name="test_edit_mode_reload_with_deleted_cells[autorun]" time="0.011" /><testcase classname="tests._session.test_file_change_handler" name="test_edit_mode_reload_sends_config_changes" time="0.021" /><testcase classname="tests._session.test_file_change_handler" name="test_edit_mode_reload_sends_name_changes" time="0.021" /><testcase classname="tests._session.test_file_change_handler" name="test_edit_mode_reload_sends_code_changes" time="0.077" /><testcase classname="tests._session.test_file_change_handler" name="test_edit_mode_reload_multiple_cells_mixed_configs" time="0.012" /><testcase classname="tests._session.test_file_change_handler" name="test_reload_detects_config_only_changes" time="0.017" /><testcase classname="tests._session.test_file_change_handler" name="test_reload_detects_disabled_config_change" time="0.020" /><testcase classname="tests._session.test_file_change_handler" name="test_reload_detects_name_only_changes" time="0.021" /><testcase classname="tests._session.test_file_change_handler" name="test_reload_no_changes_returns_empty" time="0.023" /><testcase classname="tests._session.test_file_change_handler" name="test_reload_detects_only_changed_cell_in_multi_cell" time="0.043" /><testcase classname="tests._session.test_file_change_handler" name="test_reload_preserves_cell_manager_and_document_identity" time="0.026" /><testcase classname="tests._session.test_file_change_handler" name="test_reload_advances_version_monotonically" time="0.052" /><testcase classname="tests._session.test_file_change_handler" name="test_file_change_coordinator_preserves_document_identity" time="0.097" /><testcase classname="tests._session.test_file_change_handler" name="test_run_mode_reload_strategy" time="0.001" /><testcase classname="tests._session.test_file_change_handler" name="test_file_change_coordinator_handles_change" time="0.031" /><testcase classname="tests._session.test_file_change_handler" name="test_file_change_coordinator_skips_own_writes" time="0.030" /><testcase classname="tests._session.test_file_change_handler" name="test_file_change_coordinator_handles_syntax_errors" time="0.032" /><testcase classname="tests._session.test_file_change_handler" name="test_file_change_coordinator_skips_conflict_markers" time="0.016" /><testcase classname="tests._session.test_file_change_handler" name="test_file_change_coordinator_skips_various_conflict_markers[&lt;&lt;&lt;&lt;&lt;&lt;&lt;]" time="0.015" /><testcase classname="tests._session.test_file_change_handler" name="test_file_change_coordinator_skips_various_conflict_markers[&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD]" time="0.015" /><testcase classname="tests._session.test_file_change_handler" name="test_file_change_coordinator_skips_various_conflict_markers[&lt;&lt;&lt;&lt;&lt;&lt;&lt; branch/name]" time="0.018" /><testcase classname="tests._session.test_file_change_handler" name="test_file_change_coordinator_skips_various_conflict_markers[&lt;&lt;&lt;&lt;&lt;&lt;&lt; some-branch-with-dashes]" time="0.017" /><testcase classname="tests._session.test_file_change_handler" name="test_file_change_coordinator_allows_non_conflict_content[import marimo\napp = marimo.App()\n\n@app.cell\ndef cell1():\n    #    &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD\n    x = 1\n    return x\n]" time="0.027" /><testcase classname="tests._session.test_file_change_handler" name="test_file_change_coordinator_allows_non_conflict_content[import marimo\napp = marimo.App()\n\n@app.cell\ndef cell1():\n    marker = &quot;&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD&quot;\n    x = 1\n    return x\n]" time="0.028" /><testcase classname="tests._session.test_file_change_handler" name="test_file_change_coordinator_allows_non_conflict_content[import marimo\napp = marimo.App()\n\n@app.cell\ndef cell1():\n    x = 1\n    return x\n]" time="0.029" /><testcase classname="tests._session.test_file_change_handler" name="test_file_change_coordinator_recovers_after_conflict_resolved" time="0.028" /><testcase classname="tests._session.test_file_change_handler" name="test_file_change_coordinator_path_mismatch" time="0.015" /><testcase classname="tests._session.test_file_change_handler" name="test_file_change_coordinator_config_only_change" time="0.026" /></testsuite></testsuites>Updated 1 path from f51fa3e82
+SWE-rebench parser: parse_log_pytest
+SWE-rebench results:
+PASSED

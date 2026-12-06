@@ -1,0 +1,17 @@
+{"event": "restore", "step": 27, "elapsed": 922.02, "diff_ok": true, "untracked_ok": true}
+{"event": "resume", "step": 28, "elapsed": 922.03, "trigger": {"event": "plan_trigger", "step": 28, "elapsed": 920.51, "fallback": false, "action": 0, "command": "cd /kueue && echo \"<!-- probe -->\" >> README.md && git diff --stat && ls -la /workspace/.config; find / -name \"go.mod\" -not -path \"/proc/*\" -not -path \"*/vendor/*\" -not -path \"/tmp/gomodcache/*\" -not -path \"/usr/local/go/*\" 2>/dev/null | xargs grep -l \"^module app\" 2>/dev/null"}, "cut": 27, "before": true}
+{"event": "plan_trigger", "step": 28, "elapsed": 922.03, "fallback": false, "action": 0, "command": "cd /kueue && echo \"<!-- probe -->\" >> README.md && git diff --stat && ls -la /workspace/.config; find / -name \"go.mod\" -not -path \"/proc/*\" -not -path \"*/vendor/*\" -not -path \"/tmp/gomodcache/*\" -not -path \"/usr/local/go/*\" 2>/dev/null | xargs grep -l \"^module app\" 2>/dev/null"}
+{"event": "consult", "step": 28, "elapsed": 922.03, "kind": "plan", "advisor": false, "detector": ""}
+{"event": "elide", "step": 30, "elapsed": 964.44, "watermark": 20}
+{"event": "elide", "step": 40, "elapsed": 1520.99, "watermark": 30}
+{"event": "elide", "step": 50, "elapsed": 2070.63, "watermark": 40}
+{"event": "elide", "step": 60, "elapsed": 2570.93, "watermark": 50}
+{"event": "elide", "step": 70, "elapsed": 2877.61, "watermark": 60}
+{"event": "elide", "step": 80, "elapsed": 3122.28, "watermark": 70}
+{"event": "elide", "step": 90, "elapsed": 3406.36, "watermark": 80}
+{"event": "elide", "step": 100, "elapsed": 3697.07, "watermark": 90}
+{"event": "elide", "step": 110, "elapsed": 4389.03, "watermark": 100}
+{"event": "nudge", "step": 115, "elapsed": 4531.85, "detector": "no_progress", "delivered": true}
+{"event": "gate", "step": 116, "elapsed": 4619.22, "reason": "", "rejected": false, "text": ""}
+{"event": "submit_pass", "step": 116, "elapsed": 4619.22, "diff_sha": "be3ee72df002b1d9d3c09d18664bf6296fa267f9"}
+{"event": "exit", "step": 116, "elapsed": 4620.01, "exit_status": "Submitted", "cap": null}

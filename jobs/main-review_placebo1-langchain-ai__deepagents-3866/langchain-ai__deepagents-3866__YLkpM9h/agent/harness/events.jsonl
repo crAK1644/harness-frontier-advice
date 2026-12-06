@@ -1,0 +1,16 @@
+{"event": "replay", "step": 69, "elapsed": 4568.31, "command": "cd /deepagents/libs/deepagents && timeout 60 uv pip install pytest pytest-asyncio --offline 2>&1 | tail -5", "returncode": 0}
+{"event": "restore", "step": 68, "elapsed": 4570.14, "diff_ok": true, "untracked_ok": true}
+{"event": "resume", "step": 69, "elapsed": 4570.14, "trigger": {"event": "submit_pass", "step": 69, "elapsed": 4569.86, "diff_sha": "896099446bb96883b89c5b6f71ff853e27fc21e9"}, "cut": 68, "before": true}
+{"event": "gate", "step": 69, "elapsed": 4572.52, "reason": "", "rejected": false, "text": ""}
+{"event": "submit_pass", "step": 69, "elapsed": 4572.52, "diff_sha": "896099446bb96883b89c5b6f71ff853e27fc21e9"}
+{"event": "consult", "step": 69, "elapsed": 4572.52, "kind": "review", "advisor": false, "detector": ""}
+{"event": "elide", "step": 70, "elapsed": 4669.06, "watermark": 60}
+{"event": "elide", "step": 80, "elapsed": 5115.97, "watermark": 70}
+{"event": "nudge", "step": 80, "elapsed": 5115.97, "detector": "no_progress", "delivered": true}
+{"event": "gate", "step": 88, "elapsed": 5556.1, "reason": "", "rejected": false, "text": ""}
+{"event": "submit_pass", "step": 88, "elapsed": 5556.1, "diff_sha": "c32b7bc26910a1f1e65b6ee5f47106ca4ba663af"}
+{"event": "consult", "step": 88, "elapsed": 5556.1, "kind": "review", "advisor": false, "detector": ""}
+{"event": "elide", "step": 90, "elapsed": 5719.68, "watermark": 80}
+{"event": "gate", "step": 95, "elapsed": 5954.34, "reason": "", "rejected": false, "text": ""}
+{"event": "submit_pass", "step": 95, "elapsed": 5954.34, "diff_sha": "c32b7bc26910a1f1e65b6ee5f47106ca4ba663af"}
+{"event": "exit", "step": 95, "elapsed": 5954.99, "exit_status": "Submitted", "cap": null}

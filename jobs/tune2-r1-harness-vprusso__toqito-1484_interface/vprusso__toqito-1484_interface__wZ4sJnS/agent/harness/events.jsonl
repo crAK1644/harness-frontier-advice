@@ -1,0 +1,10 @@
+{"event": "plan_trigger", "step": 9, "elapsed": 621.56, "fallback": false, "action": 0, "command": "cd /testbed && sed -i 's/Cannot have more linearly independent vectors than the dimension of the space./Cannot have more independent vectors than the dimension of the space./' toqito/rand/random_linearly_independent_vectors.py && grep -n \"Cannot have\" toqito/rand/random_linearly_independent_vectors.py\necho \"from toqito.rand.random_linearly_independent_vectors import random_linearly_independent_vectors\" >> toqito/rand/__init__.py && cat toqito/rand/__init__.py"}
+{"event": "elide", "step": 20, "elapsed": 1248.52, "watermark": 10}
+{"event": "nudge", "step": 24, "elapsed": 1738.09, "detector": "no_progress", "delivered": true}
+{"event": "gate", "step": 26, "elapsed": 1862.58, "reason": "errors", "rejected": true, "text": "Submission rejected by the pre-submit check. Fix these problems, then submit again:\n\ntoqito/rand/random_linearly_independent_vectors.py: `import toqito.rand.random_linearly_independent_vectors` fails: ModuleNotFoundError: No module named 'numpy'"}
+{"event": "elide", "step": 30, "elapsed": 2376.74, "watermark": 20}
+{"event": "gate", "step": 40, "elapsed": 3140.91, "reason": "errors", "rejected": true, "text": "Submission rejected by the pre-submit check. Fix these problems, then submit again:\n\ntoqito/rand/random_linearly_independent_vectors.py: `import toqito.rand.random_linearly_independent_vectors` fails: ModuleNotFoundError: No module named 'numpy'"}
+{"event": "elide", "step": 40, "elapsed": 3141.47, "watermark": 30}
+{"event": "elide", "step": 50, "elapsed": 5065.55, "watermark": 40}
+{"event": "submit_pass", "step": 54, "elapsed": 5469.73, "diff_sha": "8d722156d38ee783e845ddadff3e45804628e654"}
+{"event": "exit", "step": 54, "elapsed": 5470.3, "exit_status": "Submitted", "cap": null}

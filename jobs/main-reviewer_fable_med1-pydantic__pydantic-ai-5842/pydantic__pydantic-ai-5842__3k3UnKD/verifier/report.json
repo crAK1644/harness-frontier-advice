@@ -1,0 +1,23 @@
+{
+  "log_parser": "parse_log_pytest",
+  "parsed_counts": {
+    "PASSED": 0,
+    "FAILED": 0,
+    "SKIPPED": 0,
+    "ERROR": 0
+  },
+  "fail_to_pass": {
+    "tests/models/test_openai.py::test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[deepseek-True]": "NOT_FOUND",
+    "tests/models/test_openai.py::test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[moonshotai-True]": "NOT_FOUND",
+    "tests/models/test_openai.py::test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[openrouter-True]": "NOT_FOUND"
+  },
+  "pass_to_pass": {
+    "tests/models/test_deepseek.py::test_deepseek_deferred_capability_with_thinking": "NOT_FOUND",
+    "tests/models/test_openai.py::test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[deepseek-False]": "NOT_FOUND",
+    "tests/models/test_openai.py::test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[moonshotai-False]": "NOT_FOUND",
+    "tests/models/test_openai.py::test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[openrouter-False]": "NOT_FOUND"
+  },
+  "fail_to_pass_ok": false,
+  "pass_to_pass_ok": false,
+  "resolved": false
+}

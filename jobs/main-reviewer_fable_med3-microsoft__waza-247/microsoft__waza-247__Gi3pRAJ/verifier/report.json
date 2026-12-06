@@ -1,0 +1,50 @@
+{
+  "log_parser": "parse_log_gotest",
+  "parsed_counts": {
+    "PASSED": 35,
+    "FAILED": 0,
+    "SKIPPED": 0,
+    "ERROR": 0
+  },
+  "fail_to_pass": {
+    "github.com/microsoft/waza/cmd/waza::TestCheckCommand_ExplicitNestedPathWithSeparatedEval": "PASSED",
+    "github.com/microsoft/waza/cmd/waza::TestCheckCommand_WorkspaceByNameNestedSkillWithSeparatedEval": "PASSED",
+    "github.com/microsoft/waza/internal/workspace::TestDetectContext_MultiSkillNestedCategories": "PASSED"
+  },
+  "pass_to_pass": {
+    "github.com/microsoft/waza/cmd/waza::TestCheckCommand_ExplicitPathStillWorks": "PASSED",
+    "github.com/microsoft/waza/cmd/waza::TestCheckCommand_WorkspaceByName": "PASSED",
+    "github.com/microsoft/waza/cmd/waza::TestCheckCommand_WorkspaceMultiSkill": "PASSED",
+    "github.com/microsoft/waza/cmd/waza::TestCheckCommand_WorkspaceSingleSkill": "PASSED",
+    "github.com/microsoft/waza/cmd/waza::TestCheckCommand_WorkspaceWithSeparatedEval": "PASSED",
+    "github.com/microsoft/waza/internal/workspace::TestDetectContext_BothSkillsDirs": "PASSED",
+    "github.com/microsoft/waza/internal/workspace::TestDetectContext_EmptyDir": "PASSED",
+    "github.com/microsoft/waza/internal/workspace::TestDetectContext_GitHubSkillsDir": "PASSED",
+    "github.com/microsoft/waza/internal/workspace::TestDetectContext_GitHubSkillsDirCustomPathNoDuplicateScan": "PASSED",
+    "github.com/microsoft/waza/internal/workspace::TestDetectContext_GitHubSkillsDirDedup": "PASSED",
+    "github.com/microsoft/waza/internal/workspace::TestDetectContext_GitHubSkillsDirWithCustomOverride": "PASSED",
+    "github.com/microsoft/waza/internal/workspace::TestDetectContext_MultiSkillSiblingDirs": "PASSED",
+    "github.com/microsoft/waza/internal/workspace::TestDetectContext_MultiSkillWithSkillsDir": "PASSED",
+    "github.com/microsoft/waza/internal/workspace::TestDetectContext_SingleSkillInCWD": "PASSED",
+    "github.com/microsoft/waza/internal/workspace::TestDetectContext_SingleSkillWalkUp": "PASSED",
+    "github.com/microsoft/waza/internal/workspace::TestDetectContext_SkillsDirHidden": "PASSED",
+    "github.com/microsoft/waza/internal/workspace::TestDetectContext_WithCustomSkillsDir": "PASSED",
+    "github.com/microsoft/waza/internal/workspace::TestFindEval_Colocated": "PASSED",
+    "github.com/microsoft/waza/internal/workspace::TestFindEval_MixedLayouts": "PASSED",
+    "github.com/microsoft/waza/internal/workspace::TestFindEval_NestedSubdir": "PASSED",
+    "github.com/microsoft/waza/internal/workspace::TestFindEval_NotFound": "PASSED",
+    "github.com/microsoft/waza/internal/workspace::TestFindEval_PriorityOrder": "PASSED",
+    "github.com/microsoft/waza/internal/workspace::TestFindEval_SeparatedConvention": "PASSED",
+    "github.com/microsoft/waza/internal/workspace::TestFindEval_SkillNotInContext": "PASSED",
+    "github.com/microsoft/waza/internal/workspace::TestFindEval_WithCustomEvalsDir": "PASSED",
+    "github.com/microsoft/waza/internal/workspace::TestFindSkill_Found": "PASSED",
+    "github.com/microsoft/waza/internal/workspace::TestFindSkill_NotFound": "PASSED",
+    "github.com/microsoft/waza/internal/workspace::TestMergeSkillsByName": "PASSED",
+    "github.com/microsoft/waza/internal/workspace::TestSamePath": "PASSED",
+    "github.com/microsoft/waza/internal/workspace::TestTryParseSkill_EmptyFrontmatterName_FallsBackToDirName": "PASSED",
+    "github.com/microsoft/waza/internal/workspace::TestTryParseSkill_NoFrontmatter_FallsBackToDirName": "PASSED"
+  },
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": true,
+  "resolved": true
+}

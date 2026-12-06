@@ -1,0 +1,174 @@
+Updated 0 paths from 1b254885
+   Building pydantic-graph @ file:///pydantic-ai/pydantic_graph
+      Built pydantic-graph @ file:///pydantic-ai/pydantic_graph
+Uninstalled 4 packages in 2ms
+Installed 4 packages in 2ms
+============================= test session starts ==============================
+collecting ... collected 0 items / 2 errors
+
+
+═══════════════════════════════ inline-snapshot ════════════════════════════════
+INFO: CI run was detected because environment variable "CI" was defined. 
+inline-snapshot runs with --inline-snapshot=disable by default in CI. This means
+that tests with snapshots will continue to run, but snapshot(x) will only return
+x and inline-snapshot will not be able to fix snapshots or generate reports. You
+can change this by using --inline-snapshot=report for example.
+
+
+==================================== ERRORS ====================================
+________________ ERROR collecting tests/models/test_deepseek.py ________________
+.venv/lib/python3.13/site-packages/_pytest/python.py:507: in importtestmodule
+    mod = import_path(
+.venv/lib/python3.13/site-packages/_pytest/pathlib.py:587: in import_path
+    importlib.import_module(module_name)
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1395: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+.venv/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:197: in exec_module
+    exec(co, module.__dict__)
+tests/models/test_deepseek.py:25: in <module>
+    from pydantic_ai.models.openai import OpenAIChatModel
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+<frozen importlib._bootstrap_external>:1019: in exec_module
+    ???
+.venv/lib/python3.13/site-packages/beartype/claw/_importlib/_clawimpload.py:359: in get_code
+    return super().get_code(fullname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap_external>:1157: in get_code
+    ???
+.venv/lib/python3.13/site-packages/beartype/claw/_importlib/_clawimpload.py:456: in source_to_code
+    return super().source_to_code(  # type: ignore[call-arg]
+E     File "/pydantic-ai/pydantic_ai_slim/pydantic_ai/models/openai.py", line 1520
+E       omitted.append(replace(message, parts=parts) if len(parts) < len(message.parts) else message)
+E   IndentationError: unexpected indent
+_________________ ERROR collecting tests/models/test_openai.py _________________
+.venv/lib/python3.13/site-packages/_pytest/python.py:507: in importtestmodule
+    mod = import_path(
+.venv/lib/python3.13/site-packages/_pytest/pathlib.py:587: in import_path
+    importlib.import_module(module_name)
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1395: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+.venv/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:197: in exec_module
+    exec(co, module.__dict__)
+tests/models/test_openai.py:53: in <module>
+    from pydantic_ai.models.openai import OpenAIChatModel
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+<frozen importlib._bootstrap_external>:1019: in exec_module
+    ???
+.venv/lib/python3.13/site-packages/beartype/claw/_importlib/_clawimpload.py:359: in get_code
+    return super().get_code(fullname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap_external>:1157: in get_code
+    ???
+.venv/lib/python3.13/site-packages/beartype/claw/_importlib/_clawimpload.py:456: in source_to_code
+    return super().source_to_code(  # type: ignore[call-arg]
+E     File "/pydantic-ai/pydantic_ai_slim/pydantic_ai/models/openai.py", line 1520
+E       omitted.append(replace(message, parts=parts) if len(parts) < len(message.parts) else message)
+E   IndentationError: unexpected indent
+-------------- generated xml file: /tmp/rebench-test-results.xml ---------------
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+Results (0.76s):
+         2 errors
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="2" failures="0" skipped="0" tests="2" time="0.762" timestamp="2026-11-18T03:26:19.601072+00:00" hostname="modal"><testcase classname="" name="tests.models.test_deepseek" time="0.000"><error message="collection failure">.venv/lib/python3.13/site-packages/_pytest/python.py:507: in importtestmodule
+    mod = import_path(
+.venv/lib/python3.13/site-packages/_pytest/pathlib.py:587: in import_path
+    importlib.import_module(module_name)
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1395: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:197: in exec_module
+    exec(co, module.__dict__)
+tests/models/test_deepseek.py:25: in &lt;module&gt;
+    from pydantic_ai.models.openai import OpenAIChatModel
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+&lt;frozen importlib._bootstrap_external&gt;:1019: in exec_module
+    ???
+.venv/lib/python3.13/site-packages/beartype/claw/_importlib/_clawimpload.py:359: in get_code
+    return super().get_code(fullname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap_external&gt;:1157: in get_code
+    ???
+.venv/lib/python3.13/site-packages/beartype/claw/_importlib/_clawimpload.py:456: in source_to_code
+    return super().source_to_code(  # type: ignore[call-arg]
+E     File "/pydantic-ai/pydantic_ai_slim/pydantic_ai/models/openai.py", line 1520
+E       omitted.append(replace(message, parts=parts) if len(parts) &lt; len(message.parts) else message)
+E   IndentationError: unexpected indent</error></testcase><testcase classname="" name="tests.models.test_openai" time="0.000"><error message="collection failure">.venv/lib/python3.13/site-packages/_pytest/python.py:507: in importtestmodule
+    mod = import_path(
+.venv/lib/python3.13/site-packages/_pytest/pathlib.py:587: in import_path
+    importlib.import_module(module_name)
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1395: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+.venv/lib/python3.13/site-packages/_pytest/assertion/rewrite.py:197: in exec_module
+    exec(co, module.__dict__)
+tests/models/test_openai.py:53: in &lt;module&gt;
+    from pydantic_ai.models.openai import OpenAIChatModel
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+&lt;frozen importlib._bootstrap_external&gt;:1019: in exec_module
+    ???
+.venv/lib/python3.13/site-packages/beartype/claw/_importlib/_clawimpload.py:359: in get_code
+    return super().get_code(fullname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap_external&gt;:1157: in get_code
+    ???
+.venv/lib/python3.13/site-packages/beartype/claw/_importlib/_clawimpload.py:456: in source_to_code
+    return super().source_to_code(  # type: ignore[call-arg]
+E     File "/pydantic-ai/pydantic_ai_slim/pydantic_ai/models/openai.py", line 1520
+E       omitted.append(replace(message, parts=parts) if len(parts) &lt; len(message.parts) else message)
+E   IndentationError: unexpected indent</error></testcase></testsuite></testsuites>Updated 2 paths from 1b254885
+SWE-rebench parser: parse_log_pytest
+SWE-rebench results:
+FAILED

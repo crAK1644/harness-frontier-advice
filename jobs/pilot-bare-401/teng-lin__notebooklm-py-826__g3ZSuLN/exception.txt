@@ -1,0 +1,63 @@
+Traceback (most recent call last):
+  File "/Users/ayberkkarataban/CMPE586/harness/model.py", line 58, in _query
+    response.raise_for_status()
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 401 Client Error: Unauthorized for url: https://openrouter.ai/api/v1/chat/completions
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 609, in run
+    await self._run()
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/single_step.py", line 40, in _run
+    await self._run_agent()
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/single_step.py", line 76, in _run_agent
+    await self._run_agent_phase(
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 769, in _run_agent_phase
+    await asyncio.wait_for(
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/agent.py", line 180, in run
+    await asyncio.to_thread(loop.run, instruction, resume)
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/loop.py", line 187, in run
+    self.step()
+  File "/Users/ayberkkarataban/CMPE586/harness/loop.py", line 214, in step
+    message, self.pending = self.pending or self.query(), None
+                                            ^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/loop.py", line 228, in query
+    message = self.model.query(view)
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/model.py", line 72, in query
+    message = super().query(messages, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/minisweagent/models/openrouter_model.py", line 98, in query
+    for attempt in retry(logger=logger, abort_exceptions=self.abort_exceptions):
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 514, in __iter__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 440, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 462, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/minisweagent/models/openrouter_model.py", line 100, in query
+    response = self._query(self._prepare_messages_for_api(messages), **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/model.py", line 62, in _query
+    raise OpenRouterAuthenticationError("Authentication failed (OPENROUTER_API_KEY).") from e
+minisweagent.models.openrouter_model.OpenRouterAuthenticationError: Authentication failed (OPENROUTER_API_KEY).

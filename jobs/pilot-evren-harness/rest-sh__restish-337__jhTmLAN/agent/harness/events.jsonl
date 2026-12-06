@@ -1,0 +1,12 @@
+{"event": "elide", "step": 20, "elapsed": 414.14, "watermark": 10}
+{"event": "elide", "step": 30, "elapsed": 572.39, "watermark": 20}
+{"event": "plan_trigger", "step": 39, "elapsed": 775.68, "fallback": false, "action": 0, "command": "mkdir -p /tmp/gotest && cd /tmp/gotest && cat > main_test.go <<'EOF'\npackage gotest\n\nimport (\n\t\"io\"\n\t\"testing\"\n\n\t\"github.com/rest-sh/restish/v2/internal/content\"\n)\n\nfunc TestEmptyDecompress(t *testing.T) {\n\treg := content.NewRegistry()\n\treg.RegisterDefaults()\n\tfor _, enc := range []string{\"gzip\", \"deflate\", \"br\", \"identity\", \"unknown-enc\"} {\n\t\trc, err := reg.Decompress(enc, &emptyReader{})\n\t\tt.Logf(\"enc=%-12s ctor err=%v\", enc, err)\n\t\tif err == nil {\n\t\t\tb, err := io.ReadAll(rc)\n\t\t\tt.Logf(\"   read: len=%d err=%v\", len(b), err)\n\t\t\trc.Close()\n\t\t}\n\t}\n}\n\ntype emptyReader struct{}\n\nfunc (emptyReader) Read(p []byte) (int, error) { return 0, io.EOF }\nEOF\ncat > go.mod <<'EOF'\nmodule gotest\n\ngo 1.24\nEOF\necho ok"}
+{"event": "elide", "step": 40, "elapsed": 796.46, "watermark": 30}
+{"event": "elide", "step": 50, "elapsed": 1060.3, "watermark": 40}
+{"event": "nudge", "step": 56, "elapsed": 1259.81, "detector": "thrash", "delivered": true}
+{"event": "elide", "step": 60, "elapsed": 1413.21, "watermark": 50}
+{"event": "elide", "step": 70, "elapsed": 1875.15, "watermark": 60}
+{"event": "nudge", "step": 71, "elapsed": 1898.69, "detector": "no_progress", "delivered": true}
+{"event": "gate", "step": 76, "elapsed": 2008.25, "reason": "", "rejected": false, "text": ""}
+{"event": "submit_pass", "step": 76, "elapsed": 2008.25, "diff_sha": "4e7ba2bf99f4d954a3b81b58cb89d80927fecbda"}
+{"event": "exit", "step": 76, "elapsed": 2008.85, "exit_status": "Submitted", "cap": null}

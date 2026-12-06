@@ -1,0 +1,145 @@
+{
+    "id": "f08a9f52-50b8-4934-aa52-74ac8064466c",
+    "task_name": "swe-rebench/vprusso__toqito-1484_interface",
+    "trial_name": "vprusso__toqito-1484_interface__geqAuFg",
+    "trial_uri": "file:///Users/ayberkkarataban/CMPE586/jobs/tune2-r3-harness-vprusso__toqito-1484_interface/vprusso__toqito-1484_interface__geqAuFg",
+    "task_id": {
+        "path": "tasks/tuning/vprusso__toqito-1484_interface"
+    },
+    "source": "tuning",
+    "task_checksum": "777fa031cc87924f04d1f5d03324a54542fe99f07b0d03cde0ede4d5fc54ef26",
+    "config": {
+        "task": {
+            "path": "tasks/tuning/vprusso__toqito-1484_interface",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "tuning"
+        },
+        "trial_name": "vprusso__toqito-1484_interface__geqAuFg",
+        "trials_dir": "jobs/tune2-r3-harness-vprusso__toqito-1484_interface",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 6.9,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.agent:HarnessAgent",
+            "import_path": null,
+            "model_name": "qwen3.8-flash-next",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "backend": "evren",
+                "mode": "harness",
+                "overrides": {
+                    "elide_every": 20,
+                    "elide_keep": 10
+                }
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {
+                "sandbox_timeout_secs": 21600,
+                "sandbox_idle_timeout_secs": 3600
+            },
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "10eb17fb-0197-48b2-a98f-f74a59fef118",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "cmpe586-harness",
+        "version": "0.1.0",
+        "model_info": {
+            "name": "qwen3.8-flash-next",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 1788848,
+        "n_cache_tokens": 1569600,
+        "n_output_tokens": 44368,
+        "cost_usd": 0.0307984,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "exit_status": "Submitted",
+            "cap": null,
+            "n_calls": 50,
+            "arm": "none",
+            "consults": 0,
+            "advisor_list_cost": 0.0,
+            "gate_rejections": 1,
+            "detectors_fired": [
+                "no_progress"
+            ],
+            "harness_dir": "jobs/tune2-r3-harness-vprusso__toqito-1484_interface/vprusso__toqito-1484_interface__geqAuFg/agent/harness"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-05T00:00:34.127790Z",
+    "finished_at": "2026-11-05T00:28:22.781497Z",
+    "environment_setup": {
+        "started_at": "2026-11-05T00:00:34.611042Z",
+        "finished_at": "2026-11-05T00:00:37.780090Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-05T00:00:37.780269Z",
+        "finished_at": "2026-11-05T00:00:37.780396Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-05T00:00:37.780689Z",
+        "finished_at": "2026-11-05T00:28:16.087596Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-05T00:28:18.164710Z",
+        "finished_at": "2026-11-05T00:28:21.487258Z"
+    },
+    "step_results": null
+}

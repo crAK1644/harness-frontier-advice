@@ -1,0 +1,19 @@
+{
+    "job_name": "oracle-pilot3",
+    "n_concurrent_trials": 3,
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit"
+    },
+    "datasets": [
+        {
+            "path": "tasks/swe-rebench-07-2026",
+            "task_names": [
+                "*teng-lin__notebooklm-py-826",
+                "*rest-sh__restish-337",
+                "*kubernetes-sigs__kueue-11559"
+            ]
+        }
+    ]
+}

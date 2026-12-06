@@ -1,0 +1,34 @@
+{
+  "log_parser": "parse_log_pytest",
+  "parsed_counts": {
+    "PASSED": 18,
+    "FAILED": 0,
+    "SKIPPED": 0,
+    "ERROR": 0
+  },
+  "fail_to_pass": {
+    "tests/cli/test_agent_cmd.py::TestAgentCmd::test_agent_list_error_with_markup_chars_does_not_crash": "PASSED"
+  },
+  "pass_to_pass": {
+    "tests/cli/test_agent_cmd.py::TestAgentCmd::test_agent_group_help": "PASSED",
+    "tests/cli/test_agent_cmd.py::TestAgentCmd::test_agent_info_help": "PASSED",
+    "tests/cli/test_agent_cmd.py::TestAgentCmd::test_agent_list_help": "PASSED",
+    "tests/cli/test_agent_cmd.py::TestNewAgentCommands::test_agents_group_has_new_commands": "PASSED",
+    "tests/cli/test_agent_cmd.py::TestNewAgentCommands::test_ask_help": "PASSED",
+    "tests/cli/test_agent_cmd.py::TestNewAgentCommands::test_daemon_help": "PASSED",
+    "tests/cli/test_agent_cmd.py::TestNewAgentCommands::test_errors_help": "PASSED",
+    "tests/cli/test_agent_cmd.py::TestNewAgentCommands::test_instruct_help": "PASSED",
+    "tests/cli/test_agent_cmd.py::TestNewAgentCommands::test_launch_help": "PASSED",
+    "tests/cli/test_agent_cmd.py::TestNewAgentCommands::test_logs_help": "PASSED",
+    "tests/cli/test_agent_cmd.py::TestNewAgentCommands::test_messages_help": "PASSED",
+    "tests/cli/test_agent_cmd.py::TestNewAgentCommands::test_recover_help": "PASSED",
+    "tests/cli/test_agent_cmd.py::TestNewAgentCommands::test_run_help": "PASSED",
+    "tests/cli/test_agent_cmd.py::TestNewAgentCommands::test_start_help": "PASSED",
+    "tests/cli/test_agent_cmd.py::TestNewAgentCommands::test_status_help": "PASSED",
+    "tests/cli/test_agent_cmd.py::TestNewAgentCommands::test_stop_help": "PASSED",
+    "tests/cli/test_agent_cmd.py::TestNewAgentCommands::test_watch_help": "PASSED"
+  },
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": true,
+  "resolved": true
+}

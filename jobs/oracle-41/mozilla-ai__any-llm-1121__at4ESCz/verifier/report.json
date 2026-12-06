@@ -1,0 +1,48 @@
+{
+  "log_parser": "parse_log_pytest",
+  "parsed_counts": {
+    "PASSED": 33,
+    "FAILED": 0,
+    "SKIPPED": 0,
+    "ERROR": 0
+  },
+  "fail_to_pass": {
+    "tests/unit/providers/test_otari_provider.py::test_gateway_provider_inherits_native_amessages": "PASSED",
+    "tests/unit/providers/test_otari_provider.py::test_otari_amessages_delegates_to_native_endpoint_preserving_anthropic_fields": "PASSED",
+    "tests/unit/providers/test_otari_provider.py::test_otari_amessages_does_not_call_completion": "PASSED",
+    "tests/unit/providers/test_otari_provider.py::test_otari_amessages_excludes_none_but_keeps_false_zero": "PASSED",
+    "tests/unit/providers/test_otari_provider.py::test_otari_amessages_excludes_none_valued_optional_params": "PASSED",
+    "tests/unit/providers/test_otari_provider.py::test_otari_amessages_public_api_routes_to_native_endpoint": "PASSED",
+    "tests/unit/providers/test_otari_provider.py::test_otari_amessages_streaming_full_event_sequence_and_payloads": "PASSED",
+    "tests/unit/providers/test_otari_provider.py::test_otari_amessages_streaming_preserves_anthropic_fields": "PASSED",
+    "tests/unit/providers/test_otari_provider.py::test_otari_amessages_streaming_yields_typed_events_and_skips_unknown": "PASSED"
+  },
+  "pass_to_pass": {
+    "tests/unit/providers/test_otari_provider.py::test_as_plain_dict_normalizes_models_and_passes_through": "PASSED",
+    "tests/unit/providers/test_otari_provider.py::test_extract_model_from_requests_none_when_missing": "PASSED",
+    "tests/unit/providers/test_otari_provider.py::test_otari_aresponses_basemodel_requests_schema_and_is_parsed": "PASSED",
+    "tests/unit/providers/test_otari_provider.py::test_otari_aresponses_dict_response_format_sets_text_format": "PASSED",
+    "tests/unit/providers/test_otari_provider.py::test_otari_aresponses_without_response_format": "PASSED",
+    "tests/unit/providers/test_otari_provider.py::test_otari_auto_mode_prefers_explicit_api_key_over_platform_token": "PASSED",
+    "tests/unit/providers/test_otari_provider.py::test_otari_auto_mode_uses_resolved_api_key_when_no_platform_token": "PASSED",
+    "tests/unit/providers/test_otari_provider.py::test_otari_completion_streams_and_converts_chunks": "PASSED",
+    "tests/unit/providers/test_otari_provider.py::test_otari_completion_uses_converted_params_with_max_tokens_remap": "PASSED",
+    "tests/unit/providers/test_otari_provider.py::test_otari_does_not_advertise_image_or_audio_support": "PASSED",
+    "tests/unit/providers/test_otari_provider.py::test_otari_embedding_uses_converter": "PASSED",
+    "tests/unit/providers/test_otari_provider.py::test_otari_image_generation_raises_not_implemented": "PASSED",
+    "tests/unit/providers/test_otari_provider.py::test_otari_list_batches_passes_options_when_after_and_limit_set": "PASSED",
+    "tests/unit/providers/test_otari_provider.py::test_otari_list_models_handles_non_model_items": "PASSED",
+    "tests/unit/providers/test_otari_provider.py::test_otari_moderation_uses_default_model_and_converter_include_raw": "PASSED",
+    "tests/unit/providers/test_otari_provider.py::test_otari_rerank_uses_native_method_and_validates": "PASSED",
+    "tests/unit/providers/test_otari_provider.py::test_otari_retrieve_and_cancel_batch_success": "PASSED",
+    "tests/unit/providers/test_otari_provider.py::test_otari_retrieve_batch_results_handles_object_payload_and_error_object": "PASSED",
+    "tests/unit/providers/test_otari_provider.py::test_otari_retrieve_batch_results_maps_otari_batch_not_complete_error": "PASSED",
+    "tests/unit/providers/test_otari_provider.py::test_otari_retrieve_batch_results_parses_error_from_dict_item": "PASSED",
+    "tests/unit/providers/test_otari_provider.py::test_otari_speech_raises_not_implemented": "PASSED",
+    "tests/unit/providers/test_otari_provider.py::test_otari_transcription_raises_not_implemented": "PASSED",
+    "tests/unit/providers/test_otari_provider.py::test_parse_jsonl_to_requests_skips_blank_lines": "PASSED"
+  },
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": true,
+  "resolved": true
+}

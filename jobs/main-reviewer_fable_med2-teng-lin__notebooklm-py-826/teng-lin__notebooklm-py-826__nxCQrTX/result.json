@@ -1,0 +1,145 @@
+{
+    "id": "314ccaad-782b-4f3e-93e9-a9d0f55332d5",
+    "task_name": "ibragim-badertdinov/teng-lin__notebooklm-py-826",
+    "trial_name": "teng-lin__notebooklm-py-826__nxCQrTX",
+    "trial_uri": "file:///Users/ayberkkarataban/CMPE586/jobs/main-reviewer_fable_med2-teng-lin__notebooklm-py-826/teng-lin__notebooklm-py-826__nxCQrTX",
+    "task_id": {
+        "path": "tasks/swe-rebench-07-2026/teng-lin__notebooklm-py-826"
+    },
+    "source": "swe-rebench-07-2026",
+    "task_checksum": "43d808064a97dd76996a66a49ec8c64adfb7982dfc8ce9e282076511e2f7eef0",
+    "config": {
+        "task": {
+            "path": "tasks/swe-rebench-07-2026/teng-lin__notebooklm-py-826",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench-07-2026"
+        },
+        "trial_name": "teng-lin__notebooklm-py-826__nxCQrTX",
+        "trials_dir": "jobs/main-reviewer_fable_med2-teng-lin__notebooklm-py-826",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 6.9,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.agent:HarnessAgent",
+            "import_path": null,
+            "model_name": "qwen3.8-flash-next",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "backend": "evren",
+                "mode": "harness",
+                "arm": "reviewer",
+                "advisor_model": "claude-fable-5-2",
+                "advisor_effort": "medium",
+                "resume_from": "jobs/main-harness-teng-lin__notebooklm-py-826"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {
+                "sandbox_timeout_secs": 21600,
+                "sandbox_idle_timeout_secs": 3600
+            },
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "3e8b2fab-77b8-4f27-897e-de7dd01da99a",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "cmpe586-harness",
+        "version": "0.1.0",
+        "model_info": {
+            "name": "qwen3.8-flash-next",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 1751455,
+        "n_cache_tokens": 1443200,
+        "n_output_tokens": 51050,
+        "cost_usd": 0.0410355,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "exit_status": "Submitted",
+            "cap": null,
+            "n_calls": 52,
+            "arm": "reviewer",
+            "consults": 2,
+            "advisor_list_cost": 0.0734435,
+            "gate_rejections": 0,
+            "detectors_fired": [
+                "no_progress"
+            ],
+            "harness_dir": "jobs/main-reviewer_fable_med2-teng-lin__notebooklm-py-826/teng-lin__notebooklm-py-826__nxCQrTX/agent/harness"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-18T01:07:31.193811Z",
+    "finished_at": "2026-11-18T01:22:31.369831Z",
+    "environment_setup": {
+        "started_at": "2026-11-18T01:07:31.227508Z",
+        "finished_at": "2026-11-18T01:07:33.590534Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-18T01:07:33.590718Z",
+        "finished_at": "2026-11-18T01:07:33.590883Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-18T01:07:33.591139Z",
+        "finished_at": "2026-11-18T01:22:18.126216Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-18T01:22:23.702301Z",
+        "finished_at": "2026-11-18T01:22:30.603503Z"
+    },
+    "step_results": null
+}

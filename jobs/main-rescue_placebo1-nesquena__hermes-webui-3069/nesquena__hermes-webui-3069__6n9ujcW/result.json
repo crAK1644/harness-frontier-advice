@@ -1,0 +1,143 @@
+{
+    "id": "40cfa936-3892-462e-92c4-d517ac7b0b93",
+    "task_name": "ibragim-badertdinov/nesquena__hermes-webui-3069",
+    "trial_name": "nesquena__hermes-webui-3069__6n9ujcW",
+    "trial_uri": "file:///Users/ayberkkarataban/CMPE586/jobs/main-rescue_placebo1-nesquena__hermes-webui-3069/nesquena__hermes-webui-3069__6n9ujcW",
+    "task_id": {
+        "path": "tasks/swe-rebench-07-2026/nesquena__hermes-webui-3069"
+    },
+    "source": "swe-rebench-07-2026",
+    "task_checksum": "02db44cd53399548141ec8c5ed12d1d7ef7d538ac9335e04d14d1c4cf17d3101",
+    "config": {
+        "task": {
+            "path": "tasks/swe-rebench-07-2026/nesquena__hermes-webui-3069",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench-07-2026"
+        },
+        "trial_name": "nesquena__hermes-webui-3069__6n9ujcW",
+        "trials_dir": "jobs/main-rescue_placebo1-nesquena__hermes-webui-3069",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 6.9,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.agent:HarnessAgent",
+            "import_path": null,
+            "model_name": "qwen3.8-flash-next",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "backend": "evren",
+                "mode": "harness",
+                "arm": "rescue_placebo",
+                "resume_from": "jobs/main-harness-nesquena__hermes-webui-3069-r1"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {
+                "sandbox_timeout_secs": 21600,
+                "sandbox_idle_timeout_secs": 3600
+            },
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "0885f759-dd66-46e1-8a71-1f0fdb542f1d",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "cmpe586-harness",
+        "version": "0.1.0",
+        "model_info": {
+            "name": "qwen3.8-flash-next",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 4703432,
+        "n_cache_tokens": 3840000,
+        "n_output_tokens": 48693,
+        "cost_usd": 0.09608180000000001,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "exit_status": "LimitsExceeded",
+            "cap": "steps",
+            "n_calls": 150,
+            "arm": "rescue_placebo",
+            "consults": 1,
+            "advisor_list_cost": 0.0,
+            "gate_rejections": 0,
+            "detectors_fired": [
+                "no_progress"
+            ],
+            "harness_dir": "jobs/main-rescue_placebo1-nesquena__hermes-webui-3069/nesquena__hermes-webui-3069__6n9ujcW/agent/harness"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-23T06:41:17.360917Z",
+    "finished_at": "2026-11-23T06:52:37.933130Z",
+    "environment_setup": {
+        "started_at": "2026-11-23T06:41:17.390860Z",
+        "finished_at": "2026-11-23T06:41:20.764233Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-23T06:41:20.764362Z",
+        "finished_at": "2026-11-23T06:41:20.764459Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-23T06:41:20.764625Z",
+        "finished_at": "2026-11-23T06:52:23.978505Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-23T06:52:30.084425Z",
+        "finished_at": "2026-11-23T06:52:36.846527Z"
+    },
+    "step_results": null
+}

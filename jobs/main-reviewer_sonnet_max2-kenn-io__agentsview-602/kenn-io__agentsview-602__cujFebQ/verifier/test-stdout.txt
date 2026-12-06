@@ -1,0 +1,193 @@
+Updated 0 paths from 005c9f4
+{"Time":"2026-11-20T01:50:38.18595768Z","Action":"start","Package":"go.kenn.io/agentsview/internal/parser"}
+{"Time":"2026-11-20T01:50:38.196549752Z","Action":"run","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects_NestedWorkflowSubagents"}
+{"Time":"2026-11-20T01:50:38.196602072Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects_NestedWorkflowSubagents","Output":"=== RUN   TestDiscoverClaudeProjects_NestedWorkflowSubagents\n"}
+{"Time":"2026-11-20T01:50:38.204786392Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects_NestedWorkflowSubagents","Output":"--- PASS: TestDiscoverClaudeProjects_NestedWorkflowSubagents (0.00s)\n"}
+{"Time":"2026-11-20T01:50:38.204807172Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects_NestedWorkflowSubagents","Elapsed":0}
+{"Time":"2026-11-20T01:50:38.204814092Z","Action":"run","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile_NestedWorkflowSubagent"}
+{"Time":"2026-11-20T01:50:38.204824152Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile_NestedWorkflowSubagent","Output":"=== RUN   TestFindClaudeSourceFile_NestedWorkflowSubagent\n"}
+{"Time":"2026-11-20T01:50:38.204832542Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile_NestedWorkflowSubagent","Output":"--- PASS: TestFindClaudeSourceFile_NestedWorkflowSubagent (0.00s)\n"}
+{"Time":"2026-11-20T01:50:38.204839682Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile_NestedWorkflowSubagent","Elapsed":0}
+{"Time":"2026-11-20T01:50:38.204843871Z","Action":"run","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects"}
+{"Time":"2026-11-20T01:50:38.204847891Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects","Output":"=== RUN   TestDiscoverClaudeProjects\n"}
+{"Time":"2026-11-20T01:50:38.204852601Z","Action":"run","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Basic"}
+{"Time":"2026-11-20T01:50:38.204857801Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Basic","Output":"=== RUN   TestDiscoverClaudeProjects/Basic\n"}
+{"Time":"2026-11-20T01:50:38.204861941Z","Action":"run","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Subagents"}
+{"Time":"2026-11-20T01:50:38.204866441Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Subagents","Output":"=== RUN   TestDiscoverClaudeProjects/Subagents\n"}
+{"Time":"2026-11-20T01:50:38.204871261Z","Action":"run","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Nested_workflow_subagents"}
+{"Time":"2026-11-20T01:50:38.204875011Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Nested_workflow_subagents","Output":"=== RUN   TestDiscoverClaudeProjects/Nested_workflow_subagents\n"}
+{"Time":"2026-11-20T01:50:38.204879461Z","Action":"run","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Empty"}
+{"Time":"2026-11-20T01:50:38.204883181Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Empty","Output":"=== RUN   TestDiscoverClaudeProjects/Empty\n"}
+{"Time":"2026-11-20T01:50:38.204887801Z","Action":"run","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Nonexistent"}
+{"Time":"2026-11-20T01:50:38.204891661Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Nonexistent","Output":"=== RUN   TestDiscoverClaudeProjects/Nonexistent\n"}
+{"Time":"2026-11-20T01:50:38.204911921Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects","Output":"--- PASS: TestDiscoverClaudeProjects (0.00s)\n"}
+{"Time":"2026-11-20T01:50:38.204917331Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Basic","Output":"    --- PASS: TestDiscoverClaudeProjects/Basic (0.00s)\n"}
+{"Time":"2026-11-20T01:50:38.204924181Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Basic","Elapsed":0}
+{"Time":"2026-11-20T01:50:38.20492815Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Subagents","Output":"    --- PASS: TestDiscoverClaudeProjects/Subagents (0.00s)\n"}
+{"Time":"2026-11-20T01:50:38.20493889Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Subagents","Elapsed":0}
+{"Time":"2026-11-20T01:50:38.20494321Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Nested_workflow_subagents","Output":"    --- PASS: TestDiscoverClaudeProjects/Nested_workflow_subagents (0.00s)\n"}
+{"Time":"2026-11-20T01:50:38.20495297Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Nested_workflow_subagents","Elapsed":0}
+{"Time":"2026-11-20T01:50:38.20495692Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Empty","Output":"    --- PASS: TestDiscoverClaudeProjects/Empty (0.00s)\n"}
+{"Time":"2026-11-20T01:50:38.20496202Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Empty","Elapsed":0}
+{"Time":"2026-11-20T01:50:38.20496877Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Nonexistent","Output":"    --- PASS: TestDiscoverClaudeProjects/Nonexistent (0.00s)\n"}
+{"Time":"2026-11-20T01:50:38.20497318Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Nonexistent","Elapsed":0}
+{"Time":"2026-11-20T01:50:38.2049777Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects","Elapsed":0}
+{"Time":"2026-11-20T01:50:38.2049833Z","Action":"run","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile"}
+{"Time":"2026-11-20T01:50:38.20498772Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile","Output":"=== RUN   TestFindClaudeSourceFile\n"}
+{"Time":"2026-11-20T01:50:38.20499378Z","Action":"run","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Found"}
+{"Time":"2026-11-20T01:50:38.20499821Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Found","Output":"=== RUN   TestFindClaudeSourceFile/Found\n"}
+{"Time":"2026-11-20T01:50:38.20500225Z","Action":"run","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Subagent"}
+{"Time":"2026-11-20T01:50:38.20500848Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Subagent","Output":"=== RUN   TestFindClaudeSourceFile/Subagent\n"}
+{"Time":"2026-11-20T01:50:38.205013389Z","Action":"run","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Nested_workflow_subagent"}
+{"Time":"2026-11-20T01:50:38.20501716Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Nested_workflow_subagent","Output":"=== RUN   TestFindClaudeSourceFile/Nested_workflow_subagent\n"}
+{"Time":"2026-11-20T01:50:38.205021909Z","Action":"run","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Nonexistent"}
+{"Time":"2026-11-20T01:50:38.205025619Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Nonexistent","Output":"=== RUN   TestFindClaudeSourceFile/Nonexistent\n"}
+{"Time":"2026-11-20T01:50:38.205031819Z","Action":"run","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Validation"}
+{"Time":"2026-11-20T01:50:38.205035549Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Validation","Output":"=== RUN   TestFindClaudeSourceFile/Validation\n"}
+{"Time":"2026-11-20T01:50:38.205039749Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile","Output":"--- PASS: TestFindClaudeSourceFile (0.00s)\n"}
+{"Time":"2026-11-20T01:50:38.205047519Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Found","Output":"    --- PASS: TestFindClaudeSourceFile/Found (0.00s)\n"}
+{"Time":"2026-11-20T01:50:38.205052849Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Found","Elapsed":0}
+{"Time":"2026-11-20T01:50:38.205059989Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Subagent","Output":"    --- PASS: TestFindClaudeSourceFile/Subagent (0.00s)\n"}
+{"Time":"2026-11-20T01:50:38.205064319Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Subagent","Elapsed":0}
+{"Time":"2026-11-20T01:50:38.205070829Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Nested_workflow_subagent","Output":"    --- PASS: TestFindClaudeSourceFile/Nested_workflow_subagent (0.00s)\n"}
+{"Time":"2026-11-20T01:50:38.205075909Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Nested_workflow_subagent","Elapsed":0}
+{"Time":"2026-11-20T01:50:38.205079839Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Nonexistent","Output":"    --- PASS: TestFindClaudeSourceFile/Nonexistent (0.00s)\n"}
+{"Time":"2026-11-20T01:50:38.205084859Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Nonexistent","Elapsed":0}
+{"Time":"2026-11-20T01:50:38.205088629Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Validation","Output":"    --- PASS: TestFindClaudeSourceFile/Validation (0.00s)\n"}
+{"Time":"2026-11-20T01:50:38.205094819Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Validation","Elapsed":0}
+{"Time":"2026-11-20T01:50:38.205098539Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile","Elapsed":0}
+{"Time":"2026-11-20T01:50:38.205102068Z","Action":"run","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile_Symlink"}
+{"Time":"2026-11-20T01:50:38.205105648Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile_Symlink","Output":"=== RUN   TestFindClaudeSourceFile_Symlink\n"}
+{"Time":"2026-11-20T01:50:38.205109879Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile_Symlink","Output":"--- PASS: TestFindClaudeSourceFile_Symlink (0.00s)\n"}
+{"Time":"2026-11-20T01:50:38.216115871Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile_Symlink","Elapsed":0}
+{"Time":"2026-11-20T01:50:38.216130911Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Output":"PASS\n"}
+{"Time":"2026-11-20T01:50:38.217241438Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Output":"ok  \tgo.kenn.io/agentsview/internal/parser\t0.031s\n"}
+{"Time":"2026-11-20T01:50:38.217258888Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Elapsed":0.031}
+{"Time":"2026-11-20T01:50:42.545164281Z","Action":"start","Package":"go.kenn.io/agentsview/internal/sync"}
+{"Time":"2026-11-20T01:50:42.601468173Z","Action":"run","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncSubagentSetsParentSessionID"}
+{"Time":"2026-11-20T01:50:42.601483733Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncSubagentSetsParentSessionID","Output":"=== RUN   TestSyncSubagentSetsParentSessionID\n"}
+{"Time":"2026-11-20T01:50:42.624147344Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncSubagentSetsParentSessionID","Output":"2026/11/20 01:50:42 discovered 2 files (2 claude, 0 codex, 0 copilot, 0 gemini, 0 cursor, 0 amp, 0 zencoder, 0 iflow, 0 vscode-copilot, 0 pi, 0 kiro) in 0s\n"}
+{"Time":"2026-11-20T01:50:42.642194015Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncSubagentSetsParentSessionID","Output":"2026/11/20 01:50:42 file sync: 2 synced, 0 skipped in 18ms\n"}
+{"Time":"2026-11-20T01:50:42.642218875Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncSubagentSetsParentSessionID","Output":"2026/11/20 01:50:42 kiro sqlite sync: 0s\n"}
+{"Time":"2026-11-20T01:50:42.642237465Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncSubagentSetsParentSessionID","Output":"2026/11/20 01:50:42 opencode sync: 0s\n"}
+{"Time":"2026-11-20T01:50:42.642244534Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncSubagentSetsParentSessionID","Output":"2026/11/20 01:50:42 warp sync: 0s\n"}
+{"Time":"2026-11-20T01:50:42.642312924Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncSubagentSetsParentSessionID","Output":"2026/11/20 01:50:42 forge sync: 0s\n"}
+{"Time":"2026-11-20T01:50:42.642317684Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncSubagentSetsParentSessionID","Output":"2026/11/20 01:50:42 piebald sync: 0s\n"}
+{"Time":"2026-11-20T01:50:42.642508101Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncSubagentSetsParentSessionID","Output":"2026/11/20 01:50:42 persist skip cache (0 entries): 0s\n"}
+{"Time":"2026-11-20T01:50:42.674060016Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncSubagentSetsParentSessionID","Output":"--- PASS: TestSyncSubagentSetsParentSessionID (0.07s)\n"}
+{"Time":"2026-11-20T01:50:42.674073616Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncSubagentSetsParentSessionID","Elapsed":0.07}
+{"Time":"2026-11-20T01:50:42.674080556Z","Action":"run","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncPathsClaudeSubagent"}
+{"Time":"2026-11-20T01:50:42.674084936Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncPathsClaudeSubagent","Output":"=== RUN   TestSyncPathsClaudeSubagent\n"}
+{"Time":"2026-11-20T01:50:42.957382089Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncPathsClaudeSubagent","Output":"2026/11/20 01:50:42 sync: 1 file(s) updated\n"}
+{"Time":"2026-11-20T01:50:43.009045956Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncPathsClaudeSubagent","Output":"--- PASS: TestSyncPathsClaudeSubagent (0.30s)\n"}
+{"Time":"2026-11-20T01:50:43.01125785Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncPathsClaudeSubagent","Elapsed":0.3}
+{"Time":"2026-11-20T01:50:43.01126938Z","Action":"run","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncPathsClaudeNestedWorkflowSubagent"}
+{"Time":"2026-11-20T01:50:43.01127374Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncPathsClaudeNestedWorkflowSubagent","Output":"=== RUN   TestSyncPathsClaudeNestedWorkflowSubagent\n"}
+{"Time":"2026-11-20T01:50:43.496240895Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncPathsClaudeNestedWorkflowSubagent","Output":"2026/11/20 01:50:43 sync: 1 file(s) updated\n"}
+{"Time":"2026-11-20T01:50:43.505584523Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncPathsClaudeNestedWorkflowSubagent","Output":"--- PASS: TestSyncPathsClaudeNestedWorkflowSubagent (0.53s)\n"}
+{"Time":"2026-11-20T01:50:43.571145968Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncPathsClaudeNestedWorkflowSubagent","Elapsed":0.53}
+{"Time":"2026-11-20T01:50:43.571190148Z","Action":"run","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncPathsClaudeRejectsNested"}
+{"Time":"2026-11-20T01:50:43.571201288Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncPathsClaudeRejectsNested","Output":"=== RUN   TestSyncPathsClaudeRejectsNested\n"}
+{"Time":"2026-11-20T01:50:44.053410639Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncPathsClaudeRejectsNested","Output":"--- PASS: TestSyncPathsClaudeRejectsNested (0.55s)\n"}
+{"Time":"2026-11-20T01:50:44.056396068Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncPathsClaudeRejectsNested","Elapsed":0.55}
+{"Time":"2026-11-20T01:50:44.056420747Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Output":"PASS\n"}
+{"Time":"2026-11-20T01:50:44.187579446Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Output":"ok  \tgo.kenn.io/agentsview/internal/sync\t1.640s\n"}
+{"Time":"2026-11-20T01:50:44.187618956Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/sync","Elapsed":1.642}
+{"Time":"2026-11-20T01:50:38.18595768Z","Action":"start","Package":"go.kenn.io/agentsview/internal/parser"}
+{"Time":"2026-11-20T01:50:38.196549752Z","Action":"run","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects_NestedWorkflowSubagents"}
+{"Time":"2026-11-20T01:50:38.196602072Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects_NestedWorkflowSubagents","Output":"=== RUN   TestDiscoverClaudeProjects_NestedWorkflowSubagents\n"}
+{"Time":"2026-11-20T01:50:38.204786392Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects_NestedWorkflowSubagents","Output":"--- PASS: TestDiscoverClaudeProjects_NestedWorkflowSubagents (0.00s)\n"}
+{"Time":"2026-11-20T01:50:38.204807172Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects_NestedWorkflowSubagents","Elapsed":0}
+{"Time":"2026-11-20T01:50:38.204814092Z","Action":"run","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile_NestedWorkflowSubagent"}
+{"Time":"2026-11-20T01:50:38.204824152Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile_NestedWorkflowSubagent","Output":"=== RUN   TestFindClaudeSourceFile_NestedWorkflowSubagent\n"}
+{"Time":"2026-11-20T01:50:38.204832542Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile_NestedWorkflowSubagent","Output":"--- PASS: TestFindClaudeSourceFile_NestedWorkflowSubagent (0.00s)\n"}
+{"Time":"2026-11-20T01:50:38.204839682Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile_NestedWorkflowSubagent","Elapsed":0}
+{"Time":"2026-11-20T01:50:38.204843871Z","Action":"run","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects"}
+{"Time":"2026-11-20T01:50:38.204847891Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects","Output":"=== RUN   TestDiscoverClaudeProjects\n"}
+{"Time":"2026-11-20T01:50:38.204852601Z","Action":"run","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Basic"}
+{"Time":"2026-11-20T01:50:38.204857801Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Basic","Output":"=== RUN   TestDiscoverClaudeProjects/Basic\n"}
+{"Time":"2026-11-20T01:50:38.204861941Z","Action":"run","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Subagents"}
+{"Time":"2026-11-20T01:50:38.204866441Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Subagents","Output":"=== RUN   TestDiscoverClaudeProjects/Subagents\n"}
+{"Time":"2026-11-20T01:50:38.204871261Z","Action":"run","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Nested_workflow_subagents"}
+{"Time":"2026-11-20T01:50:38.204875011Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Nested_workflow_subagents","Output":"=== RUN   TestDiscoverClaudeProjects/Nested_workflow_subagents\n"}
+{"Time":"2026-11-20T01:50:38.204879461Z","Action":"run","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Empty"}
+{"Time":"2026-11-20T01:50:38.204883181Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Empty","Output":"=== RUN   TestDiscoverClaudeProjects/Empty\n"}
+{"Time":"2026-11-20T01:50:38.204887801Z","Action":"run","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Nonexistent"}
+{"Time":"2026-11-20T01:50:38.204891661Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Nonexistent","Output":"=== RUN   TestDiscoverClaudeProjects/Nonexistent\n"}
+{"Time":"2026-11-20T01:50:38.204911921Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects","Output":"--- PASS: TestDiscoverClaudeProjects (0.00s)\n"}
+{"Time":"2026-11-20T01:50:38.204917331Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Basic","Output":"    --- PASS: TestDiscoverClaudeProjects/Basic (0.00s)\n"}
+{"Time":"2026-11-20T01:50:38.204924181Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Basic","Elapsed":0}
+{"Time":"2026-11-20T01:50:38.20492815Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Subagents","Output":"    --- PASS: TestDiscoverClaudeProjects/Subagents (0.00s)\n"}
+{"Time":"2026-11-20T01:50:38.20493889Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Subagents","Elapsed":0}
+{"Time":"2026-11-20T01:50:38.20494321Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Nested_workflow_subagents","Output":"    --- PASS: TestDiscoverClaudeProjects/Nested_workflow_subagents (0.00s)\n"}
+{"Time":"2026-11-20T01:50:38.20495297Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Nested_workflow_subagents","Elapsed":0}
+{"Time":"2026-11-20T01:50:38.20495692Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Empty","Output":"    --- PASS: TestDiscoverClaudeProjects/Empty (0.00s)\n"}
+{"Time":"2026-11-20T01:50:38.20496202Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Empty","Elapsed":0}
+{"Time":"2026-11-20T01:50:38.20496877Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Nonexistent","Output":"    --- PASS: TestDiscoverClaudeProjects/Nonexistent (0.00s)\n"}
+{"Time":"2026-11-20T01:50:38.20497318Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects/Nonexistent","Elapsed":0}
+{"Time":"2026-11-20T01:50:38.2049777Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestDiscoverClaudeProjects","Elapsed":0}
+{"Time":"2026-11-20T01:50:38.2049833Z","Action":"run","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile"}
+{"Time":"2026-11-20T01:50:38.20498772Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile","Output":"=== RUN   TestFindClaudeSourceFile\n"}
+{"Time":"2026-11-20T01:50:38.20499378Z","Action":"run","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Found"}
+{"Time":"2026-11-20T01:50:38.20499821Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Found","Output":"=== RUN   TestFindClaudeSourceFile/Found\n"}
+{"Time":"2026-11-20T01:50:38.20500225Z","Action":"run","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Subagent"}
+{"Time":"2026-11-20T01:50:38.20500848Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Subagent","Output":"=== RUN   TestFindClaudeSourceFile/Subagent\n"}
+{"Time":"2026-11-20T01:50:38.205013389Z","Action":"run","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Nested_workflow_subagent"}
+{"Time":"2026-11-20T01:50:38.20501716Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Nested_workflow_subagent","Output":"=== RUN   TestFindClaudeSourceFile/Nested_workflow_subagent\n"}
+{"Time":"2026-11-20T01:50:38.205021909Z","Action":"run","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Nonexistent"}
+{"Time":"2026-11-20T01:50:38.205025619Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Nonexistent","Output":"=== RUN   TestFindClaudeSourceFile/Nonexistent\n"}
+{"Time":"2026-11-20T01:50:38.205031819Z","Action":"run","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Validation"}
+{"Time":"2026-11-20T01:50:38.205035549Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Validation","Output":"=== RUN   TestFindClaudeSourceFile/Validation\n"}
+{"Time":"2026-11-20T01:50:38.205039749Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile","Output":"--- PASS: TestFindClaudeSourceFile (0.00s)\n"}
+{"Time":"2026-11-20T01:50:38.205047519Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Found","Output":"    --- PASS: TestFindClaudeSourceFile/Found (0.00s)\n"}
+{"Time":"2026-11-20T01:50:38.205052849Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Found","Elapsed":0}
+{"Time":"2026-11-20T01:50:38.205059989Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Subagent","Output":"    --- PASS: TestFindClaudeSourceFile/Subagent (0.00s)\n"}
+{"Time":"2026-11-20T01:50:38.205064319Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Subagent","Elapsed":0}
+{"Time":"2026-11-20T01:50:38.205070829Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Nested_workflow_subagent","Output":"    --- PASS: TestFindClaudeSourceFile/Nested_workflow_subagent (0.00s)\n"}
+{"Time":"2026-11-20T01:50:38.205075909Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Nested_workflow_subagent","Elapsed":0}
+{"Time":"2026-11-20T01:50:38.205079839Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Nonexistent","Output":"    --- PASS: TestFindClaudeSourceFile/Nonexistent (0.00s)\n"}
+{"Time":"2026-11-20T01:50:38.205084859Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Nonexistent","Elapsed":0}
+{"Time":"2026-11-20T01:50:38.205088629Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Validation","Output":"    --- PASS: TestFindClaudeSourceFile/Validation (0.00s)\n"}
+{"Time":"2026-11-20T01:50:38.205094819Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile/Validation","Elapsed":0}
+{"Time":"2026-11-20T01:50:38.205098539Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile","Elapsed":0}
+{"Time":"2026-11-20T01:50:38.205102068Z","Action":"run","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile_Symlink"}
+{"Time":"2026-11-20T01:50:38.205105648Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile_Symlink","Output":"=== RUN   TestFindClaudeSourceFile_Symlink\n"}
+{"Time":"2026-11-20T01:50:38.205109879Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile_Symlink","Output":"--- PASS: TestFindClaudeSourceFile_Symlink (0.00s)\n"}
+{"Time":"2026-11-20T01:50:38.216115871Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Test":"TestFindClaudeSourceFile_Symlink","Elapsed":0}
+{"Time":"2026-11-20T01:50:38.216130911Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Output":"PASS\n"}
+{"Time":"2026-11-20T01:50:38.217241438Z","Action":"output","Package":"go.kenn.io/agentsview/internal/parser","Output":"ok  \tgo.kenn.io/agentsview/internal/parser\t0.031s\n"}
+{"Time":"2026-11-20T01:50:38.217258888Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/parser","Elapsed":0.031}
+{"Time":"2026-11-20T01:50:42.545164281Z","Action":"start","Package":"go.kenn.io/agentsview/internal/sync"}
+{"Time":"2026-11-20T01:50:42.601468173Z","Action":"run","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncSubagentSetsParentSessionID"}
+{"Time":"2026-11-20T01:50:42.601483733Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncSubagentSetsParentSessionID","Output":"=== RUN   TestSyncSubagentSetsParentSessionID\n"}
+{"Time":"2026-11-20T01:50:42.624147344Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncSubagentSetsParentSessionID","Output":"2026/11/20 01:50:42 discovered 2 files (2 claude, 0 codex, 0 copilot, 0 gemini, 0 cursor, 0 amp, 0 zencoder, 0 iflow, 0 vscode-copilot, 0 pi, 0 kiro) in 0s\n"}
+{"Time":"2026-11-20T01:50:42.642194015Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncSubagentSetsParentSessionID","Output":"2026/11/20 01:50:42 file sync: 2 synced, 0 skipped in 18ms\n"}
+{"Time":"2026-11-20T01:50:42.642218875Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncSubagentSetsParentSessionID","Output":"2026/11/20 01:50:42 kiro sqlite sync: 0s\n"}
+{"Time":"2026-11-20T01:50:42.642237465Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncSubagentSetsParentSessionID","Output":"2026/11/20 01:50:42 opencode sync: 0s\n"}
+{"Time":"2026-11-20T01:50:42.642244534Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncSubagentSetsParentSessionID","Output":"2026/11/20 01:50:42 warp sync: 0s\n"}
+{"Time":"2026-11-20T01:50:42.642312924Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncSubagentSetsParentSessionID","Output":"2026/11/20 01:50:42 forge sync: 0s\n"}
+{"Time":"2026-11-20T01:50:42.642317684Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncSubagentSetsParentSessionID","Output":"2026/11/20 01:50:42 piebald sync: 0s\n"}
+{"Time":"2026-11-20T01:50:42.642508101Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncSubagentSetsParentSessionID","Output":"2026/11/20 01:50:42 persist skip cache (0 entries): 0s\n"}
+{"Time":"2026-11-20T01:50:42.674060016Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncSubagentSetsParentSessionID","Output":"--- PASS: TestSyncSubagentSetsParentSessionID (0.07s)\n"}
+{"Time":"2026-11-20T01:50:42.674073616Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncSubagentSetsParentSessionID","Elapsed":0.07}
+{"Time":"2026-11-20T01:50:42.674080556Z","Action":"run","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncPathsClaudeSubagent"}
+{"Time":"2026-11-20T01:50:42.674084936Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncPathsClaudeSubagent","Output":"=== RUN   TestSyncPathsClaudeSubagent\n"}
+{"Time":"2026-11-20T01:50:42.957382089Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncPathsClaudeSubagent","Output":"2026/11/20 01:50:42 sync: 1 file(s) updated\n"}
+{"Time":"2026-11-20T01:50:43.009045956Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncPathsClaudeSubagent","Output":"--- PASS: TestSyncPathsClaudeSubagent (0.30s)\n"}
+{"Time":"2026-11-20T01:50:43.01125785Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncPathsClaudeSubagent","Elapsed":0.3}
+{"Time":"2026-11-20T01:50:43.01126938Z","Action":"run","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncPathsClaudeNestedWorkflowSubagent"}
+{"Time":"2026-11-20T01:50:43.01127374Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncPathsClaudeNestedWorkflowSubagent","Output":"=== RUN   TestSyncPathsClaudeNestedWorkflowSubagent\n"}
+{"Time":"2026-11-20T01:50:43.496240895Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncPathsClaudeNestedWorkflowSubagent","Output":"2026/11/20 01:50:43 sync: 1 file(s) updated\n"}
+{"Time":"2026-11-20T01:50:43.505584523Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncPathsClaudeNestedWorkflowSubagent","Output":"--- PASS: TestSyncPathsClaudeNestedWorkflowSubagent (0.53s)\n"}
+{"Time":"2026-11-20T01:50:43.571145968Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncPathsClaudeNestedWorkflowSubagent","Elapsed":0.53}
+{"Time":"2026-11-20T01:50:43.571190148Z","Action":"run","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncPathsClaudeRejectsNested"}
+{"Time":"2026-11-20T01:50:43.571201288Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncPathsClaudeRejectsNested","Output":"=== RUN   TestSyncPathsClaudeRejectsNested\n"}
+{"Time":"2026-11-20T01:50:44.053410639Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncPathsClaudeRejectsNested","Output":"--- PASS: TestSyncPathsClaudeRejectsNested (0.55s)\n"}
+{"Time":"2026-11-20T01:50:44.056396068Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/sync","Test":"TestSyncPathsClaudeRejectsNested","Elapsed":0.55}
+{"Time":"2026-11-20T01:50:44.056420747Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Output":"PASS\n"}
+{"Time":"2026-11-20T01:50:44.187579446Z","Action":"output","Package":"go.kenn.io/agentsview/internal/sync","Output":"ok  \tgo.kenn.io/agentsview/internal/sync\t1.640s\n"}
+{"Time":"2026-11-20T01:50:44.187618956Z","Action":"pass","Package":"go.kenn.io/agentsview/internal/sync","Elapsed":1.642}
+Updated 2 paths from 005c9f4
+SWE-rebench parser: parse_log_gotest
+SWE-rebench results:
+PASSED

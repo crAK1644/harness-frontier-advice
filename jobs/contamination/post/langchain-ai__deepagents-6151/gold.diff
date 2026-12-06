@@ -1,0 +1,65 @@
+diff --git a/libs/code/deepagents_code/_env_vars.py b/libs/code/deepagents_code/_env_vars.py
+index 9e85f73a4ac..647064bbf99 100644
+--- a/libs/code/deepagents_code/_env_vars.py
++++ b/libs/code/deepagents_code/_env_vars.py
+@@ -289,7 +289,7 @@
+ """Override the default Unix-socket path for the external event listener."""
+ 
+ EXTRA_SKILLS_DIRS = "DEEPAGENTS_CODE_EXTRA_SKILLS_DIRS"
+-"""Colon-separated paths added to the skill containment allowlist."""
++"""Paths added to the skill containment allowlist, split with `os.pathsep`."""
+ 
+ GOAL_AUTO_ACCEPT_CRITERIA = "DEEPAGENTS_CODE_GOAL_AUTO_ACCEPT_CRITERIA"
+ """Apply generated goal criteria automatically in Auto mode.
+diff --git a/libs/code/deepagents_code/config.py b/libs/code/deepagents_code/config.py
+index acd1ba0d29a..538802f3e52 100644
+--- a/libs/code/deepagents_code/config.py
++++ b/libs/code/deepagents_code/config.py
+@@ -3345,12 +3345,12 @@ def _parse_extra_skills_dirs(
+     in user-specified locations without being rejected by the path
+     containment check.
+ 
+-    The env var (`DEEPAGENTS_CODE_EXTRA_SKILLS_DIRS`, colon-separated) takes
+-    precedence: when set, `config.toml` values are ignored.
++    The env var (`DEEPAGENTS_CODE_EXTRA_SKILLS_DIRS`, separated by
++    `os.pathsep`) takes precedence: when set, `config.toml` values are ignored.
+ 
+     Args:
+-        env_raw: Value of `DEEPAGENTS_CODE_EXTRA_SKILLS_DIRS` (colon-separated), or
+-            `None` if unset.
++        env_raw: Value of `DEEPAGENTS_CODE_EXTRA_SKILLS_DIRS` (separated by
++            `os.pathsep`), or `None` if unset.
+         config_toml_dirs: List of path strings from
+             `[skills].extra_allowed_dirs` in `~/.deepagents/config.toml`.
+ 
+@@ -3361,7 +3361,7 @@ def _parse_extra_skills_dirs(
+     if env_raw:
+         dirs = [
+             _resolve_extra_skills_path(p.strip())
+-            for p in env_raw.split(":")
++            for p in env_raw.split(os.pathsep)
+             if p.strip()
+         ]
+         return dirs or None
+diff --git a/libs/code/deepagents_code/config_manifest.py b/libs/code/deepagents_code/config_manifest.py
+index 509a47caba7..a95fa697efe 100644
+--- a/libs/code/deepagents_code/config_manifest.py
++++ b/libs/code/deepagents_code/config_manifest.py
+@@ -163,7 +163,7 @@ class OptionKind(Enum):
+     `option_accepts_toml` is the public seam over that same coercion.
+     `LOG_LEVEL_DELEGATE`, `SHELL_LIST_DELEGATE`, `EXTENSION_TRUST_DELEGATE`,
+     `SKILLS_DIRS_DELEGATE`, `PTC_DELEGATE`, and `STARTUP_MODE_DELEGATE` defer to
+-    bespoke parsers (their semantics — dynamic debug fallback, colon-split Path
++    bespoke parsers (their semantics — dynamic debug fallback, pathsep-split Path
+     resolution, comma + `recommended`/`all` sentinels, and the PTC/startup-mode
+     allowlists — do not compress into a generic coercion). `THEME_DELEGATE` is
+     coerced by the providers themselves (`ranked_theme_toml_value` and
+@@ -2481,7 +2481,7 @@ def _credential_options() -> tuple[ConfigOption[object], ...]:
+         group="Tools",
+         summary=(
+             "Extra directories added to the skill symlink containment "
+-            "allowlist (env is colon-separated)."
++            "allowlist (env uses the platform path separator)."
+         ),
+         kind=OptionKind.SKILLS_DIRS_DELEGATE,
+         env_var=_env_vars.EXTRA_SKILLS_DIRS,

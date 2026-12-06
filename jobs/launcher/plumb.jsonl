@@ -1,0 +1,3 @@
+{"job": "plumb-harness-mailgun__mailgun-go-420", "task": "mailgun__mailgun-go-420", "tasks_dir": "tasks/tuning", "row": "harness", "args": ["--ak", "mode=harness"]}
+{"job": "plumb-reviewer1-mailgun__mailgun-go-420", "task": "mailgun__mailgun-go-420", "tasks_dir": "tasks/tuning", "row": "suffix", "source": "plumb-harness-mailgun__mailgun-go-420", "after": "plumb-harness-mailgun__mailgun-go-420", "args": ["--ak", "mode=harness", "--ak", "arm=reviewer"]}
+{"job": "plumb-review_placebo1-mailgun__mailgun-go-420", "task": "mailgun__mailgun-go-420", "tasks_dir": "tasks/tuning", "row": "suffix", "source": "plumb-harness-mailgun__mailgun-go-420", "after": "plumb-reviewer1-mailgun__mailgun-go-420", "args": ["--ak", "mode=harness", "--ak", "arm=review_placebo"]}

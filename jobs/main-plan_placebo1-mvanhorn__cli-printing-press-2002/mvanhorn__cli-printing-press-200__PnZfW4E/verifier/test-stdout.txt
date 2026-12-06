@@ -1,0 +1,25 @@
+Updated 0 paths from edfdc2d2
+{"Time":"2026-11-26T01:44:56.953708594Z","Action":"start","Package":"github.com/mvanhorn/cli-printing-press/v4/internal/generator"}
+{"Time":"2026-11-26T01:44:56.967212838Z","Action":"run","Package":"github.com/mvanhorn/cli-printing-press/v4/internal/generator","Test":"TestGenerateInfersEndpointTemplateVarsFromBaseURL"}
+{"Time":"2026-11-26T01:44:56.967238608Z","Action":"output","Package":"github.com/mvanhorn/cli-printing-press/v4/internal/generator","Test":"TestGenerateInfersEndpointTemplateVarsFromBaseURL","Output":"=== RUN   TestGenerateInfersEndpointTemplateVarsFromBaseURL\n"}
+{"Time":"2026-11-26T01:44:56.96729209Z","Action":"output","Package":"github.com/mvanhorn/cli-printing-press/v4/internal/generator","Test":"TestGenerateInfersEndpointTemplateVarsFromBaseURL","Output":"=== PAUSE TestGenerateInfersEndpointTemplateVarsFromBaseURL\n"}
+{"Time":"2026-11-26T01:44:56.967296112Z","Action":"pause","Package":"github.com/mvanhorn/cli-printing-press/v4/internal/generator","Test":"TestGenerateInfersEndpointTemplateVarsFromBaseURL"}
+{"Time":"2026-11-26T01:44:56.967303486Z","Action":"cont","Package":"github.com/mvanhorn/cli-printing-press/v4/internal/generator","Test":"TestGenerateInfersEndpointTemplateVarsFromBaseURL"}
+{"Time":"2026-11-26T01:44:56.967307902Z","Action":"output","Package":"github.com/mvanhorn/cli-printing-press/v4/internal/generator","Test":"TestGenerateInfersEndpointTemplateVarsFromBaseURL","Output":"=== CONT  TestGenerateInfersEndpointTemplateVarsFromBaseURL\n"}
+{"Time":"2026-11-26T01:44:56.971783007Z","Action":"output","Package":"github.com/mvanhorn/cli-printing-press/v4/internal/generator","Test":"TestGenerateInfersEndpointTemplateVarsFromBaseURL","Output":"WARNING: spec.Printer is empty; README printer attribution will be omitted. Set `git config github.user` (your GitHub @handle) to populate this correctly before publishing.\n"}
+{"Time":"2026-11-26T01:45:30.674497693Z","Action":"output","Package":"github.com/mvanhorn/cli-printing-press/v4/internal/generator","Test":"TestGenerateInfersEndpointTemplateVarsFromBaseURL","Output":"--- PASS: TestGenerateInfersEndpointTemplateVarsFromBaseURL (33.71s)\n"}
+{"Time":"2026-11-26T01:45:30.674591586Z","Action":"pass","Package":"github.com/mvanhorn/cli-printing-press/v4/internal/generator","Test":"TestGenerateInfersEndpointTemplateVarsFromBaseURL","Elapsed":33.71}
+{"Time":"2026-11-26T01:45:30.674603036Z","Action":"output","Package":"github.com/mvanhorn/cli-printing-press/v4/internal/generator","Output":"PASS\n"}
+{"Time":"2026-11-26T01:45:30.713997824Z","Action":"output","Package":"github.com/mvanhorn/cli-printing-press/v4/internal/generator","Output":"ok  \tgithub.com/mvanhorn/cli-printing-press/v4/internal/generator\t33.760s\n"}
+{"Time":"2026-11-26T01:45:30.714050602Z","Action":"pass","Package":"github.com/mvanhorn/cli-printing-press/v4/internal/generator","Elapsed":33.76}
+{"ImportPath":"github.com/mvanhorn/cli-printing-press/v4/internal/spec [github.com/mvanhorn/cli-printing-press/v4/internal/spec.test]","Action":"build-output","Output":"# github.com/mvanhorn/cli-printing-press/v4/internal/spec [github.com/mvanhorn/cli-printing-press/v4/internal/spec.test]\n"}
+{"ImportPath":"github.com/mvanhorn/cli-printing-press/v4/internal/spec [github.com/mvanhorn/cli-printing-press/v4/internal/spec.test]","Action":"build-output","Output":"internal/spec/spec_test.go:3812:6: TestInferEndpointTemplateVarsFromBaseURLs redeclared in this block\n"}
+{"ImportPath":"github.com/mvanhorn/cli-printing-press/v4/internal/spec [github.com/mvanhorn/cli-printing-press/v4/internal/spec.test]","Action":"build-output","Output":"\tinternal/spec/infer_endpoint_template_vars_test.go:13:6: other declaration of TestInferEndpointTemplateVarsFromBaseURLs\n"}
+{"ImportPath":"github.com/mvanhorn/cli-printing-press/v4/internal/spec [github.com/mvanhorn/cli-printing-press/v4/internal/spec.test]","Action":"build-fail"}
+{"Time":"2026-11-26T01:50:58.776350446Z","Action":"start","Package":"github.com/mvanhorn/cli-printing-press/v4/internal/spec"}
+{"Time":"2026-11-26T01:50:58.776442718Z","Action":"output","Package":"github.com/mvanhorn/cli-printing-press/v4/internal/spec","Output":"FAIL\tgithub.com/mvanhorn/cli-printing-press/v4/internal/spec [build failed]\n"}
+{"Time":"2026-11-26T01:50:58.77645725Z","Action":"fail","Package":"github.com/mvanhorn/cli-printing-press/v4/internal/spec","Elapsed":0,"FailedBuild":"github.com/mvanhorn/cli-printing-press/v4/internal/spec [github.com/mvanhorn/cli-printing-press/v4/internal/spec.test]"}
+Updated 2 paths from edfdc2d2
+SWE-rebench parser: parse_log_gotest
+SWE-rebench results:
+FAILED

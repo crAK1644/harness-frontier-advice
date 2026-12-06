@@ -1,0 +1,137 @@
+{
+    "id": "57dc2836-7213-4c51-9274-d04050237e52",
+    "task_name": "ibragim-badertdinov/gotd__td-1759",
+    "trial_name": "gotd__td-1759__XX3SLF9",
+    "trial_uri": "file:///Users/ayberkkarataban/CMPE586/jobs/main-bare-gotd__td-1759/gotd__td-1759__XX3SLF9",
+    "task_id": {
+        "path": "tasks/swe-rebench-07-2026/gotd__td-1759"
+    },
+    "source": "swe-rebench-07-2026",
+    "task_checksum": "4366d5bcda224baad60e2b07e3ea307f7d7570af272c2bd45cd8ce371537e800",
+    "config": {
+        "task": {
+            "path": "tasks/swe-rebench-07-2026/gotd__td-1759",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench-07-2026"
+        },
+        "trial_name": "gotd__td-1759__XX3SLF9",
+        "trials_dir": "jobs/main-bare-gotd__td-1759",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 6.9,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.agent:HarnessAgent",
+            "import_path": null,
+            "model_name": "qwen3.8-flash-next",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "backend": "evren",
+                "mode": "bare"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {
+                "sandbox_timeout_secs": 21600,
+                "sandbox_idle_timeout_secs": 3600
+            },
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "ce644940-ccdb-41ad-932a-fbb0b0141cc8",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "cmpe586-harness",
+        "version": "0.1.0",
+        "model_info": {
+            "name": "qwen3.8-flash-next",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 2720968,
+        "n_cache_tokens": 1412800,
+        "n_output_tokens": 37145,
+        "cost_usd": 0.1382458,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "exit_status": "TimeExceeded",
+            "cap": "time",
+            "n_calls": 52,
+            "arm": "none",
+            "consults": 0,
+            "advisor_list_cost": 0.0,
+            "gate_rejections": 0,
+            "detectors_fired": [],
+            "harness_dir": "jobs/main-bare-gotd__td-1759/gotd__td-1759__XX3SLF9/agent/harness"
+        }
+    },
+    "verifier_result": null,
+    "verifier_environment_mode": "shared",
+    "exception_info": {
+        "exception_type": "SafetyStopError",
+        "exception_message": "hit the 14400 s safety stop: re-run this trial",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/trial.py\", line 609, in run\n    await self._run()\n  File \"/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 40, in _run\n    await self._run_agent()\n  File \"/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 76, in _run_agent\n    await self._run_agent_phase(\n  File \"/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/trial.py\", line 769, in _run_agent_phase\n    await asyncio.wait_for(\n  File \"/opt/homebrew/Cellar/python@3.12/3.12.15_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/Users/ayberkkarataban/CMPE586/harness/agent.py\", line 231, in run\n    raise SafetyStopError(f\"hit the {self.caps['wall_time_limit_seconds']} s safety stop: re-run this trial\")\nharness.agent.SafetyStopError: hit the 14400 s safety stop: re-run this trial\n",
+        "occurred_at": "2026-11-06T08:00:04.091025Z"
+    },
+    "started_at": "2026-11-06T03:38:35.638909Z",
+    "finished_at": "2026-11-06T08:10:42.059735Z",
+    "environment_setup": {
+        "started_at": "2026-11-06T03:38:35.672858Z",
+        "finished_at": "2026-11-06T03:39:26.550887Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-06T03:39:26.551026Z",
+        "finished_at": "2026-11-06T03:39:26.551138Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-06T03:39:26.551329Z",
+        "finished_at": "2026-11-06T07:49:53.791770Z"
+    },
+    "verifier": null,
+    "step_results": null
+}

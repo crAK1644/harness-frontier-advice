@@ -1,0 +1,48 @@
+{
+    "id": "3b3433a5-d033-4d12-8f5a-cee2e5061fda",
+    "started_at": "2026-11-03T17:54:31.488237",
+    "updated_at": "2026-11-03T18:01:16.719995",
+    "finished_at": "2026-11-03T18:01:16.719995",
+    "n_total_trials": 10,
+    "stats": {
+        "n_completed_trials": 10,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "oracle__tuning": {
+                "n_trials": 10,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 1.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "aallan__vera-662_interface__C86U9fa",
+                            "authelia__authelia-9714__iExSGgA",
+                            "gruntwork-io__terragrunt-4491__ghhyasZ",
+                            "mailgun__mailgun-go-420__rV3RxnS",
+                            "pallets-eco__wtforms-892_interfa__jE8yH3e",
+                            "pingcap__tiflow-12254__TaVkahH",
+                            "pingcap__tiproxy-820__bcNP2aW",
+                            "python-scim__scim2-models-139_in__dYYz5Uc",
+                            "stanfordnlp__dspy-9478_interface__fvAKzkz",
+                            "vprusso__toqito-1484_interface__NinqaL9"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

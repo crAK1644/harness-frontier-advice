@@ -1,0 +1,760 @@
+Updated 0 paths from 8cfefd7
+?   	github.com/mailgun/mailgun-go/v5/examples	[no test files]
+?   	github.com/mailgun/mailgun-go/v5/internal/types/inboxready	[no test files]
+?   	github.com/mailgun/mailgun-go/v5/mocks	[no test files]
+=== RUN   TestListAlerts
+curl -i -X GET http://127.0.0.1:28990/v1/alerts/settings -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestListAlerts (0.00s)
+=== RUN   TestAddAlert
+curl -i -X POST http://127.0.0.1:28990/v1/alerts/settings -H "Content-Type: application/json" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990" --data '{"channel":"email","event_type":"ip_listed","settings":{"emails":["mail1@example.com","mail2@example.com"]}}'
+--- PASS: TestAddAlert (0.00s)
+=== RUN   TestDeleteAlert
+curl -i -X DELETE http://127.0.0.1:28990/v1/alerts/settings/c0cffc72-7881-4b56-a22c-1fc053ec1246 -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestDeleteAlert (0.00s)
+=== RUN   TestListMetrics
+curl -i -X POST http://127.0.0.1:28990/v1/analytics/metrics -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: application/json" -H "Host: 127.0.0.1:28990" --data '{"start":"Tue, 24 Sep 2024 00:00:00 +0000","end":"Thu, 24 Oct 2024 00:00:00 +0000","filter":{"AND":[{"attribute":"domain","comparator":"=","values":[{"label":"mailgun.test","value":"mailgun.test"}]}]},"pagination":{"sort":"","skip":0,"limit":10,"total":0}}'
+--- PASS: TestListMetrics (0.00s)
+=== RUN   TestMultipleAttachments
+curl -i -X POST http://127.0.0.1:28990/v3/mailgun.test/messages -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=518e2d6db335851fecb66e96029f761ce6fcc91e57b32ec3dd8e2b39f2d8" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F from='root@mailgun.test'  -F subject='Subject'  -F text='Text Body'  -F to='attachment@mailgun.test'
+    attachments_test.go:45: New Email: Queued. Thank you. ID: ID-ThE7BxLeGHhtZpBw
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/events -H "User-Agent: mailgun-go/5.0.0" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"
+    attachments_test.go:54: attachment: {attachment-CrB7Y3CZs3 application/octet-stream 100}
+    attachments_test.go:54: attachment: {attachment-DKq2GcytU0 application/octet-stream 100}
+--- PASS: TestMultipleAttachments (0.00s)
+=== RUN   TestGetBounces
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/bounces -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    bounces_test.go:28: Bounce: {CreatedAt:Thu, 05 Nov 2026 00:56:58 +0000 Code:INVALID Address:foo@mailgun.test Error:invalid address}
+    bounces_test.go:28: Bounce: {CreatedAt:Thu, 05 Nov 2026 00:56:58 +0000 Code:NOT_EXIST Address:alice@example.com Error:non existing address}
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/bounces?p=alice%40example.com&page=next -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestGetBounces (0.00s)
+=== RUN   TestGetSingleBounce
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/bounces/cxarefmv0lnz5b3hvxlbvfiuq6d5ovjpgeemciii9i7wfcc0gjzxqapvnlatm1xg@ -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestGetSingleBounce (0.00s)
+=== RUN   TestAddDelBounces
+curl -i -X POST http://127.0.0.1:28990/v3/mailgun.test/bounces -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: application/x-www-form-urlencoded" -H "Host: 127.0.0.1:28990"  -F address='bouncei9k8wtci+alias@valid-mailgun-domain'  -F code='550'  -F error='TestAddDelBounces-generated error'
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/bounces -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    bounces_test.go:63: Bounce Address: foo@mailgun.test
+    bounces_test.go:63: Bounce Address: alice@example.com
+    bounces_test.go:63: Bounce Address: bouncei9k8wtci+alias@valid-mailgun-domain
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/bounces/bouncei9k8wtci+alias@valid-mailgun-domain -H "User-Agent: mailgun-go/5.0.0" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"
+    bounces_test.go:95: Bounce Created At: Mon, 01 Jan 0001 00:00:00 +0000
+curl -i -X DELETE http://127.0.0.1:28990/v3/mailgun.test/bounces/bouncei9k8wtci+alias@valid-mailgun-domain -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/bounces -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    bounces_test.go:63: Bounce Address: foo@mailgun.test
+    bounces_test.go:63: Bounce Address: alice@example.com
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/bounces?p=alice%40example.com&page=next -H "User-Agent: mailgun-go/5.0.0" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/bounces/bouncei9k8wtci+alias@valid-mailgun-domain -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestAddDelBounces (1.00s)
+=== RUN   TestAddDelBounceList
+curl -i -X POST http://127.0.0.1:28990/v3/mailgun.test/bounces -H "Content-Type: application/json" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990" --data '[{"created_at":"Mon, 01 Jan 0001 00:00:00 +0000","code":"550","address":"bounce8vqdfma1+alias@valid-mailgun-domain","error":"TestAddDelBounces-generated error"},{"created_at":"Thu, 13 Oct 2011 18:02:00 +0000","code":"550","address":"bounce0hqtkhkm+alias@valid-mailgun-domain","error":"TestAddDelBounces-generated error"}]'
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/bounces -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    bounces_test.go:123: Bounce Address: foo@mailgun.test
+    bounces_test.go:123: Bounce Address: alice@example.com
+    bounces_test.go:123: Bounce Address: bounce8vqdfma1+alias@valid-mailgun-domain
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/bounces/bounce8vqdfma1+alias@valid-mailgun-domain -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    bounces_test.go:169: Bounce Created At: Mon, 01 Jan 0001 00:00:00 +0000
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/bounces -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    bounces_test.go:123: Bounce Address: foo@mailgun.test
+    bounces_test.go:123: Bounce Address: alice@example.com
+    bounces_test.go:123: Bounce Address: bounce8vqdfma1+alias@valid-mailgun-domain
+    bounces_test.go:123: Bounce Address: bounce0hqtkhkm+alias@valid-mailgun-domain
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/bounces/bounce0hqtkhkm+alias@valid-mailgun-domain -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    bounces_test.go:169: Bounce Created At: Thu, 13 Oct 2011 18:02:00 +0000
+curl -i -X DELETE http://127.0.0.1:28990/v3/mailgun.test/bounces -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/bounces -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestAddDelBounceList (0.00s)
+=== RUN   TestGetCredentials
+curl -i -X GET http://127.0.0.1:28990/v3/domains/mailgun.test/credentials?limit=100 -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    credentials_test.go:24: Login	Created At	
+    credentials_test.go:26: alice	Thu, 05 Nov 2026 00:56:58 +0000	
+    credentials_test.go:26: bob	Thu, 05 Nov 2026 00:56:58 +0000	
+curl -i -X GET http://127.0.0.1:28990/v3/domains/mailgun.test/credentials?limit=100&skip=2 -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestGetCredentials (0.00s)
+=== RUN   TestCreateDeleteCredentials
+curl -i -X POST http://127.0.0.1:28990/v3/domains/mailgun.test/credentials -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F login='usrcgbgzl8uuowjauwu@mailgun.test'  -F password='pwBui9dDiQlEWSPxA6'
+curl -i -X PUT http://127.0.0.1:28990/v3/domains/mailgun.test/credentials/usrcgbgzl8uuowjauwu -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: application/x-www-form-urlencoded" -H "Host: 127.0.0.1:28990"  -F password='pw2ztjEG5K1NruMdSV8'
+curl -i -X DELETE http://127.0.0.1:28990/v3/domains/mailgun.test/credentials/usrcgbgzl8uuowjauwu -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestCreateDeleteCredentials (0.00s)
+=== RUN   TestDomainDkimSelector
+curl -i -X PUT http://127.0.0.1:28990/v3/domains/mailgun.test/dkim_selector -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F dkim_selector='gotest'
+--- PASS: TestDomainDkimSelector (0.00s)
+=== RUN   TestDomainConnection
+curl -i -X GET http://127.0.0.1:28990/v3/domains/mailgun.test/connection -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X PUT http://127.0.0.1:28990/v3/domains/mailgun.test/connection -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F require_tls='false'  -F skip_verification='true'
+curl -i -X GET http://127.0.0.1:28990/v3/domains/mailgun.test/connection -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestDomainConnection (0.00s)
+=== RUN   TestListDomains
+curl -i -X GET http://127.0.0.1:28990/v4/domains?limit=100 -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    domains_test.go:31: TestListDomains: mtypes.Domain{CreatedAt:mtypes.RFC2822Time{wall:0x0, ext:63929437018, loc:(*time.Location)(0xc00010d570)}, ID:"", IsDisabled:false, Name:"mailgun.test", RequireTLS:false, SkipVerification:false, SMTPLogin:"postmaster@mailgun.test", SMTPPassword:"4rtqo4p6rrx9", SpamAction:"disabled", State:"active", Type:"", TrackingHost:"", UseAutomaticSenderSecurity:false, WebPrefix:"", WebScheme:"http", Wildcard:true}
+curl -i -X GET http://127.0.0.1:28990/v4/domains?limit=100&skip=1 -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    domains_test.go:34: TestListDomains: 1 domains retrieved
+--- PASS: TestListDomains (0.00s)
+=== RUN   TestGetSingleDomain
+curl -i -X GET http://127.0.0.1:28990/v4/domains?limit=100 -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v4/domains/mailgun.test -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    domains_test.go:56: TestGetSingleDomain: mtypes.GetDomainResponse{Domain:mtypes.Domain{CreatedAt:mtypes.RFC2822Time{wall:0x0, ext:63929437018, loc:(*time.Location)(0xc0001b51f0)}, ID:"", IsDisabled:false, Name:"mailgun.test", RequireTLS:false, SkipVerification:false, SMTPLogin:"postmaster@mailgun.test", SMTPPassword:"4rtqo4p6rrx9", SpamAction:"disabled", State:"active", Type:"", TrackingHost:"", UseAutomaticSenderSecurity:false, WebPrefix:"", WebScheme:"http", Wildcard:true}, ReceivingDNSRecords:[]mtypes.DNSRecord{mtypes.DNSRecord{Active:false, Cached:[]string(nil), Name:"", Priority:"10", RecordType:"MX", Valid:"valid", Value:"mxa.mailgun.org"}, mtypes.DNSRecord{Active:false, Cached:[]string(nil), Name:"", Priority:"10", RecordType:"MX", Valid:"valid", Value:"mxb.mailgun.org"}}, SendingDNSRecords:[]mtypes.DNSRecord{mtypes.DNSRecord{Active:false, Cached:[]string(nil), Name:"domain.com", Priority:"", RecordType:"TXT", Valid:"valid", Value:"v=spf1 include:mailgun.org ~all"}, mtypes.DNSRecord{Active:false, Cached:[]string(nil), Name:"domain.com", Priority:"", RecordType:"TXT", Valid:"valid", Value:"k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUA...."}, mtypes.DNSRecord{Active:false, Cached:[]string(nil), Name:"email.domain.com", Priority:"", RecordType:"CNAME", Valid:"valid", Value:"mailgun.org"}}}
+    domains_test.go:58: TestGetSingleDomains:   mtypes.DNSRecord{Active:false, Cached:[]string(nil), Name:"", Priority:"10", RecordType:"MX", Valid:"valid", Value:"mxa.mailgun.org"}
+    domains_test.go:58: TestGetSingleDomains:   mtypes.DNSRecord{Active:false, Cached:[]string(nil), Name:"", Priority:"10", RecordType:"MX", Valid:"valid", Value:"mxb.mailgun.org"}
+    domains_test.go:61: TestGetSingleDomains:   mtypes.DNSRecord{Active:false, Cached:[]string(nil), Name:"domain.com", Priority:"", RecordType:"TXT", Valid:"valid", Value:"v=spf1 include:mailgun.org ~all"}
+    domains_test.go:61: TestGetSingleDomains:   mtypes.DNSRecord{Active:false, Cached:[]string(nil), Name:"domain.com", Priority:"", RecordType:"TXT", Valid:"valid", Value:"k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUA...."}
+    domains_test.go:61: TestGetSingleDomains:   mtypes.DNSRecord{Active:false, Cached:[]string(nil), Name:"email.domain.com", Priority:"", RecordType:"CNAME", Valid:"valid", Value:"mailgun.org"}
+--- PASS: TestGetSingleDomain (0.00s)
+=== RUN   TestGetSingleDomainNotExist
+curl -i -X GET http://127.0.0.1:28990/v4/domains/unknown.domain -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestGetSingleDomainNotExist (0.00s)
+=== RUN   TestAddUpdateDeleteDomain
+curl -i -X POST http://127.0.0.1:28990/v4/domains -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F name='mx.mailgun.test'  -F spam_action='tag'  -F smtp_password='supersecret'  -F web_scheme='http'
+curl -i -X PUT http://127.0.0.1:28990/v4/domains/mx.mailgun.test -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F web_scheme='https'
+curl -i -X DELETE http://127.0.0.1:28990/v3/domains/mx.mailgun.test -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestAddUpdateDeleteDomain (0.00s)
+=== RUN   TestDomainVerify
+curl -i -X PUT http://127.0.0.1:28990/v4/domains/mailgun.test/verify -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestDomainVerify (0.00s)
+=== RUN   TestDomainTracking
+curl -i -X GET http://127.0.0.1:28990/v3/domains/mailgun.test/tracking -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X PUT http://127.0.0.1:28990/v3/domains/mailgun.test/tracking/click -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F active='no'
+curl -i -X GET http://127.0.0.1:28990/v3/domains/mailgun.test/tracking -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X PUT http://127.0.0.1:28990/v3/domains/mailgun.test/tracking/open -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F active='no'
+curl -i -X GET http://127.0.0.1:28990/v3/domains/mailgun.test/tracking -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X PUT http://127.0.0.1:28990/v3/domains/mailgun.test/tracking/unsubscribe -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F active='yes'  -F html_footer='<h2>Hi</h2>'  -F text_footer='Hi'
+curl -i -X GET http://127.0.0.1:28990/v3/domains/mailgun.test/tracking -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestDomainTracking (0.00s)
+=== RUN   TestDomainTrackingWebPrefix
+curl -i -X PUT http://127.0.0.1:28990/v4/domains/mailgun.test -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: application/x-www-form-urlencoded" -H "Host: 127.0.0.1:28990"  -F web_prefix='gotest'
+--- PASS: TestDomainTrackingWebPrefix (0.00s)
+=== RUN   TestEventIteratorGetNext
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/events?limit=5 -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/events?address=ID-NG4q4eZV2N6z9PRw&limit=5&page=next -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/events?limit=5&page=first -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/events?address=ID-NG4q4eZV2N6z9PRw&limit=5&page=next -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/events?address=ID-ANDPSNGS5QVUvg5O&limit=5&page=prev -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/events?limit=5&page=first -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/events?address=ID-NG4q4eZV2N6z9PRw&limit=5&page=next -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/events?address=ID-2CqSrslrliZtrWdE&limit=5&page=next -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/events?limit=5&page=last -H "User-Agent: mailgun-go/5.0.0" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"
+--- PASS: TestEventIteratorGetNext (0.00s)
+=== RUN   TestEventPoller
+curl -i -X POST http://127.0.0.1:28990/v3/mailgun.test/messages -H "Content-Type: multipart/form-data; boundary=8c5644f7435f35b68527cb5baeb296fe5bd67e66d92ad6e2733f7b5f3441" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F from='root@mailgun.test'  -F subject='Subject'  -F text='Text Body'  -F to='user@mailgun.test'
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/events?ascending=yes&begin=Thu%2C+5+Nov+2026+00%3A56%3A56+%2B0000 -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    events_test.go:96: New Email: Queued. Thank you. ID: <ID-YtGnSV0wjgtWsQk3>
+    events_test.go:102: Accepted Event: ID-In1290WRxx3h1Ykk - 2026-11-05 00:56:58.027134976 +0000 UTC
+    events_test.go:102: Accepted Event: ID-zyE05dVD3P3gIlBG - 2026-11-05 00:56:58.027134976 +0000 UTC
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/events?address=ID-YtGnSV0wjgtWsQk3&page=next -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    events_test.go:102: Accepted Event: ID-ThE7BxLeGHhtZpBw - 2026-11-05 00:56:58.033406976 +0000 UTC
+    events_test.go:102: Accepted Event: ID-YtGnSV0wjgtWsQk3 - 2026-11-05 00:56:59.05055104 +0000 UTC
+--- PASS: TestEventPoller (0.00s)
+=== RUN   TestExports
+curl -i -X GET http://127.0.0.1:28990/v3/exports -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X POST http://127.0.0.1:28990/v3/exports -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: application/x-www-form-urlencoded" -H "Host: 127.0.0.1:28990"  -F url='/domains'
+curl -i -X GET http://127.0.0.1:28990/v3/exports -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/exports/0 -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestExports (0.00s)
+=== RUN   TestExportsLink
+curl -i -X GET http://127.0.0.1:28990/v3/exports/12/download_url -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestExportsLink (0.00s)
+=== RUN   TestAddDomainToMonitoring
+curl -i -X POST http://127.0.0.1:28990/v1/inboxready/domains -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F domain='mailgun.test'
+--- PASS: TestAddDomainToMonitoring (0.00s)
+=== RUN   TestListIPs
+curl -i -X GET http://127.0.0.1:28990/v3/ips -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/ips/172.0.0.1 -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    ips_test.go:27: 
+        	Error Trace:	/mailgun-go/ips_test.go:27
+        	Error:      	Should be true
+        	Test:       	TestListIPs
+    ips_test.go:28: 
+        	Error Trace:	/mailgun-go/ips_test.go:28
+        	Error:      	Should be false
+        	Test:       	TestListIPs
+--- FAIL: TestListIPs (0.00s)
+=== RUN   TestDomainIPs
+curl -i -X POST http://127.0.0.1:28990/v3/domains/mailgun.test/ips -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F ip='192.172.1.1'
+curl -i -X GET http://127.0.0.1:28990/v3/domains/mailgun.test/ips -H "User-Agent: mailgun-go/5.0.0" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"
+curl -i -X DELETE http://127.0.0.1:28990/v3/domains/mailgun.test/ips/192.172.1.1 -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/domains/mailgun.test/ips -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestDomainIPs (0.00s)
+=== RUN   TestListIPDomains
+curl -i -X GET http://127.0.0.1:28990/v3/ips/192.172.1.1/domains?limit=100 -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    ips_test.go:67: TestListDomains: mtypes.DomainIPs{Domain:"mailgun.test", IPs:[]string{}}
+curl -i -X GET http://127.0.0.1:28990/v3/ips/192.172.1.1/domains?limit=100&skip=1 -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    ips_test.go:70: TestListDomains: 1 domains retrieved
+--- PASS: TestListIPDomains (0.00s)
+=== RUN   TestLimits
+curl -i -X GET http://127.0.0.1:28990/v3/domains/mailgun.test/limits/tag -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestLimits (0.00s)
+=== RUN   TestMailgun
+--- PASS: TestMailgun (0.00s)
+=== RUN   TestInvalidBaseAPI
+--- PASS: TestInvalidBaseAPI (0.00s)
+=== RUN   TestValidBaseAPI
+=== RUN   TestValidBaseAPI/https://api.mailgun.net
+=== RUN   TestValidBaseAPI/https://api.eu.mailgun.net
+=== RUN   TestValidBaseAPI/http://127.0.0.1:18270
+--- PASS: TestValidBaseAPI (0.00s)
+    --- PASS: TestValidBaseAPI/https://api.mailgun.net (0.00s)
+    --- PASS: TestValidBaseAPI/https://api.eu.mailgun.net (0.00s)
+    --- PASS: TestValidBaseAPI/http://127.0.0.1:18270 (0.00s)
+=== RUN   TestMailingListMembers
+curl -i -X POST http://127.0.0.1:28990/v3/lists -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F address='listaapnddmtdmnzjjlukvc3@mailgun.test'  -F name='listaapnddmtdmnzjjlukvc3@mailgun.test'  -F description='TestMailingListMembers-related mailing list'  -F access_level='members'
+curl -i -X GET http://127.0.0.1:28990/v3/lists/listaapnddmtdmnzjjlukvc3@mailgun.test/members/pages -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X POST http://127.0.0.1:28990/v3/lists/listaapnddmtdmnzjjlukvc3@mailgun.test/members -H "Content-Type: multipart/form-data; boundary=cb9e24b64fc32a95154d35ea56fcdacb8fad5b713a98529a10fe151f215c" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='yes'  -F address='joe@example.com'  -F name='Joe Example'  -F vars='null'  -F subscribed='yes'
+curl -i -X GET http://127.0.0.1:28990/v3/lists/listaapnddmtdmnzjjlukvc3@mailgun.test/members/pages -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/lists/listaapnddmtdmnzjjlukvc3@mailgun.test/members/pages?address=joe%40example.com&page=next -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/lists/listaapnddmtdmnzjjlukvc3@mailgun.test/members/joe@example.com -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X PUT http://127.0.0.1:28990/v3/lists/listaapnddmtdmnzjjlukvc3@mailgun.test/members/joe@example.com -H "Content-Type: multipart/form-data; boundary=401bb042bf73ed1309dc2a2bc9adcb116549518fa19becd647ba7231cd31" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F name='Joe Cool'
+curl -i -X GET http://127.0.0.1:28990/v3/lists/listaapnddmtdmnzjjlukvc3@mailgun.test/members/joe@example.com -H "User-Agent: mailgun-go/5.0.0" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"
+curl -i -X DELETE http://127.0.0.1:28990/v3/lists/listaapnddmtdmnzjjlukvc3@mailgun.test/members/joe@example.com -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/lists/listaapnddmtdmnzjjlukvc3@mailgun.test/members/pages -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X POST http://127.0.0.1:28990/v3/lists/listaapnddmtdmnzjjlukvc3@mailgun.test/members.json -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=5a7d2ea0156afc6a2adb9970deda66016d571d958ba60e69afa10cac91fd" -H "Host: 127.0.0.1:28990"  -F members='[{"address":"joe.user1@example.com","name":"Joe's debugging account","subscribed":false},{"address":"Joe Cool \u003cjoe.user2@example.com\u003e","name":"Joe's Cool Account","subscribed":true},{"address":"joe.user3@example.com","vars":{"packet-email":"KW9ABC @ BOGBBS-4.#NCA.CA.USA.NOAM"}}]'
+curl -i -X GET http://127.0.0.1:28990/v3/lists/listaapnddmtdmnzjjlukvc3@mailgun.test/members/joe.user2@example.com -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X DELETE http://127.0.0.1:28990/v3/lists/listaapnddmtdmnzjjlukvc3@mailgun.test -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestMailingListMembers (0.00s)
+=== RUN   TestMailingLists
+curl -i -X POST http://127.0.0.1:28990/v3/lists -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: application/x-www-form-urlencoded" -H "Host: 127.0.0.1:28990"  -F address='listhoeqd165nduwbhrl6hhk@mailgun.test'  -F name='List1'  -F description='A list created by an acceptance test.'  -F access_level='members'  -F reply_preference='sender'
+curl -i -X GET http://127.0.0.1:28990/v3/lists/pages -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/lists/pages?address=listhoeqd165nduwbhrl6hhk%40mailgun.test&page=next -H "User-Agent: mailgun-go/5.0.0" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/lists/listhoeqd165nduwbhrl6hhk@mailgun.test -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X PUT http://127.0.0.1:28990/v3/lists/listhoeqd165nduwbhrl6hhk@mailgun.test -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F description='A list whose description changed'
+curl -i -X GET http://127.0.0.1:28990/v3/lists/listhoeqd165nduwbhrl6hhk@mailgun.test -H "User-Agent: mailgun-go/5.0.0" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"
+curl -i -X DELETE http://127.0.0.1:28990/v3/lists/listhoeqd165nduwbhrl6hhk@mailgun.test -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/lists/listhoeqd165nduwbhrl6hhk@mailgun.test -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestMailingLists (0.00s)
+=== RUN   TestListMailingListRegression
+curl -i -X POST http://127.0.0.1:28990/v3/lists -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F address='test@example.com'  -F name='paging'  -F description='Test paging'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=9f2daf0d357406da168161040a047bed372a5af15f50f904339bb15269c9" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='000@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=93cf7c15f9befc751ae7f178f346aee2d59c16ff7ec50ce5fca4ef37ec99" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='001@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=880b27a600591590b43342b85d5448218754a784c124c1bbdb20ffaedfb5" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='002@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=ea508af0adbd2b06e7f71c108044cf2232efa9c2ccf453a3249d186cf4cf" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='003@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=62d4054f55d4765742b69b67fe7529e8faa0a0688397359632e0e9e050c3" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='004@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=fddefe9e902b8215fa3b966b5344ac053e5ea66fb328df472098efcffc2b" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='005@example.com'  -F name=''  -F vars='{"has":"vars"}'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=1f8df0a6d8ce65dde03e316c85e517ed41cf49234293f384ad23e6f917af" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='006@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=0058332fa33b65ef46e5534674f172a49f6c69b98c9b39a56b27f4621b5d" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='007@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=0ba4e8251c0de292c513fdf69270d07eb3aa3e89c5ad1ced528161a68d0b" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='008@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=bc28901b974bcf14382b8dfdd4b1c848de0e202b50c6923c4f17697c3b29" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='009@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=0683d665060be4870dcd5b88e3eceb4a9d5cb4984ccfb311cdfb43c3d0cc" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='010@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=e360b44e62ac61396c87f72b1a58059a709f45cf3def449d19bbdc17cfb2" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='011@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=a56dc9b67e97a734c012d3bf6ae2d80017d204f3ff754d0e62611f1f3fa4" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='012@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=7a1bcbd218318c21ac03a23b32601fcec07896ae3c08bc0ea51283c795fc" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='013@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=bf88c3e0f7b369709bd28843fb332b3b2ae1a32cbded6807b79e78ee6785" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='014@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=fefadccfc393bfba8e1b8cf1ca70cec98b852fcd2b07f190b1721684769a" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='015@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=ee8765cf6ed0389ca16fa2e216f1e516b0aeea09f9aae5d140037b5d6162" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='016@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=95f8774fce34af53f418b0a11de4cab09accdb2252db10d26b3d6b1ac13f" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='017@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=47746d66a6e5d6a717524f3cd35a3f9a58b707e32aedeea1737df96aa787" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='018@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=dc730b31513a2c9db124507a7ff557fa35200ea09085c24a962a28616184" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='019@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=00eeb82c1304705b3c12683e3b31761afac9f940a564d85ebcecc883a581" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='020@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=e823e02a9ae70eb7e60d9c46af9b5460085dc39d0f7e730edf89422b67a4" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='021@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=eccc51d89c838204516aeecfa99c5e87c21ff96d713d0130dd286ff1efc4" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='022@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=ab6d2f11208617711c6691f6e9d062477a9680c6b7f7b8db1d4e1ddd0224" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='023@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=edc8162802b8f0cfb634cc8c745542d5dcf975a0ba46b1103cc330757b45" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='024@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=d02201dd252fe337214c3bbb8dab60ff7ab52e7922bcb2e7b73a38d80506" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='025@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=935c371ad2d1644886371c692aaa5cb383baef453fee8deb55918180e86f" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='026@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=c81ce03b2dec3b06f4a7ad81a39834f52ac84eb9c829d2e44310fd1f8756" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='027@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=f3cc46715633c4f777365861cb032a3b2e63591a6318d2ba8ca0d060368b" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='028@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=1b788eca2e49feb76671a29b35e88740ea58a6a5c1854c6f332251c887d2" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='029@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=901f2d8ce6f690786a1330ec3c9c299f7bb504e75c56f6723a92a97662de" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='030@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=6305a2cd64f26edb57446f8ec93c988a44902993bdf8a5c47d842bfb3659" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='031@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=7f4c20f0b0e67b6f09c86826633d0c8fdb52238c1f7532c6508269b8b3ae" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='032@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=42a5190b8af2dab8ef0e87ba1d3180121b93b0ef1d101f7c2cee44bb255b" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='033@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=2a8d4a9c3f5c2c34be0a3f54815fdf32d2425572296b81492a465cbd38a1" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='034@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=1e4a7014c12445517f5e4fb50b5127fac2ed5ad56280a1ab43170501be68" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='035@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=ea163eec9bc0771477587f637eb64a4faed6268c0a367cae1ac2ee939fcc" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='036@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=277bd134a21e0b5b1979d78595b98bb535656eba3902939d1e27cda3f68b" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='037@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=96b0845f939f0c1f950575664480d0a9eee049aab47ef2b574cc26cdfe7c" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='038@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=a3088501a0cce49a6b7ccdd176895dd34f8d59668f5cc9356119946d9a4d" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='039@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=e10973cbac2dbc70bd04bcc5f3a7ca2d2acdabc27de47300a9f8770a3760" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='040@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=76bf671e6e1dcce1d16b28428743dd94b05bb2ccbafa7dc097cdf53ce814" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='041@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=95458d4f17a486ed078cd5a89291707ef2b1ddaed815e30436d793910d52" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='042@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=554b9ee0b2e5dd720d676625fa89c8012a87c2b92a04e0d163b177695bc0" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='043@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=0241e3b190d2dc5d4d50dd154329df94b7fda907e423b386fff27a7d2cdd" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='044@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=eae193013b10544e94392c951138b75b2f68344da2fd05ff727f9e6f1390" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='045@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=e4e0f9bddc251b01b50af5b0482fccd4f689df5419cdba5d483afc7371bb" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='046@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=1a3764e3b557aed4e8c542a5a693ec0ae2a07811039079ec8f4e6d78ab42" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='047@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=b203f988f23f5757e2d6d01302bd05dffc56a122f0f264c2edfb152be471" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='048@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=21376dc51fb77dd1394e2e4ac057dca638b5b19890106da115e7b794fa5e" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='049@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=5ed81abc231a572510ee7fe6b58021977ada1582ff019fbde2fd1fa39418" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='050@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=e032486228ccebee952bcd8bd673669ef46701ab3535fb0173fb85fff642" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='051@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=ade0e5b4282b959dcfa2815dd056a946e5bdf25a6bdcd57440fb55d6ee42" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='052@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=e4365c2b755007dbbe0dbbf9de2cf2e5e70c282d090a8c2405b9bdfdd9c0" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='053@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=86ab9a9c8da860bd69f7392a2b6e9f830997ecb7fe934324852bea373b71" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='054@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=b6e00bbdc3fbb37614e57edfe4bdec6be2159eb1cc2e60a3bb252e890c0c" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='055@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=69d7fede467b507e7e4466ca687e2a37aebef2a17a5829bbc332fff60d80" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='056@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=189d385a01a9068901e35ae7e4282471d3feed63d8300fed553f436d7c0f" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='057@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=25a1b41e0be7eed41625218bbe16bbe7c3a002e254c05fae06a117fa8e80" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='058@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=831cee64468746823f26a2cd89d254e987d0fab66091401e5a5ef8bf2c81" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='059@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=71160d228db64c9c383b9d300fba54c762bf2ec5a7fe17c03f991d21d507" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='060@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=0bf5b5aacfa0242ce665dea8e574ec139f38d77e2c25a090ee3cf14312be" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='061@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=0155f8a95861f6692d995650b21d9fbeaa783362171e0c6e94badd100f1b" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='062@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=46dca32754786a50918388ce6a61f16edcaf15c4057200858f0f08e4add3" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='063@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=0b16077ce60d917fde682e7db1c0b8762609e2594b71422a4e6de894fc83" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='064@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=de77513324d6bb907deab1a36f3aa36c7a4b15b87dcc079364bbf3588913" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='065@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=22db76495c5e05ba0835ae6bd765c55cd492e2db00dcf35278257290ae74" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='066@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=60cbd3d4aec999d67e0a83fde66f590084a86e4bc4546121f6667932294a" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='067@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=7395f7e08d07b75d7eb83ba678a3d49beb51e954c1db1812f5c8a5f7b3e7" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='068@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=a4d51b1fe19b0c7a31e915d28c466ac561a9ec367712c479f75f13fffd05" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='069@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=9ac2797318efd3ccf5bc263d5041e37cd8b46c5968537199d57ca6721af8" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='070@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=54cde527ef848715dd927dfd556bb20ea46aa51c69842a7380b8a4925df6" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='071@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=42cab286892c12b0154785db0ff1d55d101a2c9c4d8646b80fb08682b4fa" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='072@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=b594656c9e0acea26f428d0a67cce9d1ec9dc5ca45aeb4b46db4655260f7" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='073@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=648409641f147ebfb5f0e582a1766aa8bdca32ccc1cd91864ed88be245fa" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='074@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=499ff103750bcff647eeb6cab2f8b356478e97dbe7e1f515d376c38c1422" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='075@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=126df19908e86df62c92cfa6d80ef4b0f3af2b2207c6d7a796b1dc2f8705" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='076@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=1b4e9445e8c216f12c82e2f0ce9d9661a16388538a11734ab662be785349" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='077@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=5f68357ee5e14c413351cafb45b087c498fcc25693c2f6d27a1c20910738" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='078@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=e11498e90ad9503b9091a788e377aa58bc3096d4e8faed2e89704bb6230d" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='079@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=5c59b2c93fd01e86bec1c8108004b08f4efed3639d6ab66b9caede11d4b9" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='080@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=d00a570dc31b5fa17737833a43f907ecbb5029c0fba8f7bb518a04bb93d1" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='081@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=a0923f84f96bc6016e9a45c7afdd55b4eaf24b908324b629783080729a7f" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='082@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=808120ffbd754e4db75ee2c2a940cd0962d923656186457c4e97a9a38ad3" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='083@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=76de1efeef9dad806c27d5589787afb12ef5ed5c70514bc18faf07f29fc1" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='084@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=9f333ead234ec9086c49a9df8529e8bc9f9452b392bb22cd1f183e0839e6" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='085@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=4d1b4b16f55f7055432ae2867834859061e9cc1b10d9609afbe67b194431" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='086@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=aeb2311dd114b706664513af082114d35a6c742430f93915b701b5a44357" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='087@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=7dc29d2533bd2ff9c11e78793664c5c07759cf8a85bd835c6653b25e3e7c" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='088@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=4e9872214c39a2d9670fc345ab91ab0d354d4e2e4845b07447f896af3336" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='089@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=d854b1138e3ada56ea06d5efc5ed1dc7b8e87407b8bf88ba308e33f10c6a" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='090@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=36bb0a290231f01d216e6d5072115bb18dc2d9b02363444b9d21a74c3541" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='091@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=0f22cdcbaa073c8a207d748db655144c0cf47700f51187fc168991d26277" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='092@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=f256fc185a1009721834dc5ca3c53069ada87557ff77d17f7be5a61ce3a3" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='093@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=af1299c57890393e21bc2604eee0b99407e81a5baac7e48dca10965e62fa" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='094@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=5092d71dd0a7a196c998e4824fa7f5df350a1bb5e257767ed57a8cedd795" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='095@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=0eeed28b12e55c2c1a54bb4619e05996e4e0d9b935aedbf435298758ce00" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='096@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=192d441f873d2ed61d0100c1991d00f8439013ba6bf36e3ac83a2d4ef3d3" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='097@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=ae751cd4f3a8b597d877e023df12c32f9ec2eb9172da8f87e89150f85a5c" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='098@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=b1dba80a3d00c257293ebd7ef16f960717d0f7001124c4d1eb3c70c8bcda" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='099@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=11080c689f0801764a11518d9894f0db3dede854919a0c58d260b98f5f17" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='100@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=214b709df3d214763a6c6cf9265b1f49a461ce8611ed3fa68fa255a8c9f7" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='101@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=65ba11e2ba7c9281632775115bbf8709141dd528dbe1f8a3ce2bec6960bf" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='102@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=a38e839b6f71468a7911afafb3db447c131f2f6af2fe92a967892111ea4c" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='103@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=77d492e5602dd2b53f6568380e745a77e8969b913a3ee09286db3d168f6f" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='104@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=97588aef458ee0b58c081cdbcc3311598f0eb60c6eaa7a87d2e5e388d6af" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='105@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=10073ae42a90789213856329fce35ac500dbba061eeaf0df4210b12ecd6b" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='106@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=2e95d7f63960c00f0525fe806c8eea1254eeac0daa1c68b08c4ff32903ec" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='107@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=2907dfe2623d03cde723192f12c9357373186ed6541fff2b972128e184e9" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='108@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=aeecc634ac72dee223c7891918482c9cce6bcdedaea47ebec985b4d78d13" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='109@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=2ea8e163d746c194c67456fd7e3c16330953b4fdda90854a53b06f47c9d7" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='110@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=5fb72452be99a82133fc0da9ff76169ec17b88ddeff29fe1e9fc6f217769" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='111@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=3ff7a7232f38078d9b7e24b203ed244fe16d2f023b2adde2f9ec70a6c929" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='112@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=cc79bd2eb27801e02253c408279169f79bdae6ae696998a8f9f54dae3273" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='113@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=1e4ddfd68840c69799752a300540586546e86a2fe69606afffa902df90aa" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='114@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=4a0a6d25d289ab00c3bfaaa5739e5de091b49f2ccaa08168da74ad61a951" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='115@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=a8ac9f9120d3764b3e419887731c2b8b945587fedaea2811d9b908ee1b89" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='116@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=eaf73c15449e99d83c69dea1e5f82b504e7faf744c69b03174e8cf53874d" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='117@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=9534b0ce21d42308b95d8e51959806e75891fe36e8f704457d4e8830968c" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='118@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=052a58c324374689a9aa83ae985692b035be054b7e80764648f588b4cd12" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='119@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=dfe81c8f23fcfafa3e80d59aa9e14a3a47810caa085c793566038c471d49" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='120@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=6e0c91a76bb3e731a7c4c193c4761acd500e00b1470acaee31c6efd6b3e7" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='121@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=af707561706acd2ae2a6e40874d95621325b8d7409be3b54f7ee56d6def6" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='122@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=a9c9e0c61acba9bf7fc80eb9843099c8cb1226d3347840227cd062742149" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='123@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=3fa5bdf18a34eceda1b7df855b3695be9b52aba29a8855efce61432c12ee" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='124@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=8aef4456b5b9465c0116ebbbeab4d5bcd74fe4f83b1960cb8a4b7e5a288c" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='125@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=d345063310e90ca9a53f561bdeadb8fabf7e2ea7cbb684d7919f81bb3877" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='126@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=d761bfcc1ed321d4d3d931a96c0a3c8a872f353656c4e4c5a5cf02e31ddc" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='127@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=b8743f6cd22e1c2c6adff586adbcd4fa933b7829bdf4e08cfd703dedd4c4" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='128@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=271474a45affb0068b007038c6eefce8909431b4239fd28700a85dc4eef5" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='129@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=a38f1290848142f71f412448147c8b996494ab53fd40643ae65fd679bb8a" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='130@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=16f6f10c09f69d94a72783d31406f989af5a179901c6ae359d9862d1e8e5" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='131@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=189a88d1da69f9c8681655ea5c080a08ce0df677b7147adffe3728c8e779" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='132@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=0425ae6d2b62c60edc6a8fbce2bd690210246abe947c5940088fd77b2166" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='133@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=bfa4d842ee7a4d871455ec6d5d7e80541c667e22645c8de25c0a83553b75" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='134@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=811497dac0a856f28031d25570309a98e236b2c85c01591804268be49f0b" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='135@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=a45c348149befee62097826ab2d037f6ab6c3116314794873eac97521cb4" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='136@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=25d26041e3af4380b0b057bafada6614acea3ee645b0dff1381767043b41" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='137@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=cbdc4af2d8ea46d04e6924b7789e9db3207f0bc5178b32f2e0a98e8e0565" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='138@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=9be7501d1d08d4b60ba1db9e2236f23eb94cf1fb5af1b9c6fa33ec082c3c" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='139@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=17c02d9a95a101ed368e4d3ecd965f161b975ab0ead0076f606db3b9c727" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='140@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=d0b5e156e76983510287d54398d406c7d46be3540d0dd45ea43fc315c71b" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='141@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=ce5f2482a5017cb1aec7f33db43fb9139d5f1cdd7c28dd7018e6edd4a630" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='142@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=1de0c963fb0155de904980d2b7977c96395dc57e784b22efeb47aeb3e3f5" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='143@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=a414e7fd8d9c28c3d949cff29485169374e86b8b65133d975515812da6dd" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='144@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=0b3fb5f4583383609ed80c62f29d18453ad08ff2755302317ea2f8c0c9a4" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='145@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=89d372770c5e4a4534cc2717b01147f4d9a370abc85f2beb4386f2fa5910" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='146@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=a40eb1f660d0dbbdeec7b25f23f758487173076ee26d2d6a2186f1409709" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='147@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=7340a8bdcbbbc1b94f2ce9e7d5b117af860f9a6a2273c6066d9c9a3797c9" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='148@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=f38467afa8d80b404b828494bea4020de5f5ec84ae446885c166ddd2a03a" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='149@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=2694b1a34ae86601eac1074a22a906f0861bda703dc4e1c1b8abddb28f94" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='150@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=c2edc9bc9ec7e9dd70e47fe0f30be671365c393f1bd1727b5866378d186e" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='151@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=d14779fcbe681293a5c88324b521b4634b84bdb680f818565ccf02c9d9f5" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='152@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=206ed69de15c33d09fa63f795a0212a3f0ba388875d9ca9013e77b8ef32b" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='153@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=79c60a097f22f54593c6f1e0115eece4bded919a2dc1f0bb5e3e5251a98d" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='154@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=cb66a88642790a8f39d615146e28ff278afd83f87f36c1db09bf08de81b5" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='155@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=3f5466c7d52eba39b4a554c4017aea724cbde449ae1384f88d4d91bfa3b8" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='156@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=eced0a840c7a1e72a939849472a2c985a47022daf9b31f8e72a799733145" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='157@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=b931971afdaf988c93a0446a4c8903e6a71cf9dfc79a0f9a25175885d062" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='158@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=8a5147d154d1403cff66ae982464f6250aea43937b9e00e4132fda730572" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='159@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=aaf46b11fddafa89edeb6721b631374186adbf9a6d57daa368d117b9f5b1" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='160@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=10c58574d2f7c51f7db6c04cc66ceabba060725f944d6aa7b33d71960ca5" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='161@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=d076771fa585d8caa298c90b7264de067d90e8364db96c4ec910e79e1928" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='162@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=c7cb4055e923f376d8a59dc8a5533024b8b4c0691f2eeedb5150c14c4032" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='163@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=9834a7a940f90d84c72e05051bf28173ced9e6e10daffdb2ac47a2bc53f5" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='164@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=00bb9def726d951e773dc7dba9dfbfcc22a6d3c89e5c41e957f09997084f" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='165@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=0662037ecf710e75631864595aef3b8603c4e1570e5f0770eb552cd83aec" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='166@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=28f262f3f5c879a239e4cf5a32e4f4f94cb2226a1b579acd71e523808a70" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='167@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=44edd98d9557dfc2d8f80e160da501b0bfa08959933631f979830b93ec73" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='168@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=2534fa02c0a19484a16948909828d24e6ffa53891aa460859ad1ef6e2ea4" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='169@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=3e2bd221d16b7a054340905b648cfb6374480d4d61d7c261ab30f10d9d02" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='170@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=614d4b5ec55035ea4be7bd03d8777569d2abd06251cf50f0e4522e1db4e9" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='171@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=e13cb913ea5c2cf8f2c972347097bf89c27261e9a818f19e42c0555aca69" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='172@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=2340ee27047ead259d7d4df3c4310fab535fd2491ff20dc4e7466ff48a0a" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='173@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=f0b3c6b0ffaca6d7ce9ecbd80a12ebf48d5ebc56b26783376eec2f3803ac" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='174@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=e900ea398ead95bb1c4ac41455486d2fb886b7fe9e734aac0452b5d8d83a" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='175@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=208c70f212c05bf1098951af6de8b6231df3a3be5bbe6057209a5148547c" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='176@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=b4557ffb5d9ebf7e6245c04c0a8ebf4116ae09d8a52d271eb37cb09d3fc6" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='177@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=bdfa3217fbc9ffdd5792da9cc6486f44fe919044a8e26ea3c1ef2958d781" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='178@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=802e8b86c3801f84ff82d4133d72539fdc52fcd9d13dac5de463f3177f09" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='179@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=477fd45a4f730e10581a7f999eacf500ff1e335fbb63560912d538991aad" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='180@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=53dfdebd78463259b982b0fe38bfdc15bc5672581da3a8441c8de9955f1c" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='181@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=b364e7a75185819dd34eeec43176ee29d6622e6ef38de33e6f4bd2321e9a" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='182@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=97f4153bca574f4d76ada1977917b1cf47b9541c6cdffe7799e951f69595" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='183@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=53fbf77e4f85d119fab924745a4688215e59f714982790db5d0f941f5609" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='184@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=45f96b7f81edba174822534f9925b0fe74799902b435cd9e37679a7f91a2" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='185@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=f75a520bbf3f63a63d9c57ec29e27b2123840e48505845a94ab07477d391" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='186@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=44bd4d2048f612cefc982ff86c45a8a5ea769a6304bb6394dfbc9a340659" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='187@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=e37fd9c46bd3159f3419a69f52493fe648f67cdf39616f9e817dc5cea702" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='188@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=a13a2b79829273575e1ed00413200ce806614beddae26f2b91b093921f63" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='189@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=db851b6381d92656feca23e6d0215f44556de4edec65e935acb0a70e8493" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='190@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=eaf9cf7c35d13634439fe8ef2b92bd8b0dff67fc9d4391146c19e984876e" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='191@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=578231690725fb013eed51ed90ebf6a01fa61e88d5dc20faa1801d2dadf2" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='192@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=a9424dcbaeec45f709fff3e814ba9a444ec2e368d08d7670712d5b0c7db2" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='193@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=7918b8edf05209336752ee8e6efa6872054d9bca1f390d29d41184230224" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='194@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=597e772fc18d229059c31d641dc00e661783e248f932ea69cfe8c24ac8f6" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='195@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=01057be47facb51588b385f895687f98e80cde1f032cbe90c29cab4fe308" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='196@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=9173e0605035efe8300c8412918ee87e0af95502e924a27459d69d4c3c89" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='197@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=78d453ca7efa0b554334649abde9e2f6747abbbaf65058cad6ef3e1417ce" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='198@example.com'  -F name=''  -F vars='null'
+curl -i -X POST http://127.0.0.1:28990/v3/lists/test@example.com/members -H "Content-Type: multipart/form-data; boundary=3e0a7e5633dea10f8915edbcf020c4d4ba7a6c9a83d2181e9f578428d685" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F upsert='no'  -F address='199@example.com'  -F name=''  -F vars='null'
+curl -i -X GET http://127.0.0.1:28990/v3/lists/test@example.com/members/pages -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/lists/test@example.com/members/pages?address=099%40example.com&page=next -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/lists/test@example.com/members/pages?address=199%40example.com&page=next -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestListMailingListRegression (0.06s)
+=== RUN   TestSendMGPlain
+    messages_test.go:50: 'MG_DOMAIN' missing from environment skipping...
+--- SKIP: TestSendMGPlain (0.00s)
+=== RUN   TestSendMGPlainWithTracking
+    messages_test.go:68: 'MG_DOMAIN' missing from environment skipping...
+--- SKIP: TestSendMGPlainWithTracking (0.00s)
+=== RUN   TestSendMGPlainAt
+    messages_test.go:87: 'MG_DOMAIN' missing from environment skipping...
+--- SKIP: TestSendMGPlainAt (0.00s)
+=== RUN   TestSendMGSTO
+    messages_test.go:106: 'MG_DOMAIN' missing from environment skipping...
+--- SKIP: TestSendMGSTO (0.00s)
+=== RUN   TestSendMGHtml
+    messages_test.go:126: 'MG_DOMAIN' missing from environment skipping...
+--- SKIP: TestSendMGHtml (0.00s)
+=== RUN   TestSendMGAMPHtml
+    messages_test.go:145: 'MG_DOMAIN' missing from environment skipping...
+--- SKIP: TestSendMGAMPHtml (0.00s)
+=== RUN   TestSendMGTracking
+    messages_test.go:165: 'MG_DOMAIN' missing from environment skipping...
+--- SKIP: TestSendMGTracking (0.00s)
+=== RUN   TestSendMGTrackingClicksHtmlOnly
+    messages_test.go:184: 'MG_DOMAIN' missing from environment skipping...
+--- SKIP: TestSendMGTrackingClicksHtmlOnly (0.00s)
+=== RUN   TestSendMGTag
+    messages_test.go:209: 'MG_DOMAIN' missing from environment skipping...
+--- SKIP: TestSendMGTag (0.00s)
+=== RUN   TestSendMGMIME
+    messages_test.go:233: 'MG_DOMAIN' missing from environment skipping...
+--- SKIP: TestSendMGMIME (0.00s)
+=== RUN   TestSendMGBatchFailRecipients
+    messages_test.go:251: 'MG_DOMAIN' missing from environment skipping...
+--- SKIP: TestSendMGBatchFailRecipients (0.00s)
+=== RUN   TestSendMGBatchRecipientVariables
+    messages_test.go:271: 'MG_DOMAIN' missing from environment skipping...
+--- SKIP: TestSendMGBatchRecipientVariables (0.00s)
+=== RUN   TestSendMGOffline
+curl -i -X POST http://127.0.0.1:30048/v3/testDomain/messages -H "Content-Type: multipart/form-data; boundary=2783b3f8d3acdac7c63ae17c710527aede04b6cf78732eb3cf97354e27e8" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:30048"  -F from='=?utf-8?q?Katie_Brewer=2C_CFP=C2=AE?= <joe@example.com>'  -F subject='Mailgun-go Example Subject'  -F text='Testing some Mailgun awesomeness!'  -F to='test@test.com'
+--- PASS: TestSendMGOffline (0.00s)
+=== RUN   TestSendMGSeparateDomain
+curl -i -X POST http://127.0.0.1:44858/v3/signingDomain/messages -H "Content-Type: multipart/form-data; boundary=933e4684c0e044f29bc3a3c32ccb7092d89b8751093a394ef4a45a1fa018" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:44858"  -F from='=?utf-8?q?Katie_Brewer=2C_CFP=C2=AE?= <joe@example.com>'  -F subject='Mailgun-go Example Subject'  -F text='Testing some Mailgun awesomeness!'  -F to='test@test.com'
+--- PASS: TestSendMGSeparateDomain (0.00s)
+=== RUN   TestSendMGMessageVariables
+curl -i -X POST http://127.0.0.1:39005/v3/testDomain/messages -H "Content-Type: multipart/form-data; boundary=5ee4e26781cc7f4efcfeede54952b73a1c4d67d2020dfe42be50621c7434" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:39005"  -F from='=?utf-8?q?Katie_Brewer=2C_CFP=C2=AE?= <joe@example.com>'  -F subject='Mailgun-go Example Subject'  -F text='Testing some Mailgun awesomeness!'  -F to='test@test.com'  -F v:test-str-key='test-str-val'  -F v:test-bool-key='false'  -F v:test-map-key='{"test":"123"}'  -F h:X-Mailgun-Variables='{"templateVariable":{"key":{"nested":"yes","status":"test"}}}'
+--- PASS: TestSendMGMessageVariables (0.00s)
+=== RUN   TestAddRecipientsError
+--- PASS: TestAddRecipientsError (0.00s)
+=== RUN   TestAddRecipientAndVariablesError
+--- PASS: TestAddRecipientAndVariablesError (0.00s)
+=== RUN   TestSendDomainError
+curl -i -X POST http://127.0.0.1:56181/v3/example.com/messages -H "Content-Type: multipart/form-data; boundary=a26e66d68e4c8a53490ff1b552f850060a2f5f2cb22883b8e55217b5cd5a" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:56181"  -F from='=?utf-8?q?Katie_Brewer=2C_CFP=C2=AE?= <joe@example.com>'  -F subject='Mailgun-go Example Subject'  -F text='Testing some Mailgun awesomeness!'  -F to='test@test.com'
+curl -i -X POST http://127.0.0.1:56181/v3/mail.example.com/messages -H "Content-Type: multipart/form-data; boundary=1dc8fb6e46f2086a62b0e5d36aa9abb28f0abab5b9a8275433eabb7b97d2" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:56181"  -F from='=?utf-8?q?Katie_Brewer=2C_CFP=C2=AE?= <joe@example.com>'  -F subject='Mailgun-go Example Subject'  -F text='Testing some Mailgun awesomeness!'  -F to='test@test.com'
+curl -i -X POST http://127.0.0.1:56181/v3/mail.service.example.com/messages -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=29c1082900c45fcddd663eb588b2d94e189c6e3fdcf04701ccb187a5fa0c" -H "Host: 127.0.0.1:56181"  -F from='=?utf-8?q?Katie_Brewer=2C_CFP=C2=AE?= <joe@example.com>'  -F subject='Mailgun-go Example Subject'  -F text='Testing some Mailgun awesomeness!'  -F to='test@test.com'
+--- PASS: TestSendDomainError (0.00s)
+=== RUN   TestSendEOFError
+curl -i -X POST http://127.0.0.1:63907/v3/testDomain/messages -H "Content-Type: multipart/form-data; boundary=08227d69fc567550c9e21863cdc8d63c1aa0cf9a37ff05adaf2fd4806145" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:63907"  -F from='=?utf-8?q?Katie_Brewer=2C_CFP=C2=AE?= <joe@example.com>'  -F subject='Mailgun-go Example Subject'  -F text='Testing some Mailgun awesomeness!'  -F to='test@test.com'
+2026/11/05 00:56:59 http: panic serving 127.0.0.1:37236: 
+goroutine 408 [running]:
+net/http.(*conn).serve.func1()
+	/usr/local/go/src/net/http/server.go:1903 +0xbe
+panic({0x7bf260?, 0x8f8860?})
+	/usr/local/go/src/runtime/panic.go:770 +0x132
+github.com/mailgun/mailgun-go/v5_test.TestSendEOFError.func1({0xc00005eb80?, 0x6ed974?}, 0x0?)
+	/mailgun-go/messages_test.go:498 +0x25
+net/http.HandlerFunc.ServeHTTP(0x410605?, {0x8fe278?, 0xc0000da2a0?}, 0xc0000da201?)
+	/usr/local/go/src/net/http/server.go:2171 +0x29
+net/http.serverHandler.ServeHTTP({0x8fcb18?}, {0x8fe278?, 0xc0000da2a0?}, 0x6?)
+	/usr/local/go/src/net/http/server.go:3142 +0x8e
+net/http.(*conn).serve(0xc0004a4cf0, {0x8fe910, 0xc00048b830})
+	/usr/local/go/src/net/http/server.go:2044 +0x5e8
+created by net/http.(*Server).Serve in goroutine 420
+	/usr/local/go/src/net/http/server.go:3290 +0x4b4
+--- PASS: TestSendEOFError (0.00s)
+=== RUN   TestHasRecipient
+curl -i -X POST http://127.0.0.1:31889/v3/testDomain/messages -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=f5e86301fa8eee81e24d3496d8e4e103f1dcd885bb5a266194eedfe821ab" -H "Host: 127.0.0.1:31889"  -F from='=?utf-8?q?Katie_Brewer=2C_CFP=C2=AE?= <joe@example.com>'  -F subject='Mailgun-go Example Subject'  -F text='Testing some Mailgun awesomeness!'  -F bcc='test@test.com'
+curl -i -X POST http://127.0.0.1:31889/v3/testDomain/messages -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=e63e0dbb62a6657086dba2532849aaf5e0beaf0ad88f09319ae15e9dccbb" -H "Host: 127.0.0.1:31889"  -F from='=?utf-8?q?Katie_Brewer=2C_CFP=C2=AE?= <joe@example.com>'  -F subject='Mailgun-go Example Subject'  -F text='Testing some Mailgun awesomeness!'  -F cc='test@test.com'
+--- PASS: TestHasRecipient (0.00s)
+=== RUN   TestResendStored
+curl -i -X POST http://127.0.0.1:35821/v3/some-url -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=51a512f321e55efbe6d2516f2c34f6a58c6c72592752249f5cb33721235c" -H "Host: 127.0.0.1:35821"  -F to='test@test.com'
+--- PASS: TestResendStored (0.00s)
+=== RUN   TestAddOverrideHeader
+curl -i -X POST http://127.0.0.1:62822/v3/testDomain/messages -H "Content-Type: multipart/form-data; boundary=1fec711c7d642b77222d2f4140a14f936b8343d9cf7714c1a1c4bbfad17d" -H "Authorization: <redacted>" -H "Customheader: custom-value" -H "User-Agent: mailgun-go/5.0.0" -H "Host: example.com"  -F from='=?utf-8?q?Katie_Brewer=2C_CFP=C2=AE?= <joe@example.com>'  -F subject='Mailgun-go Example Subject'  -F text='Testing some Mailgun awesomeness!'  -F to='test@test.com'  -F o:require-tls='true'  -F o:skip-verification='true'
+--- PASS: TestAddOverrideHeader (0.00s)
+=== RUN   TestOnBehalfOfSubaccount
+curl -i -X POST http://127.0.0.1:18986/v3/testDomain/messages -H "Content-Type: multipart/form-data; boundary=21456ffc6d9d1bd173f2d59e6c21e961a3d1f53ab70a0ee8085f415ce97a" -H "Authorization: <redacted>" -H "Customheader: custom-value" -H "X-Mailgun-On-Behalf-Of: mailgun.subaccount" -H "User-Agent: mailgun-go/5.0.0" -H "Host: example.com"  -F from='=?utf-8?q?Katie_Brewer=2C_CFP=C2=AE?= <joe@example.com>'  -F subject='Mailgun-go Example Subject'  -F text='Testing some Mailgun awesomeness!'  -F to='test@test.com'  -F o:require-tls='true'  -F o:skip-verification='true'
+--- PASS: TestOnBehalfOfSubaccount (0.00s)
+=== RUN   TestSendTLSOptions
+curl -i -X POST http://127.0.0.1:56688/v3/testDomain/messages -H "Content-Type: multipart/form-data; boundary=c6ca3aecadf347ac2160788ff24371b7bfc385f2024a786030ee2d972f39" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:56688"  -F from='=?utf-8?q?Katie_Brewer=2C_CFP=C2=AE?= <joe@example.com>'  -F subject='Mailgun-go Example Subject'  -F text='Testing some Mailgun awesomeness!'  -F to='test@test.com'  -F o:require-tls='true'  -F o:skip-verification='true'
+--- PASS: TestSendTLSOptions (0.00s)
+=== RUN   TestSendTemplate
+curl -i -X POST http://127.0.0.1:39754/v3/testDomain/messages -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=bd3ae9169db0f79fd72462ae28c01e59b30c4db498eda0778e365155dd60" -H "Host: 127.0.0.1:39754"  -F from='=?utf-8?q?Katie_Brewer=2C_CFP=C2=AE?= <joe@example.com>'  -F subject='Mailgun-go Example Subject'  -F text=''  -F template='my-template'  -F to='test@test.com'
+--- PASS: TestSendTemplate (0.00s)
+=== RUN   TestSendTemplateOptions
+curl -i -X POST http://127.0.0.1:38876/v3/testDomain/messages -H "Content-Type: multipart/form-data; boundary=ac6bc6766eca2d2c2678be907204e2eae537367da5af15cb7ad5a97d72c6" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:38876"  -F from='=?utf-8?q?Katie_Brewer=2C_CFP=C2=AE?= <joe@example.com>'  -F subject='Mailgun-go Example Subject'  -F text=''  -F template='my-template'  -F to='test@test.com'  -F t:version='initial'  -F t:text='yes'
+--- PASS: TestSendTemplateOptions (0.00s)
+=== RUN   TestSendableMessageIface
+--- PASS: TestSendableMessageIface (0.00s)
+=== RUN   TestRouteCRUD
+curl -i -X GET http://127.0.0.1:28990/v3/routes?limit=100 -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X POST http://127.0.0.1:28990/v3/routes -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: application/x-www-form-urlencoded" -H "Host: 127.0.0.1:28990"  -F priority='1'  -F description='Sample Route'  -F expression='match_recipient(".*@samples.mailgun.org")'  -F action='forward("http://example.com/messages/")'  -F action='stop()'
+curl -i -X GET http://127.0.0.1:28990/v3/routes?limit=100 -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/routes/ID-irBaV9guUH -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X PUT http://127.0.0.1:28990/v3/routes/ID-irBaV9guUH -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F priority='2'
+curl -i -X DELETE http://127.0.0.1:28990/v3/routes/ID-irBaV9guUH -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/routes/ID-irBaV9guUH -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestRouteCRUD (0.00s)
+=== RUN   TestRoutesIterator
+curl -i -X GET http://127.0.0.1:28990/v3/routes?limit=2 -H "User-Agent: mailgun-go/5.0.0" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/routes?limit=2&skip=2 -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/routes?limit=2 -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/routes?limit=2&skip=2 -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/routes?limit=2 -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/routes?limit=2 -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/routes?limit=2&skip=2 -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/routes?limit=2&skip=8 -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestRoutesIterator (0.00s)
+=== RUN   TestGetComplaints
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/complaints -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/complaints?p=alice%40example.com&page=next -H "User-Agent: mailgun-go/5.0.0" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"
+--- PASS: TestGetComplaints (0.00s)
+=== RUN   TestGetComplaintFromRandomNoComplaint
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/complaints/2A02mec4j5Uf8L1nyqpIk390Q6FZhspS2dZRr9PzwkRUoOY1gXvnJnnJBR73qls6@example.com -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestGetComplaintFromRandomNoComplaint (0.00s)
+=== RUN   TestCreateDeleteComplaint
+    spam_complaints_test.go:51: hasComplaint: zvrswpp3cyxqlf6k8dqaenvhbwjg3wlkos33cuodq10oqudvag7zlpueri7vsro4@example.com
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/complaints -H "User-Agent: mailgun-go/5.0.0" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"
+    spam_complaints_test.go:58: Complaint Address: foo@mailgun.test
+    spam_complaints_test.go:58: Complaint Address: alice@example.com
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/complaints?p=alice%40example.com&page=next -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X POST http://127.0.0.1:28990/v3/mailgun.test/complaints -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F address='zvrswpp3cyxqlf6k8dqaenvhbwjg3wlkos33cuodq10oqudvag7zlpueri7vsro4@example.com'
+    spam_complaints_test.go:51: hasComplaint: zvrswpp3cyxqlf6k8dqaenvhbwjg3wlkos33cuodq10oqudvag7zlpueri7vsro4@example.com
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/complaints -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    spam_complaints_test.go:58: Complaint Address: foo@mailgun.test
+    spam_complaints_test.go:58: Complaint Address: alice@example.com
+    spam_complaints_test.go:58: Complaint Address: zvrswpp3cyxqlf6k8dqaenvhbwjg3wlkos33cuodq10oqudvag7zlpueri7vsro4@example.com
+curl -i -X DELETE http://127.0.0.1:28990/v3/mailgun.test/complaints/zvrswpp3cyxqlf6k8dqaenvhbwjg3wlkos33cuodq10oqudvag7zlpueri7vsro4@example.com -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    spam_complaints_test.go:51: hasComplaint: zvrswpp3cyxqlf6k8dqaenvhbwjg3wlkos33cuodq10oqudvag7zlpueri7vsro4@example.com
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/complaints -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    spam_complaints_test.go:58: Complaint Address: foo@mailgun.test
+    spam_complaints_test.go:58: Complaint Address: alice@example.com
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/complaints?p=alice%40example.com&page=next -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestCreateDeleteComplaint (0.00s)
+=== RUN   TestCreateDeleteComplaintList
+curl -i -X POST http://127.0.0.1:28990/v3/mailgun.test/complaints -H "Content-Type: application/json" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990" --data '[{"address":"c9hbllhujrmww7wf3mapjh7pnxu8y3tzlevmejocw8ldxk1w3px68ian36ebwjr9@example1.com"},{"address":"8yl5yu6hbcu0e7u7kktwtbu790miwmmwpd2h1tv8qdns38kyondwij1y7twpaazl@example2.com"},{"address":"e94967mcilxsmlzruc3ynpzwkkwt5nqmh9brvamr7bstu3sj20lt4hfisjohv7h9@example3.com"}]'
+    spam_complaints_test.go:84: hasComplaint: c9hbllhujrmww7wf3mapjh7pnxu8y3tzlevmejocw8ldxk1w3px68ian36ebwjr9@example1.com
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/complaints -H "User-Agent: mailgun-go/5.0.0" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"
+    spam_complaints_test.go:91: Complaint Address: foo@mailgun.test
+    spam_complaints_test.go:91: Complaint Address: alice@example.com
+    spam_complaints_test.go:91: Complaint Address: c9hbllhujrmww7wf3mapjh7pnxu8y3tzlevmejocw8ldxk1w3px68ian36ebwjr9@example1.com
+curl -i -X DELETE http://127.0.0.1:28990/v3/mailgun.test/complaints/c9hbllhujrmww7wf3mapjh7pnxu8y3tzlevmejocw8ldxk1w3px68ian36ebwjr9@example1.com -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    spam_complaints_test.go:84: hasComplaint: c9hbllhujrmww7wf3mapjh7pnxu8y3tzlevmejocw8ldxk1w3px68ian36ebwjr9@example1.com
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/complaints -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    spam_complaints_test.go:91: Complaint Address: foo@mailgun.test
+    spam_complaints_test.go:91: Complaint Address: alice@example.com
+    spam_complaints_test.go:91: Complaint Address: 8yl5yu6hbcu0e7u7kktwtbu790miwmmwpd2h1tv8qdns38kyondwij1y7twpaazl@example2.com
+    spam_complaints_test.go:91: Complaint Address: e94967mcilxsmlzruc3ynpzwkkwt5nqmh9brvamr7bstu3sj20lt4hfisjohv7h9@example3.com
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/complaints?p=e94967mcilxsmlzruc3ynpzwkkwt5nqmh9brvamr7bstu3sj20lt4hfisjohv7h9%40example3.com&page=next -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    spam_complaints_test.go:84: hasComplaint: 8yl5yu6hbcu0e7u7kktwtbu790miwmmwpd2h1tv8qdns38kyondwij1y7twpaazl@example2.com
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/complaints -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    spam_complaints_test.go:91: Complaint Address: foo@mailgun.test
+    spam_complaints_test.go:91: Complaint Address: alice@example.com
+    spam_complaints_test.go:91: Complaint Address: 8yl5yu6hbcu0e7u7kktwtbu790miwmmwpd2h1tv8qdns38kyondwij1y7twpaazl@example2.com
+curl -i -X DELETE http://127.0.0.1:28990/v3/mailgun.test/complaints/8yl5yu6hbcu0e7u7kktwtbu790miwmmwpd2h1tv8qdns38kyondwij1y7twpaazl@example2.com -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    spam_complaints_test.go:84: hasComplaint: 8yl5yu6hbcu0e7u7kktwtbu790miwmmwpd2h1tv8qdns38kyondwij1y7twpaazl@example2.com
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/complaints -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    spam_complaints_test.go:91: Complaint Address: foo@mailgun.test
+    spam_complaints_test.go:91: Complaint Address: alice@example.com
+    spam_complaints_test.go:91: Complaint Address: e94967mcilxsmlzruc3ynpzwkkwt5nqmh9brvamr7bstu3sj20lt4hfisjohv7h9@example3.com
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/complaints?p=e94967mcilxsmlzruc3ynpzwkkwt5nqmh9brvamr7bstu3sj20lt4hfisjohv7h9%40example3.com&page=next -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    spam_complaints_test.go:84: hasComplaint: e94967mcilxsmlzruc3ynpzwkkwt5nqmh9brvamr7bstu3sj20lt4hfisjohv7h9@example3.com
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/complaints -H "User-Agent: mailgun-go/5.0.0" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"
+    spam_complaints_test.go:91: Complaint Address: foo@mailgun.test
+    spam_complaints_test.go:91: Complaint Address: alice@example.com
+    spam_complaints_test.go:91: Complaint Address: e94967mcilxsmlzruc3ynpzwkkwt5nqmh9brvamr7bstu3sj20lt4hfisjohv7h9@example3.com
+curl -i -X DELETE http://127.0.0.1:28990/v3/mailgun.test/complaints/e94967mcilxsmlzruc3ynpzwkkwt5nqmh9brvamr7bstu3sj20lt4hfisjohv7h9@example3.com -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    spam_complaints_test.go:84: hasComplaint: e94967mcilxsmlzruc3ynpzwkkwt5nqmh9brvamr7bstu3sj20lt4hfisjohv7h9@example3.com
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/complaints -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    spam_complaints_test.go:91: Complaint Address: foo@mailgun.test
+    spam_complaints_test.go:91: Complaint Address: alice@example.com
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/complaints?p=alice%40example.com&page=next -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestCreateDeleteComplaintList (0.00s)
+=== RUN   TestStorage
+curl -i -X POST http://127.0.0.1:28990/v3/mailgun.test/messages -H "Content-Type: multipart/form-data; boundary=23674ab8c0f77e6a7ffaf8d814d141c287347e77ac0d3d474b623cb81e83" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F from='root@mailgun.test'  -F subject='Subject'  -F text='Text Body'  -F to='stored@mailgun.test'
+    storage_test.go:26: New Email: Queued. Thank you. ID: <ID-gbMxtStyY3WQUGzH>
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/events -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/se.storage.url/messages/ID-gbMxtStyY3WQUGzH -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X POST http://127.0.0.1:28990/v3/se.storage.url/messages/ID-gbMxtStyY3WQUGzH -H "Content-Type: multipart/form-data; boundary=a228b3edc5c70cd2f83c2e4b5592186377b76258184a216d15c1e7c3e52b" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F to='resend@mailgun.test'
+--- PASS: TestStorage (0.00s)
+=== RUN   TestListSubaccounts
+curl -i -X GET http://127.0.0.1:28990/v5/accounts/subaccounts?limit=10 -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    subaccounts_test.go:33: TestListSubaccounts: mtypes.Subaccount{ID:"enabled.subaccount", Name:"mailgun.test", Status:"enabled"}
+    subaccounts_test.go:33: TestListSubaccounts: mtypes.Subaccount{ID:"disabled.subaccount", Name:"mailgun.test", Status:"disabled"}
+curl -i -X GET http://127.0.0.1:28990/v5/accounts/subaccounts?limit=10&skip=2 -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    subaccounts_test.go:36: TestListSubaccounts: 2 subaccounts retrieved
+--- PASS: TestListSubaccounts (0.00s)
+=== RUN   TestGetSubaccount
+curl -i -X GET http://127.0.0.1:28990/v5/accounts/subaccounts?limit=10 -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v5/accounts/subaccounts/enabled.subaccount -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestGetSubaccount (0.00s)
+=== RUN   TestGetSubaccountStatusNotFound
+curl -i -X GET http://127.0.0.1:28990/v5/accounts/subaccounts/unexisting.id -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestGetSubaccountStatusNotFound (0.00s)
+=== RUN   TestCreateSubaccount
+curl -i -X POST http://127.0.0.1:28990/v5/accounts/subaccounts -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F name='mailgun.test'
+--- PASS: TestCreateSubaccount (0.00s)
+=== RUN   TestEnableSubaccountAlreadyEnabled
+curl -i -X POST http://127.0.0.1:28990/v5/accounts/subaccounts/enabled.subaccount/enable -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestEnableSubaccountAlreadyEnabled (0.00s)
+=== RUN   TestEnableSubaccount
+curl -i -X POST http://127.0.0.1:28990/v5/accounts/subaccounts/disabled.subaccount/enable -H "User-Agent: mailgun-go/5.0.0" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"
+--- PASS: TestEnableSubaccount (0.00s)
+=== RUN   TestDisableSubaccount
+curl -i -X POST http://127.0.0.1:28990/v5/accounts/subaccounts/enabled.subaccount/disable -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestDisableSubaccount (0.00s)
+=== RUN   TestDisableSubaccountAlreadyDisabled
+curl -i -X POST http://127.0.0.1:28990/v5/accounts/subaccounts/disabled.subaccount/disable -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestDisableSubaccountAlreadyDisabled (0.00s)
+=== RUN   TestTags
+curl -i -X POST http://127.0.0.1:28990/v3/mailgun.test/messages -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: multipart/form-data; boundary=a4ce34f17efb40214aa169f975147ff3b31f4be453b6f0ef06d39f1bda1f" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"  -F from='=?utf-8?q?Katie_Brewer=2C_CFP=C2=AE?= <joe@example.com>'  -F subject='Mailgun-go Example Subject'  -F text='Testing some Mailgun awesomeness!'  -F to='test@example.com'  -F o:tag='newsletter'  -F o:tag='homer'  -F o:tag='bart'  -F o:tag='marge'  -F o:tag='lisa'  -F o:tag='maggie'  -F o:tag='burns'  -F o:tag='milhouse'  -F o:tag='moe'  -F o:tag='selma'
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/tags/newsletter -H "User-Agent: mailgun-go/5.0.0" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/tags -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/tags?p=test2&page=next -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/tags?limit=1 -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/tags?limit=1&p=test&page=next -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X DELETE http://127.0.0.1:28990/v3/mailgun.test/tags/newsletter -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/tags/homer -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/tags/i-dont-exist -H "User-Agent: mailgun-go/5.0.0" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"
+--- PASS: TestTags (0.00s)
+=== RUN   TestDeleteTag
+curl -i -X DELETE http://127.0.0.1:28990/v3/mailgun.test/tags/newsletter -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestDeleteTag (0.00s)
+=== RUN   TestTemplateCRUD
+curl -i -X POST http://127.0.0.1:28990/v3/mailgun.test/templates -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: application/x-www-form-urlencoded" -H "Host: 127.0.0.1:28990"  -F name='Mailgun-Go-TestTemplateCRUD'  -F description='Mailgun-Go Test Template Description'
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/templates/mailgun-go-testtemplatecrud?active=yes -H "User-Agent: mailgun-go/5.0.0" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/templates -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X PUT http://127.0.0.1:28990/v3/mailgun.test/templates/mailgun-go-testtemplatecrud -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F name='mailgun-go-testtemplatecrud'  -F description='Mailgun-Go Test Updated Description'
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/templates/mailgun-go-testtemplatecrud?active=yes -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X DELETE http://127.0.0.1:28990/v3/mailgun.test/templates/mailgun-go-testtemplatecrud -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestTemplateCRUD (0.00s)
+=== RUN   TestTemplateVersionsCRUD
+curl -i -X POST http://127.0.0.1:28990/v3/mailgun.test/templates -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Content-Type: application/x-www-form-urlencoded" -H "Host: 127.0.0.1:28990"  -F name='Mailgun-go-TestTemplateVersionsCRUD-A4Zlzf9Roq'
+curl -i -X POST http://127.0.0.1:28990/v3/mailgun.test/templates/mailgun-go-testtemplateversionscrud-a4zlzf9roq/versions -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F template='{{.Name}}'  -F tag='v1'  -F engine='go'  -F comment='Mailgun-Go TestTemplateVersionsCRUD'  -F active='true'
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/templates/mailgun-go-testtemplateversionscrud-a4zlzf9roq/versions -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X PUT http://127.0.0.1:28990/v3/mailgun.test/templates/mailgun-go-testtemplateversionscrud-a4zlzf9roq/versions/v1 -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F comment='Mailgun-Go Test Version Updated'  -F template='{{.Name}}updated'
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/templates/mailgun-go-testtemplateversionscrud-a4zlzf9roq/versions/v1 -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X POST http://127.0.0.1:28990/v3/mailgun.test/templates/mailgun-go-testtemplateversionscrud-a4zlzf9roq/versions -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F template='{{.Name}}'  -F tag='v2'  -F engine='go'  -F comment='Mailgun-Go TestTemplateVersionsCRUD'  -F active='true'
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/templates/mailgun-go-testtemplateversionscrud-a4zlzf9roq/versions -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X DELETE http://127.0.0.1:28990/v3/mailgun.test/templates/mailgun-go-testtemplateversionscrud-a4zlzf9roq/versions/v1 -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/templates/mailgun-go-testtemplateversionscrud-a4zlzf9roq/versions -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/templates/mailgun-go-testtemplateversionscrud-a4zlzf9roq/versions?p=v2&page=next -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X DELETE http://127.0.0.1:28990/v3/mailgun.test/templates/mailgun-go-testtemplateversionscrud-a4zlzf9roq -H "User-Agent: mailgun-go/5.0.0" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"
+--- PASS: TestTemplateVersionsCRUD (0.00s)
+=== RUN   TestCreateUnsubscriber
+curl -i -X POST http://127.0.0.1:28990/v3/mailgun.test/unsubscribes -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F address='unsubcribehzrnqzlv64xf0wd3gg6c@'  -F tag='*'
+--- PASS: TestCreateUnsubscriber (0.00s)
+=== RUN   TestCreateUnsubscribes
+curl -i -X POST http://127.0.0.1:28990/v3/mailgun.test/unsubscribes -H "Content-Type: application/json" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990" --data '[{"created_at":"Mon, 01 Jan 0001 00:00:00 +0000","address":"unsubcribetp5fwuvwyedrioxvqu32@"},{"created_at":"Mon, 01 Jan 0001 00:00:00 +0000","tags":["tag1"],"address":"unsubcribeeg6jtn2ztuo5acqp6zhj@"}]'
+--- PASS: TestCreateUnsubscribes (0.00s)
+=== RUN   TestListUnsubscribes
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/unsubscribes -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    unsubscribes_test.go:55: Received 5 unsubscribe records.
+    unsubscribes_test.go:57: ID	Address	Created At	Tags	
+    unsubscribes_test.go:59: 1	foo@mailgun.test	Thu, 05 Nov 2026 00:56:58 +0000	[*]	
+    unsubscribes_test.go:59: 2	alice@example.com	Thu, 05 Nov 2026 00:56:58 +0000	[some tag]	
+    unsubscribes_test.go:59: 	unsubcribehzrnqzlv64xf0wd3gg6c@	Mon, 01 Jan 0001 00:00:00 +0000	[*]	
+    unsubscribes_test.go:59: 	unsubcribetp5fwuvwyedrioxvqu32@	Mon, 01 Jan 0001 00:00:00 +0000	[]	
+    unsubscribes_test.go:59: 	unsubcribeeg6jtn2ztuo5acqp6zhj@	Mon, 01 Jan 0001 00:00:00 +0000	[tag1]	
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/unsubscribes?p=unsubcribeeg6jtn2ztuo5acqp6zhj%40&page=next -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestListUnsubscribes (0.00s)
+=== RUN   TestGetUnsubscribe
+curl -i -X POST http://127.0.0.1:28990/v3/mailgun.test/unsubscribes -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F address='unsubcribexuirmng8mf9ia3tghmtu@'  -F tag='*'
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/unsubscribes/unsubcribexuirmng8mf9ia3tghmtu@ -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+    unsubscribes_test.go:80: 	unsubcribexuirmng8mf9ia3tghmtu@	Mon, 01 Jan 0001 00:00:00 +0000	[*]	
+curl -i -X DELETE http://127.0.0.1:28990/v3/mailgun.test/unsubscribes/unsubcribexuirmng8mf9ia3tghmtu@ -H "User-Agent: mailgun-go/5.0.0" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"
+--- PASS: TestGetUnsubscribe (0.00s)
+=== RUN   TestCreateDestroyUnsubscription
+curl -i -X POST http://127.0.0.1:28990/v3/mailgun.test/unsubscribes -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F address='unsubcribeet4dtnb9v65s5afaqs3v@'  -F tag='*'
+curl -i -X GET http://127.0.0.1:28990/v3/mailgun.test/unsubscribes/unsubcribeet4dtnb9v65s5afaqs3v@ -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X DELETE http://127.0.0.1:28990/v3/mailgun.test/unsubscribes/unsubcribeet4dtnb9v65s5afaqs3v@ -H "User-Agent: mailgun-go/5.0.0" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"
+--- PASS: TestCreateDestroyUnsubscription (0.00s)
+=== RUN   TestValidateEmail
+curl -i -X GET http://127.0.0.1:28990/v4/address/validate?address=foo%40mailgun.com -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestValidateEmail (0.00s)
+=== RUN   TestGetWebhook
+curl -i -X GET http://127.0.0.1:28990/v3/domains/mailgun.test/webhooks -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/domains/mailgun.test/webhooks/new-webhook -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestGetWebhook (0.00s)
+=== RUN   TestWebhookCRUD
+curl -i -X GET http://127.0.0.1:28990/v3/domains/mailgun.test/webhooks -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/domains/mailgun.test/webhooks -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X POST http://127.0.0.1:28990/v3/domains/mailgun.test/webhooks -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F id='deliver'  -F url='http://api.mailgun.net/webhook'
+curl -i -X GET http://127.0.0.1:28990/v3/domains/mailgun.test/webhooks -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/domains/mailgun.test/webhooks/deliver -H "User-Agent: mailgun-go/5.0.0" -H "Authorization: <redacted>" -H "Host: 127.0.0.1:28990"
+curl -i -X PUT http://127.0.0.1:28990/v3/domains/mailgun.test/webhooks/deliver -H "Content-Type: application/x-www-form-urlencoded" -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"  -F url='http://api.mailgun.net/messages'
+curl -i -X GET http://127.0.0.1:28990/v3/domains/mailgun.test/webhooks -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X DELETE http://127.0.0.1:28990/v3/domains/mailgun.test/webhooks/deliver -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+curl -i -X GET http://127.0.0.1:28990/v3/domains/mailgun.test/webhooks -H "Authorization: <redacted>" -H "User-Agent: mailgun-go/5.0.0" -H "Host: 127.0.0.1:28990"
+--- PASS: TestWebhookCRUD (0.00s)
+=== RUN   TestVerifyWebhookSignature
+--- PASS: TestVerifyWebhookSignature (0.00s)
+FAIL
+FAIL	github.com/mailgun/mailgun-go/v5	1.138s
+=== RUN   TestParseErrors
+--- PASS: TestParseErrors (0.00s)
+=== RUN   TestParseSuccess
+--- PASS: TestParseSuccess (0.00s)
+=== RUN   TestParseSuccessInvalidUserVariables
+--- PASS: TestParseSuccessInvalidUserVariables (0.00s)
+=== RUN   TestParseResponse
+--- PASS: TestParseResponse (0.00s)
+=== RUN   TestTimeStamp
+--- PASS: TestTimeStamp (0.00s)
+=== RUN   TestEventNames
+--- PASS: TestEventNames (0.00s)
+=== RUN   TestEventMessageWithAttachment
+--- PASS: TestEventMessageWithAttachment (0.00s)
+=== RUN   TestStored
+--- PASS: TestStored (0.00s)
+PASS
+ok  	github.com/mailgun/mailgun-go/v5/events	0.008s
+=== RUN   TestUnmarshalRFC2822Time
+=== RUN   TestUnmarshalRFC2822Time/RFC1123
+=== RUN   TestUnmarshalRFC2822Time/RFC1123Z
+--- PASS: TestUnmarshalRFC2822Time (0.00s)
+    --- PASS: TestUnmarshalRFC2822Time/RFC1123 (0.00s)
+    --- PASS: TestUnmarshalRFC2822Time/RFC1123Z (0.00s)
+PASS
+ok  	github.com/mailgun/mailgun-go/v5/mtypes	0.006s
+FAIL
+Updated 1 path from 8cfefd7
+SWE-rebench parser: parse_log_gotest
+SWE-rebench results:
+FAILED

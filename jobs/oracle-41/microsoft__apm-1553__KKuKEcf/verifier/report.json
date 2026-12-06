@@ -1,0 +1,43 @@
+{
+  "log_parser": "parse_log_pytest",
+  "parsed_counts": {
+    "PASSED": 27,
+    "FAILED": 0,
+    "SKIPPED": 0,
+    "ERROR": 0
+  },
+  "fail_to_pass": {
+    "tests/integration/test_install_content_hash_roundtrip.py::test_no_resolved_commit_content_hash_reuses_on_disk_package": "PASSED",
+    "tests/integration/test_install_content_hash_roundtrip.py::test_virtual_file_dependency_no_second_download": "PASSED",
+    "tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_unpinned_git_dep_skips_when_on_disk_hash_matches": "PASSED"
+  },
+  "pass_to_pass": {
+    "tests/integration/test_install_content_hash_roundtrip.py::test_tampered_on_disk_content_triggers_redownload": "PASSED",
+    "tests/unit/install/test_integrate_phase3w5.py::TestCheckCoworkCaps::test_count_cap_warning": "PASSED",
+    "tests/unit/install/test_integrate_phase3w5.py::TestCheckCoworkCaps::test_cowork_root_not_dir_skips": "PASSED",
+    "tests/unit/install/test_integrate_phase3w5.py::TestCheckCoworkCaps::test_no_cowork_target_skips": "PASSED",
+    "tests/unit/install/test_integrate_phase3w5.py::TestCheckCoworkCaps::test_no_targets_skips": "PASSED",
+    "tests/unit/install/test_integrate_phase3w5.py::TestCheckCoworkCaps::test_size_cap_warning": "PASSED",
+    "tests/unit/install/test_integrate_phase3w5.py::TestIntegrateRootProject::test_exception_in_integrate_returns_none": "PASSED",
+    "tests/unit/install/test_integrate_phase3w5.py::TestIntegrateRootProject::test_exception_no_logger_still_returns_none": "PASSED",
+    "tests/unit/install/test_integrate_phase3w5.py::TestIntegrateRootProject::test_no_local_primitives_returns_none": "PASSED",
+    "tests/unit/install/test_integrate_phase3w5.py::TestIntegrateRootProject::test_no_targets_returns_none": "PASSED",
+    "tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_already_exists_skip_download": "PASSED",
+    "tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_content_hash_mismatch_forces_redownload": "PASSED",
+    "tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_no_lockfile_no_reference_no_resolve": "PASSED",
+    "tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_registry_enforce_only_skips_cached": "PASSED",
+    "tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_unpinned_git_dep_no_skip_when_lockfile_lacks_content_hash": "PASSED",
+    "tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_unpinned_git_dep_no_skip_when_ref_changed": "PASSED",
+    "tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_unpinned_git_dep_no_skip_when_update_refs": "PASSED",
+    "tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_unpinned_git_dep_redownloads_when_on_disk_hash_differs": "PASSED",
+    "tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_update_refs_with_lockfile_sha_triggers_resolution": "PASSED",
+    "tests/unit/install/test_integrate_phase3w5.py::TestRunIntegrationLoop::test_alias_install_path_used": "PASSED",
+    "tests/unit/install/test_integrate_phase3w5.py::TestRunIntegrationLoop::test_callback_failure_skips_dep": "PASSED",
+    "tests/unit/install/test_integrate_phase3w5.py::TestRunIntegrationLoop::test_direct_dep_failure_no_diagnostics_uses_logger": "PASSED",
+    "tests/unit/install/test_integrate_phase3w5.py::TestRunIntegrationLoop::test_direct_dep_failure_with_diagnostics": "PASSED",
+    "tests/unit/install/test_integrate_phase3w5.py::TestRunIntegrationLoop::test_root_deltas_accumulated": "PASSED"
+  },
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": true,
+  "resolved": true
+}

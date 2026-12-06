@@ -1,0 +1,16 @@
+{"event": "elide", "step": 20, "elapsed": 782.76, "watermark": 10}
+{"event": "elide", "step": 30, "elapsed": 1364.94, "watermark": 20}
+{"event": "elide", "step": 40, "elapsed": 1670.49, "watermark": 30}
+{"event": "plan_trigger", "step": 47, "elapsed": 2019.8, "fallback": true}
+{"event": "elide", "step": 50, "elapsed": 2079.77, "watermark": 40}
+{"event": "elide", "step": 60, "elapsed": 2476.57, "watermark": 50}
+{"event": "elide", "step": 70, "elapsed": 3089.78, "watermark": 60}
+{"event": "nudge", "step": 78, "elapsed": 3435.12, "detector": "no_progress", "delivered": true}
+{"event": "elide", "step": 80, "elapsed": 3522.97, "watermark": 70}
+{"event": "elide", "step": 90, "elapsed": 3914.72, "watermark": 80}
+{"event": "elide", "step": 100, "elapsed": 4287.3, "watermark": 90}
+{"event": "gate", "step": 106, "elapsed": 4500.49, "reason": "errors", "rejected": true, "text": "Submission rejected by the pre-submit check. Fix these problems, then submit again:\n\ngo vet ./pkg/providers/httpapi\ngo: downloading github.com/caarlos0/env/v11 v11.4.0\ngo: downloading golang.org/x/term v0.43.0\ngo: downloading gopkg.in/yaml.v3 v3.0.1\ngo: downloading github.com/openai/openai-go/v3 v3.22.0\ngo: downloading github.com/github/copilot-sdk/go v0.2.0\ngo: downloading golang.org/x/crypto v0.51.0\ngo: downloading github.com/rs/zerolog v1.35.1\ngo: downloading golang.org/x/sys v0.45.0\ngo: downloading github.com/anthropics/anthropic-sdk-go v1.26.0\n../../config/config.go:15:2: module lookup disabled by GOPROXY=off"}
+{"event": "elide", "step": 110, "elapsed": 4663.76, "watermark": 100}
+{"event": "gate", "step": 114, "elapsed": 4862.32, "reason": "", "rejected": false, "text": ""}
+{"event": "submit_pass", "step": 114, "elapsed": 4862.32, "diff_sha": "74cd2273303e4fb662c25b37ce3d10fdad1b18fb"}
+{"event": "exit", "step": 114, "elapsed": 4863.13, "exit_status": "Submitted", "cap": null}

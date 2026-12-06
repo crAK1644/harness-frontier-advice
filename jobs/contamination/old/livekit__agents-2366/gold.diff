@@ -1,0 +1,142 @@
+diff --git a/livekit-agents/livekit/agents/tokenize/_basic_word.py b/livekit-agents/livekit/agents/tokenize/_basic_word.py
+index 0c40fb1a775..fe3b2aac05d 100644
+--- a/livekit-agents/livekit/agents/tokenize/_basic_word.py
++++ b/livekit-agents/livekit/agents/tokenize/_basic_word.py
+@@ -3,13 +3,15 @@
+ from . import tokenizer
+ 
+ 
+-def split_words(text: str, ignore_punctuation: bool = True) -> list[tuple[str, int, int]]:
++def split_words(
++    text: str, *, ignore_punctuation: bool = True, split_character: bool = False
++) -> list[tuple[str, int, int]]:
+     """
+     Split text into words, supporting both space-separated languages (like English)
+-    and character-based languages (like Chinese, Japanese, Korean, Thai, etc).
++    and character-based languages (like Chinese, Japanese, Korean, Thai).
+ 
+-    For non-spaced scripts (CJK, Thai, Arabic, Hebrew, Indic, etc), each character
+-    is treated as a separate word. For other languages, words are split by whitespace.
++    For non-spaced scripts, each character is treated as a separate word if split_character is True.
++    For other languages, words are split by whitespace.
+ 
+     Returns a list of words with their start and end indices of the original text.
+     """
+@@ -17,13 +19,13 @@ def split_words(text: str, ignore_punctuation: bool = True) -> list[tuple[str, i
+ 
+     # CJK: \u4e00-\u9fff, \u3040-\u30ff, \u3400-\u4dbf
+     # Thai: \u0E00-\u0E7F
+-    # Arabic: \u0600-\u06FF
+-    # Hebrew: \u0590-\u05FF
+-    # Devanagari (Hindi): \u0900-\u097F
+-    char_based_codes = re.compile(
+-        r"[\u4e00-\u9fff\u3040-\u30ff\u3400-\u4dbf"  # CJK scripts
+-        r"\u0E00-\u0E7F\u0600-\u06FF\u0590-\u05FF"  # Thai, Arabic, Hebrew
+-        r"\u0900-\u097F\u0980-\u09FF\u0A00-\u0A7F\u0A80-\u0AFF\u0B00-\u0B7F]"  # Indic scripts
++    char_based_codes = (
++        re.compile(
++            r"[\u4e00-\u9fff\u3040-\u30ff\u3400-\u4dbf"  # CJK scripts
++            r"\u0E00-\u0E7F]"  # Thai
++        )
++        if split_character
++        else None
+     )
+ 
+     pos = 0
+@@ -48,7 +50,7 @@ def _add_current_word(start: int, end: int) -> None:
+             word_start = pos + 1
+             continue
+ 
+-        if char_based_codes.match(char):
++        if char_based_codes and char_based_codes.match(char):
+             if word_start < pos:
+                 _add_current_word(word_start, pos)
+ 
+diff --git a/livekit-agents/livekit/agents/tokenize/basic.py b/livekit-agents/livekit/agents/tokenize/basic.py
+index f8c461a8dd7..a667ba316cf 100644
+--- a/livekit-agents/livekit/agents/tokenize/basic.py
++++ b/livekit-agents/livekit/agents/tokenize/basic.py
+@@ -70,19 +70,26 @@ def stream(self, *, language: str | None = None) -> tokenizer.SentenceStream:
+ 
+ 
+ class WordTokenizer(tokenizer.WordTokenizer):
+-    def __init__(self, *, ignore_punctuation: bool = True) -> None:
++    def __init__(self, *, ignore_punctuation: bool = True, split_character: bool = False) -> None:
+         self._ignore_punctuation = ignore_punctuation
++        self._split_character = split_character
+ 
+     def tokenize(self, text: str, *, language: str | None = None) -> list[str]:
+         return [
+             tok[0]
+-            for tok in _basic_word.split_words(text, ignore_punctuation=self._ignore_punctuation)
++            for tok in _basic_word.split_words(
++                text,
++                ignore_punctuation=self._ignore_punctuation,
++                split_character=self._split_character,
++            )
+         ]
+ 
+     def stream(self, *, language: str | None = None) -> tokenizer.WordStream:
+         return token_stream.BufferedWordStream(
+             tokenizer=functools.partial(
+-                _basic_word.split_words, ignore_punctuation=self._ignore_punctuation
++                _basic_word.split_words,
++                ignore_punctuation=self._ignore_punctuation,
++                split_character=self._split_character,
+             ),
+             min_token_len=1,
+             min_ctx_len=1,  # ignore
+@@ -93,8 +100,12 @@ def hyphenate_word(word: str) -> list[str]:
+     return _basic_hyphenator.hyphenate_word(word)
+ 
+ 
+-def split_words(text: str, ignore_punctuation: bool = True) -> list[tuple[str, int, int]]:
+-    return _basic_word.split_words(text, ignore_punctuation=ignore_punctuation)
++def split_words(
++    text: str, *, ignore_punctuation: bool = True, split_character: bool = False
++) -> list[tuple[str, int, int]]:
++    return _basic_word.split_words(
++        text, ignore_punctuation=ignore_punctuation, split_character=split_character
++    )
+ 
+ 
+ def tokenize_paragraphs(text: str) -> list[str]:
+diff --git a/livekit-agents/livekit/agents/voice/agent_activity.py b/livekit-agents/livekit/agents/voice/agent_activity.py
+index 16f430dfe69..f6102916bd7 100644
+--- a/livekit-agents/livekit/agents/voice/agent_activity.py
++++ b/livekit-agents/livekit/agents/voice/agent_activity.py
+@@ -813,7 +813,10 @@ def on_vad_inference_done(self, ev: vad.VADEvent) -> None:
+             text = self._audio_recognition.current_transcript
+ 
+             # TODO(long): better word splitting for multi-language
+-            if len(split_words(text)) < self._session.options.min_interruption_words:
++            if (
++                len(split_words(text, split_character=True))
++                < self._session.options.min_interruption_words
++            ):
+                 return
+ 
+         if (
+@@ -873,7 +876,8 @@ def on_end_of_turn(self, info: _EndOfTurnInfo) -> bool:
+             and self._current_speech.allow_interruptions
+             and not self._current_speech.interrupted
+             and self._session.options.min_interruption_words > 0
+-            and len(split_words(info.new_transcript)) < self._session.options.min_interruption_words
++            and len(split_words(info.new_transcript, split_character=True))
++            < self._session.options.min_interruption_words
+         ):
+             # avoid interruption if the new_transcript is too short
+             return False
+diff --git a/livekit-agents/livekit/agents/voice/transcription/synchronizer.py b/livekit-agents/livekit/agents/voice/transcription/synchronizer.py
+index a181de729d3..584fd45b2ae 100644
+--- a/livekit-agents/livekit/agents/voice/transcription/synchronizer.py
++++ b/livekit-agents/livekit/agents/voice/transcription/synchronizer.py
+@@ -374,7 +374,7 @@ def __init__(
+         speed: float = 1.0,
+         hyphenate_word: Callable[[str], list[str]] = tokenize.basic.hyphenate_word,
+         split_words: Callable[[str], list[tuple[str, int, int]]] = functools.partial(
+-            tokenize.basic.split_words, ignore_punctuation=False
++            tokenize.basic.split_words, ignore_punctuation=False, split_character=True
+         ),
+         sentence_tokenizer: NotGivenOr[tokenize.SentenceTokenizer] = NOT_GIVEN,
+     ) -> None:

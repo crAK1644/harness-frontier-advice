@@ -1,0 +1,91 @@
+{
+  "mode": "harness",
+  "backend": "evren",
+  "model": "qwen3.8-flash-next",
+  "model_kwargs": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 0.0,
+    "chat_template_kwargs": {
+      "preserve_thinking": true
+    }
+  },
+  "provider": null,
+  "command_timeout": 300,
+  "uname": {
+    "system": "Linux",
+    "release": "4.19.0-gvisor",
+    "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+    "machine": "x86_64"
+  },
+  "go": {
+    "gomodcache_default": "/workspace/go/pkg/mod",
+    "gomodcache": "/root/go/pkg/mod"
+  },
+  "cmd_env": "PAGER=cat MANPAGER=cat LESS=-R PIP_PROGRESS_BAR=off TQDM_DISABLE=1 GOPROXY=off GOMODCACHE=/root/go/pkg/mod",
+  "versions": {
+    "mini-swe-agent": "2.4.6",
+    "harbor": "0.25.0",
+    "harness": "0.1.0"
+  },
+  "advisor": {
+    "backend": "claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "instruction_sha": "f240909c0a41949ad4674aac35a179066e17231fdf1243d5193512b921612440",
+  "arm": "planner",
+  "config": {
+    "step_limit": 150,
+    "cost_limit": 1.0,
+    "wall_time_limit_seconds": 14400,
+    "max_consecutive_format_errors": 3,
+    "workflow": true,
+    "elision": true,
+    "detectors": true,
+    "gate": true,
+    "budget": true,
+    "budget_time": false,
+    "arm": "planner",
+    "elide_every": 10,
+    "elide_keep": 0,
+    "elide_reasoning": true,
+    "context_window": 262144,
+    "max_nudges": 3,
+    "nudge_thresholds": {},
+    "max_gate_rejections": 2,
+    "max_consults": 2,
+    "gate_timeout": 300,
+    "max_untracked_files": 1000,
+    "max_untracked_mb": 50
+  },
+  "code_sha256": {
+    "texts.py": "077d83e6dad29c9905e19a5a96360d65e341976e9ab6ceb77b0e6a073ccf6e2b",
+    "rules.py": "e888a80c3089d2459beead1d676b06d043b20d6114c616901b3e6001b1db3165",
+    "loop.py": "96bb58e879448fc5a9e1a7b6acb032d7ca7c9d8af724d9ad516477f051003c15"
+  },
+  "base": "b309ea1306087d474bb0847df55f401edc8b2f93",
+  "repo": "/waza",
+  "n_tracked": 824,
+  "baseline_diff_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+  "baseline_untracked": {},
+  "resumed_from": "jobs/main-harness-microsoft__waza-247/microsoft__waza-247__JXaCkQG/agent/harness",
+  "trigger": {
+    "event": "plan_trigger",
+    "step": 12,
+    "elapsed": 263.15,
+    "fallback": false,
+    "action": 0,
+    "command": "rm -rf /tmp/repro && mkdir -p /tmp/repro && cd /tmp/repro && cat > .waza.yaml <<'EOF'\npaths:\n  skills: skills/\n  evals: evals/\n  results: results/\n\nserver:\n  resultsDir: results\nEOF\nmkdir -p skills/development/skill-creator skills/testing/eval-harness evals/skill-creator evals/eval-harness\ncat > skills/development/skill-creator/SKILL.md <<'EOF'\n---\nname: skill-creator\ndescription: A skill for creating other skills with clear guidance and trigger phrases. USE FOR: scaffolding skills. DO NOT USE FOR: writing code.\n---\n\n# Skill Creator\n\nBody content for the skill creator skill.\nEOF\ncat > skills/testing/eval-harness/SKILL.md <<'EOF'\n---\nname: eval-harness\ndescription: A skill that documents eval harness usage with clear triggers. USE FOR: evals. DO NOT USE FOR: shipping.\n---\n\n# Eval Harness\n\nBody content for the eval harness skill.\nEOF\ncat > evals/skill-creator/eval.yaml <<'EOF'\nskill: skill-creator\ntasks:\n  - tasks/*.yaml\ngraders:\n  - kind: rubric\n    weight: 1.0\n  - kind: program\n    weight: 1.0\nEOF\ncat > evals/eval-harness/eval.yaml <<'EOF'\nskill: eval-harness\ntasks:\n  - tasks/*.yaml\ngraders:\n  - kind: rubric\n    weight: 1.0\nEOF\necho \"=== coverage ===\"; /tmp/waza coverage . ; echo \"=== check skills/development/skill-creator ===\"; /tmp/waza check skills/development/skill-creator 2>&1 | tail -30; echo \"=== check skill-creator ===\"; /tmp/waza check skill-creator; echo \"exit=$?\""
+  },
+  "exit_status": "Submitted",
+  "n_calls": 90,
+  "cost": 0.08260130000000002,
+  "tokens": {
+    "prompt": 3197977,
+    "cached": 2468800,
+    "completion": 48418
+  },
+  "advisor_cost": 0.050234
+}

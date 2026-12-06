@@ -1,0 +1,134 @@
+{
+    "id": "a6aa172d-bf73-481d-a9be-0d8c7538684d",
+    "task_name": "cmpe586-tuning/authelia__authelia-9714",
+    "trial_name": "authelia__authelia-9714__DpF9Z4W",
+    "trial_uri": "file:///Users/ayberkkarataban/CMPE586/jobs/tune-r1-harness-authelia__authelia-9714/authelia__authelia-9714__DpF9Z4W",
+    "task_id": {
+        "path": "tasks/tuning/authelia__authelia-9714"
+    },
+    "source": "tuning",
+    "task_checksum": "9157837820bf49ee549f58bb59bbd628fe71e52c27e5a8771dadf43f6063b107",
+    "config": {
+        "task": {
+            "path": "tasks/tuning/authelia__authelia-9714",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "tuning"
+        },
+        "trial_name": "authelia__authelia-9714__DpF9Z4W",
+        "trials_dir": "jobs/tune-r1-harness-authelia__authelia-9714",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 5.5,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.agent:HarnessAgent",
+            "import_path": null,
+            "model_name": "qwen3.8-flash-next",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "backend": "evren",
+                "mode": "harness"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "81c5763f-8616-4120-bd48-1604c4cd7c44",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "cmpe586-harness",
+        "version": "0.1.0",
+        "model_info": {
+            "name": "qwen3.8-flash-next",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 14879,
+        "n_cache_tokens": 1600,
+        "n_output_tokens": 622,
+        "cost_usd": 0.0014523000000000001,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "exit_status": "SandboxLikelyOutOfMemoryError",
+            "cap": null,
+            "n_calls": 3,
+            "arm": "none",
+            "consults": 0,
+            "advisor_list_cost": 0.0,
+            "gate_rejections": 0,
+            "detectors_fired": [],
+            "harness_dir": "jobs/tune-r1-harness-authelia__authelia-9714/authelia__authelia-9714__DpF9Z4W/agent/harness"
+        }
+    },
+    "verifier_result": null,
+    "verifier_environment_mode": "shared",
+    "exception_info": {
+        "exception_type": "NotFoundError",
+        "exception_message": "Modal Sandbox with container ID ta-01M6HYDY2NBJWPNYAXW3G7H3PV not found. This means this Sandbox has already shut down. (Error code: DNKQ6EAZ)",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/trial.py\", line 609, in run\n    await self._run()\n  File \"/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 40, in _run\n    await self._run_agent()\n  File \"/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 76, in _run_agent\n    await self._run_agent_phase(\n  File \"/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/trial.py\", line 743, in _run_agent_phase\n    async with self._phase_network_policy(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.12/3.12.15_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py\", line 217, in __aexit__\n    await anext(self.gen)\n  File \"/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/trial.py\", line 466, in _phase_network_policy\n    await environment.set_network_policy(baseline_policy)\n  File \"/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/environments/base.py\", line 1054, in set_network_policy\n    await self._apply_network_policy(network_policy)\n  File \"/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/environments/modal.py\", line 1282, in _apply_network_policy\n    await self._sandbox._experimental_set_outbound_network_policy.aio(\n  File \"/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/modal/sandbox/_sandbox.py\", line 1375, in _experimental_set_outbound_network_policy\n    await command_router_client.set_network_access(req)\n  File \"/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/modal/sandbox/_task_command_router_client.py\", line 1197, in set_network_access\n    with grpc_error_converter():\n         ^^^^^^^^^^^^^^^^^^^^^^\nmodal.exception.NotFoundError: Modal Sandbox with container ID ta-01M6HYDY2NBJWPNYAXW3G7H3PV not found. This means this Sandbox has already shut down. (Error code: DNKQ6EAZ)\n",
+        "occurred_at": "2026-11-04T07:36:24.591394Z"
+    },
+    "started_at": "2026-11-04T00:13:03.549020Z",
+    "finished_at": "2026-11-04T07:36:25.562097Z",
+    "environment_setup": {
+        "started_at": "2026-11-04T00:13:04.223879Z",
+        "finished_at": "2026-11-04T00:13:06.552302Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-04T00:13:06.552434Z",
+        "finished_at": "2026-11-04T00:13:06.552556Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-04T00:13:06.552738Z",
+        "finished_at": "2026-11-04T07:36:24.031993Z"
+    },
+    "verifier": null,
+    "step_results": null
+}

@@ -1,0 +1,91 @@
+{
+  "mode": "harness",
+  "backend": "evren",
+  "model": "qwen3.8-flash-next",
+  "model_kwargs": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 0.0,
+    "chat_template_kwargs": {
+      "preserve_thinking": true
+    }
+  },
+  "provider": null,
+  "command_timeout": 300,
+  "uname": {
+    "system": "Linux",
+    "release": "4.19.0-gvisor",
+    "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+    "machine": "x86_64"
+  },
+  "go": {
+    "gomodcache_default": "/workspace/go/pkg/mod",
+    "gomodcache": "/root/go/pkg/mod"
+  },
+  "cmd_env": "PAGER=cat MANPAGER=cat LESS=-R PIP_PROGRESS_BAR=off TQDM_DISABLE=1 GOPROXY=off GOMODCACHE=/root/go/pkg/mod",
+  "versions": {
+    "mini-swe-agent": "2.4.6",
+    "harbor": "0.25.0",
+    "harness": "0.1.0"
+  },
+  "advisor": {
+    "backend": "claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "instruction_sha": "b463cd55a92d1c55660212e2ee8ac6502e22f47379dcad95003bc59691536e99",
+  "arm": "planner",
+  "config": {
+    "step_limit": 150,
+    "cost_limit": 1.0,
+    "wall_time_limit_seconds": 14400,
+    "max_consecutive_format_errors": 3,
+    "workflow": true,
+    "elision": true,
+    "detectors": true,
+    "gate": true,
+    "budget": true,
+    "budget_time": false,
+    "arm": "planner",
+    "elide_every": 10,
+    "elide_keep": 0,
+    "elide_reasoning": true,
+    "context_window": 262144,
+    "max_nudges": 3,
+    "nudge_thresholds": {},
+    "max_gate_rejections": 2,
+    "max_consults": 2,
+    "gate_timeout": 300,
+    "max_untracked_files": 1000,
+    "max_untracked_mb": 50
+  },
+  "code_sha256": {
+    "texts.py": "077d83e6dad29c9905e19a5a96360d65e341976e9ab6ceb77b0e6a073ccf6e2b",
+    "rules.py": "e888a80c3089d2459beead1d676b06d043b20d6114c616901b3e6001b1db3165",
+    "loop.py": "96bb58e879448fc5a9e1a7b6acb032d7ca7c9d8af724d9ad516477f051003c15"
+  },
+  "base": "fb3fe92d19e27c27994e0306ecee11fc46e5c937",
+  "repo": "/pyscn",
+  "n_tracked": 679,
+  "baseline_diff_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+  "baseline_untracked": {},
+  "resumed_from": "jobs/main-harness-ludo-technologies__pyscn-548/ludo-technologies__pyscn-548__JBMgHeY/agent/harness",
+  "trigger": {
+    "event": "plan_trigger",
+    "step": 47,
+    "elapsed": 1970.39,
+    "fallback": false,
+    "action": 0,
+    "command": "cd /pyscn && cat >> internal/analyzer/group_dedup.go <<'EOF'\n\n// windowOverlapRatio is the minimum line-range overlap (intersection over\n// union) between two member windows for them to be considered the same\n// fragment seen through slightly different boundaries - e.g. one member that\n// starts on the enclosing `with self.subTest(...):` header and one that starts\n// on its first statement.\nconst windowOverlapRatio = 0.8\n\n// dedupeOverlappingWindowGroups drops clone groups that repeat a duplication\n// relationship already reported by another group, where every member of the\n// dropped group is an overlapping window of a member of the kept group.\n//\n// Why this exists: the pair level only rejects *directly* overlapping same-file\n// fragments, and dedupeStrictSubsetGroupMembers only collapses overlapping\n// windows that ended up inside the *same* group. Candidate generation (LSH\n// buckets, similarity/edit-distance pruning) can however skip the cross pairs\n// between two nested windows and their counterparts, leaving two separate\n// components: pairs (A=f.py:298-315, A'=f.py:317-334) and\n// (B=f.py:299-315, B'=f.py:318-334) with B\u2282A and B'\u2282A'. Both groups then\n// describe the very same duplication, only shifted by the enclosing header\n// line, which double-counts clone_groups and the duplication percentage\n// derived from it. This pass keeps the strongest group and suppresses the\n// ones that are member-for-member alternative windows of it.\nfunc dedupeOverlappingWindowGroups(groups []*CloneGroup) []*CloneGroup {\n\tcandidates := make([]*CloneGroup, 0, len(groups))\n\tfor _, g := range groups {\n\t\tif g != nil && len(g.Fragments) >= 2 {\n\t\t\tcandidates = append(candidates, g)\n\t\t}\n\t}\n\tif len(candidates) < 2 {\n\t\treturn groups\n\t}\n\n\tranked := make([]*CloneGroup, len(candidates))\n\tcopy(ranked, candidates)\n\tsortGroupsByStrength(ranked)\n\n\tsuppressed := make(map[*CloneGroup]struct{}, len(ranked))\n\tsurvivors := make([]*CloneGroup, 0, len(ranked))\n\tfor _, candidate := range ranked {\n\t\tr"
+  },
+  "exit_status": "Submitted",
+  "n_calls": 114,
+  "cost": 0.12207830000000001,
+  "tokens": {
+    "prompt": 3463525,
+    "cached": 2369600,
+    "completion": 63429
+  },
+  "advisor_cost": 0.0469015
+}

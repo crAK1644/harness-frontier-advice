@@ -1,0 +1,114 @@
+diff --git a/.github/next-release/changeset-990dabed.md b/.github/next-release/changeset-990dabed.md
+new file mode 100644
+index 00000000000..439b9e44d5e
+--- /dev/null
++++ b/.github/next-release/changeset-990dabed.md
+@@ -0,0 +1,5 @@
++---
++"livekit-agents": patch
++---
++
++support simple word and sentence split for character-based language (#2263)
+diff --git a/livekit-agents/livekit/agents/tokenize/_basic_sent.py b/livekit-agents/livekit/agents/tokenize/_basic_sent.py
+index e21335f7568..6920ca081d3 100644
+--- a/livekit-agents/livekit/agents/tokenize/_basic_sent.py
++++ b/livekit-agents/livekit/agents/tokenize/_basic_sent.py
+@@ -39,17 +39,11 @@ def split_sentences(
+     text = re.sub(r" "+suffixes+"[.] "+starters," \\1<stop> \\2",text)
+     text = re.sub(r" "+suffixes+"[.]"," \\1<prd>",text)
+     text = re.sub(r" " + alphabets + "[.]"," \\1<prd>",text)
+-    if "”" in text:
+-        text = text.replace(".”","”.")
+-    if "\"" in text:
+-        text = text.replace(".\"","\".")
+-    if "!" in text:
+-        text = text.replace("!\"","\"!")
+-    if "?" in text:
+-        text = text.replace("?\"","\"?")
+-    text = text.replace(".",".<stop>")
+-    text = text.replace("?","?<stop>")
+-    text = text.replace("!","!<stop>")
++
++    # mark end of sentence punctuations with <stop>
++    text = re.sub(r"([.!?。！？])([\"”])", "\\1\\2<stop>", text)
++    text = re.sub(r"([.!?。！？])(?![\"”])", "\\1<stop>", text)
++
+     text = text.replace("<prd>",".")
+     # fmt: on
+ 
+diff --git a/livekit-agents/livekit/agents/tokenize/_basic_word.py b/livekit-agents/livekit/agents/tokenize/_basic_word.py
+index 9b2ba7216d3..4f4b76318ca 100644
+--- a/livekit-agents/livekit/agents/tokenize/_basic_word.py
++++ b/livekit-agents/livekit/agents/tokenize/_basic_word.py
+@@ -5,25 +5,58 @@
+ 
+ def split_words(text: str, ignore_punctuation: bool = True) -> list[tuple[str, int, int]]:
+     """
+-    Split the text into words.
++    Split text into words, supporting both space-separated languages (like English)
++    and character-based languages (like Chinese, Japanese, Korean, Thai, etc).
++
++    For non-spaced scripts (CJK, Thai, Arabic, Hebrew, Indic, etc), each character
++    is treated as a separate word. For other languages, words are split by whitespace.
++
+     Returns a list of words with their start and end indices of the original text.
+     """
+-    matches = re.finditer(r"\S+", text)
+     words: list[tuple[str, int, int]] = []
+ 
+-    for match in matches:
+-        word = match.group(0)
+-        start_pos = match.start()
+-        end_pos = match.end()
+-
+-        if ignore_punctuation:
+-            # TODO(theomonnom): acronyms passthrough
+-            translation_table = str.maketrans("", "", "".join(tokenizer.PUNCTUATIONS))
++    # CJK: \u4e00-\u9fff, \u3040-\u30ff, \u3400-\u4dbf
++    # Thai: \u0E00-\u0E7F
++    # Arabic: \u0600-\u06FF
++    # Hebrew: \u0590-\u05FF
++    # Devanagari (Hindi): \u0900-\u097F
++    char_based_codes = re.compile(
++        r"[\u4e00-\u9fff\u3040-\u30ff\u3400-\u4dbf"  # CJK scripts
++        r"\u0E00-\u0E7F\u0600-\u06FF\u0590-\u05FF"  # Thai, Arabic, Hebrew
++        r"\u0900-\u097F\u0980-\u09FF\u0A00-\u0A7F\u0A80-\u0AFF\u0B00-\u0B7F]"  # Indic scripts
++    )
++
++    pos = 0
++    word_start = 0
++
++    translation_table = (
++        str.maketrans("", "", "".join(tokenizer.PUNCTUATIONS)) if ignore_punctuation else None
++    )
++
++    def _add_current_word(start: int, end: int):
++        word = text[start:end]
++        if translation_table and word:
+             word = word.translate(translation_table)
+ 
+-            if not word:
+-                continue
++        if word:
++            words.append((word, start, end))
++
++    for pos, char in enumerate(text):
++        if char.isspace():
++            # reached whitespace, commit current word
++            _add_current_word(word_start, pos)
++            word_start = pos + 1
++            continue
++
++        if char_based_codes.match(char):
++            if word_start < pos:
++                _add_current_word(word_start, pos)
++
++            # commit character as a word
++            _add_current_word(pos, pos + 1)
++            word_start = pos + 1
+ 
+-        words.append((word, start_pos, end_pos))
++    # add the last word if there is one
++    _add_current_word(word_start, len(text))
+ 
+     return words

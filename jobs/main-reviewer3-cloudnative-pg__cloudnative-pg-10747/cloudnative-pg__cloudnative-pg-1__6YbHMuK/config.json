@@ -1,0 +1,29 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/cloudnative-pg__cloudnative-pg-10747",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "cloudnative-pg__cloudnative-pg-1__6YbHMuK",
+    "trials_dir": "jobs/main-reviewer3-cloudnative-pg__cloudnative-pg-10747",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "arm": "reviewer",
+            "resume_from": "jobs/main-harness-cloudnative-pg__cloudnative-pg-10747"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "22ed72d1-0dac-4257-8407-f5ae744ca7a7"
+}

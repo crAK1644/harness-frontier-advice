@@ -1,0 +1,29 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/open-jarvis__OpenJarvis-465",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "open-jarvis__OpenJarvis-465__3928KCY",
+    "trials_dir": "jobs/main-review_placebo1-open-jarvis__OpenJarvis-465",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "arm": "review_placebo",
+            "resume_from": "jobs/main-harness-open-jarvis__OpenJarvis-465"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "54178ef3-f3ae-49cc-9348-612ef3d24b5c"
+}

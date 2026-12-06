@@ -1,0 +1,141 @@
+{
+    "id": "027067d7-c0ed-4600-a44e-bcc348bc813e",
+    "task_name": "ibragim-badertdinov/microsoft__typescript-go-4194",
+    "trial_name": "microsoft__typescript-go-4194__NmYFfxh",
+    "trial_uri": "file:///Users/ayberkkarataban/CMPE586/jobs/main-rescue_placebo1-microsoft__typescript-go-4194/microsoft__typescript-go-4194__NmYFfxh",
+    "task_id": {
+        "path": "tasks/swe-rebench-07-2026/microsoft__typescript-go-4194"
+    },
+    "source": "swe-rebench-07-2026",
+    "task_checksum": "8c6dd7213d8cf1a0a89f906d7c53650279a7f641b3adf2e2bf107621e193f33b",
+    "config": {
+        "task": {
+            "path": "tasks/swe-rebench-07-2026/microsoft__typescript-go-4194",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench-07-2026"
+        },
+        "trial_name": "microsoft__typescript-go-4194__NmYFfxh",
+        "trials_dir": "jobs/main-rescue_placebo1-microsoft__typescript-go-4194",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 6.9,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.agent:HarnessAgent",
+            "import_path": null,
+            "model_name": "qwen3.8-flash-next",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "backend": "evren",
+                "mode": "harness",
+                "arm": "rescue_placebo",
+                "resume_from": "jobs/main-harness-microsoft__typescript-go-4194"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {
+                "sandbox_timeout_secs": 21600,
+                "sandbox_idle_timeout_secs": 3600
+            },
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "d7f96893-2665-43bf-a741-c6668e7334f1",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "cmpe586-harness",
+        "version": "0.1.0",
+        "model_info": {
+            "name": "qwen3.8-flash-next",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 4258382,
+        "n_cache_tokens": 2643200,
+        "n_output_tokens": 93234,
+        "cost_usd": 0.18016500000000002,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "exit_status": "NoTrigger",
+            "cap": null,
+            "n_calls": 136,
+            "arm": "rescue_placebo",
+            "consults": 0,
+            "advisor_list_cost": 0.0,
+            "gate_rejections": 0,
+            "detectors_fired": [],
+            "harness_dir": "jobs/main-rescue_placebo1-microsoft__typescript-go-4194/microsoft__typescript-go-4194__NmYFfxh/agent/harness"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-24T00:32:55.975701Z",
+    "finished_at": "2026-11-24T00:34:05.437899Z",
+    "environment_setup": {
+        "started_at": "2026-11-24T00:32:56.009901Z",
+        "finished_at": "2026-11-24T00:32:58.225626Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-24T00:32:58.225709Z",
+        "finished_at": "2026-11-24T00:32:58.225768Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-24T00:32:58.225871Z",
+        "finished_at": "2026-11-24T00:33:16.547467Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-24T00:33:20.997822Z",
+        "finished_at": "2026-11-24T00:34:04.907293Z"
+    },
+    "step_results": null
+}

@@ -1,0 +1,39 @@
+{
+    "id": "505d48b0-0286-4667-99a6-a2d382e26aff",
+    "started_at": "2026-11-13T04:15:20.029032",
+    "updated_at": "2026-11-13T05:06:31.211415",
+    "finished_at": "2026-11-13T05:06:31.211415",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "cmpe586-harness__qwen3.8-flash-next__swe-rebench-07-2026": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 1.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "ludo-technologies__pyscn-500__4XKdYBo"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 1620845,
+        "n_cache_tokens": 1211200,
+        "n_output_tokens": 37393,
+        "cost_usd": 0.048443099999999996
+    }
+}

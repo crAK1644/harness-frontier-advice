@@ -1,0 +1,31 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/verl-project__verl-6506",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "verl-project__verl-6506__kQXUj3P",
+    "trials_dir": "jobs/main-reviewer_fable_med3-verl-project__verl-6506",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "arm": "reviewer",
+            "advisor_model": "claude-fable-5-2",
+            "advisor_effort": "medium",
+            "resume_from": "jobs/main-harness-verl-project__verl-6506"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "b2b0cfd2-1465-4835-9cd4-fc57c48b4d35"
+}

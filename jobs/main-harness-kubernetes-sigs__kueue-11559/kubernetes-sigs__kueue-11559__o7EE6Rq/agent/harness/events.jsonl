@@ -1,0 +1,14 @@
+{"event": "elide", "step": 20, "elapsed": 586.92, "watermark": 10}
+{"event": "plan_trigger", "step": 28, "elapsed": 920.51, "fallback": false, "action": 0, "command": "cd /kueue && echo \"<!-- probe -->\" >> README.md && git diff --stat && ls -la /workspace/.config; find / -name \"go.mod\" -not -path \"/proc/*\" -not -path \"*/vendor/*\" -not -path \"/tmp/gomodcache/*\" -not -path \"/usr/local/go/*\" 2>/dev/null | xargs grep -l \"^module app\" 2>/dev/null"}
+{"event": "elide", "step": 30, "elapsed": 981.61, "watermark": 20}
+{"event": "elide", "step": 40, "elapsed": 1553.18, "watermark": 30}
+{"event": "nudge", "step": 43, "elapsed": 1678.03, "detector": "no_progress", "delivered": true}
+{"event": "elide", "step": 50, "elapsed": 2121.71, "watermark": 40}
+{"event": "elide", "step": 60, "elapsed": 2457.99, "watermark": 50}
+{"event": "elide", "step": 70, "elapsed": 3187.38, "watermark": 60}
+{"event": "elide", "step": 80, "elapsed": 3406.53, "watermark": 70}
+{"event": "elide", "step": 90, "elapsed": 3583.48, "watermark": 80}
+{"event": "elide", "step": 100, "elapsed": 3735.17, "watermark": 90}
+{"event": "gate", "step": 110, "elapsed": 4138.94, "reason": "", "rejected": false, "text": ""}
+{"event": "submit_pass", "step": 110, "elapsed": 4138.94, "diff_sha": "527f9c5d0456523989506b2c40535413b9608cea"}
+{"event": "exit", "step": 110, "elapsed": 4139.72, "exit_status": "Submitted", "cap": null}

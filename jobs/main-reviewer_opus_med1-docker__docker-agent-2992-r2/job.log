@@ -1,0 +1,7 @@
+Agent 'cmpe586-harness' does not declare an options_model; leftover kwargs are ignored
+Selected strategy: _ModalDirect
+Agent 'cmpe586-harness' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Trial docker__docker-agent-2992__WdGfYWM failed: No reward file found at jobs/main-reviewer_opus_med1-docker__docker-agent-2992-r2/docker__docker-agent-2992__WdGfYWM/verifier/reward.txt or jobs/main-reviewer_opus_med1-docker__docker-agent-2992-r2/docker__docker-agent-2992__WdGfYWM/verifier/reward.json
+Exception RewardFileNotFoundError is in exclude_exceptions, not retrying
+Not retrying trial because the exception is not in include_exceptions or the maximum number of retries has been reached

@@ -1,0 +1,31 @@
+{
+    "task": {
+        "path": "tasks/tuning/python-scim__scim2-models-139_interface",
+        "source": "tuning"
+    },
+    "trial_name": "python-scim__scim2-models-139_in__P8uogcR",
+    "trials_dir": "jobs/tune2-r3-harness-python-scim__scim2-models-139_interface",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "overrides": {
+                "elide_every": 20,
+                "elide_keep": 10
+            }
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "3bec772b-ea08-4a38-bfbc-42b069a6d699"
+}

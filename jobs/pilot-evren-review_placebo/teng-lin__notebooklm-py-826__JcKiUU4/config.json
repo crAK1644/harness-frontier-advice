@@ -1,0 +1,25 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/teng-lin__notebooklm-py-826",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "teng-lin__notebooklm-py-826__JcKiUU4",
+    "trials_dir": "jobs/pilot-evren-review_placebo",
+    "agent_timeout_multiplier": 5.5,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "arm": "review_placebo",
+            "resume_from": "jobs/pilot-evren-harness"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit"
+    },
+    "job_id": "ade65953-03cf-45cd-98e3-9009137345c5"
+}

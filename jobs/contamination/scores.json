@@ -1,0 +1,928 @@
+{
+ "rules": {
+  "k": 3,
+  "min_tokens": 3,
+  "flag_recall": 0.4,
+  "flag_percentile": 90,
+  "model": "qwen3.8-flash-next",
+  "sampling": {
+   "temperature": 0.7,
+   "top_p": 0.8,
+   "top_k": 20,
+   "min_p": 0.0,
+   "presence_penalty": 1.5,
+   "repetition_penalty": 1.0,
+   "chat_template_kwargs": {
+    "enable_thinking": false
+   }
+  },
+  "post_window": [
+   "2026-09-01",
+   "2026-11-15"
+  ]
+ },
+ "flagged": [],
+ "unscorable": [
+  "Gentleman-Programming__gentle-ai-595",
+  "cloudnative-pg__cloudnative-pg-10747",
+  "docker__docker-agent-2992",
+  "kenn-io__agentsview-602",
+  "kubernetes-sigs__kueue-11559",
+  "livekit__agents-5944",
+  "ludo-technologies__pyscn-500",
+  "marimo-team__marimo-9766",
+  "microsoft__apm-1553",
+  "open-jarvis__OpenJarvis-465",
+  "pydantic__pydantic-ai-5842",
+  "sipeed__picoclaw-2928",
+  "tailscale__tailscale-19847",
+  "verl-project__verl-6506"
+ ],
+ "post_unscorable": [
+  "HKUDS__nanobot-5651",
+  "HKUDS__nanobot-5720",
+  "agno-agi__agno-9887",
+  "kubernetes-sigs__kueue-15023",
+  "langchain-ai__deepagents-6151",
+  "ludo-technologies__pyscn-726",
+  "ludo-technologies__pyscn-727",
+  "pydantic__pydantic-ai-7993",
+  "pydantic__pydantic-ai-8030",
+  "woodpecker-ci__woodpecker-7119"
+ ],
+ "control_p90_recall": 0.05281385281385279,
+ "mean_recall": {
+  "july": 0.008641975308641976,
+  "post": 0.017073589092559283
+ },
+ "median_recall": {
+  "july": 0.0,
+  "post": 0.0
+ },
+ "mean_similarity": {
+  "july": 0.17215121285243212,
+  "post": 0.1632509071583149
+ },
+ "mann_whitney_july_gt_post": 0.9315495013614883,
+ "n_scorable": {
+  "july": 27,
+  "post": 27
+ },
+ "per_task": {
+  "teng-lin__notebooklm-py-826": {
+   "n_distinctive": 3,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.06218813006935715,
+   "scorable": true,
+   "flagged": false
+  },
+  "marimo-team__marimo-9626": {
+   "n_distinctive": 7,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.11957710529599391,
+   "scorable": true,
+   "flagged": false
+  },
+  "raullenchai__Rapid-MLX-426": {
+   "n_distinctive": 6,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.14834912646642012,
+   "scorable": true,
+   "flagged": false
+  },
+  "Soju06__codex-lb-744": {
+   "n_distinctive": 11,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.13845029145880547,
+   "scorable": true,
+   "flagged": false
+  },
+  "pydantic__pydantic-ai-5580": {
+   "n_distinctive": 10,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.07171611143741373,
+   "scorable": true,
+   "flagged": false
+  },
+  "verl-project__verl-6506": {
+   "n_distinctive": 1,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.15063669548222408,
+   "scorable": false,
+   "flagged": false
+  },
+  "agno-agi__agno-8148": {
+   "n_distinctive": 14,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.04623958263498483,
+   "scorable": true,
+   "flagged": false
+  },
+  "nesquena__hermes-webui-3069": {
+   "n_distinctive": 3,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.09323177628944924,
+   "scorable": true,
+   "flagged": false
+  },
+  "HKUDS__nanobot-4048": {
+   "n_distinctive": 4,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.4071360049518788,
+   "scorable": true,
+   "flagged": false
+  },
+  "microsoft__apm-1553": {
+   "n_distinctive": 2,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.12337189453001055,
+   "scorable": false,
+   "flagged": false
+  },
+  "harbor-framework__harbor-1764": {
+   "n_distinctive": 17,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.22468114904448727,
+   "scorable": true,
+   "flagged": false
+  },
+  "HKUDS__nanobot-4129": {
+   "n_distinctive": 4,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.15263526778559233,
+   "scorable": true,
+   "flagged": false
+  },
+  "open-jarvis__OpenJarvis-465": {
+   "n_distinctive": 1,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.221989848595775,
+   "scorable": false,
+   "flagged": false
+  },
+  "livekit__agents-5944": {
+   "n_distinctive": 2,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.2710219971354319,
+   "scorable": false,
+   "flagged": false
+  },
+  "marimo-team__marimo-9754": {
+   "n_distinctive": 8,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.13378795361582269,
+   "scorable": true,
+   "flagged": false
+  },
+  "marimo-team__marimo-9766": {
+   "n_distinctive": 1,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.18935220085057058,
+   "scorable": false,
+   "flagged": false
+  },
+  "pydantic__pydantic-ai-5842": {
+   "n_distinctive": 2,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.1771637740049906,
+   "scorable": false,
+   "flagged": false
+  },
+  "HKUDS__nanobot-4274": {
+   "n_distinctive": 5,
+   "samples": 3,
+   "recall": 0.06666666666666667,
+   "similarity": 0.10888010474480089,
+   "scorable": true,
+   "flagged": false
+  },
+  "langchain-ai__deepagents-3866": {
+   "n_distinctive": 15,
+   "samples": 3,
+   "recall": 0.06666666666666667,
+   "similarity": 0.1023259539689018,
+   "scorable": true,
+   "flagged": false
+  },
+  "mozilla-ai__any-llm-1121": {
+   "n_distinctive": 7,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.13259284799938037,
+   "scorable": true,
+   "flagged": false
+  },
+  "cloudnative-pg__cloudnative-pg-10747": {
+   "n_distinctive": 1,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.17831169262063884,
+   "scorable": false,
+   "flagged": false
+  },
+  "Gentleman-Programming__gentle-ai-595": {
+   "n_distinctive": 0,
+   "samples": 3,
+   "recall": null,
+   "similarity": 0.1611765245866218,
+   "scorable": false,
+   "flagged": false
+  },
+  "microsoft__waza-247": {
+   "n_distinctive": 6,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.13595395858027043,
+   "scorable": true,
+   "flagged": false
+  },
+  "sipeed__picoclaw-2928": {
+   "n_distinctive": 2,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.32153699739121133,
+   "scorable": false,
+   "flagged": false
+  },
+  "tailscale__tailscale-19847": {
+   "n_distinctive": 0,
+   "samples": 3,
+   "recall": null,
+   "similarity": 0.26296092199874027,
+   "scorable": false,
+   "flagged": false
+  },
+  "woodpecker-ci__woodpecker-6623": {
+   "n_distinctive": 3,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.18144999363418482,
+   "scorable": true,
+   "flagged": false
+  },
+  "kubernetes-sigs__kueue-11559": {
+   "n_distinctive": 2,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.14691637427637347,
+   "scorable": false,
+   "flagged": false
+  },
+  "mvanhorn__cli-printing-press-1920": {
+   "n_distinctive": 6,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.21969418604555244,
+   "scorable": true,
+   "flagged": false
+  },
+  "mvanhorn__cli-printing-press-2002": {
+   "n_distinctive": 7,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.27866494216097154,
+   "scorable": true,
+   "flagged": false
+  },
+  "mvanhorn__cli-printing-press-2086": {
+   "n_distinctive": 11,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.08371417843572482,
+   "scorable": true,
+   "flagged": false
+  },
+  "kubernetes-sigs__kueue-11619": {
+   "n_distinctive": 3,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.2443011926665274,
+   "scorable": true,
+   "flagged": false
+  },
+  "matrixorigin__matrixone-24632": {
+   "n_distinctive": 6,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.14955898692147057,
+   "scorable": true,
+   "flagged": false
+  },
+  "microsoft__typescript-go-4062": {
+   "n_distinctive": 3,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.05674534575342156,
+   "scorable": true,
+   "flagged": false
+  },
+  "rest-sh__restish-337": {
+   "n_distinctive": 3,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.1528132928602305,
+   "scorable": true,
+   "flagged": false
+  },
+  "apache__dubbo-go-3357": {
+   "n_distinctive": 12,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.16716181162550892,
+   "scorable": true,
+   "flagged": false
+  },
+  "ludo-technologies__pyscn-500": {
+   "n_distinctive": 1,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.16299883353795383,
+   "scorable": false,
+   "flagged": false
+  },
+  "docker__docker-agent-2992": {
+   "n_distinctive": 0,
+   "samples": 3,
+   "recall": null,
+   "similarity": 0.1502082530943607,
+   "scorable": false,
+   "flagged": false
+  },
+  "microsoft__typescript-go-4194": {
+   "n_distinctive": 3,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.10849272369195934,
+   "scorable": true,
+   "flagged": false
+  },
+  "kenn-io__agentsview-602": {
+   "n_distinctive": 1,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.3143639331365537,
+   "scorable": false,
+   "flagged": false
+  },
+  "gotd__td-1759": {
+   "n_distinctive": 10,
+   "samples": 3,
+   "recall": 0.1,
+   "similarity": 0.3857382337184635,
+   "scorable": true,
+   "flagged": false
+  },
+  "ludo-technologies__pyscn-548": {
+   "n_distinctive": 21,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.12010953385068651,
+   "scorable": true,
+   "flagged": false
+  }
+ },
+ "per_post": {
+  "Gentleman-Programming__gentle-ai-4009": {
+   "n_distinctive": 11,
+   "samples": 3,
+   "recall": 0.09090909090909091,
+   "similarity": 0.18440752556682216,
+   "scorable": true
+  },
+  "HKUDS__nanobot-5651": {
+   "n_distinctive": 0,
+   "samples": 3,
+   "recall": null,
+   "similarity": 0.40320970669488093,
+   "scorable": false
+  },
+  "HKUDS__nanobot-5662": {
+   "n_distinctive": 4,
+   "samples": 3,
+   "recall": 0.16666666666666666,
+   "similarity": 0.24736483790689107,
+   "scorable": true
+  },
+  "HKUDS__nanobot-5720": {
+   "n_distinctive": 1,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.1612465732963735,
+   "scorable": false
+  },
+  "Soju06__codex-lb-2042": {
+   "n_distinctive": 28,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.0610999312952256,
+   "scorable": true
+  },
+  "agno-agi__agno-9887": {
+   "n_distinctive": 0,
+   "samples": 3,
+   "recall": null,
+   "similarity": 0.2384320329310506,
+   "scorable": false
+  },
+  "cloudnative-pg__cloudnative-pg-11450": {
+   "n_distinctive": 6,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.1396069425688548,
+   "scorable": true
+  },
+  "docker__docker-agent-4092": {
+   "n_distinctive": 10,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.3445697382241531,
+   "scorable": true
+  },
+  "gotd__td-1894": {
+   "n_distinctive": 8,
+   "samples": 3,
+   "recall": 0.041666666666666664,
+   "similarity": 0.16496706903151795,
+   "scorable": true
+  },
+  "harbor-framework__harbor-3193": {
+   "n_distinctive": 17,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.15782018270280734,
+   "scorable": true
+  },
+  "kenn-io__agentsview-1573": {
+   "n_distinctive": 30,
+   "samples": 3,
+   "recall": 0.011111111111111112,
+   "similarity": 0.1509047844651148,
+   "scorable": true
+  },
+  "kubernetes-sigs__kueue-14967": {
+   "n_distinctive": 11,
+   "samples": 3,
+   "recall": 0.06060606060606061,
+   "similarity": 0.16656490537374946,
+   "scorable": true
+  },
+  "kubernetes-sigs__kueue-15023": {
+   "n_distinctive": 1,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.3726879473460179,
+   "scorable": false
+  },
+  "langchain-ai__deepagents-6151": {
+   "n_distinctive": 2,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.30743099814359603,
+   "scorable": false
+  },
+  "livekit__agents-7086": {
+   "n_distinctive": 3,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.13060936368503542,
+   "scorable": true
+  },
+  "ludo-technologies__pyscn-726": {
+   "n_distinctive": 2,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.11670313639679067,
+   "scorable": false
+  },
+  "ludo-technologies__pyscn-727": {
+   "n_distinctive": 2,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.17672787978607266,
+   "scorable": false
+  },
+  "marimo-team__marimo-10723": {
+   "n_distinctive": 3,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.21784466797128366,
+   "scorable": true
+  },
+  "marimo-team__marimo-10748": {
+   "n_distinctive": 3,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.08982990255111252,
+   "scorable": true
+  },
+  "marimo-team__marimo-10768": {
+   "n_distinctive": 23,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.11750100001335669,
+   "scorable": true
+  },
+  "matrixorigin__matrixone-27937": {
+   "n_distinctive": 6,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.06754740713430653,
+   "scorable": true
+  },
+  "microsoft__apm-2760": {
+   "n_distinctive": 85,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.03210410152195197,
+   "scorable": true
+  },
+  "microsoft__waza-583": {
+   "n_distinctive": 3,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.13203065915363013,
+   "scorable": true
+  },
+  "mozilla-ai__any-llm-1400": {
+   "n_distinctive": 37,
+   "samples": 3,
+   "recall": 0.018018018018018018,
+   "similarity": 0.041379310344827586,
+   "scorable": true
+  },
+  "mvanhorn__cli-printing-press-4486": {
+   "n_distinctive": 14,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.10753222551812315,
+   "scorable": true
+  },
+  "mvanhorn__cli-printing-press-4487": {
+   "n_distinctive": 32,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.08539172078421951,
+   "scorable": true
+  },
+  "mvanhorn__cli-printing-press-4489": {
+   "n_distinctive": 67,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.10117415569456843,
+   "scorable": true
+  },
+  "nesquena__hermes-webui-7455": {
+   "n_distinctive": 20,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.0456472202011458,
+   "scorable": true
+  },
+  "open-jarvis__OpenJarvis-926": {
+   "n_distinctive": 82,
+   "samples": 3,
+   "recall": 0.024390243902439022,
+   "similarity": 0.19194262275151586,
+   "scorable": true
+  },
+  "pydantic__pydantic-ai-7993": {
+   "n_distinctive": 1,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.1343566300305143,
+   "scorable": false
+  },
+  "pydantic__pydantic-ai-8030": {
+   "n_distinctive": 0,
+   "samples": 3,
+   "recall": null,
+   "similarity": 0.1904362968683741,
+   "scorable": false
+  },
+  "raullenchai__Rapid-MLX-2909": {
+   "n_distinctive": 35,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.06125375053424384,
+   "scorable": true
+  },
+  "rest-sh__restish-443": {
+   "n_distinctive": 23,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.02655385800753828,
+   "scorable": true
+  },
+  "tailscale__tailscale-21152": {
+   "n_distinctive": 21,
+   "samples": 3,
+   "recall": 0.047619047619047616,
+   "similarity": 0.1511364266165878,
+   "scorable": true
+  },
+  "teng-lin__notebooklm-py-2295": {
+   "n_distinctive": 31,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.10944906459410507,
+   "scorable": true
+  },
+  "verl-project__verl-7762": {
+   "n_distinctive": 13,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.21880114022833308,
+   "scorable": true
+  },
+  "woodpecker-ci__woodpecker-7119": {
+   "n_distinctive": 1,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.39401784892295844,
+   "scorable": false
+  }
+ },
+ "old": {
+  "window": [
+   "2025-01-01",
+   "2025-06-30"
+  ],
+  "per_repo": 3,
+  "n_items": 31,
+  "n_scorable": 21,
+  "unscorable": [
+   "cloudnative-pg__cloudnative-pg-6656",
+   "cloudnative-pg__cloudnative-pg-6659",
+   "cloudnative-pg__cloudnative-pg-6695",
+   "livekit__agents-2366",
+   "marimo-team__marimo-3335",
+   "microsoft__typescript-go-325",
+   "pydantic__pydantic-ai-585",
+   "pydantic__pydantic-ai-608",
+   "tailscale__tailscale-14538",
+   "tailscale__tailscale-14549"
+  ],
+  "mean_recall": 0.02644869750132908,
+  "median_recall": 0.0,
+  "mean_similarity": 0.13309597079886237,
+  "at_flag_recall": 0,
+  "mann_whitney_old_gt_post": 0.43319640615107885,
+  "mann_whitney_old_gt_july": 0.05799941221153088,
+  "sensitivity_shown": false,
+  "shared_repos": {
+   "repos": [
+    "kubernetes-sigs__kueue",
+    "livekit__agents",
+    "marimo-team__marimo",
+    "matrixorigin__matrixone",
+    "tailscale__tailscale",
+    "verl-project__verl"
+   ],
+   "n": {
+    "old": 12,
+    "post": 8
+   },
+   "mean_recall": {
+    "old": 0.03471114655325182,
+    "post": 0.013528138528138528
+   },
+   "mann_whitney_old_gt_post": 0.28409681824197813
+  }
+ },
+ "per_old": {
+  "agno-agi__agno-1812": {
+   "n_distinctive": 15,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.0554430886368434,
+   "scorable": true
+  },
+  "agno-agi__agno-1996": {
+   "n_distinctive": 5,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.06503297694014988,
+   "scorable": true
+  },
+  "agno-agi__agno-2104": {
+   "n_distinctive": 5,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.18644672899559983,
+   "scorable": true
+  },
+  "cloudnative-pg__cloudnative-pg-6656": {
+   "n_distinctive": 2,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.18170651588895304,
+   "scorable": false
+  },
+  "cloudnative-pg__cloudnative-pg-6659": {
+   "n_distinctive": 1,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.206720564569206,
+   "scorable": false
+  },
+  "cloudnative-pg__cloudnative-pg-6695": {
+   "n_distinctive": 2,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.09625714887004555,
+   "scorable": false
+  },
+  "kubernetes-sigs__kueue-3937": {
+   "n_distinctive": 5,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.1480577098179232,
+   "scorable": true
+  },
+  "kubernetes-sigs__kueue-3991": {
+   "n_distinctive": 3,
+   "samples": 3,
+   "recall": 0.1111111111111111,
+   "similarity": 0.12981808198406836,
+   "scorable": true
+  },
+  "kubernetes-sigs__kueue-4002": {
+   "n_distinctive": 3,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.28955547758359657,
+   "scorable": true
+  },
+  "livekit__agents-1975": {
+   "n_distinctive": 25,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.11547172956194723,
+   "scorable": true
+  },
+  "livekit__agents-2263": {
+   "n_distinctive": 33,
+   "samples": 3,
+   "recall": 0.12121212121212122,
+   "similarity": 0.22545264172606425,
+   "scorable": true
+  },
+  "livekit__agents-2366": {
+   "n_distinctive": 2,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.10813154307861216,
+   "scorable": false
+  },
+  "marimo-team__marimo-3335": {
+   "n_distinctive": 1,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.10608058638434656,
+   "scorable": false
+  },
+  "marimo-team__marimo-3344": {
+   "n_distinctive": 6,
+   "samples": 3,
+   "recall": 0.16666666666666666,
+   "similarity": 0.14894820580678794,
+   "scorable": true
+  },
+  "marimo-team__marimo-3363": {
+   "n_distinctive": 4,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.011023270882551913,
+   "scorable": true
+  },
+  "matrixorigin__matrixone-21315": {
+   "n_distinctive": 20,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.04414370694085433,
+   "scorable": true
+  },
+  "microsoft__typescript-go-325": {
+   "n_distinctive": 0,
+   "samples": 3,
+   "recall": null,
+   "similarity": 0.05137529973472444,
+   "scorable": false
+  },
+  "microsoft__typescript-go-370": {
+   "n_distinctive": 9,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.030508777176414134,
+   "scorable": true
+  },
+  "microsoft__typescript-go-383": {
+   "n_distinctive": 3,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.06936644974848667,
+   "scorable": true
+  },
+  "pydantic__pydantic-ai-585": {
+   "n_distinctive": 1,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.3465439141677468,
+   "scorable": false
+  },
+  "pydantic__pydantic-ai-606": {
+   "n_distinctive": 6,
+   "samples": 3,
+   "recall": 0.05555555555555555,
+   "similarity": 0.22625712655924135,
+   "scorable": true
+  },
+  "pydantic__pydantic-ai-608": {
+   "n_distinctive": 0,
+   "samples": 3,
+   "recall": null,
+   "similarity": 0.14365472478144792,
+   "scorable": false
+  },
+  "tailscale__tailscale-14538": {
+   "n_distinctive": 2,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.0561941251596424,
+   "scorable": false
+  },
+  "tailscale__tailscale-14549": {
+   "n_distinctive": 1,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.028235294117647056,
+   "scorable": false
+  },
+  "tailscale__tailscale-14564": {
+   "n_distinctive": 4,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.1331993067186501,
+   "scorable": true
+  },
+  "verl-project__verl-186": {
+   "n_distinctive": 8,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.06977583805924319,
+   "scorable": true
+  },
+  "verl-project__verl-357": {
+   "n_distinctive": 19,
+   "samples": 3,
+   "recall": 0.017543859649122806,
+   "similarity": 0.08682435344172645,
+   "scorable": true
+  },
+  "verl-project__verl-91": {
+   "n_distinctive": 35,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.025884811363840698,
+   "scorable": true
+  },
+  "woodpecker-ci__woodpecker-4687": {
+   "n_distinctive": 4,
+   "samples": 3,
+   "recall": 0.08333333333333333,
+   "similarity": 0.4037594946917111,
+   "scorable": true
+  },
+  "woodpecker-ci__woodpecker-4722": {
+   "n_distinctive": 5,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.20700853671258618,
+   "scorable": true
+  },
+  "woodpecker-ci__woodpecker-4746": {
+   "n_distinctive": 5,
+   "samples": 3,
+   "recall": 0.0,
+   "similarity": 0.12909706466407497,
+   "scorable": true
+  }
+ }
+}

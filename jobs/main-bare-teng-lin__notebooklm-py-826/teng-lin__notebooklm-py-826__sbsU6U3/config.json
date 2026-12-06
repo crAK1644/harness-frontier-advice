@@ -1,0 +1,27 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/teng-lin__notebooklm-py-826",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "teng-lin__notebooklm-py-826__sbsU6U3",
+    "trials_dir": "jobs/main-bare-teng-lin__notebooklm-py-826",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "bare"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "debb6fc9-3e18-47d9-b39d-e548010c1b36"
+}

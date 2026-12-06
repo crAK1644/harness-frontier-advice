@@ -1,0 +1,15 @@
+{"event": "restore", "step": 29, "elapsed": 799.37, "diff_ok": true, "untracked_ok": true}
+{"event": "resume", "step": 29, "elapsed": 799.37, "trigger": {"event": "plan_trigger", "step": 29, "elapsed": 797.73, "fallback": true}, "cut": 29, "before": false}
+{"event": "consult", "step": 29, "elapsed": 799.37, "kind": "plan", "advisor": false, "detector": ""}
+{"event": "elide", "step": 30, "elapsed": 880.2, "watermark": 20}
+{"event": "elide", "step": 40, "elapsed": 1183.65, "watermark": 30}
+{"event": "elide", "step": 50, "elapsed": 1641.65, "watermark": 40}
+{"event": "elide", "step": 60, "elapsed": 2322.76, "watermark": 50}
+{"event": "nudge", "step": 66, "elapsed": 2576.57, "detector": "thrash", "delivered": true}
+{"event": "elide", "step": 70, "elapsed": 2741.96, "watermark": 60}
+{"event": "elide", "step": 80, "elapsed": 3160.85, "watermark": 70}
+{"event": "nudge", "step": 83, "elapsed": 3255.48, "detector": "no_progress", "delivered": true}
+{"event": "elide", "step": 90, "elapsed": 3941.29, "watermark": 80}
+{"event": "gate", "step": 94, "elapsed": 4160.53, "reason": "", "rejected": false, "text": ""}
+{"event": "submit_pass", "step": 94, "elapsed": 4160.53, "diff_sha": "0faeb326e92492d86cb15033d32212d792260e19"}
+{"event": "exit", "step": 94, "elapsed": 4161.1, "exit_status": "Submitted", "cap": null}

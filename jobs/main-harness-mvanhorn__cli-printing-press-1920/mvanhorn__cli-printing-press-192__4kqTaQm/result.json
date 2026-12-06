@@ -1,0 +1,141 @@
+{
+    "id": "b2a63f74-a349-413d-adfb-534b7640da77",
+    "task_name": "ibragim-badertdinov/mvanhorn__cli-printing-press-1920",
+    "trial_name": "mvanhorn__cli-printing-press-192__4kqTaQm",
+    "trial_uri": "file:///Users/ayberkkarataban/CMPE586/jobs/main-harness-mvanhorn__cli-printing-press-1920/mvanhorn__cli-printing-press-192__4kqTaQm",
+    "task_id": {
+        "path": "tasks/swe-rebench-07-2026/mvanhorn__cli-printing-press-1920"
+    },
+    "source": "swe-rebench-07-2026",
+    "task_checksum": "1b6c41b228575af481165f9ec65c02fe20e0ddedf4f83d08528a466f1c6295a3",
+    "config": {
+        "task": {
+            "path": "tasks/swe-rebench-07-2026/mvanhorn__cli-printing-press-1920",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench-07-2026"
+        },
+        "trial_name": "mvanhorn__cli-printing-press-192__4kqTaQm",
+        "trials_dir": "jobs/main-harness-mvanhorn__cli-printing-press-1920",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 6.9,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.agent:HarnessAgent",
+            "import_path": null,
+            "model_name": "qwen3.8-flash-next",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "backend": "evren",
+                "mode": "harness"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {
+                "sandbox_timeout_secs": 21600,
+                "sandbox_idle_timeout_secs": 3600
+            },
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "4f7c942b-6a40-40e0-8cc7-f2c57bb78609",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "cmpe586-harness",
+        "version": "0.1.0",
+        "model_info": {
+            "name": "qwen3.8-flash-next",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 3860948,
+        "n_cache_tokens": 2843200,
+        "n_output_tokens": 64117,
+        "cost_usd": 0.11459820000000001,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "exit_status": "Submitted",
+            "cap": null,
+            "n_calls": 112,
+            "arm": "none",
+            "consults": 0,
+            "advisor_list_cost": 0.0,
+            "gate_rejections": 0,
+            "detectors_fired": [
+                "no_progress"
+            ],
+            "harness_dir": "jobs/main-harness-mvanhorn__cli-printing-press-1920/mvanhorn__cli-printing-press-192__4kqTaQm/agent/harness"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-09T00:00:09.227343Z",
+    "finished_at": "2026-11-09T01:52:35.318676Z",
+    "environment_setup": {
+        "started_at": "2026-11-09T00:00:09.261895Z",
+        "finished_at": "2026-11-09T00:00:11.897996Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-09T00:00:11.898174Z",
+        "finished_at": "2026-11-09T00:00:11.898350Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-09T00:00:11.898633Z",
+        "finished_at": "2026-11-09T01:51:15.809956Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-09T01:51:21.837366Z",
+        "finished_at": "2026-11-09T01:52:34.115063Z"
+    },
+    "step_results": null
+}

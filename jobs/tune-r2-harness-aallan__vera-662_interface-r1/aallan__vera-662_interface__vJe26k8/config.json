@@ -1,0 +1,24 @@
+{
+    "task": {
+        "path": "tasks/tuning/aallan__vera-662_interface",
+        "source": "tuning"
+    },
+    "trial_name": "aallan__vera-662_interface__vJe26k8",
+    "trials_dir": "jobs/tune-r2-harness-aallan__vera-662_interface-r1",
+    "agent_timeout_multiplier": 5.5,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "effort": "off"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit"
+    },
+    "job_id": "f1d02af6-4a81-46bd-8ac7-60f21741556c"
+}

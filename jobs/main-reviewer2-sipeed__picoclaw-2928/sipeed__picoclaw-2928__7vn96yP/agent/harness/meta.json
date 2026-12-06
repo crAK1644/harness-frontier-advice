@@ -1,0 +1,89 @@
+{
+  "mode": "harness",
+  "backend": "evren",
+  "model": "qwen3.8-flash-next",
+  "model_kwargs": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 0.0,
+    "chat_template_kwargs": {
+      "preserve_thinking": true
+    }
+  },
+  "provider": null,
+  "command_timeout": 300,
+  "uname": {
+    "system": "Linux",
+    "release": "4.19.0-gvisor",
+    "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+    "machine": "x86_64"
+  },
+  "go": {
+    "gomodcache_default": "/workspace/go/pkg/mod",
+    "gomodcache": ""
+  },
+  "cmd_env": "PAGER=cat MANPAGER=cat LESS=-R PIP_PROGRESS_BAR=off TQDM_DISABLE=1 GOPROXY=off",
+  "versions": {
+    "mini-swe-agent": "2.4.6",
+    "harbor": "0.25.0",
+    "harness": "0.1.0"
+  },
+  "advisor": {
+    "backend": "claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium"
+  },
+  "instruction_sha": "0c998e232859f67533c6412e7cffb7b1878cb1e0898bfddc88564d014760d6e9",
+  "arm": "reviewer",
+  "config": {
+    "step_limit": 150,
+    "cost_limit": 1.0,
+    "wall_time_limit_seconds": 14400,
+    "max_consecutive_format_errors": 3,
+    "workflow": true,
+    "elision": true,
+    "detectors": true,
+    "gate": true,
+    "budget": true,
+    "budget_time": false,
+    "arm": "reviewer",
+    "elide_every": 10,
+    "elide_keep": 0,
+    "elide_reasoning": true,
+    "context_window": 262144,
+    "max_nudges": 3,
+    "nudge_thresholds": {},
+    "max_gate_rejections": 2,
+    "max_consults": 2,
+    "gate_timeout": 300,
+    "max_untracked_files": 1000,
+    "max_untracked_mb": 50
+  },
+  "code_sha256": {
+    "texts.py": "077d83e6dad29c9905e19a5a96360d65e341976e9ab6ceb77b0e6a073ccf6e2b",
+    "rules.py": "e888a80c3089d2459beead1d676b06d043b20d6114c616901b3e6001b1db3165",
+    "loop.py": "96bb58e879448fc5a9e1a7b6acb032d7ca7c9d8af724d9ad516477f051003c15"
+  },
+  "base": "f09a7d67f746b40c18468a21cb31b17cea7086d4",
+  "repo": "/picoclaw",
+  "n_tracked": 1359,
+  "baseline_diff_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+  "baseline_untracked": {},
+  "resumed_from": "jobs/main-harness-sipeed__picoclaw-2928/sipeed__picoclaw-2928__YmRmryo/agent/harness",
+  "trigger": {
+    "event": "submit_pass",
+    "step": 114,
+    "elapsed": 4862.32,
+    "diff_sha": "74cd2273303e4fb662c25b37ce3d10fdad1b18fb"
+  },
+  "exit_status": "NotFoundError",
+  "n_calls": 135,
+  "cost": 0.10126510000000005,
+  "tokens": {
+    "prompt": 4224993,
+    "cached": 3344000,
+    "completion": 65829
+  },
+  "advisor_cost": 0.038339
+}

@@ -1,0 +1,196 @@
+diff --git a/api/v1/cluster_funcs.go b/api/v1/cluster_funcs.go
+index 132656c4db..6fa6eba800 100644
+--- a/api/v1/cluster_funcs.go
++++ b/api/v1/cluster_funcs.go
+@@ -1457,10 +1457,22 @@ func (p *Probe) ApplyInto(k8sProbe *corev1.Probe) {
+ 		return
+ 	}
+ 
+-	k8sProbe.InitialDelaySeconds = p.InitialDelaySeconds
+-	k8sProbe.TimeoutSeconds = p.TimeoutSeconds
+-	k8sProbe.PeriodSeconds = p.PeriodSeconds
+-	k8sProbe.SuccessThreshold = p.SuccessThreshold
+-	k8sProbe.FailureThreshold = p.FailureThreshold
+-	k8sProbe.TerminationGracePeriodSeconds = p.TerminationGracePeriodSeconds
++	if p.InitialDelaySeconds != 0 {
++		k8sProbe.InitialDelaySeconds = p.InitialDelaySeconds
++	}
++	if p.TimeoutSeconds != 0 {
++		k8sProbe.TimeoutSeconds = p.TimeoutSeconds
++	}
++	if p.PeriodSeconds != 0 {
++		k8sProbe.PeriodSeconds = p.PeriodSeconds
++	}
++	if p.SuccessThreshold != 0 {
++		k8sProbe.SuccessThreshold = p.SuccessThreshold
++	}
++	if p.FailureThreshold != 0 {
++		k8sProbe.FailureThreshold = p.FailureThreshold
++	}
++	if p.TerminationGracePeriodSeconds != nil {
++		k8sProbe.TerminationGracePeriodSeconds = p.TerminationGracePeriodSeconds
++	}
+ }
+diff --git a/docs/src/instance_manager.md b/docs/src/instance_manager.md
+index c1335e67cc..df01927359 100644
+--- a/docs/src/instance_manager.md
++++ b/docs/src/instance_manager.md
+@@ -51,23 +51,25 @@ successThreshold: 1
+ timeoutSeconds: 5
+ ```
+ 
+-Here, `FAILURE_THRESHOLD` is calculated as `startDelay` divided by
+-`periodSeconds`.
++The `failureThreshold` value is automatically calculated by dividing
++`startDelay` by `periodSeconds`.
+ 
+-If the default behavior based on `startDelay` is not suitable for your use
+-case, you can take full control of the startup probe by specifying custom
+-parameters in the `.spec.probes.startup` stanza. Note that defining this stanza
+-will override the default behavior, including the use of `startDelay`.
++You can customize any of the probe settings in the `.spec.probes.startup`
++section of your configuration.
+ 
+ !!! Warning
+-    Ensure that any custom probe settings are aligned with your cluster’s
+-    operational requirements to prevent unintended disruptions.
++    Be sure that any custom probe settings are tailored to your cluster's
++    operational requirements to avoid unintended disruptions.
+ 
+ !!! Info
+-    For detailed information about probe configuration, refer to the
+-    [probe API](cloudnative-pg.v1.md#postgresql-cnpg-io-v1-Probe).
++    For more details on probe configuration, refer to the
++    [probe API documentation](cloudnative-pg.v1.md#postgresql-cnpg-io-v1-Probe).
++
++If you manually specify `.spec.probes.startup.failureThreshold`, it will
++override the default behavior and disable the automatic use of `startDelay`.
+ 
+-For example, the following configuration bypasses `startDelay` entirely:
++For example, the following configuration explicitly sets custom probe
++parameters, bypassing `startDelay`:
+ 
+ ```yaml
+ # ... snip
+@@ -103,28 +105,30 @@ successThreshold: 1
+ timeoutSeconds: 5
+ ```
+ 
+-Here, `FAILURE_THRESHOLD` is calculated as `livenessProbeTimeout` divided by
+-`periodSeconds`.
++The `failureThreshold` value is automatically calculated by dividing
++`livenessProbeTimeout` by `periodSeconds`.
+ 
+ By default, `.spec.livenessProbeTimeout` is set to `30` seconds. This means the
+ liveness probe will report a failure if it detects three consecutive probe
+ failures, with a 10-second interval between each check.
+ 
+-If the default behavior using `livenessProbeTimeout` does not meet your needs,
+-you can fully customize the liveness probe by defining parameters in the
+-`.spec.probes.liveness` stanza. Keep in mind that specifying this stanza will
+-override the default behavior, including the use of `livenessProbeTimeout`.
++You can customize any of the probe settings in the `.spec.probes.liveness`
++section of your configuration.
+ 
+ !!! Warning
+-    Ensure that any custom probe settings are aligned with your cluster’s
+-    operational requirements to prevent unintended disruptions.
++    Be sure that any custom probe settings are tailored to your cluster's
++    operational requirements to avoid unintended disruptions.
+ 
+ !!! Info
+     For more details on probe configuration, refer to the
+-    [probe API](cloudnative-pg.v1.md#postgresql-cnpg-io-v1-Probe).
++    [probe API documentation](cloudnative-pg.v1.md#postgresql-cnpg-io-v1-Probe).
++
++If you manually specify `.spec.probes.liveness.failureThreshold`, it will
++override the default behavior and disable the automatic use of
++`livenessProbeTimeout`.
+ 
+-For example, the following configuration overrides the default behavior and
+-bypasses `livenessProbeTimeout`:
++For example, the following configuration explicitly sets custom probe
++parameters, bypassing `livenessProbeTimeout`:
+ 
+ ```yaml
+ # ... snip
+diff --git a/pkg/specs/pods.go b/pkg/specs/pods.go
+index 3fe970313b..b20b704f32 100644
+--- a/pkg/specs/pods.go
++++ b/pkg/specs/pods.go
+@@ -201,9 +201,8 @@ func createPostgresContainers(cluster apiv1.Cluster, envConfig EnvConfig, enable
+ 			// This is the default startup probe, and can be overridden
+ 			// the user configuration in cluster.spec.probes.startup
+ 			StartupProbe: &corev1.Probe{
+-				FailureThreshold: getStartupProbeFailureThreshold(cluster.GetMaxStartDelay()),
+-				PeriodSeconds:    StartupProbePeriod,
+-				TimeoutSeconds:   5,
++				PeriodSeconds:  StartupProbePeriod,
++				TimeoutSeconds: 5,
+ 				ProbeHandler: corev1.ProbeHandler{
+ 					HTTPGet: &corev1.HTTPGetAction{
+ 						Path: url.PathHealth,
+@@ -275,22 +274,25 @@ func createPostgresContainers(cluster apiv1.Cluster, envConfig EnvConfig, enable
+ 
+ 	addManagerLoggingOptions(cluster, &containers[0])
+ 
+-	// if user customizes the liveness probe timeout, we need to adjust the failure threshold
+-	addLivenessProbeFailureThreshold(cluster, &containers[0])
+-
+ 	// use the custom probe configuration if provided
+ 	ensureCustomProbesConfiguration(&cluster, &containers[0])
+ 
+-	return containers
+-}
++	// ensure a proper threshold is set
++	if containers[0].StartupProbe.FailureThreshold == 0 {
++		containers[0].StartupProbe.FailureThreshold = getFailureThreshold(
++			cluster.GetMaxStartDelay(),
++			containers[0].StartupProbe.PeriodSeconds,
++		)
++	}
+ 
+-// addLivenessProbeFailureThreshold adjusts the liveness probe failure threshold
+-// based on the `spec.livenessProbeTimeout` value
+-func addLivenessProbeFailureThreshold(cluster apiv1.Cluster, container *corev1.Container) {
+-	if cluster.Spec.LivenessProbeTimeout != nil {
+-		timeout := *cluster.Spec.LivenessProbeTimeout
+-		container.LivenessProbe.FailureThreshold = getLivenessProbeFailureThreshold(timeout)
++	if cluster.Spec.LivenessProbeTimeout != nil && containers[0].LivenessProbe.FailureThreshold == 0 {
++		containers[0].LivenessProbe.FailureThreshold = getFailureThreshold(
++			*cluster.Spec.LivenessProbeTimeout,
++			containers[0].LivenessProbe.PeriodSeconds,
++		)
+ 	}
++
++	return containers
+ }
+ 
+ // ensureCustomProbesConfiguration applies the custom probe configuration
+@@ -308,22 +310,13 @@ func ensureCustomProbesConfiguration(cluster *apiv1.Cluster, container *corev1.C
+ 	cluster.Spec.Probes.Startup.ApplyInto(container.StartupProbe)
+ }
+ 
+-// getStartupProbeFailureThreshold get the startup probe failure threshold
++// getFailureThreshold get the startup probe failure threshold
+ // FAILURE_THRESHOLD = ceil(startDelay / periodSeconds) and minimum value is 1
+-func getStartupProbeFailureThreshold(startupDelay int32) int32 {
+-	if startupDelay <= StartupProbePeriod {
+-		return 1
+-	}
+-	return int32(math.Ceil(float64(startupDelay) / float64(StartupProbePeriod)))
+-}
+-
+-// getLivenessProbeFailureThreshold get the liveness probe failure threshold
+-// FAILURE_THRESHOLD = ceil(livenessTimeout / periodSeconds) and minimum value is 1
+-func getLivenessProbeFailureThreshold(livenessTimeout int32) int32 {
+-	if livenessTimeout <= LivenessProbePeriod {
++func getFailureThreshold(startupDelay, period int32) int32 {
++	if startupDelay <= period {
+ 		return 1
+ 	}
+-	return int32(math.Ceil(float64(livenessTimeout) / float64(LivenessProbePeriod)))
++	return int32(math.Ceil(float64(startupDelay) / float64(period)))
+ }
+ 
+ // CreateAffinitySection creates the affinity sections for Pods, given the configuration

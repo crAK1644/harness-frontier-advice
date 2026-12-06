@@ -1,0 +1,284 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index f9b89e59fdc..ee57472fe01 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -5,6 +5,16 @@
+ 
+ ### Fixed
+ 
++- **Jumping to the start of a long conversation while it is still streaming no longer opens a blank transcript, and an idle long session no longer re-renders itself several times a second.** With transcript virtualization on, the scroll listener rescheduled a virtualized render on every scroll event — including its own programmatic scrolls — so a settled long session sat in a ~5-6 renders/second loop that pinned a CPU core and broke text selection. The listener now skips rescheduling while a programmatic scroll is in flight, and the render window is restored after a settled render. "Jump to session start" during an active stream deliberately skips the full re-render (it would drop live Activity cards), so it now mounts the render window explicitly — without that, the jump landed at the top of an all-spacer transcript with no messages rendered. Thanks @LeonardoLGDS. (#7427, closes #6799)
++
++- **The last character before a tool call is no longer dropped from streaming assistant text.** When a model emitted a `<function_calls>` block immediately after prose, the strippers that remove the XML block also trimmed the text, silently eating the final character of the sentence before it. Only leading whitespace is trimmed now, so the prose survives intact. Thanks @bsgdigital. (#7207)
++
++- **A brand-new chat no longer shows a phantom "Compressing context" divider on its very first message.** The server appends a placeholder lifecycle row whenever a stream has events but nothing visible to project yet, and the worklog classified any such row reporting a bare `running` phase as the start of a context compression — so a session that never compressed anything grew a permanent, reload-surviving compression divider. Classification now requires an explicit compressing phase or matching text. Thanks @MuhammadUsamaMX. (#7447)
++
++- **Searching the model picker matches the model names you actually see, and a punctuation-only search no longer returns every model.** OpenRouter curated entries were listed by raw id, so typing the display name (e.g. "Ox Alpha") found nothing; picker rows now carry the friendly name from the local OpenRouter metadata cache (read from disk only — never a network call — falling back to the raw id when unknown). Search also folds spaces, dots, hyphens and underscores, so "ox alpha", "ox-alpha" and "ox.alpha" all match — while a search consisting only of separators correctly matches nothing instead of everything. Thanks @webtecnica. (#7385, closes #7228)
++
++- **The Insights period selector shows its dropdown chevron again.** An inline `background:` shorthand on the control reset the shared `select` background image, hiding the chevron and removing the padding reserved for it, so the filter looked like static text. The inline style moved into a class so the shared select styling stays authoritative, and the control keeps its compact width. Thanks @tomatotomata. (#6768, closes #6725)
++
+ - **Docker: secrets ending in `=` (like a base64 shared secret or password) are no longer truncated when the container reloads its environment after dropping privileges, so shared-secret auth and `HERMES_WEBUI_PASSWORD` matching keep working.** `docker_init.bash`'s `load_env()` reloaded the saved env snapshot with `while IFS='=' read -r key value`, and Bash silently drops a single trailing `=` from the last field — so any value ending in one `=` (e.g. `openssl rand -base64 32` output, which is 44 chars ending in `=`) came back one character short. The reload now reads each line whole and splits at the first `=` only, preserving embedded and trailing `=`; blank/comment lines are skipped and lines without `=` keep their prior empty-value behavior. Thanks @webtecnica. (#7433, closes #7432)
+ 
+ - **WebUI session titles are written to `state.db` again on the latest Hermes Agent, so `hermes sessions list` isn't blank for WebUI sessions.** The agent's `SessionDB.set_auto_title_if_empty` was renamed to `set_auto_title(session_id, title, *, source)` in a state-module refactor (released in agent v2026.9.7); the WebUI's background title sync still called the old name, whose `AttributeError` was silently swallowed — so auto-generated titles stopped persisting. The sync now calls `set_auto_title` with LLM provenance, preserving the exact prior behavior (only fills a NULL/lower-authority title, never clobbers a manual rename, de-duplicates colliding titles with a `#N` lineage suffix). Also repoints the gateway-approval test suite's `tools.approval._ApprovalEntry` reference to its post-split location (`tools.approval_gateway_wait`) via a test-only compatibility shim, so the agent-coupled tests run green across both the pre- and post-split agent.
+@@ -585,6 +595,10 @@
+ 
+ ### Documentation
+ 
++- **Remote access docs now lead with Tailscale Serve**, which keeps the WebUI bound to loopback while giving your tailnet an HTTPS MagicDNS hostname, including the Linux `serve config denied` permission fix (`tailscale set --operator=$USER`). Binding to `0.0.0.0` on the tailnet is documented as the fallback, with password auth called out as required. Thanks @evgenyponomarev. (#7430, closes #7419)
++
++- The conversation-lifecycle regression gate test now records the proposal → implementation link in its header. Thanks @webtecnica. (#6330)
++
+ - **Documented the reverse-proxy basic-auth caveat for installed PWAs.** README, onboarding, and troubleshooting now explain that proxy basic auth can block the same-origin service-worker/shell update fetches an installed PWA needs (leaving it on a blank screen after an update), and give recovery steps — prefer WebUI's built-in password, or scope proxy auth so `sw.js`/manifest/shell requests complete. Thanks @rodboev. (#5673, #2781)
+ 
+ - **Documented the `HERMES_WEBUI_*` environment variables and refreshed stale version/test/locale references.** README, ARCHITECTURE, TESTING, ROADMAP, SPRINTS, and the `.env` example files now describe the supported runtime env vars (host/port/state-dir/agent-dir/home) and no longer carry stale hardcoded version/test-count/locale figures. Thanks @mo7al876any. (#5536)
+diff --git a/api/config.py b/api/config.py
+index f8a598a0193..0953bfb8938 100644
+--- a/api/config.py
++++ b/api/config.py
+@@ -2247,6 +2247,29 @@ def _model_matches_picker_selection(
+     return not selected_provider or not candidate_provider or selected_provider == candidate_provider
+ 
+ 
++def _openrouter_model_display_name(model_id: str) -> str:
++    """Return the OpenRouter display name (e.g. ``Ox Alpha``) for *model_id*.
++
++    Reads only the local shared metadata disk cache written by hermes-agent
++    (``cache/openrouter_model_metadata.json``) — never touches the network.
++    Falls back to the raw id when the model is unknown or the cache is
++    unavailable, so picker rows are always populated (#7228).
++    """
++    if not model_id:
++        return model_id
++    try:
++        from agent.model_metadata import _load_model_metadata_disk_cache
++
++        cache = _load_model_metadata_disk_cache() or {}
++    except Exception:
++        return model_id
++    entry = cache.get(model_id)
++    if not isinstance(entry, dict):
++        return model_id
++    name = str(entry.get("name") or "").strip()
++    return name or model_id
++
++
+ def _split_picker_overflow_models(
+     ordered_models: list[dict],
+     *,
+@@ -7790,7 +7813,13 @@ def _append_picker_group(
+                         for mid, _desc in live_curated:
+                             if mid and mid not in seen_ids:
+                                 seen_ids.add(mid)
+-                                raw_models.append({"id": mid, "label": mid})
++                                # Ship the friendly display name (e.g. "Ox Alpha")
++                                # from the local OpenRouter metadata cache instead
++                                # of the raw id, so the picker search matches what
++                                # users see in Hermes Desktop (#7228).
++                                raw_models.append(
++                                    {"id": mid, "label": _openrouter_model_display_name(mid)}
++                                )
+                     except Exception:
+                         logger.warning("Failed to load OpenRouter curated catalog from hermes_cli")
+ 
+diff --git a/docs/remote-access.md b/docs/remote-access.md
+index a5299497315..ed18d548469 100644
+--- a/docs/remote-access.md
++++ b/docs/remote-access.md
+@@ -34,19 +34,53 @@ The Hermes Web UI is fully responsive with a mobile-optimized layout
+ (hamburger sidebar, sidebar top tabs in the drawer, touch-friendly controls),
+ so it works well as a daily-driver agent interface from your phone.
+ 
+-**Setup:**
++**Preferred setup: Tailscale Serve**
+ 
+ 1. Install [Tailscale](https://tailscale.com/download) on your server and
+    your iPhone/Android.
+-2. Start the WebUI listening on all interfaces with password auth enabled:
++2. Keep the WebUI bound to localhost and enable password auth:
++
++```bash
++HERMES_WEBUI_PASSWORD=your-secret ./start.sh
++```
++
++3. Publish the local WebUI port through Tailscale Serve:
++
++```bash
++tailscale serve --bg 8787
++```
++
++4. Open the HTTPS MagicDNS URL that Tailscale prints in your phone's browser.
++
++Tailscale Serve keeps WebUI on loopback while giving your tailnet an HTTPS
++MagicDNS hostname. On Linux, changing Serve configuration may require elevated
++permissions. If `tailscale serve --bg 8787` reports `Access denied: serve
++config denied`, either run it with sudo:
++
++```bash
++sudo -S -p '' tailscale serve --bg 8787
++```
++
++Or allow the supervised non-root WebUI/Hermes user to manage Tailscale:
++
++```bash
++sudo -S -p '' tailscale set --operator=$USER
++tailscale serve --bg 8787
++```
++
++**Fallback: direct tailnet IP**
++
++Use direct tailnet access when Tailscale Serve is unavailable, disabled, or not
++permitted. Because this binds WebUI beyond loopback, always enable password
++auth:
+ 
+ ```bash
+ HERMES_WEBUI_HOST=0.0.0.0 HERMES_WEBUI_PASSWORD=your-secret ./start.sh
+ ```
+ 
+-3. Open `http://<server-tailscale-ip>:8787` in your phone's browser
+-   (find your server's Tailscale IP in the Tailscale app or with
+-   `tailscale ip -4` on the server).
++Then open `http://<server-tailscale-ip>:8787` in your phone's browser (find
++your server's Tailscale IP in the Tailscale app or with `tailscale ip -4` on
++the server).
+ 
+ That's it. Traffic is encrypted end-to-end by WireGuard, and password auth
+ protects the UI at the application level. You can add it to your home screen
+diff --git a/static/index.html b/static/index.html
+index 1f55169ac21..6ead38aca4b 100644
+--- a/static/index.html
++++ b/static/index.html
+@@ -279,7 +279,7 @@
+         </div>
+       </div>
+       <div class="panel-head-sub" style="padding:0 12px 8px">
+-        <select id="insightsPeriod" onchange="loadInsights()" style="width:100%;background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:4px 8px;font-size:12px">
++        <select id="insightsPeriod" class="insights-period-select" onchange="loadInsights()">
+           <option value="7">7 days</option>
+           <option value="30" selected>30 days</option>
+           <option value="90">90 days</option>
+diff --git a/static/messages.js b/static/messages.js
+index 77d8cf08090..b4884c5dcfd 100644
+--- a/static/messages.js
++++ b/static/messages.js
+@@ -4249,7 +4249,14 @@ function attachLiveStream(activeSid, streamId, uploaded=[], options={}){
+         || (text.includes('compressed')&&!text.includes('compressing'))
+       ) return 'compressed';
+       if(
+-        phase==='running'||phase==='compressing'
++        // NOT a bare phase==='running'. routes.py appends a placeholder
++        // "live anchor shell" row (role lifecycle, status running,
++        // source_event_type runtime_journal_snapshot) whenever a stream has
++        // events but no visible rows yet. That falls through the source check
++        // above, and a bare running phase then classified every such shell as
++        // a compression start - a permanent phantom "Compressing context"
++        // divider on sessions that never compressed anything.
++        phase==='compressing'
+         || text.includes('compressing context')
+         || text.includes('compacting context')
+         || text.includes('preflight compression')
+@@ -4379,7 +4386,7 @@ function attachLiveStream(activeSid, streamId, uploaded=[], options={}){
+     s=s.replace(/<(?:\s*｜\s*DSML\s*[｜|]\s*)?function_calls(?:>|$)[\s\S]*$/i,'');
+     // Remove malformed DSML tag fragments like "<｜DSML |" that can leak in tokens.
+     s=s.replace(/<\s*｜\s*DSML\s*[｜|]\s*/gi,'');
+-    return s.trim();
++    return s.replace(/^\s+/, '');
+   }
+   function _streamDisplay(){
+     return _extractInlineThinkingFromContent(_stripXmlToolCalls(assistantText), liveReasoningText, {streaming:true}).content;
+@@ -6364,6 +6371,7 @@ function attachLiveStream(activeSid, streamId, uploaded=[], options={}){
+           }else if(_doneLiveScrollSnapshot&&typeof _restoreMessageScrollSnapshotSameFrame==='function'){
+             _restoreMessageScrollSnapshotSameFrame(_doneLiveScrollSnapshot);
+           }
++          if(typeof _restoreMessageRenderWindowAfterSettledRender==='function') _restoreMessageRenderWindowAfterSettledRender();
+           if(shouldFollowOnDone&&typeof scrollToBottom==='function') scrollToBottom();
+           if(typeof noteWorkspaceMutationsFromToolCalls==='function') noteWorkspaceMutationsFromToolCalls(S.toolCalls);
+           loadDir('.', { preservePreview: true });
+@@ -7064,6 +7072,7 @@ function attachLiveStream(activeSid, streamId, uploaded=[], options={}){
+           _messageRenderWindowSize=Math.max(typeof _currentMessageRenderWindowSize==='function'?_currentMessageRenderWindowSize():50, _messageRenderableMessageCount());
+         }
+         syncTopbar();renderMessages({preserveScroll:true});
++        if(typeof _restoreMessageRenderWindowAfterSettledRender==='function') _restoreMessageRenderWindowAfterSettledRender();
+         if(typeof projectSessionArtifactsForOwner==='function') projectSessionArtifactsForOwner(completedSid);
+       }
+       if(_isActiveSession()) _queueDrainSid=activeSid;
+diff --git a/static/style.css b/static/style.css
+index 98f6b7f0fec..f996dcbd2f8 100644
+--- a/static/style.css
++++ b/static/style.css
+@@ -2234,6 +2234,7 @@
+   .notes-preview-card .memory-content{max-height:420px;overflow:auto;}
+ .field-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:5px;opacity:.8;}
+   select{width:100%;background:var(--input-bg);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 28px 8px 10px;font-size:12px;outline:none;appearance:none;margin-bottom:6px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238888aa' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;}
++  .insights-period-select{width:auto;border-radius:6px;padding:6px 28px 6px 10px;font-size:12px;margin-bottom:0;}
+   select:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-bg);}
+   optgroup{color:var(--muted);font-size:11px;font-weight:700;}
+   option{background:var(--bg);color:var(--text);padding:6px;}
+diff --git a/static/ui.js b/static/ui.js
+index 56af87daeaf..abe4634d00c 100644
+--- a/static/ui.js
++++ b/static/ui.js
+@@ -609,6 +609,9 @@ function _resetMessageRenderWindow(sid){
+   clearVisibleMessageRowCache();
+   _clearMessageVirtualHeightCache();
+ }
++function _restoreMessageRenderWindowAfterSettledRender(){
++  _messageRenderWindowSize=MESSAGE_RENDER_WINDOW_DEFAULT;
++}
+ function _cancelMessageVirtualizedRender(){
+   if(_messageVirtualScrollRaf){
+     cancelAnimationFrame(_messageVirtualScrollRaf);
+@@ -1625,6 +1628,14 @@ async function jumpToSessionStart(){
+     // insertion is blocked by !S.busy, losing Activity until "done" fires.
+     if(!(S.busy||S.activeStreamId)){
+       renderMessages({ preserveScroll:true });
++    }else if(typeof _scheduleMessageVirtualizedRender==='function'){
++      // ...but on a virtualized transcript SOMETHING still has to mount the new
++      // render window. The scroll listener used to do it; it now correctly skips
++      // while a programmatic scroll is in flight (the idle re-render-loop fix),
++      // and this path deliberately does not call renderMessages() — so without an
++      // explicit schedule the jump lands on an all-spacer, zero-row transcript.
++      // Force the window update here, after invalidating _messageVirtualWindowKey.
++      _scheduleMessageVirtualizedRender(true);
+     }
+     requestAnimationFrame(()=>{
+       container.scrollTop=0;
+@@ -4572,10 +4583,16 @@ function renderModelDropdown(){
+     else if(_prevHasSearch){ for(const k in _groupOpenState) delete _groupOpenState[k]; }
+     _prevHasSearch=hasSearch;
+     const found=new Set();
++    // Fold whitespace/hyphens/dots on both sides so "ox alpha", "ox-alpha" and
++    // "ox.alpha" all match the same model (OpenRouter display names use spaces,
++    // ids use slashes/hyphens) (#7228).
++    const _foldModelSearch=(s)=>String(s||'').toLowerCase().replace(/[\s._-]+/g,'');
++    const foldTerm=_foldModelSearch(term);
+     for(const m of _modelData){
+       const name=m.name.toLowerCase();
+       const id=m.id.toLowerCase();
+-      if(name.includes(term)||id.includes(term)){
++      if(name.includes(term)||id.includes(term)
++         ||(foldTerm&&(_foldModelSearch(name).includes(foldTerm)||_foldModelSearch(id).includes(foldTerm)))){
+         found.add(m.value);
+       }
+     }
+@@ -6345,12 +6362,12 @@ if(typeof window!=='undefined'){
+   },{capture:true,passive:true});
+   let _scrollRaf=0;
+   el.addEventListener('scroll',()=>{
+-    _scheduleMessageVirtualizedRender();
+     if(_messageJumpScrollOwner){
+       _scheduleMessageJumpScrollReconcile(_messageJumpScrollOwner.generation);
+       return;
+     }
+     if(_freshProgrammaticScrollActive()) return;
++    _scheduleMessageVirtualizedRender();
+     _markMessageVirtualScrollActive();
+     cancelAnimationFrame(_scrollRaf);
+     _scrollRaf=requestAnimationFrame(()=>{
+@@ -7496,7 +7513,7 @@ function _stripXmlToolCallsDisplay(s){
+   s=s.replace(/<(?:\s*｜\s*DSML\s*[｜|]\s*)?function_calls(?:>|$)[\s\S]*$/i,'');
+   // Remove malformed DSML tag fragments like "<｜DSML |" that can leak in tokens.
+   s=s.replace(/<\s*｜\s*DSML\s*[｜|]\s*/gi,'');
+-  return s.trim();
++  return s.replace(/^\s+/, '');
+ }
+ 
+ function _sanitizeThinkingDisplayText(text){

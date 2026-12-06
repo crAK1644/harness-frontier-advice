@@ -1,0 +1,30 @@
+{
+  "log_parser": "parse_log_gotest",
+  "parsed_counts": {
+    "PASSED": 19,
+    "FAILED": 0,
+    "SKIPPED": 0,
+    "ERROR": 0
+  },
+  "fail_to_pass": {
+    "github.com/rest-sh/restish/v2/internal/cli::TestExplicitPrintBodyBodylessEncodedResponsesWriteNothing": "PASSED",
+    "github.com/rest-sh/restish/v2/internal/cli::TestExplicitPrintBodyBodylessEncodedResponsesWriteNothing/204_gzip": "PASSED",
+    "github.com/rest-sh/restish/v2/internal/cli::TestGeneratedCommandNoContentWithEncodingHeader": "PASSED",
+    "github.com/rest-sh/restish/v2/internal/cli::TestGeneratedCommandNoContentWithEncodingHeader/gzip": "PASSED",
+    "github.com/rest-sh/restish/v2/internal/output::TestNormalize_BodylessResponsesSkipContentEncoding": "PASSED",
+    "github.com/rest-sh/restish/v2/internal/output::TestNormalize_BodylessResponsesSkipContentEncoding/no_content_gzip": "PASSED"
+  },
+  "pass_to_pass": {
+    "github.com/rest-sh/restish/v2/internal/cli::TestExplicitPrintBodyBodylessEncodedResponsesWriteNothing/204_identity": "PASSED",
+    "github.com/rest-sh/restish/v2/internal/cli::TestExplicitPrintBodyBodylessEncodedResponsesWriteNothing/204_no_encoding": "PASSED",
+    "github.com/rest-sh/restish/v2/internal/cli::TestExplicitPrintBodyNoContentNonTTYWritesNothing": "PASSED",
+    "github.com/rest-sh/restish/v2/internal/cli::TestGeneratedCommandNoContentWithEncodingHeader/identity": "PASSED",
+    "github.com/rest-sh/restish/v2/internal/cli::TestGeneratedCommandNoContentWithEncodingHeader/no_encoding": "PASSED",
+    "github.com/rest-sh/restish/v2/internal/output::TestNormalize_BodylessResponsesSkipContentEncoding/no_content_identity": "PASSED",
+    "github.com/rest-sh/restish/v2/internal/output::TestNormalize_BodylessResponsesSkipContentEncoding/no_content_no_encoding": "PASSED",
+    "github.com/rest-sh/restish/v2/internal/output::TestNormalize_EmptyBody": "PASSED"
+  },
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": true,
+  "resolved": true
+}

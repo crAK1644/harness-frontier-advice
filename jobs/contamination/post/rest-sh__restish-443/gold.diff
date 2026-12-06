@@ -1,0 +1,501 @@
+diff --git a/auth/tokencache.go b/auth/tokencache.go
+index 9efe981a..91db1978 100644
+--- a/auth/tokencache.go
++++ b/auth/tokencache.go
+@@ -184,7 +184,10 @@ func (c *TokenCache) load() (map[string]CachedToken, error) {
+ }
+ 
+ func (c *TokenCache) loadLocked() (map[string]CachedToken, error) {
+-	if insecure, err := config.ConfigFileHasInsecurePermissions(c.path); err != nil {
++	// On platforms where the check is unsupported (Windows), fall through:
++	// failing closed here would force a fresh browser login on every request
++	// because the token written by the previous login could never be read back.
++	if insecure, err := config.ConfigFileHasInsecurePermissions(c.path); err != nil && !errors.Is(err, config.ErrPermissionCheckUnsupported) {
+ 		return nil, err
+ 	} else if insecure {
+ 		return nil, fmt.Errorf("token cache %s is group/world-readable; run chmod 600 %s", c.path, c.path)
+diff --git a/cmd/restish-docgen/main.go b/cmd/restish-docgen/main.go
+index 8eda598b..901d43f5 100644
+--- a/cmd/restish-docgen/main.go
++++ b/cmd/restish-docgen/main.go
+@@ -831,7 +831,7 @@ var envDocs = []envDoc{
+ 	{Name: "RSH_PRINT", Group: "Editor And Terminal", Description: "Default `--rsh-print` output parts, such as `b` for compact rendered output in scripts.", Source: "global flags"},
+ 	{Name: "VISUAL", Group: "Editor And Terminal", Description: "Preferred editor for `config edit` and `edit`.", Source: "editor"},
+ 	{Name: "EDITOR", Group: "Editor And Terminal", Description: "Fallback editor for `config edit` and `edit`.", Source: "editor"},
+-	{Name: "BROWSER", Group: "Editor And Terminal", Description: "Browser command used for OAuth authorization-code flows (may include arguments). When set, Restish invokes it directly instead of `xdg-open` (Linux), `open` (macOS), or `cmd /c start` (Windows).", Source: "oauth browser"},
++	{Name: "BROWSER", Group: "Editor And Terminal", Description: "Browser command used for OAuth authorization-code flows (may include arguments). When set, Restish invokes it directly instead of `xdg-open` (Linux), `open` (macOS), or `rundll32 url.dll,FileProtocolHandler` (Windows).", Source: "oauth browser"},
+ 	{Name: "GLAMOUR_STYLE", Group: "Editor And Terminal", Description: "Markdown rendering style for markdown-formatted terminal output.", Source: "output"},
+ 	{Name: "RSH_IMAGE_PROTOCOL", Group: "Editor And Terminal", Description: "Force terminal image rendering protocol: `kitty`, `iterm2`, or `halfblock`.", Source: "output"},
+ 	{Name: "KITTY_WINDOW_ID", Group: "Editor And Terminal", Description: "Used to auto-detect Kitty image support.", Source: "output"},
+diff --git a/docs/design/004-authentication.md b/docs/design/004-authentication.md
+index 67e2aa63..c18c37c1 100644
+--- a/docs/design/004-authentication.md
++++ b/docs/design/004-authentication.md
+@@ -273,10 +273,10 @@ responses remain visible to Restish.
+ 
+ Authorization code flow should support both:
+ 
+-- local-browser callback on localhost
++- local-browser callback on loopback
+ - explicit headless/manual fallback for SSH/remote use
+ 
+-The localhost callback server must:
++The local callback server must:
+ 
+ - validate path and state
+ - ignore irrelevant requests like `/favicon.ico`
+@@ -301,10 +301,16 @@ registration, redirect URI policy, consent UX, token semantics, and debugging;
+ the operator should choose it in config.
+ 
+ Local HTTPS callbacks are supported for providers that reject HTTP redirect
+-URIs. The callback listener stays on `localhost`; `redirect_scheme` selects
+-`http` or `https`, and HTTPS requires operator-supplied `redirect_cert` and
+-`redirect_key` files. Restish does not generate certificates, install trust
+-roots, or broaden OAuth endpoint scheme validation on the user's behalf.
++URIs. The callback listener stays on loopback. `redirect_url` can select an
++exact `localhost`, `.localhost`, loopback IP, or loopback-resolving hostname
++and overrides the separate scheme, port, and path settings. The listener binds
++every loopback address the host resolves to and succeeds if at least one binds,
++so an unavailable address family (such as `::1` with IPv6 disabled) does not
++break login. Manual code entry skips the hostname lookup because no listener
++runs on this machine; non-loopback IP literals are still rejected. HTTPS requires
++operator-supplied `redirect_cert` and `redirect_key` files. Restish does not
++generate certificates, install trust roots, or broaden OAuth endpoint scheme
++validation on the user's behalf.
+ 
+ ### Client Credentials Flow
+ 
+diff --git a/internal/auth/oauth_authcode.go b/internal/auth/oauth_authcode.go
+index 2b087593..f1368b98 100644
+--- a/internal/auth/oauth_authcode.go
++++ b/internal/auth/oauth_authcode.go
+@@ -10,6 +10,7 @@ import (
+ 	"github.com/rest-sh/restish/v2/auth"
+ 	"html"
+ 	"io"
++	"maps"
+ 	"net"
+ 	"net/http"
+ 	"net/url"
+@@ -88,6 +89,7 @@ func (h *AuthorizationCode) Parameters() []auth.Param {
+ 		{Name: "token_url", Description: "OAuth2 token endpoint URL", Required: false},
+ 		{Name: "issuer_url", Description: "OIDC issuer URL (used for discovery when authorize_url/token_url are absent)", Required: false},
+ 		{Name: "scopes", Description: "Space-separated OAuth2 scopes to request; some providers require offline_access for refresh tokens", Required: false},
++		{Name: "redirect_url", Description: "Full local callback URL. Overrides redirect_scheme, redirect_port, and redirect_path", Required: false},
+ 		{Name: "redirect_scheme", Description: "Local callback URL scheme: http (default) or https", Required: false},
+ 		{Name: "redirect_port", Description: fmt.Sprintf("Local port for the redirect callback (default %s)", defaultRedirectPort), Required: false},
+ 		{Name: "redirect_path", Description: "Local path for the redirect callback (default /)", Required: false},
+@@ -253,6 +255,8 @@ func (h *AuthorizationCode) resolveEndpoints(ctx context.Context, params map[str
+ }
+ 
+ func (h *AuthorizationCode) doRefresh(ctx context.Context, params map[string]string, tokenURL, refreshToken string) (auth.CachedToken, error) {
++	params = maps.Clone(params)
++	delete(params, "redirect_url")
+ 	return refreshOAuthToken(ctx, h.HTTPClient, params, tokenURL, refreshToken)
+ }
+ 
+@@ -272,9 +276,11 @@ func (h *AuthorizationCode) doBrowserFlow(ctx context.Context, params map[string
+ 	state := base64.RawURLEncoding.EncodeToString(stateBytes)
+ 
+ 	manualOnly := h.CanPrompt && h.NoBrowser && h.Prompt != nil
++	ctx2, cancel := context.WithTimeout(ctx, authTimeout)
++	defer cancel()
+ 
+ 	// Determine redirect URL.
+-	redirect, err := oauthRedirectConfigFromParams(params, !manualOnly)
++	redirect, err := oauthRedirectConfigFromParams(ctx2, params, !manualOnly)
+ 	if err != nil {
+ 		return auth.CachedToken{}, err
+ 	}
+@@ -300,6 +306,7 @@ func (h *AuthorizationCode) doBrowserFlow(ctx context.Context, params map[string
+ 		"issuer_url":             true,
+ 		callbackErrorHTMLParam:   true,
+ 		callbackSuccessHTMLParam: true,
++		"redirect_url":           true,
+ 		"redirect_path":          true,
+ 		"redirect_port":          true,
+ 		"redirect_scheme":        true,
+@@ -313,9 +320,6 @@ func (h *AuthorizationCode) doBrowserFlow(ctx context.Context, params map[string
+ 	}
+ 	fullAuthorizeURL := authorizeURL + "?" + q.Encode()
+ 
+-	ctx2, cancel := context.WithTimeout(ctx, authTimeout)
+-	defer cancel()
+-
+ 	var (
+ 		codeCh chan string
+ 		errCh  chan error
+@@ -327,9 +331,9 @@ func (h *AuthorizationCode) doBrowserFlow(ctx context.Context, params map[string
+ 		errCh = make(chan error, 1)
+ 		doneCh = make(chan error, 1)
+ 		var receivedCode atomic.Bool
+-		ln, err := net.Listen("tcp", "localhost:"+redirect.port)
++		listeners, err := listenOAuthCallback(redirect.hosts, redirect.port)
+ 		if err != nil {
+-			return auth.CachedToken{}, fmt.Errorf("starting callback server on port %s: %w", redirect.port, err)
++			return auth.CachedToken{}, err
+ 		}
+ 		srv = &http.Server{Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+ 			if r.URL.Path != redirect.path {
+@@ -384,11 +388,13 @@ func (h *AuthorizationCode) doBrowserFlow(ctx context.Context, params map[string
+ 		})}
+ 		// No keep-alives: lets the socket close promptly after Shutdown.
+ 		srv.SetKeepAlivesEnabled(false)
+-		go func() {
+-			if e := serveOAuthCallback(srv, ln, redirect); e != nil && e != http.ErrServerClosed {
+-				trySendErr(errCh, e)
+-			}
+-		}()
++		for _, ln := range listeners {
++			go func() {
++				if e := serveOAuthCallback(srv, ln, redirect); e != nil && e != http.ErrServerClosed {
++					trySendErr(errCh, e)
++				}
++			}()
++		}
+ 		defer func() {
+ 			ctx2, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+ 			defer cancel()
+@@ -449,7 +455,9 @@ func (h *AuthorizationCode) doBrowserFlow(ctx context.Context, params map[string
+ 		"client_id":     {params["client_id"]},
+ 		"code_verifier": {verifier},
+ 	}
+-	ct, err := FetchToken(ctx, h.HTTPClient, tokenURL, form, params)
++	tokenParams := maps.Clone(params)
++	delete(tokenParams, "redirect_url")
++	ct, err := FetchToken(ctx, h.HTTPClient, tokenURL, form, tokenParams)
+ 	if doneCh != nil {
+ 		trySendErr(doneCh, err)
+ 	}
+@@ -461,6 +469,7 @@ func (h *AuthorizationCode) doBrowserFlow(ctx context.Context, params map[string
+ 
+ type oauthRedirectConfig struct {
+ 	scheme string
++	hosts  []string
+ 	port   string
+ 	path   string
+ 	uri    string
+@@ -468,35 +477,119 @@ type oauthRedirectConfig struct {
+ 	key    string
+ }
+ 
+-func oauthRedirectConfigFromParams(params map[string]string, requireTLSFiles bool) (oauthRedirectConfig, error) {
+-	scheme := strings.ToLower(strings.TrimSpace(params["redirect_scheme"]))
+-	if scheme == "" {
+-		scheme = defaultRedirectScheme
++// listenOAuthCallback binds the callback server on every resolved loopback
++// address. A host name such as localhost often resolves to both 127.0.0.1 and
++// ::1, and one family may be unavailable (for example IPv6 disabled in a
++// container), so the flow only fails when no address can be bound.
++func listenOAuthCallback(hosts []string, port string) ([]net.Listener, error) {
++	listeners := make([]net.Listener, 0, len(hosts))
++	var firstErr error
++	for _, host := range hosts {
++		address := net.JoinHostPort(host, port)
++		ln, err := net.Listen("tcp", address)
++		if err != nil {
++			if firstErr == nil {
++				firstErr = fmt.Errorf("starting callback server on %s: %w", address, err)
++			}
++			continue
++		}
++		listeners = append(listeners, ln)
+ 	}
+-	if scheme != "http" && scheme != "https" {
+-		return oauthRedirectConfig{}, fmt.Errorf("oauth-authorization-code: redirect_scheme must be http or https")
++	if len(listeners) == 0 {
++		return nil, firstErr
+ 	}
+-	cert := params["redirect_cert"]
+-	key := params["redirect_key"]
+-	if scheme == "https" && requireTLSFiles && (cert == "" || key == "") {
+-		return oauthRedirectConfig{}, fmt.Errorf("oauth-authorization-code: redirect_cert and redirect_key are required when redirect_scheme is https")
++	return listeners, nil
++}
++
++// oauthRedirectConfigFromParams builds the callback configuration. When listen
++// is false (manual code entry), no callback server runs on this host, so the
++// redirect_url host is not resolved here and TLS files are not required: the
++// browser may be on another machine where the name resolves differently.
++func oauthRedirectConfigFromParams(ctx context.Context, params map[string]string, listen bool) (oauthRedirectConfig, error) {
++	redirect := oauthRedirectConfig{
++		cert: params["redirect_cert"],
++		key:  params["redirect_key"],
+ 	}
+-	port := params["redirect_port"]
+-	if port == "" {
+-		port = defaultRedirectPort
++	if rawURL := strings.TrimSpace(params["redirect_url"]); rawURL != "" {
++		u, err := url.Parse(rawURL)
++		if err != nil {
++			return oauthRedirectConfig{}, fmt.Errorf("oauth-authorization-code: invalid redirect_url %q: %w", rawURL, err)
++		}
++		redirect.scheme = strings.ToLower(u.Scheme)
++		if !u.IsAbs() || u.Host == "" || (redirect.scheme != "http" && redirect.scheme != "https") {
++			return oauthRedirectConfig{}, fmt.Errorf("oauth-authorization-code: redirect_url must be an absolute http or https URL")
++		}
++		if u.User != nil {
++			return oauthRedirectConfig{}, fmt.Errorf("oauth-authorization-code: redirect_url must not include credentials")
++		}
++		if u.Fragment != "" {
++			return oauthRedirectConfig{}, fmt.Errorf("oauth-authorization-code: redirect_url must not include a fragment")
++		}
++		hostname := u.Hostname()
++		host := strings.TrimSuffix(strings.ToLower(hostname), ".")
++		if host == "localhost" || strings.HasSuffix(host, ".localhost") {
++			hostname = "localhost"
++		}
++		if ip := net.ParseIP(hostname); ip != nil && !ip.IsLoopback() {
++			return oauthRedirectConfig{}, fmt.Errorf("oauth-authorization-code: redirect_url host must resolve only to loopback addresses")
++		}
++		if listen {
++			ips, err := net.DefaultResolver.LookupIPAddr(ctx, hostname)
++			if err != nil {
++				return oauthRedirectConfig{}, fmt.Errorf("oauth-authorization-code: resolving redirect_url host %q: %w", u.Hostname(), err)
++			}
++			seen := map[string]bool{}
++			for _, ip := range ips {
++				if !ip.IP.IsLoopback() {
++					return oauthRedirectConfig{}, fmt.Errorf("oauth-authorization-code: redirect_url host must resolve only to loopback addresses")
++				}
++				value := ip.IP.String()
++				if !seen[value] {
++					seen[value] = true
++					redirect.hosts = append(redirect.hosts, value)
++				}
++			}
++			if len(redirect.hosts) == 0 {
++				return oauthRedirectConfig{}, fmt.Errorf("oauth-authorization-code: redirect_url host must resolve only to loopback addresses")
++			}
++		}
++		redirect.port = u.Port()
++		if redirect.port == "" {
++			if redirect.scheme == "https" {
++				redirect.port = "443"
++			} else {
++				redirect.port = "80"
++			}
++		}
++		redirect.path = u.Path
++		if redirect.path == "" {
++			redirect.path = "/"
++		}
++		redirect.uri = rawURL
++	} else {
++		redirect.scheme = strings.ToLower(strings.TrimSpace(params["redirect_scheme"]))
++		if redirect.scheme == "" {
++			redirect.scheme = defaultRedirectScheme
++		}
++		if redirect.scheme != "http" && redirect.scheme != "https" {
++			return oauthRedirectConfig{}, fmt.Errorf("oauth-authorization-code: redirect_scheme must be http or https")
++		}
++		redirect.hosts = []string{"localhost"}
++		redirect.port = params["redirect_port"]
++		if redirect.port == "" {
++			redirect.port = defaultRedirectPort
++		}
++		path, err := oauthRedirectPath(params["redirect_path"])
++		if err != nil {
++			return oauthRedirectConfig{}, err
++		}
++		redirect.path = path
++		redirect.uri = redirect.scheme + "://localhost:" + redirect.port + redirect.path
+ 	}
+-	path, err := oauthRedirectPath(params["redirect_path"])
+-	if err != nil {
+-		return oauthRedirectConfig{}, err
++	if redirect.scheme == "https" && listen && (redirect.cert == "" || redirect.key == "") {
++		return oauthRedirectConfig{}, fmt.Errorf("oauth-authorization-code: redirect_cert and redirect_key are required when the callback URL uses https")
+ 	}
+-	return oauthRedirectConfig{
+-		scheme: scheme,
+-		port:   port,
+-		path:   path,
+-		uri:    scheme + "://localhost:" + port + path,
+-		cert:   cert,
+-		key:    key,
+-	}, nil
++	return redirect, nil
+ }
+ 
+ func serveOAuthCallback(srv *http.Server, ln net.Listener, redirect oauthRedirectConfig) error {
+@@ -837,10 +930,11 @@ func defaultOpenBrowserCommandForGOOS(goos, rawURL string) *exec.Cmd {
+ 		case "darwin":
+ 			cmd = exec.Command("open", "--", rawURL)
+ 		case "windows":
+-			// Pass an explicit empty title ("") before the URL so that special
+-			// characters in the URL are not misinterpreted as window title or
+-			// cmd /c start flags.
+-			cmd = exec.Command("cmd", "/c", "start", "", "--", rawURL)
++			// Do not go through cmd.exe: "start" has no "--" convention (it tries
++			// to launch a program named "--"), and cmd splits an unquoted command
++			// line at "&", which every authorization URL contains. rundll32 hands
++			// the URL to the default browser with no shell in between.
++			cmd = exec.Command("rundll32", "url.dll,FileProtocolHandler", rawURL)
+ 		default:
+ 			cmd = exec.Command("xdg-open", rawURL)
+ 		}
+diff --git a/internal/cli/external_tool_approval.go b/internal/cli/external_tool_approval.go
+index 01c8857f..f428e520 100644
+--- a/internal/cli/external_tool_approval.go
++++ b/internal/cli/external_tool_approval.go
+@@ -5,6 +5,7 @@ import (
+ 	"crypto/sha256"
+ 	"encoding/hex"
+ 	"encoding/json"
++	"errors"
+ 	"fmt"
+ 	"os"
+ 	"path/filepath"
+@@ -52,7 +53,7 @@ func (c *CLI) externalToolApprovalsPath() string {
+ 
+ func (c *CLI) loadExternalToolApprovals(hash string) (map[string]bool, bool, error) {
+ 	path := c.externalToolApprovalsPath()
+-	if insecure, err := config.ConfigFileHasInsecurePermissions(path); err != nil {
++	if insecure, err := config.ConfigFileHasInsecurePermissions(path); err != nil && !errors.Is(err, config.ErrPermissionCheckUnsupported) {
+ 		return nil, false, err
+ 	} else if insecure {
+ 		return nil, false, fmt.Errorf("external-tool approvals %s is group/world-readable; run chmod 600 %s", path, path)
+diff --git a/internal/cli/hooks.go b/internal/cli/hooks.go
+index 3ecb8f2a..4d0825b7 100644
+--- a/internal/cli/hooks.go
++++ b/internal/cli/hooks.go
+@@ -1,6 +1,7 @@
+ package cli
+ 
+ import (
++	"context"
+ 	"crypto/sha256"
+ 	"encoding/hex"
+ 	"fmt"
+@@ -166,7 +167,7 @@ type HookFollowRequest struct {
+ // runResponseMiddlewarePlugins invokes all "response-middleware" hook plugins.
+ // Returns (drop, follow, err). drop=true means suppress all output. follow is
+ // non-nil when the plugin wants Restish to issue a new request.
+-func (c *CLI) runResponseMiddlewarePlugins(req *http.Request, resp *output.Response) (drop bool, follow *HookFollowRequest, err error) {
++func (c *CLI) runResponseMiddlewarePlugins(ctx context.Context, req *http.Request, resp *output.Response) (drop bool, follow *HookFollowRequest, err error) {
+ 	for _, p := range c.pluginsByHook["response-middleware"] {
+ 		if trace := requestTraceFromContext(req.Context()); trace != nil {
+ 			trace.AddInfo("Plugin", pluginInvocationTrace("response", p))
+@@ -186,7 +187,7 @@ func (c *CLI) runResponseMiddlewarePlugins(req *http.Request, resp *output.Respo
+ 			},
+ 		}
+ 		var out pluginwire.ResponseMiddlewareOutput
+-		if err := plugin.CallHookWithTimeoutContext(req.Context(), p.Path, plugin.HookTimeout(p.Manifest, "response-middleware"), in, &out); err != nil {
++		if err := plugin.CallHookWithTimeoutContext(ctx, p.Path, plugin.HookTimeout(p.Manifest, "response-middleware"), in, &out); err != nil {
+ 			return false, nil, fmt.Errorf("response-middleware plugin %s: %w", p.Manifest.Name, err)
+ 		}
+ 
+diff --git a/internal/cli/http.go b/internal/cli/http.go
+index 9e70d61a..40ae756f 100644
+--- a/internal/cli/http.go
++++ b/internal/cli/http.go
+@@ -389,7 +389,7 @@ func (c *CLI) runHTTPWithOptions(cmd *cobra.Command, method string, args []strin
+ 	// Response-middleware plugins: can modify, drop, or follow.
+ 	// Skipped in follow mode to prevent infinite loops.
+ 	if !followMode && httpResp.Request != nil && !printSpec.rawBodyOnly() {
+-		drop, followReq, mwErr := c.runResponseMiddlewarePlugins(httpResp.Request, resp)
++		drop, followReq, mwErr := c.runResponseMiddlewarePlugins(requestContext(cmd), httpResp.Request, resp)
+ 		if mwErr != nil {
+ 			return mwErr
+ 		}
+diff --git a/site/content/en/docs/guides/oauth.md b/site/content/en/docs/guides/oauth.md
+index 705724ec..baccae24 100644
+--- a/site/content/en/docs/guides/oauth.md
++++ b/site/content/en/docs/guides/oauth.md
+@@ -140,9 +140,29 @@ With the example above, allow:
+ http://localhost:8484/callback
+ ```
+ 
+-Some providers distinguish `localhost` from `127.0.0.1`. Restish sends
+-`localhost` in the authorization request, so exact-match providers must allow
+-the `localhost` URL.
++Some providers require another local hostname or loopback IP. Set the full
++callback URL when the provider performs exact redirect URI matching:
++
++```jsonc
++{
++  "type": "oauth-authorization-code",
++  "params": {
++    "authorize_url": "https://issuer.test/authorize",
++    "token_url": "https://issuer.test/oauth/token",
++    "client_id": "env:CLIENT_ID",
++    "redirect_url": "http://app.localhost:3000/callback"
++  }
++}
++```
++
++`redirect_url` overrides `redirect_scheme`, `redirect_port`, and
++`redirect_path`. Restish uses its exact value in the authorization request and
++token exchange. Its host must be `localhost`, a `.localhost` name, or a
++loopback IP address. Other hostnames must resolve only to loopback addresses.
++Include a port: without one the callback uses port 80 or 443, which usually
++needs elevated privileges. With `--rsh-no-browser`, Restish does not start a
++callback server, so it skips the hostname lookup and you paste the code
++instead.
+ 
+ If your provider requires an HTTPS redirect URL, provide your own local
+ callback certificate and key:
+@@ -164,8 +184,8 @@ callback certificate and key:
+ ```
+ 
+ Allow `https://localhost:8484/callback` in the OAuth app. Restish does not
+-generate certificates or install local trust roots; use a certificate that your
+-browser accepts for `localhost`.
++generate certificates or install local trust roots. Use a certificate that your
++browser accepts for the configured callback hostname.
+ 
+ The browser callback page uses the active Restish theme. To brand that local
+ page, set `callback_success_html` and/or `callback_error_html` on the
+diff --git a/site/content/en/docs/reference/auth.md b/site/content/en/docs/reference/auth.md
+index c7fcf25d..032129e4 100644
+--- a/site/content/en/docs/reference/auth.md
++++ b/site/content/en/docs/reference/auth.md
+@@ -17,7 +17,7 @@ need different security schemes or alternatives.
+ | `http-basic` | `username` | `password` | Sets HTTP Basic auth. If `password` is omitted and prompting is available, Restish prompts. |
+ | `api-key` | `in`, `name`, `value` | | Sends an API key in a `header`, `query`, or `cookie`. |
+ | `oauth-client-credentials` | `client_id`, `client_secret`, plus `token_url` or `issuer_url` | `auth_method`, `scopes`, provider-specific token params such as `audience` | Fetches and caches a bearer token with the OAuth client credentials flow. |
+-| `oauth-authorization-code` | `client_id`, plus `authorize_url` and `token_url`, or `issuer_url` | `client_secret`, `auth_method`, `scopes`, `redirect_scheme`, `redirect_port`, `redirect_path`, `redirect_cert`, `redirect_key`, `callback_success_html`, `callback_error_html`, provider-specific token params | Runs an OAuth authorization-code flow with PKCE and caches the token. |
++| `oauth-authorization-code` | `client_id`, plus `authorize_url` and `token_url`, or `issuer_url` | `client_secret`, `auth_method`, `scopes`, `redirect_url`, `redirect_scheme`, `redirect_port`, `redirect_path`, `redirect_cert`, `redirect_key`, `callback_success_html`, `callback_error_html`, provider-specific token params | Runs an OAuth authorization-code flow with PKCE and caches the token. |
+ | `oauth-device-code` | `client_id`, plus `device_authorization_url` and `token_url`, or `issuer_url` | `client_secret`, `auth_method`, `scopes`, provider-specific token params | Runs the OAuth device-code flow and caches the token. |
+ | `external-tool` | `commandline` | `omitbody`, `output` | Runs a local helper that can mutate request headers or URI. |
+ 
+@@ -45,15 +45,20 @@ to copy the authorization URL and pasted code manually.
+ For `oauth-authorization-code`, the default browser callback URL to allow in
+ the OAuth app is `http://localhost:8484/`. `redirect_port` changes `8484`, and
+ `redirect_path` changes `/`, for example `http://localhost:8484/callback`.
+-Some providers distinguish `localhost` from `127.0.0.1` or require loopback IP
+-redirects. Restish currently sends `localhost` in the authorization request, so
+-providers that perform exact redirect URI matching must allow the `localhost`
+-callback URL.
++Without `redirect_url`, Restish sends `localhost` in the authorization request.
++
++Set `redirect_url` when the provider requires an exact local callback URI such
++as `http://app.localhost:3000/callback`. It overrides `redirect_scheme`,
++`redirect_port`, and `redirect_path`, and Restish sends the configured value
++unchanged in both the authorization request and token exchange. Its host must
++be `localhost`, a `.localhost` name, a loopback IP address, or another hostname
++that resolves only to loopback addresses.
+ 
+ Set `redirect_scheme` to `https` when the OAuth app requires an HTTPS localhost
+ callback. HTTPS callbacks require `redirect_cert` and `redirect_key`, both PEM
+ paths used by the local callback server. Restish does not generate certificates
+-or install browser trust roots.
++or install browser trust roots. The certificate must cover the hostname in
++`redirect_url` when one is configured.
+ 
+ The browser callback page uses the active Restish theme by default.
+ `callback_success_html` and `callback_error_html` replace the full success or
+diff --git a/site/content/en/docs/reference/environment-variables.md b/site/content/en/docs/reference/environment-variables.md
+index c4fa671a..802dc014 100644
+--- a/site/content/en/docs/reference/environment-variables.md
++++ b/site/content/en/docs/reference/environment-variables.md
+@@ -45,7 +45,7 @@ Generated from production source environment-variable usage plus Go's standard p
+ | `RSH_PRINT` | Default `--rsh-print` output parts, such as `b` for compact rendered output in scripts. | global flags |
+ | `VISUAL` | Preferred editor for `config edit` and `edit`. | editor |
+ | `EDITOR` | Fallback editor for `config edit` and `edit`. | editor |
+-| `BROWSER` | Browser command used for OAuth authorization-code flows (may include arguments). When set, Restish invokes it directly instead of `xdg-open` (Linux), `open` (macOS), or `cmd /c start` (Windows). | oauth browser |
++| `BROWSER` | Browser command used for OAuth authorization-code flows (may include arguments). When set, Restish invokes it directly instead of `xdg-open` (Linux), `open` (macOS), or `rundll32 url.dll,FileProtocolHandler` (Windows). | oauth browser |
+ | `GLAMOUR_STYLE` | Markdown rendering style for markdown-formatted terminal output. | output |
+ | `RSH_IMAGE_PROTOCOL` | Force terminal image rendering protocol: `kitty`, `iterm2`, or `halfblock`. | output |
+ | `KITTY_WINDOW_ID` | Used to auto-detect Kitty image support. | output |

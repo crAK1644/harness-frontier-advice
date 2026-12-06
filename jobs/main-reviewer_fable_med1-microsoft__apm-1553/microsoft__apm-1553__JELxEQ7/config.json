@@ -1,0 +1,31 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/microsoft__apm-1553",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "microsoft__apm-1553__JELxEQ7",
+    "trials_dir": "jobs/main-reviewer_fable_med1-microsoft__apm-1553",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "arm": "reviewer",
+            "advisor_model": "claude-fable-5-2",
+            "advisor_effort": "medium",
+            "resume_from": "jobs/main-harness-microsoft__apm-1553"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "be48eb08-20d8-42ed-b75d-b65634245860"
+}

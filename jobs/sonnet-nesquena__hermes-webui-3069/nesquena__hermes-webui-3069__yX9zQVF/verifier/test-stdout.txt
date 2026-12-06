@@ -1,0 +1,500 @@
+Updated 0 paths from 0f68252e
+============================= test session starts ==============================
+platform linux -- Python 3.13.14, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /hermes-webui
+configfile: pytest.ini
+plugins: anyio-4.14.1, asyncio-1.4.0, shard-0.1.2, timeout-2.4.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+timeout: 60.0s
+timeout method: signal
+timeout func_only: False
+collecting ... collected 11 items
+Running 11 items in this shard: tests/test_issue3019_cron_project_sessions.py::test_all_sessions_returns_project_cron_rows_but_not_default_background_rows[index-backed], tests/test_issue3019_cron_project_sessions.py::test_all_sessions_returns_project_cron_rows_but_not_default_background_rows[full-scan], tests/test_issue3019_cron_project_sessions.py::test_frontend_filters_actual_api_rows_for_all_project_views, tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_messages_send_optimistically_upserts_active_sidebar_row, tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_messages_send_renders_pending_assistant_placeholder_before_chat_start, tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_sessions_js_has_local_turn_upsert_helper, tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_messages_comments_document_why_each_optimistic_upsert_stays_separate, tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_chat_start_failure_clears_optimistic_streaming_state, tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_backend_compact_counts_pending_first_turn_as_visible, tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_backend_index_filter_keeps_pending_first_turn_sessions, tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_session_refresh_preserves_optimistic_first_turn_rows_when_server_lags
+
+tests/test_issue3019_cron_project_sessions.py::test_all_sessions_returns_project_cron_rows_but_not_default_background_rows[index-backed] FAILED [  9%]
+tests/test_issue3019_cron_project_sessions.py::test_all_sessions_returns_project_cron_rows_but_not_default_background_rows[full-scan] FAILED [ 18%]
+tests/test_issue3019_cron_project_sessions.py::test_frontend_filters_actual_api_rows_for_all_project_views FAILED [ 27%]
+tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_messages_send_optimistically_upserts_active_sidebar_row PASSED [ 36%]
+tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_messages_send_renders_pending_assistant_placeholder_before_chat_start PASSED [ 45%]
+tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_sessions_js_has_local_turn_upsert_helper PASSED [ 54%]
+tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_messages_comments_document_why_each_optimistic_upsert_stays_separate PASSED [ 63%]
+tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_chat_start_failure_clears_optimistic_streaming_state PASSED [ 72%]
+tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_backend_compact_counts_pending_first_turn_as_visible PASSED [ 81%]
+tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_backend_index_filter_keeps_pending_first_turn_sessions PASSED [ 90%]
+tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_session_refresh_preserves_optimistic_first_turn_rows_when_server_lags PASSED [100%]
+
+=================================== FAILURES ===================================
+_ test_all_sessions_returns_project_cron_rows_but_not_default_background_rows[index-backed] _
+
+isolated_sessions = PosixPath('/tmp/pytest-of-root/pytest-10/test_all_sessions_returns_proj0/sessions')
+indexed = True
+
+    @pytest.mark.parametrize("indexed", [True, False], ids=["index-backed", "full-scan"])
+    def test_all_sessions_returns_project_cron_rows_but_not_default_background_rows(
+        isolated_sessions, indexed
+    ):
+        """The API payload retains only useful project-assigned background rows."""
+        normal_project = _session("ordinary-project", project_id="project-p")
+        ordinary_unassigned = _session("ordinary-unassigned")
+        tagged = _session("tagged-background", project_id="project-p", source_tag="cron")
+        prefixed = _session("cron_prefixed", project_id="project-p")
+        unassigned = _session("cron_unassigned", source_tag="cron")
+        empty_tagged = _session(
+            "empty-tagged", project_id="project-p", source_tag="cron", messages=False
+        )
+        empty_prefixed = _session("cron_empty_prefixed", project_id="project-q", messages=False)
+        # This is a normal compression snapshot, not a background session.  It
+        # must retain the existing snapshot discoverability behavior and must not
+        # be mistaken for a cron row merely because it is otherwise sidebar-hidden.
+        snapshot = _session(
+            "normal-snapshot",
+            project_id="project-p",
+            pre_compression_snapshot=True,
+        )
+        stored = [
+            normal_project,
+            ordinary_unassigned,
+            tagged,
+            prefixed,
+            unassigned,
+            empty_tagged,
+            empty_prefixed,
+            snapshot,
+        ]
+        _persist(stored)
+    
+        original_session_state = {
+            row.session_id: (row.source_tag, row.project_id, list(row.messages))
+            for row in stored
+        }
+        index_payload = [row.compact() for row in stored]
+        if indexed:
+            # A stale duplicate and malformed entry exercise the index boundary;
+            # neither should create a duplicate row or a synthetic session.
+            index_payload.extend([dict(index_payload[2]), {"title": "missing id"}])
+            isolated_sessions.joinpath("_index.json").write_text(
+                json.dumps(index_payload), encoding="utf-8"
+            )
+            index_before = isolated_sessions.joinpath("_index.json").read_text()
+    
+        rows = all_sessions()
+        by_id = {row["session_id"]: row for row in rows}
+    
+>       assert {"ordinary-project", "ordinary-unassigned", "tagged-background", "cron_prefixed", "normal-snapshot"} <= set(by_id)
+E       AssertionError: assert {'cron_prefix...d-background'} <= {'normal-snap...y-unassigned'}
+E         
+E         Extra items in the left set:
+E         'tagged-background'
+E         'cron_prefixed'
+
+tests/test_issue3019_cron_project_sessions.py:105: AssertionError
+_ test_all_sessions_returns_project_cron_rows_but_not_default_background_rows[full-scan] _
+
+isolated_sessions = PosixPath('/tmp/pytest-of-root/pytest-10/test_all_sessions_returns_proj1/sessions')
+indexed = False
+
+    @pytest.mark.parametrize("indexed", [True, False], ids=["index-backed", "full-scan"])
+    def test_all_sessions_returns_project_cron_rows_but_not_default_background_rows(
+        isolated_sessions, indexed
+    ):
+        """The API payload retains only useful project-assigned background rows."""
+        normal_project = _session("ordinary-project", project_id="project-p")
+        ordinary_unassigned = _session("ordinary-unassigned")
+        tagged = _session("tagged-background", project_id="project-p", source_tag="cron")
+        prefixed = _session("cron_prefixed", project_id="project-p")
+        unassigned = _session("cron_unassigned", source_tag="cron")
+        empty_tagged = _session(
+            "empty-tagged", project_id="project-p", source_tag="cron", messages=False
+        )
+        empty_prefixed = _session("cron_empty_prefixed", project_id="project-q", messages=False)
+        # This is a normal compression snapshot, not a background session.  It
+        # must retain the existing snapshot discoverability behavior and must not
+        # be mistaken for a cron row merely because it is otherwise sidebar-hidden.
+        snapshot = _session(
+            "normal-snapshot",
+            project_id="project-p",
+            pre_compression_snapshot=True,
+        )
+        stored = [
+            normal_project,
+            ordinary_unassigned,
+            tagged,
+            prefixed,
+            unassigned,
+            empty_tagged,
+            empty_prefixed,
+            snapshot,
+        ]
+        _persist(stored)
+    
+        original_session_state = {
+            row.session_id: (row.source_tag, row.project_id, list(row.messages))
+            for row in stored
+        }
+        index_payload = [row.compact() for row in stored]
+        if indexed:
+            # A stale duplicate and malformed entry exercise the index boundary;
+            # neither should create a duplicate row or a synthetic session.
+            index_payload.extend([dict(index_payload[2]), {"title": "missing id"}])
+            isolated_sessions.joinpath("_index.json").write_text(
+                json.dumps(index_payload), encoding="utf-8"
+            )
+            index_before = isolated_sessions.joinpath("_index.json").read_text()
+    
+        rows = all_sessions()
+        by_id = {row["session_id"]: row for row in rows}
+    
+>       assert {"ordinary-project", "ordinary-unassigned", "tagged-background", "cron_prefixed", "normal-snapshot"} <= set(by_id)
+E       AssertionError: assert {'cron_prefix...d-background'} <= {'normal-snap...y-unassigned'}
+E         
+E         Extra items in the left set:
+E         'tagged-background'
+E         'cron_prefixed'
+
+tests/test_issue3019_cron_project_sessions.py:105: AssertionError
+_________ test_frontend_filters_actual_api_rows_for_all_project_views __________
+
+isolated_sessions = PosixPath('/tmp/pytest-of-root/pytest-10/test_frontend_filters_actual_a0/sessions')
+
+    @pytest.mark.skipif(NODE is None, reason="node not on PATH")
+    def test_frontend_filters_actual_api_rows_for_all_project_views(isolated_sessions):
+        """Rows returned by all_sessions are filtered by the real sidebar code."""
+        rows = []
+        for row in (
+            _session("ordinary-p", project_id="project-p"),
+            _session("ordinary-unassigned"),
+            _session("tagged-p", project_id="project-p", source_tag="cron"),
+            _session("cron_q", project_id="project-q"),
+        ):
+            row.save(skip_index=True)
+        rows = all_sessions()
+    
+>       assert set(_run_frontend_filter(rows, None)) == {"ordinary-p", "ordinary-unassigned"}
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_issue3019_cron_project_sessions.py:203: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = [{'session_id': 'ordinary-unassigned', 'title': 'Title ordinary-unassigned', 'workspace': '/root/.hermes/webui-test-0a...ry-p', 'title': 'Title ordinary-p', 'workspace': '/root/.hermes/webui-test-0a6b0797/test-workspace', 'model': '', ...}]
+active_project = None
+
+    def _run_frontend_filter(rows, active_project):
+        driver = r"""
+    const fs = require('fs');
+    const payload = JSON.parse(fs.readFileSync(0, 'utf8'));
+    class Element {
+      constructor(){ this.children=[]; this.dataset={}; this.style={}; this.scrollTop=0; this.clientHeight=1000; this.value='';
+        this.classList={add(){}, remove(){}, toggle(){}, contains(){return false;}}; }
+      appendChild(child){ this.children.push(child); return child; }
+      insertBefore(child, before){ this.children.unshift(child); return child; }
+      addEventListener(){}
+      setAttribute(){}
+      remove(){}
+      contains(){return false;}
+      replaceWith(){}
+      focus(){}
+      select(){}
+      get firstChild(){return this.children[0] || null;}
+      set innerHTML(value){ this.children=[]; }
+    }
+    const elements = {sessionSearch:new Element(), sessionList:new Element()};
+    const storage = {getItem(){return null;}, setItem(){}, removeItem(){}};
+    global.window = {_showCliSessions:false, _sidebarDensity:'compact', location:{pathname:'/',search:'',origin:'http://test'}, addEventListener(){}};
+    global.document = {visibilityState:'visible', hidden:false, body:new Element(),
+      getElementById(id){ return elements[id] || null; }, createElement(){return new Element();},
+      createTextNode(text){const e=new Element();e.textContent=text;return e;},
+      querySelectorAll(){return [];}, addEventListener(){}, hasFocus(){return true;}};
+    global.localStorage=storage; global.sessionStorage=storage;
+    global.S={session:null,messages:[]}; global.t=(key)=>key; global.li=()=>'';
+    global.api=async()=>({}); global.showToast=()=>{}; global.showConfirmDialog=async()=>false;
+    global.setStatus=()=>{}; global.location=window.location;
+    const after = String.raw`
+    // Keep this test focused on the cache predicate, not unrelated sidebar
+    // bookkeeping and rendering services.
+    _purgeStaleInflightEntries=()=>{}; closeSessionActionMenu=()=>{};
+    _attachChildSessionsToSidebarRows=(rows)=>rows; _collapseSessionLineageForSidebar=(rows)=>rows;
+    _syncSidebarExpansionForActiveSession=()=>{}; _ensureSessionVirtualScrollHandler=()=>{};
+    _sessionLineageContainsSession=()=>false; _rememberRenderedStreamingState=()=>{};
+    _rememberRenderedSessionSnapshot=()=>{}; _hasUnreadForSession=()=>false;
+    _isSessionEffectivelyStreaming=()=>false; _isReadOnlySession=()=>false;
+    _sessionTimestampMs=()=>0; _sessionTimeBucketLabel=()=> 'Today'; _serverNowMs=()=>0;
+    _formatRelativeSessionTime=()=>''; _playSessionListFlipAnimation=()=>{};
+    _resyncSessionVirtualWindowAfterRender=()=>{}; _formatSessionModelWithGateway=()=>'';
+    _getChannelLabel=()=>''; _sourceKeyForSession=()=>''; _sessionSearchContentPreview=()=>'';
+    _appendHighlightedText=(el,text)=>{el.textContent=text;}; _sessionLineageKeyForRow=()=>null;
+    _sessionSegmentCount=()=>0; _lineageSegmentsForRender=()=>[]; _lineageReportNeedsFetch=()=>false;
+    _lineageReportCacheKey=()=>null; _fetchLineageReportForRow=async()=>{};
+    _sessionTitleForForkParent=()=>''; _truncatedSessionId=()=>'';
+    _allSessions=payload.rows; _activeProject=payload.active; _allProjects=[];
+    _contentSearchResults=[]; _sessionSourceFilter='webui'; _showArchived=false;
+    _sessionSelectMode=false; _sessionVisibleSidebarIds=[]; _otherProfileCount=0; _showAllProfiles=false;
+    renderSessionListFromCache();
+    console.log(JSON.stringify(_sessionVisibleSidebarIds));
+    `;
+    eval(fs.readFileSync(process.argv[1], 'utf8') + after);
+    """
+        result = subprocess.run(
+            [NODE, "-e", driver, str(SESSIONS_JS)],
+            input=json.dumps({"rows": rows, "active": active_project}),
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        if result.returncode:
+>           raise AssertionError(f"sessions.js driver failed: {result.stderr}")
+E           AssertionError: sessions.js driver failed: undefined:3273
+E             const searchQueryRaw=($('sessionSearch').value||'').trim();
+E                                  ^
+E           
+E           ReferenceError: $ is not defined
+E               at renderSessionListFromCache (eval at <anonymous> ([eval]:53:1), <anonymous>:3273:24)
+E               at eval (eval at <anonymous> ([eval]:53:1), <anonymous>:4456:1)
+E               at [eval]:53:1
+E               at runScriptInThisContext (node:internal/vm:143:10)
+E               at node:internal/process/execution:100:14
+E               at [eval]-wrapper:6:24
+E               at runScript (node:internal/process/execution:83:62)
+E               at evalScript (node:internal/process/execution:114:10)
+E               at node:internal/main/eval_string:30:3
+E           
+E           Node.js v18.20.4
+
+tests/test_issue3019_cron_project_sessions.py:186: AssertionError
+-------------- generated xml file: /tmp/rebench-test-results.xml ---------------
+=========================== short test summary info ============================
+FAILED tests/test_issue3019_cron_project_sessions.py::test_all_sessions_returns_project_cron_rows_but_not_default_background_rows[index-backed]
+FAILED tests/test_issue3019_cron_project_sessions.py::test_all_sessions_returns_project_cron_rows_but_not_default_background_rows[full-scan]
+FAILED tests/test_issue3019_cron_project_sessions.py::test_frontend_filters_actual_api_rows_for_all_project_views
+========================= 3 failed, 8 passed in 1.34s ==========================
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="11" time="1.342" timestamp="2026-11-07T17:26:27.651484+00:00" hostname="modal"><testcase classname="tests.test_issue3019_cron_project_sessions" name="test_all_sessions_returns_project_cron_rows_but_not_default_background_rows[index-backed]" time="0.861"><failure message="AssertionError: assert {'cron_prefix...d-background'} &lt;= {'normal-snap...y-unassigned'}&#10;  &#10;  Extra items in the left set:&#10;  'tagged-background'&#10;  'cron_prefixed'">isolated_sessions = PosixPath('/tmp/pytest-of-root/pytest-10/test_all_sessions_returns_proj0/sessions')
+indexed = True
+
+    @pytest.mark.parametrize("indexed", [True, False], ids=["index-backed", "full-scan"])
+    def test_all_sessions_returns_project_cron_rows_but_not_default_background_rows(
+        isolated_sessions, indexed
+    ):
+        """The API payload retains only useful project-assigned background rows."""
+        normal_project = _session("ordinary-project", project_id="project-p")
+        ordinary_unassigned = _session("ordinary-unassigned")
+        tagged = _session("tagged-background", project_id="project-p", source_tag="cron")
+        prefixed = _session("cron_prefixed", project_id="project-p")
+        unassigned = _session("cron_unassigned", source_tag="cron")
+        empty_tagged = _session(
+            "empty-tagged", project_id="project-p", source_tag="cron", messages=False
+        )
+        empty_prefixed = _session("cron_empty_prefixed", project_id="project-q", messages=False)
+        # This is a normal compression snapshot, not a background session.  It
+        # must retain the existing snapshot discoverability behavior and must not
+        # be mistaken for a cron row merely because it is otherwise sidebar-hidden.
+        snapshot = _session(
+            "normal-snapshot",
+            project_id="project-p",
+            pre_compression_snapshot=True,
+        )
+        stored = [
+            normal_project,
+            ordinary_unassigned,
+            tagged,
+            prefixed,
+            unassigned,
+            empty_tagged,
+            empty_prefixed,
+            snapshot,
+        ]
+        _persist(stored)
+    
+        original_session_state = {
+            row.session_id: (row.source_tag, row.project_id, list(row.messages))
+            for row in stored
+        }
+        index_payload = [row.compact() for row in stored]
+        if indexed:
+            # A stale duplicate and malformed entry exercise the index boundary;
+            # neither should create a duplicate row or a synthetic session.
+            index_payload.extend([dict(index_payload[2]), {"title": "missing id"}])
+            isolated_sessions.joinpath("_index.json").write_text(
+                json.dumps(index_payload), encoding="utf-8"
+            )
+            index_before = isolated_sessions.joinpath("_index.json").read_text()
+    
+        rows = all_sessions()
+        by_id = {row["session_id"]: row for row in rows}
+    
+&gt;       assert {"ordinary-project", "ordinary-unassigned", "tagged-background", "cron_prefixed", "normal-snapshot"} &lt;= set(by_id)
+E       AssertionError: assert {'cron_prefix...d-background'} &lt;= {'normal-snap...y-unassigned'}
+E         
+E         Extra items in the left set:
+E         'tagged-background'
+E         'cron_prefixed'
+
+tests/test_issue3019_cron_project_sessions.py:105: AssertionError</failure></testcase><testcase classname="tests.test_issue3019_cron_project_sessions" name="test_all_sessions_returns_project_cron_rows_but_not_default_background_rows[full-scan]" time="0.007"><failure message="AssertionError: assert {'cron_prefix...d-background'} &lt;= {'normal-snap...y-unassigned'}&#10;  &#10;  Extra items in the left set:&#10;  'tagged-background'&#10;  'cron_prefixed'">isolated_sessions = PosixPath('/tmp/pytest-of-root/pytest-10/test_all_sessions_returns_proj1/sessions')
+indexed = False
+
+    @pytest.mark.parametrize("indexed", [True, False], ids=["index-backed", "full-scan"])
+    def test_all_sessions_returns_project_cron_rows_but_not_default_background_rows(
+        isolated_sessions, indexed
+    ):
+        """The API payload retains only useful project-assigned background rows."""
+        normal_project = _session("ordinary-project", project_id="project-p")
+        ordinary_unassigned = _session("ordinary-unassigned")
+        tagged = _session("tagged-background", project_id="project-p", source_tag="cron")
+        prefixed = _session("cron_prefixed", project_id="project-p")
+        unassigned = _session("cron_unassigned", source_tag="cron")
+        empty_tagged = _session(
+            "empty-tagged", project_id="project-p", source_tag="cron", messages=False
+        )
+        empty_prefixed = _session("cron_empty_prefixed", project_id="project-q", messages=False)
+        # This is a normal compression snapshot, not a background session.  It
+        # must retain the existing snapshot discoverability behavior and must not
+        # be mistaken for a cron row merely because it is otherwise sidebar-hidden.
+        snapshot = _session(
+            "normal-snapshot",
+            project_id="project-p",
+            pre_compression_snapshot=True,
+        )
+        stored = [
+            normal_project,
+            ordinary_unassigned,
+            tagged,
+            prefixed,
+            unassigned,
+            empty_tagged,
+            empty_prefixed,
+            snapshot,
+        ]
+        _persist(stored)
+    
+        original_session_state = {
+            row.session_id: (row.source_tag, row.project_id, list(row.messages))
+            for row in stored
+        }
+        index_payload = [row.compact() for row in stored]
+        if indexed:
+            # A stale duplicate and malformed entry exercise the index boundary;
+            # neither should create a duplicate row or a synthetic session.
+            index_payload.extend([dict(index_payload[2]), {"title": "missing id"}])
+            isolated_sessions.joinpath("_index.json").write_text(
+                json.dumps(index_payload), encoding="utf-8"
+            )
+            index_before = isolated_sessions.joinpath("_index.json").read_text()
+    
+        rows = all_sessions()
+        by_id = {row["session_id"]: row for row in rows}
+    
+&gt;       assert {"ordinary-project", "ordinary-unassigned", "tagged-background", "cron_prefixed", "normal-snapshot"} &lt;= set(by_id)
+E       AssertionError: assert {'cron_prefix...d-background'} &lt;= {'normal-snap...y-unassigned'}
+E         
+E         Extra items in the left set:
+E         'tagged-background'
+E         'cron_prefixed'
+
+tests/test_issue3019_cron_project_sessions.py:105: AssertionError</failure></testcase><testcase classname="tests.test_issue3019_cron_project_sessions" name="test_frontend_filters_actual_api_rows_for_all_project_views" time="0.143"><failure message="AssertionError: sessions.js driver failed: undefined:3273&#10;  const searchQueryRaw=($('sessionSearch').value||'').trim();&#10;                       ^&#10;&#10;ReferenceError: $ is not defined&#10;    at renderSessionListFromCache (eval at &lt;anonymous&gt; ([eval]:53:1), &lt;anonymous&gt;:3273:24)&#10;    at eval (eval at &lt;anonymous&gt; ([eval]:53:1), &lt;anonymous&gt;:4456:1)&#10;    at [eval]:53:1&#10;    at runScriptInThisContext (node:internal/vm:143:10)&#10;    at node:internal/process/execution:100:14&#10;    at [eval]-wrapper:6:24&#10;    at runScript (node:internal/process/execution:83:62)&#10;    at evalScript (node:internal/process/execution:114:10)&#10;    at node:internal/main/eval_string:30:3&#10;&#10;Node.js v18.20.4">isolated_sessions = PosixPath('/tmp/pytest-of-root/pytest-10/test_frontend_filters_actual_a0/sessions')
+
+    @pytest.mark.skipif(NODE is None, reason="node not on PATH")
+    def test_frontend_filters_actual_api_rows_for_all_project_views(isolated_sessions):
+        """Rows returned by all_sessions are filtered by the real sidebar code."""
+        rows = []
+        for row in (
+            _session("ordinary-p", project_id="project-p"),
+            _session("ordinary-unassigned"),
+            _session("tagged-p", project_id="project-p", source_tag="cron"),
+            _session("cron_q", project_id="project-q"),
+        ):
+            row.save(skip_index=True)
+        rows = all_sessions()
+    
+&gt;       assert set(_run_frontend_filter(rows, None)) == {"ordinary-p", "ordinary-unassigned"}
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_issue3019_cron_project_sessions.py:203: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = [{'session_id': 'ordinary-unassigned', 'title': 'Title ordinary-unassigned', 'workspace': '/root/.hermes/webui-test-0a...ry-p', 'title': 'Title ordinary-p', 'workspace': '/root/.hermes/webui-test-0a6b0797/test-workspace', 'model': '', ...}]
+active_project = None
+
+    def _run_frontend_filter(rows, active_project):
+        driver = r"""
+    const fs = require('fs');
+    const payload = JSON.parse(fs.readFileSync(0, 'utf8'));
+    class Element {
+      constructor(){ this.children=[]; this.dataset={}; this.style={}; this.scrollTop=0; this.clientHeight=1000; this.value='';
+        this.classList={add(){}, remove(){}, toggle(){}, contains(){return false;}}; }
+      appendChild(child){ this.children.push(child); return child; }
+      insertBefore(child, before){ this.children.unshift(child); return child; }
+      addEventListener(){}
+      setAttribute(){}
+      remove(){}
+      contains(){return false;}
+      replaceWith(){}
+      focus(){}
+      select(){}
+      get firstChild(){return this.children[0] || null;}
+      set innerHTML(value){ this.children=[]; }
+    }
+    const elements = {sessionSearch:new Element(), sessionList:new Element()};
+    const storage = {getItem(){return null;}, setItem(){}, removeItem(){}};
+    global.window = {_showCliSessions:false, _sidebarDensity:'compact', location:{pathname:'/',search:'',origin:'http://test'}, addEventListener(){}};
+    global.document = {visibilityState:'visible', hidden:false, body:new Element(),
+      getElementById(id){ return elements[id] || null; }, createElement(){return new Element();},
+      createTextNode(text){const e=new Element();e.textContent=text;return e;},
+      querySelectorAll(){return [];}, addEventListener(){}, hasFocus(){return true;}};
+    global.localStorage=storage; global.sessionStorage=storage;
+    global.S={session:null,messages:[]}; global.t=(key)=&gt;key; global.li=()=&gt;'';
+    global.api=async()=&gt;({}); global.showToast=()=&gt;{}; global.showConfirmDialog=async()=&gt;false;
+    global.setStatus=()=&gt;{}; global.location=window.location;
+    const after = String.raw`
+    // Keep this test focused on the cache predicate, not unrelated sidebar
+    // bookkeeping and rendering services.
+    _purgeStaleInflightEntries=()=&gt;{}; closeSessionActionMenu=()=&gt;{};
+    _attachChildSessionsToSidebarRows=(rows)=&gt;rows; _collapseSessionLineageForSidebar=(rows)=&gt;rows;
+    _syncSidebarExpansionForActiveSession=()=&gt;{}; _ensureSessionVirtualScrollHandler=()=&gt;{};
+    _sessionLineageContainsSession=()=&gt;false; _rememberRenderedStreamingState=()=&gt;{};
+    _rememberRenderedSessionSnapshot=()=&gt;{}; _hasUnreadForSession=()=&gt;false;
+    _isSessionEffectivelyStreaming=()=&gt;false; _isReadOnlySession=()=&gt;false;
+    _sessionTimestampMs=()=&gt;0; _sessionTimeBucketLabel=()=&gt; 'Today'; _serverNowMs=()=&gt;0;
+    _formatRelativeSessionTime=()=&gt;''; _playSessionListFlipAnimation=()=&gt;{};
+    _resyncSessionVirtualWindowAfterRender=()=&gt;{}; _formatSessionModelWithGateway=()=&gt;'';
+    _getChannelLabel=()=&gt;''; _sourceKeyForSession=()=&gt;''; _sessionSearchContentPreview=()=&gt;'';
+    _appendHighlightedText=(el,text)=&gt;{el.textContent=text;}; _sessionLineageKeyForRow=()=&gt;null;
+    _sessionSegmentCount=()=&gt;0; _lineageSegmentsForRender=()=&gt;[]; _lineageReportNeedsFetch=()=&gt;false;
+    _lineageReportCacheKey=()=&gt;null; _fetchLineageReportForRow=async()=&gt;{};
+    _sessionTitleForForkParent=()=&gt;''; _truncatedSessionId=()=&gt;'';
+    _allSessions=payload.rows; _activeProject=payload.active; _allProjects=[];
+    _contentSearchResults=[]; _sessionSourceFilter='webui'; _showArchived=false;
+    _sessionSelectMode=false; _sessionVisibleSidebarIds=[]; _otherProfileCount=0; _showAllProfiles=false;
+    renderSessionListFromCache();
+    console.log(JSON.stringify(_sessionVisibleSidebarIds));
+    `;
+    eval(fs.readFileSync(process.argv[1], 'utf8') + after);
+    """
+        result = subprocess.run(
+            [NODE, "-e", driver, str(SESSIONS_JS)],
+            input=json.dumps({"rows": rows, "active": active_project}),
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        if result.returncode:
+&gt;           raise AssertionError(f"sessions.js driver failed: {result.stderr}")
+E           AssertionError: sessions.js driver failed: undefined:3273
+E             const searchQueryRaw=($('sessionSearch').value||'').trim();
+E                                  ^
+E           
+E           ReferenceError: $ is not defined
+E               at renderSessionListFromCache (eval at &lt;anonymous&gt; ([eval]:53:1), &lt;anonymous&gt;:3273:24)
+E               at eval (eval at &lt;anonymous&gt; ([eval]:53:1), &lt;anonymous&gt;:4456:1)
+E               at [eval]:53:1
+E               at runScriptInThisContext (node:internal/vm:143:10)
+E               at node:internal/process/execution:100:14
+E               at [eval]-wrapper:6:24
+E               at runScript (node:internal/process/execution:83:62)
+E               at evalScript (node:internal/process/execution:114:10)
+E               at node:internal/main/eval_string:30:3
+E           
+E           Node.js v18.20.4
+
+tests/test_issue3019_cron_project_sessions.py:186: AssertionError</failure></testcase><testcase classname="tests.test_sidebar_first_turn_visibility.TestSidebarFirstTurnVisibility" name="test_messages_send_optimistically_upserts_active_sidebar_row" time="0.002" /><testcase classname="tests.test_sidebar_first_turn_visibility.TestSidebarFirstTurnVisibility" name="test_messages_send_renders_pending_assistant_placeholder_before_chat_start" time="0.008" /><testcase classname="tests.test_sidebar_first_turn_visibility.TestSidebarFirstTurnVisibility" name="test_sessions_js_has_local_turn_upsert_helper" time="0.002" /><testcase classname="tests.test_sidebar_first_turn_visibility.TestSidebarFirstTurnVisibility" name="test_messages_comments_document_why_each_optimistic_upsert_stays_separate" time="0.002" /><testcase classname="tests.test_sidebar_first_turn_visibility.TestSidebarFirstTurnVisibility" name="test_chat_start_failure_clears_optimistic_streaming_state" time="0.002" /><testcase classname="tests.test_sidebar_first_turn_visibility.TestSidebarFirstTurnVisibility" name="test_backend_compact_counts_pending_first_turn_as_visible" time="0.003" /><testcase classname="tests.test_sidebar_first_turn_visibility.TestSidebarFirstTurnVisibility" name="test_backend_index_filter_keeps_pending_first_turn_sessions" time="0.003" /><testcase classname="tests.test_sidebar_first_turn_visibility.TestSidebarFirstTurnVisibility" name="test_session_refresh_preserves_optimistic_first_turn_rows_when_server_lags" time="0.003" /></testsuite></testsuites>Updated 1 path from 0f68252e
+SWE-rebench parser: parse_log_pytest
+SWE-rebench results:
+FAILED

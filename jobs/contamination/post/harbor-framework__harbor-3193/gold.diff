@@ -1,0 +1,226 @@
+diff --git a/docs-mintlify/core-concepts/jobs/artifact-collection.mdx b/docs-mintlify/core-concepts/jobs/artifact-collection.mdx
+index 1d8e980ed3c..5b221cc867e 100644
+--- a/docs-mintlify/core-concepts/jobs/artifact-collection.mdx
++++ b/docs-mintlify/core-concepts/jobs/artifact-collection.mdx
+@@ -128,6 +128,12 @@ the artifact is saved on the host.
+ 
+ Learn more about [separate verifiers](/core-concepts/tasks/separate-verifier).
+ 
++<Warning>
++  Separate verifiers do not inherit runtime mounts or `extra_docker_compose`
++  overlays. Install grading dependencies in the verifier image and transfer
++  agent outputs as artifacts.
++</Warning>
++
+ ## Collection manifest
+ 
+ Harbor writes `<trial-dir>/artifacts/manifest.json` as a collection report. Each
+diff --git a/docs-mintlify/core-concepts/jobs/configs.mdx b/docs-mintlify/core-concepts/jobs/configs.mdx
+index 6ae9308a4d1..a2963dcd57a 100644
+--- a/docs-mintlify/core-concepts/jobs/configs.mdx
++++ b/docs-mintlify/core-concepts/jobs/configs.mdx
+@@ -333,11 +333,11 @@ See [Simulate a user](/core-concepts/jobs/simulate-a-user).
+ </ParamField>
+ 
+ <ParamField body="environment.mounts" type="list[ServiceVolumeConfig] | null" default="null">
+-  Docker Compose long-syntax volume mounts applied to the environment container.
++  Docker Compose long-syntax volume mounts for the agent environment only.
+ </ParamField>
+ 
+ <ParamField body="environment.extra_docker_compose" type="list[string]" default="[]">
+-  Additional Docker Compose overlay files.
++  Additional Docker Compose overlay files for the agent environment only.
+ </ParamField>
+ 
+ <ParamField body="environment.env" type="object[string, string]" default="{}">
+diff --git a/docs/content/docs/tasks/index.mdx b/docs/content/docs/tasks/index.mdx
+index b8eb5de8340..ca3b912edba 100644
+--- a/docs/content/docs/tasks/index.mdx
++++ b/docs/content/docs/tasks/index.mdx
+@@ -552,6 +552,10 @@ When a separate verifier env runs, Harbor copies these inputs from the agent env
+ - `/logs/artifacts/` (the agent's "publish" directory — files the agent intentionally produced for grading).
+ - Every artifact listed in the task-level `artifacts =` field, the trial-level artifacts, and the current step's `artifacts =` field.
+ 
++Separate verifiers do not inherit runtime mounts or `extra_docker_compose`
++overlays. Install grading dependencies in the verifier image and transfer
++agent outputs as artifacts.
++
+ Every artifact re-materializes at its **original absolute source path** in the verifier container ("no translation"): if you declared `/app/output.json`, read it at `/app/output.json`. Harbor creates parent directories during upload, so the verifier image does not need to pre-create them.
+ 
+ `/logs/agent/` and `/logs/verifier/` are **not** transferred implicitly. However, if you explicitly declare them as configured artifacts, they will be transferred — this is the canonical pattern for a **trajectory-grading verifier**:
+diff --git a/src/harbor/cli/config_validation.py b/src/harbor/cli/config_validation.py
+index d7463cc0df2..62051bfc95a 100644
+--- a/src/harbor/cli/config_validation.py
++++ b/src/harbor/cli/config_validation.py
+@@ -19,6 +19,7 @@
+ @dataclass
+ class ValidationReport:
+     errors: list[str] = field(default_factory=list)
++    warnings: list[str] = field(default_factory=list)
+     skipped: list[str] = field(default_factory=list)
+     n_trials: int | None = None
+ 
+@@ -129,6 +130,7 @@ async def validate_local_sources(config: JobConfig) -> ValidationReport:
+     from harbor.models.task.id import GitTaskId, LocalTaskId, PackageTaskId
+     from harbor.models.task.task import Task
+     from harbor.registry.client.git_repo import resolve_repo_source
++    from harbor.trial.trial import check_trial_config
+ 
+     report = ValidationReport()
+     if config.is_regrade:
+@@ -138,6 +140,7 @@ async def validate_local_sources(config: JobConfig) -> ValidationReport:
+     checked_git: set[tuple[str, str | None]] = set()
+     checked_packages: set[tuple[str, str, str]] = set()
+     unknown_count = False
++    skipped_task_preflight = False
+ 
+     async def check_git(url: str, ref: str | None):
+         key = (url, ref)
+@@ -153,6 +156,7 @@ async def check_git(url: str, ref: str | None):
+                 "Git dataset membership, filters and trial count (requires repository contents)."
+             )
+             unknown_count = True
++            skipped_task_preflight = True
+         else:
+             # These source types resolve local files or registry metadata only.
+             # Never dispatch a repo dataset through get_task_configs: it clones.
+@@ -173,20 +177,32 @@ async def check_git(url: str, ref: str | None):
+     for task_config in task_configs:
+         task_id = task_config.get_task_id()
+         if isinstance(task_id, LocalTaskId):
+-            Task(
++            task = Task(
+                 task_id.path,
+                 disable_verification=config.verifier.disable,
+                 extra_instruction_paths=config.extra_instruction_paths,
+                 extra_instructions=config.extra_instructions,
+             )
++            report.warnings.extend(
++                f"Task {task.name}: {warning}"
++                for warning in check_trial_config(
++                    task.config, config.environment, config.verifier
++                )
++            )
+         elif isinstance(task_id, GitTaskId):
++            skipped_task_preflight = True
+             await check_git(task_id.git_url, task_id.git_commit_id)
+         elif isinstance(task_id, PackageTaskId):
++            skipped_task_preflight = True
+             key = (task_id.org, task_id.name, task_id.ref or "latest")
+             if key not in checked_packages:
+                 await RegistryDB().resolve_task_version(*key)
+                 checked_packages.add(key)
+             report.skipped.append("Hub task contents (metadata-only check).")
++    if skipped_task_preflight:
++        report.skipped.append(
++            "Task-aware configuration preflight for remote tasks (requires task contents)."
++        )
+     report.skipped = list(dict.fromkeys(report.skipped))
+     if not unknown_count:
+         report.n_trials = len(task_configs) * len(config.agents) * config.n_attempts
+@@ -197,6 +213,8 @@ def print_validation_report(report: ValidationReport) -> None:
+     """CLI boundary: report limitations and fail before proceeding on errors."""
+     import typer
+ 
++    for warning in report.warnings:
++        typer.echo(f"Warning: {warning}", err=True)
+     for skipped in report.skipped:
+         typer.echo(f"Skipped: {skipped}", err=True)
+     report.raise_for_errors()
+diff --git a/src/harbor/models/trial/config.py b/src/harbor/models/trial/config.py
+index 431e84f81b9..a3a8f0ce029 100644
+--- a/src/harbor/models/trial/config.py
++++ b/src/harbor/models/trial/config.py
+@@ -211,8 +211,14 @@ class EnvironmentConfig(BaseModel):
+         exclude=True,
+         description="Deprecated; has no effect.",
+     )
+-    mounts: list[ServiceVolumeConfig] | None = None
+-    extra_docker_compose: list[Path] = Field(default_factory=list)
++    mounts: list[ServiceVolumeConfig] | None = Field(
++        default=None,
++        description="Additional mounts for the agent environment only.",
++    )
++    extra_docker_compose: list[Path] = Field(
++        default_factory=list,
++        description="Additional Docker Compose overlays for the agent environment only.",
++    )
+     env: dict[str, str] = Field(default_factory=dict, exclude_if=lambda v: not v)
+     kwargs: dict[str, Any] = Field(default_factory=dict)
+     extra_allowed_hosts: list[str] = Field(
+diff --git a/src/harbor/trial/trial.py b/src/harbor/trial/trial.py
+index 1e8b792a61a..e0a3d38baa0 100644
+--- a/src/harbor/trial/trial.py
++++ b/src/harbor/trial/trial.py
+@@ -25,6 +25,7 @@
+     MultiStepRewardStrategy,
+     NetworkPolicy,
+     StepConfig,
++    TaskConfig,
+     TaskOS,
+     VerifierCollectConfig,
+     VerifierEnvironmentMode,
+@@ -35,12 +36,15 @@
+     resolve_effective_verifier_env_config,
+     resolve_step_verifier_mode,
+     resolve_task_verifier_mode,
++    task_has_any_separate_verifier,
+ )
++from harbor.models.trial.config import EnvironmentConfig as TrialEnvironmentConfig
+ from harbor.models.trial.config import (
+     AgentConfig,
+     ArtifactConfig,
+     ServiceVolumeConfig,
+     TrialConfig,
++    VerifierConfig,
+ )
+ from harbor.trial.network_policy import TrialNetworkPlan, resolve_trial_network_plan
+ from harbor.models.trial.paths import EnvironmentPaths, TrialPaths
+@@ -85,6 +89,36 @@
+ _UNSET_BRIDGE_USER = object()
+ 
+ 
++def check_trial_config(
++    task: TaskConfig,
++    environment: TrialEnvironmentConfig,
++    verifier: VerifierConfig,
++) -> list[str]:
++    """Inspect effective task/runtime inputs without creating runtime objects."""
++    if verifier.disable or not task_has_any_separate_verifier(task):
++        return []
++
++    overrides = []
++    if environment.mounts:
++        mounts = sorted(
++            f"{mount['source']} -> {mount['target']}" for mount in environment.mounts
++        )
++        overrides.append(f"mounts: {', '.join(mounts)}")
++    if environment.extra_docker_compose:
++        overlays = sorted(str(path) for path in environment.extra_docker_compose)
++        overrides.append(f"extra_docker_compose: {', '.join(overlays)}")
++    if not overrides:
++        return []
++
++    return [
++        "Configured runtime overrides apply only to the agent environment "
++        "and are not propagated to separate verifier environments "
++        f"({'; '.join(overrides)}). "
++        "Bake grading dependencies into the verifier image under tests/ or "
++        "declare required agent outputs as artifacts."
++    ]
++
++
+ class Trial(ABC):
+     """Base trial lifecycle.
+ 
+@@ -285,6 +319,10 @@ async def create(cls, config: TrialConfig) -> "Trial":
+             # verbatim; the agent is never re-run, so don't re-resolve skills.
+             cls._resolve_agent_skills(config)
+         task, task_download_result = await cls._load_task(config)
++        for warning in check_trial_config(
++            task.config, config.environment, config.verifier
++        ):
++            global_logger.warning("Task %s: %s", task.name, warning)
+         if config.source_trial is not None:
+             # TODO: one example could be harbor analyze
+             if config.source_trial.action != "regrade":

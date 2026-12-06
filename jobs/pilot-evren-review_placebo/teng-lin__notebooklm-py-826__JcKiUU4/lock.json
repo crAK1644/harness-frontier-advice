@@ -1,0 +1,45 @@
+{
+    "schema_version": 2,
+    "task": {
+        "name": "teng-lin__notebooklm-py-826",
+        "type": "local",
+        "digest": "sha256:672ae5f588325895601474d5023b7c3f29ee2858d9c37c785cd83a13076d8f73",
+        "source": "swe-rebench-07-2026",
+        "path": "tasks/swe-rebench-07-2026/teng-lin__notebooklm-py-826"
+    },
+    "install_only": false,
+    "timeout_multiplier": 1.0,
+    "agent_timeout_multiplier": 5.5,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "arm": "review_placebo",
+            "resume_from": "jobs/pilot-evren-harness"
+        },
+        "mcp_servers": []
+    },
+    "bridge_inputs": {},
+    "skills": [],
+    "environment": {
+        "type": "modal",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+    },
+    "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+    }
+}

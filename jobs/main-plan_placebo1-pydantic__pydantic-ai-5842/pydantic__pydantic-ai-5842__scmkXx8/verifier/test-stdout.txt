@@ -1,0 +1,1818 @@
+Updated 0 paths from 1b254885
+   Building pydantic-graph @ file:///pydantic-ai/pydantic_graph
+      Built pydantic-graph @ file:///pydantic-ai/pydantic_graph
+Uninstalled 4 packages in 1ms
+Installed 4 packages in 2ms
+============================= test session starts ==============================
+collecting ... collected 209 items / 202 deselected / 7 selected
+
+tests/models/test_deepseek.py::test_deepseek_deferred_capability_with_thinking PASSED [ 14%]
+tests/models/test_openai.py::test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[deepseek-True] FAILED [ 28%] [ 28%]
+tests/models/test_openai.py:4402 test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[deepseek-True]
+tests/models/test_openai.py::test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[deepseek-False] FAILED [ 42%] [ 42%]
+tests/models/test_openai.py:4402 test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[deepseek-False]
+tests/models/test_openai.py::test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[openrouter-True] FAILED [ 57%] [ 57%]
+tests/models/test_openai.py:4402 test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[openrouter-True]
+tests/models/test_openai.py::test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[openrouter-False] FAILED [ 71%] [ 71%]
+tests/models/test_openai.py:4402 test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[openrouter-False]
+tests/models/test_openai.py::test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[moonshotai-True] FAILED [ 85%] [ 85%]
+tests/models/test_openai.py:4402 test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[moonshotai-True]
+tests/models/test_openai.py::test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[moonshotai-False] FAILED [100%] [100%]
+tests/models/test_openai.py:4402 test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[moonshotai-False]
+
+═══════════════════════════════ inline-snapshot ════════════════════════════════
+INFO: CI run was detected because environment variable "CI" was defined. 
+inline-snapshot runs with --inline-snapshot=disable by default in CI. This means
+that tests with snapshots will continue to run, but snapshot(x) will only return
+x and inline-snapshot will not be able to fix snapshots or generate reports. You
+can change this by using --inline-snapshot=report for example.
+
+
+=================================== FAILURES ===================================
+_ test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[deepseek-True] _
+
+allow_model_requests = None, thinking_field = 'reasoning_content'
+thinking = True
+
+    @pytest.mark.parametrize('thinking', [True, False])
+    @pytest.mark.parametrize(
+        'thinking_field',
+        [
+            pytest.param('reasoning_content', id='deepseek'),
+            pytest.param('reasoning', id='openrouter'),
+            pytest.param('reasoning_content', id='moonshotai'),
+        ],
+    )
+    async def test_field_mode_thinking_backfill_on_synthetic_tool_search_turn(
+        allow_model_requests: None, thinking_field: str, thinking: bool
+    ):
+        """Regression test for #5829: deterministic per-CI guard for the wire mapping.
+    
+        Loading a deferred capability injects a framework-synthesized `search_tools` assistant turn
+        with tool calls but no thinking. A `'field'`-mode provider (one that round-trips thinking in a
+        custom field) 400s if such a turn omits that field while the run is thinking, so it must be sent
+        empty when thinking is active and left off otherwise. Parametrized over the three providers that
+        use this mode — DeepSeek and MoonshotAI (`reasoning_content`) and OpenRouter (`reasoning`) — to
+        pin that the backfill is field-name-agnostic (it reads `openai_chat_thinking_field`). The
+        real-API counterpart is `test_deepseek.py::test_deepseek_deferred_capability_with_thinking`.
+        """
+        load_capability_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_load',
+                    type='function',
+                    function=Function(name='load_capability', arguments=json.dumps({'id': 'DICE_ROLL'})),
+                )
+            ],
+        )
+        roll_dice_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_roll', type='function', function=Function(name='roll_dice', arguments='{}')
+                )
+            ],
+        )
+        if thinking:
+            # The provider returns its reasoning in the profile's custom field; the model parses it into a
+            # `ThinkingPart`, which makes the run thinking-active so the synthetic turn gets backfilled.
+            setattr(load_capability_message, thinking_field, 'I should load the dice capability.')
+            setattr(roll_dice_message, thinking_field, 'Now I can roll.')
+        load_capability_turn = completion_message(load_capability_message)
+        roll_dice_turn = completion_message(roll_dice_message)
+        final_turn = completion_message(ChatCompletionMessage.model_construct(content='You win!', role='assistant'))
+        mock = MockOpenAI.create_mock([load_capability_turn, roll_dice_turn, final_turn])
+        model = OpenAIChatModel(
+            'foobar',
+            provider=OpenAIProvider(openai_client=mock),
+            profile=OpenAIModelProfile(
+                openai_chat_thinking_field=thinking_field,
+                openai_chat_send_back_thinking_parts='field',
+            ),
+        )
+    
+        def roll_dice() -> str:
+            return '4'
+    
+        agent = Agent(model, capabilities=[Capability(id='DICE_ROLL', tools=[roll_dice], defer_loading=True)])
+        await agent.run('My guess is 4')
+    
+        # The second request is the one made after `load_capability` returned; it carries the
+        # synthetic `search_tools` assistant turn that the load injected into history.
+        second_request_messages = get_mock_chat_completion_kwargs(mock)[1]['messages']
+>       synthetic_turn = next(
+            message
+            for message in second_request_messages
+            if message.get('role') == 'assistant'
+            and any(call['function']['name'] == 'search_tools' for call in message.get('tool_calls', ()))
+        )
+E       StopIteration
+
+tests/models/test_openai.py:4472: StopIteration
+
+The above exception was the direct cause of the following exception:
+
+pyfuncitem = <Function test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[deepseek-True]>
+
+    @pytest.hookimpl(tryfirst=True)
+    def pytest_pyfunc_call(pyfuncitem: Any) -> bool | None:
+        def run_with_hypothesis(**kwargs: Any) -> None:
+            with get_runner(backend_name, backend_options) as runner:
+                runner.run_test(original_func, kwargs)
+    
+        backend = pyfuncitem.funcargs.get("anyio_backend")
+        if backend:
+            backend_name, backend_options = extract_backend_and_options(backend)
+    
+            if hasattr(pyfuncitem.obj, "hypothesis"):
+                # Wrap the inner test function unless it's already wrapped
+                original_func = pyfuncitem.obj.hypothesis.inner_test
+                if original_func.__qualname__ != run_with_hypothesis.__qualname__:
+                    if iscoroutinefunction(original_func):
+                        pyfuncitem.obj.hypothesis.inner_test = run_with_hypothesis
+    
+                return None
+    
+            if iscoroutinefunction(pyfuncitem.obj):
+                funcargs = pyfuncitem.funcargs
+                testargs = {arg: funcargs[arg] for arg in pyfuncitem._fixtureinfo.argnames}
+                with get_runner(backend_name, backend_options) as runner:
+                    try:
+>                       runner.run_test(pyfuncitem.obj, testargs)
+
+.venv/lib/python3.13/site-packages/anyio/pytest_plugin.py:251: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2322: in run_test
+    self._raise_async_exceptions()
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2225: in _raise_async_exceptions
+    raise exceptions[0]
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2316: in run_test
+    self.get_loop().run_until_complete(
+/usr/local/lib/python3.13/asyncio/base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2276: in _call_in_runner_task
+    return await future
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <anyio._backends._asyncio.TestRunner object at 0x2b1498963c50>
+receive_stream = MemoryObjectReceiveStream(_state=_MemoryObjectStreamState(max_buffer_size=1, buffer=deque([]), open_send_channels=1, o...k_info=AsyncIOTaskInfo(id=47367422053376, name='Task-13'), item=None)}), waiting_senders=OrderedDict()), _closed=False)
+
+    async def _run_tests_and_fixtures(
+        self,
+        receive_stream: MemoryObjectReceiveStream[
+            tuple[Awaitable[T_Retval], asyncio.Future[T_Retval]]
+        ],
+    ) -> None:
+        from _pytest.outcomes import OutcomeException
+    
+        with receive_stream, self._send_stream:
+            async for coro, future in receive_stream:
+                try:
+>                   retval = await coro
+                             ^^^^^^^^^^
+E                   RuntimeError: coroutine raised StopIteration
+
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2242: RuntimeError
+_ test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[deepseek-False] _
+
+allow_model_requests = None, thinking_field = 'reasoning_content'
+thinking = False
+
+    @pytest.mark.parametrize('thinking', [True, False])
+    @pytest.mark.parametrize(
+        'thinking_field',
+        [
+            pytest.param('reasoning_content', id='deepseek'),
+            pytest.param('reasoning', id='openrouter'),
+            pytest.param('reasoning_content', id='moonshotai'),
+        ],
+    )
+    async def test_field_mode_thinking_backfill_on_synthetic_tool_search_turn(
+        allow_model_requests: None, thinking_field: str, thinking: bool
+    ):
+        """Regression test for #5829: deterministic per-CI guard for the wire mapping.
+    
+        Loading a deferred capability injects a framework-synthesized `search_tools` assistant turn
+        with tool calls but no thinking. A `'field'`-mode provider (one that round-trips thinking in a
+        custom field) 400s if such a turn omits that field while the run is thinking, so it must be sent
+        empty when thinking is active and left off otherwise. Parametrized over the three providers that
+        use this mode — DeepSeek and MoonshotAI (`reasoning_content`) and OpenRouter (`reasoning`) — to
+        pin that the backfill is field-name-agnostic (it reads `openai_chat_thinking_field`). The
+        real-API counterpart is `test_deepseek.py::test_deepseek_deferred_capability_with_thinking`.
+        """
+        load_capability_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_load',
+                    type='function',
+                    function=Function(name='load_capability', arguments=json.dumps({'id': 'DICE_ROLL'})),
+                )
+            ],
+        )
+        roll_dice_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_roll', type='function', function=Function(name='roll_dice', arguments='{}')
+                )
+            ],
+        )
+        if thinking:
+            # The provider returns its reasoning in the profile's custom field; the model parses it into a
+            # `ThinkingPart`, which makes the run thinking-active so the synthetic turn gets backfilled.
+            setattr(load_capability_message, thinking_field, 'I should load the dice capability.')
+            setattr(roll_dice_message, thinking_field, 'Now I can roll.')
+        load_capability_turn = completion_message(load_capability_message)
+        roll_dice_turn = completion_message(roll_dice_message)
+        final_turn = completion_message(ChatCompletionMessage.model_construct(content='You win!', role='assistant'))
+        mock = MockOpenAI.create_mock([load_capability_turn, roll_dice_turn, final_turn])
+        model = OpenAIChatModel(
+            'foobar',
+            provider=OpenAIProvider(openai_client=mock),
+            profile=OpenAIModelProfile(
+                openai_chat_thinking_field=thinking_field,
+                openai_chat_send_back_thinking_parts='field',
+            ),
+        )
+    
+        def roll_dice() -> str:
+            return '4'
+    
+        agent = Agent(model, capabilities=[Capability(id='DICE_ROLL', tools=[roll_dice], defer_loading=True)])
+        await agent.run('My guess is 4')
+    
+        # The second request is the one made after `load_capability` returned; it carries the
+        # synthetic `search_tools` assistant turn that the load injected into history.
+        second_request_messages = get_mock_chat_completion_kwargs(mock)[1]['messages']
+>       synthetic_turn = next(
+            message
+            for message in second_request_messages
+            if message.get('role') == 'assistant'
+            and any(call['function']['name'] == 'search_tools' for call in message.get('tool_calls', ()))
+        )
+E       StopIteration
+
+tests/models/test_openai.py:4472: StopIteration
+
+The above exception was the direct cause of the following exception:
+
+pyfuncitem = <Function test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[deepseek-False]>
+
+    @pytest.hookimpl(tryfirst=True)
+    def pytest_pyfunc_call(pyfuncitem: Any) -> bool | None:
+        def run_with_hypothesis(**kwargs: Any) -> None:
+            with get_runner(backend_name, backend_options) as runner:
+                runner.run_test(original_func, kwargs)
+    
+        backend = pyfuncitem.funcargs.get("anyio_backend")
+        if backend:
+            backend_name, backend_options = extract_backend_and_options(backend)
+    
+            if hasattr(pyfuncitem.obj, "hypothesis"):
+                # Wrap the inner test function unless it's already wrapped
+                original_func = pyfuncitem.obj.hypothesis.inner_test
+                if original_func.__qualname__ != run_with_hypothesis.__qualname__:
+                    if iscoroutinefunction(original_func):
+                        pyfuncitem.obj.hypothesis.inner_test = run_with_hypothesis
+    
+                return None
+    
+            if iscoroutinefunction(pyfuncitem.obj):
+                funcargs = pyfuncitem.funcargs
+                testargs = {arg: funcargs[arg] for arg in pyfuncitem._fixtureinfo.argnames}
+                with get_runner(backend_name, backend_options) as runner:
+                    try:
+>                       runner.run_test(pyfuncitem.obj, testargs)
+
+.venv/lib/python3.13/site-packages/anyio/pytest_plugin.py:251: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2322: in run_test
+    self._raise_async_exceptions()
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2225: in _raise_async_exceptions
+    raise exceptions[0]
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2316: in run_test
+    self.get_loop().run_until_complete(
+/usr/local/lib/python3.13/asyncio/base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2276: in _call_in_runner_task
+    return await future
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <anyio._backends._asyncio.TestRunner object at 0x2b1496670190>
+receive_stream = MemoryObjectReceiveStream(_state=_MemoryObjectStreamState(max_buffer_size=1, buffer=deque([]), open_send_channels=1, o...k_info=AsyncIOTaskInfo(id=47367462157344, name='Task-22'), item=None)}), waiting_senders=OrderedDict()), _closed=False)
+
+    async def _run_tests_and_fixtures(
+        self,
+        receive_stream: MemoryObjectReceiveStream[
+            tuple[Awaitable[T_Retval], asyncio.Future[T_Retval]]
+        ],
+    ) -> None:
+        from _pytest.outcomes import OutcomeException
+    
+        with receive_stream, self._send_stream:
+            async for coro, future in receive_stream:
+                try:
+>                   retval = await coro
+                             ^^^^^^^^^^
+E                   RuntimeError: coroutine raised StopIteration
+
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2242: RuntimeError
+_ test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[openrouter-True] _
+
+allow_model_requests = None, thinking_field = 'reasoning', thinking = True
+
+    @pytest.mark.parametrize('thinking', [True, False])
+    @pytest.mark.parametrize(
+        'thinking_field',
+        [
+            pytest.param('reasoning_content', id='deepseek'),
+            pytest.param('reasoning', id='openrouter'),
+            pytest.param('reasoning_content', id='moonshotai'),
+        ],
+    )
+    async def test_field_mode_thinking_backfill_on_synthetic_tool_search_turn(
+        allow_model_requests: None, thinking_field: str, thinking: bool
+    ):
+        """Regression test for #5829: deterministic per-CI guard for the wire mapping.
+    
+        Loading a deferred capability injects a framework-synthesized `search_tools` assistant turn
+        with tool calls but no thinking. A `'field'`-mode provider (one that round-trips thinking in a
+        custom field) 400s if such a turn omits that field while the run is thinking, so it must be sent
+        empty when thinking is active and left off otherwise. Parametrized over the three providers that
+        use this mode — DeepSeek and MoonshotAI (`reasoning_content`) and OpenRouter (`reasoning`) — to
+        pin that the backfill is field-name-agnostic (it reads `openai_chat_thinking_field`). The
+        real-API counterpart is `test_deepseek.py::test_deepseek_deferred_capability_with_thinking`.
+        """
+        load_capability_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_load',
+                    type='function',
+                    function=Function(name='load_capability', arguments=json.dumps({'id': 'DICE_ROLL'})),
+                )
+            ],
+        )
+        roll_dice_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_roll', type='function', function=Function(name='roll_dice', arguments='{}')
+                )
+            ],
+        )
+        if thinking:
+            # The provider returns its reasoning in the profile's custom field; the model parses it into a
+            # `ThinkingPart`, which makes the run thinking-active so the synthetic turn gets backfilled.
+            setattr(load_capability_message, thinking_field, 'I should load the dice capability.')
+            setattr(roll_dice_message, thinking_field, 'Now I can roll.')
+        load_capability_turn = completion_message(load_capability_message)
+        roll_dice_turn = completion_message(roll_dice_message)
+        final_turn = completion_message(ChatCompletionMessage.model_construct(content='You win!', role='assistant'))
+        mock = MockOpenAI.create_mock([load_capability_turn, roll_dice_turn, final_turn])
+        model = OpenAIChatModel(
+            'foobar',
+            provider=OpenAIProvider(openai_client=mock),
+            profile=OpenAIModelProfile(
+                openai_chat_thinking_field=thinking_field,
+                openai_chat_send_back_thinking_parts='field',
+            ),
+        )
+    
+        def roll_dice() -> str:
+            return '4'
+    
+        agent = Agent(model, capabilities=[Capability(id='DICE_ROLL', tools=[roll_dice], defer_loading=True)])
+        await agent.run('My guess is 4')
+    
+        # The second request is the one made after `load_capability` returned; it carries the
+        # synthetic `search_tools` assistant turn that the load injected into history.
+        second_request_messages = get_mock_chat_completion_kwargs(mock)[1]['messages']
+>       synthetic_turn = next(
+            message
+            for message in second_request_messages
+            if message.get('role') == 'assistant'
+            and any(call['function']['name'] == 'search_tools' for call in message.get('tool_calls', ()))
+        )
+E       StopIteration
+
+tests/models/test_openai.py:4472: StopIteration
+
+The above exception was the direct cause of the following exception:
+
+pyfuncitem = <Function test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[openrouter-True]>
+
+    @pytest.hookimpl(tryfirst=True)
+    def pytest_pyfunc_call(pyfuncitem: Any) -> bool | None:
+        def run_with_hypothesis(**kwargs: Any) -> None:
+            with get_runner(backend_name, backend_options) as runner:
+                runner.run_test(original_func, kwargs)
+    
+        backend = pyfuncitem.funcargs.get("anyio_backend")
+        if backend:
+            backend_name, backend_options = extract_backend_and_options(backend)
+    
+            if hasattr(pyfuncitem.obj, "hypothesis"):
+                # Wrap the inner test function unless it's already wrapped
+                original_func = pyfuncitem.obj.hypothesis.inner_test
+                if original_func.__qualname__ != run_with_hypothesis.__qualname__:
+                    if iscoroutinefunction(original_func):
+                        pyfuncitem.obj.hypothesis.inner_test = run_with_hypothesis
+    
+                return None
+    
+            if iscoroutinefunction(pyfuncitem.obj):
+                funcargs = pyfuncitem.funcargs
+                testargs = {arg: funcargs[arg] for arg in pyfuncitem._fixtureinfo.argnames}
+                with get_runner(backend_name, backend_options) as runner:
+                    try:
+>                       runner.run_test(pyfuncitem.obj, testargs)
+
+.venv/lib/python3.13/site-packages/anyio/pytest_plugin.py:251: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2322: in run_test
+    self._raise_async_exceptions()
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2225: in _raise_async_exceptions
+    raise exceptions[0]
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2316: in run_test
+    self.get_loop().run_until_complete(
+/usr/local/lib/python3.13/asyncio/base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2276: in _call_in_runner_task
+    return await future
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <anyio._backends._asyncio.TestRunner object at 0x2b1498c05ba0>
+receive_stream = MemoryObjectReceiveStream(_state=_MemoryObjectStreamState(max_buffer_size=1, buffer=deque([]), open_send_channels=1, o...k_info=AsyncIOTaskInfo(id=47367468433664, name='Task-31'), item=None)}), waiting_senders=OrderedDict()), _closed=False)
+
+    async def _run_tests_and_fixtures(
+        self,
+        receive_stream: MemoryObjectReceiveStream[
+            tuple[Awaitable[T_Retval], asyncio.Future[T_Retval]]
+        ],
+    ) -> None:
+        from _pytest.outcomes import OutcomeException
+    
+        with receive_stream, self._send_stream:
+            async for coro, future in receive_stream:
+                try:
+>                   retval = await coro
+                             ^^^^^^^^^^
+E                   RuntimeError: coroutine raised StopIteration
+
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2242: RuntimeError
+_ test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[openrouter-False] _
+
+allow_model_requests = None, thinking_field = 'reasoning', thinking = False
+
+    @pytest.mark.parametrize('thinking', [True, False])
+    @pytest.mark.parametrize(
+        'thinking_field',
+        [
+            pytest.param('reasoning_content', id='deepseek'),
+            pytest.param('reasoning', id='openrouter'),
+            pytest.param('reasoning_content', id='moonshotai'),
+        ],
+    )
+    async def test_field_mode_thinking_backfill_on_synthetic_tool_search_turn(
+        allow_model_requests: None, thinking_field: str, thinking: bool
+    ):
+        """Regression test for #5829: deterministic per-CI guard for the wire mapping.
+    
+        Loading a deferred capability injects a framework-synthesized `search_tools` assistant turn
+        with tool calls but no thinking. A `'field'`-mode provider (one that round-trips thinking in a
+        custom field) 400s if such a turn omits that field while the run is thinking, so it must be sent
+        empty when thinking is active and left off otherwise. Parametrized over the three providers that
+        use this mode — DeepSeek and MoonshotAI (`reasoning_content`) and OpenRouter (`reasoning`) — to
+        pin that the backfill is field-name-agnostic (it reads `openai_chat_thinking_field`). The
+        real-API counterpart is `test_deepseek.py::test_deepseek_deferred_capability_with_thinking`.
+        """
+        load_capability_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_load',
+                    type='function',
+                    function=Function(name='load_capability', arguments=json.dumps({'id': 'DICE_ROLL'})),
+                )
+            ],
+        )
+        roll_dice_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_roll', type='function', function=Function(name='roll_dice', arguments='{}')
+                )
+            ],
+        )
+        if thinking:
+            # The provider returns its reasoning in the profile's custom field; the model parses it into a
+            # `ThinkingPart`, which makes the run thinking-active so the synthetic turn gets backfilled.
+            setattr(load_capability_message, thinking_field, 'I should load the dice capability.')
+            setattr(roll_dice_message, thinking_field, 'Now I can roll.')
+        load_capability_turn = completion_message(load_capability_message)
+        roll_dice_turn = completion_message(roll_dice_message)
+        final_turn = completion_message(ChatCompletionMessage.model_construct(content='You win!', role='assistant'))
+        mock = MockOpenAI.create_mock([load_capability_turn, roll_dice_turn, final_turn])
+        model = OpenAIChatModel(
+            'foobar',
+            provider=OpenAIProvider(openai_client=mock),
+            profile=OpenAIModelProfile(
+                openai_chat_thinking_field=thinking_field,
+                openai_chat_send_back_thinking_parts='field',
+            ),
+        )
+    
+        def roll_dice() -> str:
+            return '4'
+    
+        agent = Agent(model, capabilities=[Capability(id='DICE_ROLL', tools=[roll_dice], defer_loading=True)])
+        await agent.run('My guess is 4')
+    
+        # The second request is the one made after `load_capability` returned; it carries the
+        # synthetic `search_tools` assistant turn that the load injected into history.
+        second_request_messages = get_mock_chat_completion_kwargs(mock)[1]['messages']
+>       synthetic_turn = next(
+            message
+            for message in second_request_messages
+            if message.get('role') == 'assistant'
+            and any(call['function']['name'] == 'search_tools' for call in message.get('tool_calls', ()))
+        )
+E       StopIteration
+
+tests/models/test_openai.py:4472: StopIteration
+
+The above exception was the direct cause of the following exception:
+
+pyfuncitem = <Function test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[openrouter-False]>
+
+    @pytest.hookimpl(tryfirst=True)
+    def pytest_pyfunc_call(pyfuncitem: Any) -> bool | None:
+        def run_with_hypothesis(**kwargs: Any) -> None:
+            with get_runner(backend_name, backend_options) as runner:
+                runner.run_test(original_func, kwargs)
+    
+        backend = pyfuncitem.funcargs.get("anyio_backend")
+        if backend:
+            backend_name, backend_options = extract_backend_and_options(backend)
+    
+            if hasattr(pyfuncitem.obj, "hypothesis"):
+                # Wrap the inner test function unless it's already wrapped
+                original_func = pyfuncitem.obj.hypothesis.inner_test
+                if original_func.__qualname__ != run_with_hypothesis.__qualname__:
+                    if iscoroutinefunction(original_func):
+                        pyfuncitem.obj.hypothesis.inner_test = run_with_hypothesis
+    
+                return None
+    
+            if iscoroutinefunction(pyfuncitem.obj):
+                funcargs = pyfuncitem.funcargs
+                testargs = {arg: funcargs[arg] for arg in pyfuncitem._fixtureinfo.argnames}
+                with get_runner(backend_name, backend_options) as runner:
+                    try:
+>                       runner.run_test(pyfuncitem.obj, testargs)
+
+.venv/lib/python3.13/site-packages/anyio/pytest_plugin.py:251: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2322: in run_test
+    self._raise_async_exceptions()
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2225: in _raise_async_exceptions
+    raise exceptions[0]
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2316: in run_test
+    self.get_loop().run_until_complete(
+/usr/local/lib/python3.13/asyncio/base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2276: in _call_in_runner_task
+    return await future
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <anyio._backends._asyncio.TestRunner object at 0x2b1498c06c40>
+receive_stream = MemoryObjectReceiveStream(_state=_MemoryObjectStreamState(max_buffer_size=1, buffer=deque([]), open_send_channels=1, o...k_info=AsyncIOTaskInfo(id=47367468435424, name='Task-40'), item=None)}), waiting_senders=OrderedDict()), _closed=False)
+
+    async def _run_tests_and_fixtures(
+        self,
+        receive_stream: MemoryObjectReceiveStream[
+            tuple[Awaitable[T_Retval], asyncio.Future[T_Retval]]
+        ],
+    ) -> None:
+        from _pytest.outcomes import OutcomeException
+    
+        with receive_stream, self._send_stream:
+            async for coro, future in receive_stream:
+                try:
+>                   retval = await coro
+                             ^^^^^^^^^^
+E                   RuntimeError: coroutine raised StopIteration
+
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2242: RuntimeError
+_ test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[moonshotai-True] _
+
+allow_model_requests = None, thinking_field = 'reasoning_content'
+thinking = True
+
+    @pytest.mark.parametrize('thinking', [True, False])
+    @pytest.mark.parametrize(
+        'thinking_field',
+        [
+            pytest.param('reasoning_content', id='deepseek'),
+            pytest.param('reasoning', id='openrouter'),
+            pytest.param('reasoning_content', id='moonshotai'),
+        ],
+    )
+    async def test_field_mode_thinking_backfill_on_synthetic_tool_search_turn(
+        allow_model_requests: None, thinking_field: str, thinking: bool
+    ):
+        """Regression test for #5829: deterministic per-CI guard for the wire mapping.
+    
+        Loading a deferred capability injects a framework-synthesized `search_tools` assistant turn
+        with tool calls but no thinking. A `'field'`-mode provider (one that round-trips thinking in a
+        custom field) 400s if such a turn omits that field while the run is thinking, so it must be sent
+        empty when thinking is active and left off otherwise. Parametrized over the three providers that
+        use this mode — DeepSeek and MoonshotAI (`reasoning_content`) and OpenRouter (`reasoning`) — to
+        pin that the backfill is field-name-agnostic (it reads `openai_chat_thinking_field`). The
+        real-API counterpart is `test_deepseek.py::test_deepseek_deferred_capability_with_thinking`.
+        """
+        load_capability_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_load',
+                    type='function',
+                    function=Function(name='load_capability', arguments=json.dumps({'id': 'DICE_ROLL'})),
+                )
+            ],
+        )
+        roll_dice_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_roll', type='function', function=Function(name='roll_dice', arguments='{}')
+                )
+            ],
+        )
+        if thinking:
+            # The provider returns its reasoning in the profile's custom field; the model parses it into a
+            # `ThinkingPart`, which makes the run thinking-active so the synthetic turn gets backfilled.
+            setattr(load_capability_message, thinking_field, 'I should load the dice capability.')
+            setattr(roll_dice_message, thinking_field, 'Now I can roll.')
+        load_capability_turn = completion_message(load_capability_message)
+        roll_dice_turn = completion_message(roll_dice_message)
+        final_turn = completion_message(ChatCompletionMessage.model_construct(content='You win!', role='assistant'))
+        mock = MockOpenAI.create_mock([load_capability_turn, roll_dice_turn, final_turn])
+        model = OpenAIChatModel(
+            'foobar',
+            provider=OpenAIProvider(openai_client=mock),
+            profile=OpenAIModelProfile(
+                openai_chat_thinking_field=thinking_field,
+                openai_chat_send_back_thinking_parts='field',
+            ),
+        )
+    
+        def roll_dice() -> str:
+            return '4'
+    
+        agent = Agent(model, capabilities=[Capability(id='DICE_ROLL', tools=[roll_dice], defer_loading=True)])
+        await agent.run('My guess is 4')
+    
+        # The second request is the one made after `load_capability` returned; it carries the
+        # synthetic `search_tools` assistant turn that the load injected into history.
+        second_request_messages = get_mock_chat_completion_kwargs(mock)[1]['messages']
+>       synthetic_turn = next(
+            message
+            for message in second_request_messages
+            if message.get('role') == 'assistant'
+            and any(call['function']['name'] == 'search_tools' for call in message.get('tool_calls', ()))
+        )
+E       StopIteration
+
+tests/models/test_openai.py:4472: StopIteration
+
+The above exception was the direct cause of the following exception:
+
+pyfuncitem = <Function test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[moonshotai-True]>
+
+    @pytest.hookimpl(tryfirst=True)
+    def pytest_pyfunc_call(pyfuncitem: Any) -> bool | None:
+        def run_with_hypothesis(**kwargs: Any) -> None:
+            with get_runner(backend_name, backend_options) as runner:
+                runner.run_test(original_func, kwargs)
+    
+        backend = pyfuncitem.funcargs.get("anyio_backend")
+        if backend:
+            backend_name, backend_options = extract_backend_and_options(backend)
+    
+            if hasattr(pyfuncitem.obj, "hypothesis"):
+                # Wrap the inner test function unless it's already wrapped
+                original_func = pyfuncitem.obj.hypothesis.inner_test
+                if original_func.__qualname__ != run_with_hypothesis.__qualname__:
+                    if iscoroutinefunction(original_func):
+                        pyfuncitem.obj.hypothesis.inner_test = run_with_hypothesis
+    
+                return None
+    
+            if iscoroutinefunction(pyfuncitem.obj):
+                funcargs = pyfuncitem.funcargs
+                testargs = {arg: funcargs[arg] for arg in pyfuncitem._fixtureinfo.argnames}
+                with get_runner(backend_name, backend_options) as runner:
+                    try:
+>                       runner.run_test(pyfuncitem.obj, testargs)
+
+.venv/lib/python3.13/site-packages/anyio/pytest_plugin.py:251: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2322: in run_test
+    self._raise_async_exceptions()
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2225: in _raise_async_exceptions
+    raise exceptions[0]
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2316: in run_test
+    self.get_loop().run_until_complete(
+/usr/local/lib/python3.13/asyncio/base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2276: in _call_in_runner_task
+    return await future
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <anyio._backends._asyncio.TestRunner object at 0x2b1499249130>
+receive_stream = MemoryObjectReceiveStream(_state=_MemoryObjectStreamState(max_buffer_size=1, buffer=deque([]), open_send_channels=1, o...k_info=AsyncIOTaskInfo(id=47367468441584, name='Task-49'), item=None)}), waiting_senders=OrderedDict()), _closed=False)
+
+    async def _run_tests_and_fixtures(
+        self,
+        receive_stream: MemoryObjectReceiveStream[
+            tuple[Awaitable[T_Retval], asyncio.Future[T_Retval]]
+        ],
+    ) -> None:
+        from _pytest.outcomes import OutcomeException
+    
+        with receive_stream, self._send_stream:
+            async for coro, future in receive_stream:
+                try:
+>                   retval = await coro
+                             ^^^^^^^^^^
+E                   RuntimeError: coroutine raised StopIteration
+
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2242: RuntimeError
+_ test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[moonshotai-False] _
+
+allow_model_requests = None, thinking_field = 'reasoning_content'
+thinking = False
+
+    @pytest.mark.parametrize('thinking', [True, False])
+    @pytest.mark.parametrize(
+        'thinking_field',
+        [
+            pytest.param('reasoning_content', id='deepseek'),
+            pytest.param('reasoning', id='openrouter'),
+            pytest.param('reasoning_content', id='moonshotai'),
+        ],
+    )
+    async def test_field_mode_thinking_backfill_on_synthetic_tool_search_turn(
+        allow_model_requests: None, thinking_field: str, thinking: bool
+    ):
+        """Regression test for #5829: deterministic per-CI guard for the wire mapping.
+    
+        Loading a deferred capability injects a framework-synthesized `search_tools` assistant turn
+        with tool calls but no thinking. A `'field'`-mode provider (one that round-trips thinking in a
+        custom field) 400s if such a turn omits that field while the run is thinking, so it must be sent
+        empty when thinking is active and left off otherwise. Parametrized over the three providers that
+        use this mode — DeepSeek and MoonshotAI (`reasoning_content`) and OpenRouter (`reasoning`) — to
+        pin that the backfill is field-name-agnostic (it reads `openai_chat_thinking_field`). The
+        real-API counterpart is `test_deepseek.py::test_deepseek_deferred_capability_with_thinking`.
+        """
+        load_capability_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_load',
+                    type='function',
+                    function=Function(name='load_capability', arguments=json.dumps({'id': 'DICE_ROLL'})),
+                )
+            ],
+        )
+        roll_dice_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_roll', type='function', function=Function(name='roll_dice', arguments='{}')
+                )
+            ],
+        )
+        if thinking:
+            # The provider returns its reasoning in the profile's custom field; the model parses it into a
+            # `ThinkingPart`, which makes the run thinking-active so the synthetic turn gets backfilled.
+            setattr(load_capability_message, thinking_field, 'I should load the dice capability.')
+            setattr(roll_dice_message, thinking_field, 'Now I can roll.')
+        load_capability_turn = completion_message(load_capability_message)
+        roll_dice_turn = completion_message(roll_dice_message)
+        final_turn = completion_message(ChatCompletionMessage.model_construct(content='You win!', role='assistant'))
+        mock = MockOpenAI.create_mock([load_capability_turn, roll_dice_turn, final_turn])
+        model = OpenAIChatModel(
+            'foobar',
+            provider=OpenAIProvider(openai_client=mock),
+            profile=OpenAIModelProfile(
+                openai_chat_thinking_field=thinking_field,
+                openai_chat_send_back_thinking_parts='field',
+            ),
+        )
+    
+        def roll_dice() -> str:
+            return '4'
+    
+        agent = Agent(model, capabilities=[Capability(id='DICE_ROLL', tools=[roll_dice], defer_loading=True)])
+        await agent.run('My guess is 4')
+    
+        # The second request is the one made after `load_capability` returned; it carries the
+        # synthetic `search_tools` assistant turn that the load injected into history.
+        second_request_messages = get_mock_chat_completion_kwargs(mock)[1]['messages']
+>       synthetic_turn = next(
+            message
+            for message in second_request_messages
+            if message.get('role') == 'assistant'
+            and any(call['function']['name'] == 'search_tools' for call in message.get('tool_calls', ()))
+        )
+E       StopIteration
+
+tests/models/test_openai.py:4472: StopIteration
+
+The above exception was the direct cause of the following exception:
+
+pyfuncitem = <Function test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[moonshotai-False]>
+
+    @pytest.hookimpl(tryfirst=True)
+    def pytest_pyfunc_call(pyfuncitem: Any) -> bool | None:
+        def run_with_hypothesis(**kwargs: Any) -> None:
+            with get_runner(backend_name, backend_options) as runner:
+                runner.run_test(original_func, kwargs)
+    
+        backend = pyfuncitem.funcargs.get("anyio_backend")
+        if backend:
+            backend_name, backend_options = extract_backend_and_options(backend)
+    
+            if hasattr(pyfuncitem.obj, "hypothesis"):
+                # Wrap the inner test function unless it's already wrapped
+                original_func = pyfuncitem.obj.hypothesis.inner_test
+                if original_func.__qualname__ != run_with_hypothesis.__qualname__:
+                    if iscoroutinefunction(original_func):
+                        pyfuncitem.obj.hypothesis.inner_test = run_with_hypothesis
+    
+                return None
+    
+            if iscoroutinefunction(pyfuncitem.obj):
+                funcargs = pyfuncitem.funcargs
+                testargs = {arg: funcargs[arg] for arg in pyfuncitem._fixtureinfo.argnames}
+                with get_runner(backend_name, backend_options) as runner:
+                    try:
+>                       runner.run_test(pyfuncitem.obj, testargs)
+
+.venv/lib/python3.13/site-packages/anyio/pytest_plugin.py:251: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2322: in run_test
+    self._raise_async_exceptions()
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2225: in _raise_async_exceptions
+    raise exceptions[0]
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2316: in run_test
+    self.get_loop().run_until_complete(
+/usr/local/lib/python3.13/asyncio/base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2276: in _call_in_runner_task
+    return await future
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <anyio._backends._asyncio.TestRunner object at 0x2b14991dcc00>
+receive_stream = MemoryObjectReceiveStream(_state=_MemoryObjectStreamState(max_buffer_size=1, buffer=deque([]), open_send_channels=1, o...k_info=AsyncIOTaskInfo(id=47367468435600, name='Task-58'), item=None)}), waiting_senders=OrderedDict()), _closed=False)
+
+    async def _run_tests_and_fixtures(
+        self,
+        receive_stream: MemoryObjectReceiveStream[
+            tuple[Awaitable[T_Retval], asyncio.Future[T_Retval]]
+        ],
+    ) -> None:
+        from _pytest.outcomes import OutcomeException
+    
+        with receive_stream, self._send_stream:
+            async for coro, future in receive_stream:
+                try:
+>                   retval = await coro
+                             ^^^^^^^^^^
+E                   RuntimeError: coroutine raised StopIteration
+
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2242: RuntimeError
+-------------- generated xml file: /tmp/rebench-test-results.xml ---------------
+                              Summary of Failures                               
+┏━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃               ┃               ┃  Function     ┃              ┃               ┃
+┃  File         ┃  Function     ┃  Line         ┃  Error Line  ┃  Error        ┃
+┡━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│  tests/mode…  │  test_field…  │  4403         │  251         │  RuntimeErr…  │
+│  tests/mode…  │  test_field…  │  4403         │  251         │  RuntimeErr…  │
+│  tests/mode…  │  test_field…  │  4403         │  251         │  RuntimeErr…  │
+│  tests/mode…  │  test_field…  │  4403         │  251         │  RuntimeErr…  │
+│  tests/mode…  │  test_field…  │  4403         │  251         │  RuntimeErr…  │
+│  tests/mode…  │  test_field…  │  4403         │  251         │  RuntimeErr…  │
+└───────────────┴───────────────┴───────────────┴──────────────┴───────────────┘
+Results (2.57s):
+         6 failed
+         1 passed
+       202 deselected
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="7" time="2.571" timestamp="2026-11-26T00:51:49.235386+00:00" hostname="modal"><testcase classname="tests.models.test_deepseek" name="test_deepseek_deferred_capability_with_thinking" time="0.243" /><testcase classname="tests.models.test_openai" name="test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[deepseek-True]" time="0.016"><failure message="RuntimeError: coroutine raised StopIteration">allow_model_requests = None, thinking_field = 'reasoning_content'
+thinking = True
+
+    @pytest.mark.parametrize('thinking', [True, False])
+    @pytest.mark.parametrize(
+        'thinking_field',
+        [
+            pytest.param('reasoning_content', id='deepseek'),
+            pytest.param('reasoning', id='openrouter'),
+            pytest.param('reasoning_content', id='moonshotai'),
+        ],
+    )
+    async def test_field_mode_thinking_backfill_on_synthetic_tool_search_turn(
+        allow_model_requests: None, thinking_field: str, thinking: bool
+    ):
+        """Regression test for #5829: deterministic per-CI guard for the wire mapping.
+    
+        Loading a deferred capability injects a framework-synthesized `search_tools` assistant turn
+        with tool calls but no thinking. A `'field'`-mode provider (one that round-trips thinking in a
+        custom field) 400s if such a turn omits that field while the run is thinking, so it must be sent
+        empty when thinking is active and left off otherwise. Parametrized over the three providers that
+        use this mode — DeepSeek and MoonshotAI (`reasoning_content`) and OpenRouter (`reasoning`) — to
+        pin that the backfill is field-name-agnostic (it reads `openai_chat_thinking_field`). The
+        real-API counterpart is `test_deepseek.py::test_deepseek_deferred_capability_with_thinking`.
+        """
+        load_capability_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_load',
+                    type='function',
+                    function=Function(name='load_capability', arguments=json.dumps({'id': 'DICE_ROLL'})),
+                )
+            ],
+        )
+        roll_dice_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_roll', type='function', function=Function(name='roll_dice', arguments='{}')
+                )
+            ],
+        )
+        if thinking:
+            # The provider returns its reasoning in the profile's custom field; the model parses it into a
+            # `ThinkingPart`, which makes the run thinking-active so the synthetic turn gets backfilled.
+            setattr(load_capability_message, thinking_field, 'I should load the dice capability.')
+            setattr(roll_dice_message, thinking_field, 'Now I can roll.')
+        load_capability_turn = completion_message(load_capability_message)
+        roll_dice_turn = completion_message(roll_dice_message)
+        final_turn = completion_message(ChatCompletionMessage.model_construct(content='You win!', role='assistant'))
+        mock = MockOpenAI.create_mock([load_capability_turn, roll_dice_turn, final_turn])
+        model = OpenAIChatModel(
+            'foobar',
+            provider=OpenAIProvider(openai_client=mock),
+            profile=OpenAIModelProfile(
+                openai_chat_thinking_field=thinking_field,
+                openai_chat_send_back_thinking_parts='field',
+            ),
+        )
+    
+        def roll_dice() -&gt; str:
+            return '4'
+    
+        agent = Agent(model, capabilities=[Capability(id='DICE_ROLL', tools=[roll_dice], defer_loading=True)])
+        await agent.run('My guess is 4')
+    
+        # The second request is the one made after `load_capability` returned; it carries the
+        # synthetic `search_tools` assistant turn that the load injected into history.
+        second_request_messages = get_mock_chat_completion_kwargs(mock)[1]['messages']
+&gt;       synthetic_turn = next(
+            message
+            for message in second_request_messages
+            if message.get('role') == 'assistant'
+            and any(call['function']['name'] == 'search_tools' for call in message.get('tool_calls', ()))
+        )
+E       StopIteration
+
+tests/models/test_openai.py:4472: StopIteration
+
+The above exception was the direct cause of the following exception:
+
+pyfuncitem = &lt;Function test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[deepseek-True]&gt;
+
+    @pytest.hookimpl(tryfirst=True)
+    def pytest_pyfunc_call(pyfuncitem: Any) -&gt; bool | None:
+        def run_with_hypothesis(**kwargs: Any) -&gt; None:
+            with get_runner(backend_name, backend_options) as runner:
+                runner.run_test(original_func, kwargs)
+    
+        backend = pyfuncitem.funcargs.get("anyio_backend")
+        if backend:
+            backend_name, backend_options = extract_backend_and_options(backend)
+    
+            if hasattr(pyfuncitem.obj, "hypothesis"):
+                # Wrap the inner test function unless it's already wrapped
+                original_func = pyfuncitem.obj.hypothesis.inner_test
+                if original_func.__qualname__ != run_with_hypothesis.__qualname__:
+                    if iscoroutinefunction(original_func):
+                        pyfuncitem.obj.hypothesis.inner_test = run_with_hypothesis
+    
+                return None
+    
+            if iscoroutinefunction(pyfuncitem.obj):
+                funcargs = pyfuncitem.funcargs
+                testargs = {arg: funcargs[arg] for arg in pyfuncitem._fixtureinfo.argnames}
+                with get_runner(backend_name, backend_options) as runner:
+                    try:
+&gt;                       runner.run_test(pyfuncitem.obj, testargs)
+
+.venv/lib/python3.13/site-packages/anyio/pytest_plugin.py:251: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2322: in run_test
+    self._raise_async_exceptions()
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2225: in _raise_async_exceptions
+    raise exceptions[0]
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2316: in run_test
+    self.get_loop().run_until_complete(
+/usr/local/lib/python3.13/asyncio/base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2276: in _call_in_runner_task
+    return await future
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;anyio._backends._asyncio.TestRunner object at 0x2b1498963c50&gt;
+receive_stream = MemoryObjectReceiveStream(_state=_MemoryObjectStreamState(max_buffer_size=1, buffer=deque([]), open_send_channels=1, o...k_info=AsyncIOTaskInfo(id=47367422053376, name='Task-13'), item=None)}), waiting_senders=OrderedDict()), _closed=False)
+
+    async def _run_tests_and_fixtures(
+        self,
+        receive_stream: MemoryObjectReceiveStream[
+            tuple[Awaitable[T_Retval], asyncio.Future[T_Retval]]
+        ],
+    ) -&gt; None:
+        from _pytest.outcomes import OutcomeException
+    
+        with receive_stream, self._send_stream:
+            async for coro, future in receive_stream:
+                try:
+&gt;                   retval = await coro
+                             ^^^^^^^^^^
+E                   RuntimeError: coroutine raised StopIteration
+
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2242: RuntimeError</failure></testcase><testcase classname="tests.models.test_openai" name="test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[deepseek-False]" time="0.016"><failure message="RuntimeError: coroutine raised StopIteration">allow_model_requests = None, thinking_field = 'reasoning_content'
+thinking = False
+
+    @pytest.mark.parametrize('thinking', [True, False])
+    @pytest.mark.parametrize(
+        'thinking_field',
+        [
+            pytest.param('reasoning_content', id='deepseek'),
+            pytest.param('reasoning', id='openrouter'),
+            pytest.param('reasoning_content', id='moonshotai'),
+        ],
+    )
+    async def test_field_mode_thinking_backfill_on_synthetic_tool_search_turn(
+        allow_model_requests: None, thinking_field: str, thinking: bool
+    ):
+        """Regression test for #5829: deterministic per-CI guard for the wire mapping.
+    
+        Loading a deferred capability injects a framework-synthesized `search_tools` assistant turn
+        with tool calls but no thinking. A `'field'`-mode provider (one that round-trips thinking in a
+        custom field) 400s if such a turn omits that field while the run is thinking, so it must be sent
+        empty when thinking is active and left off otherwise. Parametrized over the three providers that
+        use this mode — DeepSeek and MoonshotAI (`reasoning_content`) and OpenRouter (`reasoning`) — to
+        pin that the backfill is field-name-agnostic (it reads `openai_chat_thinking_field`). The
+        real-API counterpart is `test_deepseek.py::test_deepseek_deferred_capability_with_thinking`.
+        """
+        load_capability_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_load',
+                    type='function',
+                    function=Function(name='load_capability', arguments=json.dumps({'id': 'DICE_ROLL'})),
+                )
+            ],
+        )
+        roll_dice_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_roll', type='function', function=Function(name='roll_dice', arguments='{}')
+                )
+            ],
+        )
+        if thinking:
+            # The provider returns its reasoning in the profile's custom field; the model parses it into a
+            # `ThinkingPart`, which makes the run thinking-active so the synthetic turn gets backfilled.
+            setattr(load_capability_message, thinking_field, 'I should load the dice capability.')
+            setattr(roll_dice_message, thinking_field, 'Now I can roll.')
+        load_capability_turn = completion_message(load_capability_message)
+        roll_dice_turn = completion_message(roll_dice_message)
+        final_turn = completion_message(ChatCompletionMessage.model_construct(content='You win!', role='assistant'))
+        mock = MockOpenAI.create_mock([load_capability_turn, roll_dice_turn, final_turn])
+        model = OpenAIChatModel(
+            'foobar',
+            provider=OpenAIProvider(openai_client=mock),
+            profile=OpenAIModelProfile(
+                openai_chat_thinking_field=thinking_field,
+                openai_chat_send_back_thinking_parts='field',
+            ),
+        )
+    
+        def roll_dice() -&gt; str:
+            return '4'
+    
+        agent = Agent(model, capabilities=[Capability(id='DICE_ROLL', tools=[roll_dice], defer_loading=True)])
+        await agent.run('My guess is 4')
+    
+        # The second request is the one made after `load_capability` returned; it carries the
+        # synthetic `search_tools` assistant turn that the load injected into history.
+        second_request_messages = get_mock_chat_completion_kwargs(mock)[1]['messages']
+&gt;       synthetic_turn = next(
+            message
+            for message in second_request_messages
+            if message.get('role') == 'assistant'
+            and any(call['function']['name'] == 'search_tools' for call in message.get('tool_calls', ()))
+        )
+E       StopIteration
+
+tests/models/test_openai.py:4472: StopIteration
+
+The above exception was the direct cause of the following exception:
+
+pyfuncitem = &lt;Function test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[deepseek-False]&gt;
+
+    @pytest.hookimpl(tryfirst=True)
+    def pytest_pyfunc_call(pyfuncitem: Any) -&gt; bool | None:
+        def run_with_hypothesis(**kwargs: Any) -&gt; None:
+            with get_runner(backend_name, backend_options) as runner:
+                runner.run_test(original_func, kwargs)
+    
+        backend = pyfuncitem.funcargs.get("anyio_backend")
+        if backend:
+            backend_name, backend_options = extract_backend_and_options(backend)
+    
+            if hasattr(pyfuncitem.obj, "hypothesis"):
+                # Wrap the inner test function unless it's already wrapped
+                original_func = pyfuncitem.obj.hypothesis.inner_test
+                if original_func.__qualname__ != run_with_hypothesis.__qualname__:
+                    if iscoroutinefunction(original_func):
+                        pyfuncitem.obj.hypothesis.inner_test = run_with_hypothesis
+    
+                return None
+    
+            if iscoroutinefunction(pyfuncitem.obj):
+                funcargs = pyfuncitem.funcargs
+                testargs = {arg: funcargs[arg] for arg in pyfuncitem._fixtureinfo.argnames}
+                with get_runner(backend_name, backend_options) as runner:
+                    try:
+&gt;                       runner.run_test(pyfuncitem.obj, testargs)
+
+.venv/lib/python3.13/site-packages/anyio/pytest_plugin.py:251: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2322: in run_test
+    self._raise_async_exceptions()
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2225: in _raise_async_exceptions
+    raise exceptions[0]
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2316: in run_test
+    self.get_loop().run_until_complete(
+/usr/local/lib/python3.13/asyncio/base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2276: in _call_in_runner_task
+    return await future
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;anyio._backends._asyncio.TestRunner object at 0x2b1496670190&gt;
+receive_stream = MemoryObjectReceiveStream(_state=_MemoryObjectStreamState(max_buffer_size=1, buffer=deque([]), open_send_channels=1, o...k_info=AsyncIOTaskInfo(id=47367462157344, name='Task-22'), item=None)}), waiting_senders=OrderedDict()), _closed=False)
+
+    async def _run_tests_and_fixtures(
+        self,
+        receive_stream: MemoryObjectReceiveStream[
+            tuple[Awaitable[T_Retval], asyncio.Future[T_Retval]]
+        ],
+    ) -&gt; None:
+        from _pytest.outcomes import OutcomeException
+    
+        with receive_stream, self._send_stream:
+            async for coro, future in receive_stream:
+                try:
+&gt;                   retval = await coro
+                             ^^^^^^^^^^
+E                   RuntimeError: coroutine raised StopIteration
+
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2242: RuntimeError</failure></testcase><testcase classname="tests.models.test_openai" name="test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[openrouter-True]" time="0.015"><failure message="RuntimeError: coroutine raised StopIteration">allow_model_requests = None, thinking_field = 'reasoning', thinking = True
+
+    @pytest.mark.parametrize('thinking', [True, False])
+    @pytest.mark.parametrize(
+        'thinking_field',
+        [
+            pytest.param('reasoning_content', id='deepseek'),
+            pytest.param('reasoning', id='openrouter'),
+            pytest.param('reasoning_content', id='moonshotai'),
+        ],
+    )
+    async def test_field_mode_thinking_backfill_on_synthetic_tool_search_turn(
+        allow_model_requests: None, thinking_field: str, thinking: bool
+    ):
+        """Regression test for #5829: deterministic per-CI guard for the wire mapping.
+    
+        Loading a deferred capability injects a framework-synthesized `search_tools` assistant turn
+        with tool calls but no thinking. A `'field'`-mode provider (one that round-trips thinking in a
+        custom field) 400s if such a turn omits that field while the run is thinking, so it must be sent
+        empty when thinking is active and left off otherwise. Parametrized over the three providers that
+        use this mode — DeepSeek and MoonshotAI (`reasoning_content`) and OpenRouter (`reasoning`) — to
+        pin that the backfill is field-name-agnostic (it reads `openai_chat_thinking_field`). The
+        real-API counterpart is `test_deepseek.py::test_deepseek_deferred_capability_with_thinking`.
+        """
+        load_capability_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_load',
+                    type='function',
+                    function=Function(name='load_capability', arguments=json.dumps({'id': 'DICE_ROLL'})),
+                )
+            ],
+        )
+        roll_dice_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_roll', type='function', function=Function(name='roll_dice', arguments='{}')
+                )
+            ],
+        )
+        if thinking:
+            # The provider returns its reasoning in the profile's custom field; the model parses it into a
+            # `ThinkingPart`, which makes the run thinking-active so the synthetic turn gets backfilled.
+            setattr(load_capability_message, thinking_field, 'I should load the dice capability.')
+            setattr(roll_dice_message, thinking_field, 'Now I can roll.')
+        load_capability_turn = completion_message(load_capability_message)
+        roll_dice_turn = completion_message(roll_dice_message)
+        final_turn = completion_message(ChatCompletionMessage.model_construct(content='You win!', role='assistant'))
+        mock = MockOpenAI.create_mock([load_capability_turn, roll_dice_turn, final_turn])
+        model = OpenAIChatModel(
+            'foobar',
+            provider=OpenAIProvider(openai_client=mock),
+            profile=OpenAIModelProfile(
+                openai_chat_thinking_field=thinking_field,
+                openai_chat_send_back_thinking_parts='field',
+            ),
+        )
+    
+        def roll_dice() -&gt; str:
+            return '4'
+    
+        agent = Agent(model, capabilities=[Capability(id='DICE_ROLL', tools=[roll_dice], defer_loading=True)])
+        await agent.run('My guess is 4')
+    
+        # The second request is the one made after `load_capability` returned; it carries the
+        # synthetic `search_tools` assistant turn that the load injected into history.
+        second_request_messages = get_mock_chat_completion_kwargs(mock)[1]['messages']
+&gt;       synthetic_turn = next(
+            message
+            for message in second_request_messages
+            if message.get('role') == 'assistant'
+            and any(call['function']['name'] == 'search_tools' for call in message.get('tool_calls', ()))
+        )
+E       StopIteration
+
+tests/models/test_openai.py:4472: StopIteration
+
+The above exception was the direct cause of the following exception:
+
+pyfuncitem = &lt;Function test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[openrouter-True]&gt;
+
+    @pytest.hookimpl(tryfirst=True)
+    def pytest_pyfunc_call(pyfuncitem: Any) -&gt; bool | None:
+        def run_with_hypothesis(**kwargs: Any) -&gt; None:
+            with get_runner(backend_name, backend_options) as runner:
+                runner.run_test(original_func, kwargs)
+    
+        backend = pyfuncitem.funcargs.get("anyio_backend")
+        if backend:
+            backend_name, backend_options = extract_backend_and_options(backend)
+    
+            if hasattr(pyfuncitem.obj, "hypothesis"):
+                # Wrap the inner test function unless it's already wrapped
+                original_func = pyfuncitem.obj.hypothesis.inner_test
+                if original_func.__qualname__ != run_with_hypothesis.__qualname__:
+                    if iscoroutinefunction(original_func):
+                        pyfuncitem.obj.hypothesis.inner_test = run_with_hypothesis
+    
+                return None
+    
+            if iscoroutinefunction(pyfuncitem.obj):
+                funcargs = pyfuncitem.funcargs
+                testargs = {arg: funcargs[arg] for arg in pyfuncitem._fixtureinfo.argnames}
+                with get_runner(backend_name, backend_options) as runner:
+                    try:
+&gt;                       runner.run_test(pyfuncitem.obj, testargs)
+
+.venv/lib/python3.13/site-packages/anyio/pytest_plugin.py:251: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2322: in run_test
+    self._raise_async_exceptions()
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2225: in _raise_async_exceptions
+    raise exceptions[0]
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2316: in run_test
+    self.get_loop().run_until_complete(
+/usr/local/lib/python3.13/asyncio/base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2276: in _call_in_runner_task
+    return await future
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;anyio._backends._asyncio.TestRunner object at 0x2b1498c05ba0&gt;
+receive_stream = MemoryObjectReceiveStream(_state=_MemoryObjectStreamState(max_buffer_size=1, buffer=deque([]), open_send_channels=1, o...k_info=AsyncIOTaskInfo(id=47367468433664, name='Task-31'), item=None)}), waiting_senders=OrderedDict()), _closed=False)
+
+    async def _run_tests_and_fixtures(
+        self,
+        receive_stream: MemoryObjectReceiveStream[
+            tuple[Awaitable[T_Retval], asyncio.Future[T_Retval]]
+        ],
+    ) -&gt; None:
+        from _pytest.outcomes import OutcomeException
+    
+        with receive_stream, self._send_stream:
+            async for coro, future in receive_stream:
+                try:
+&gt;                   retval = await coro
+                             ^^^^^^^^^^
+E                   RuntimeError: coroutine raised StopIteration
+
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2242: RuntimeError</failure></testcase><testcase classname="tests.models.test_openai" name="test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[openrouter-False]" time="0.014"><failure message="RuntimeError: coroutine raised StopIteration">allow_model_requests = None, thinking_field = 'reasoning', thinking = False
+
+    @pytest.mark.parametrize('thinking', [True, False])
+    @pytest.mark.parametrize(
+        'thinking_field',
+        [
+            pytest.param('reasoning_content', id='deepseek'),
+            pytest.param('reasoning', id='openrouter'),
+            pytest.param('reasoning_content', id='moonshotai'),
+        ],
+    )
+    async def test_field_mode_thinking_backfill_on_synthetic_tool_search_turn(
+        allow_model_requests: None, thinking_field: str, thinking: bool
+    ):
+        """Regression test for #5829: deterministic per-CI guard for the wire mapping.
+    
+        Loading a deferred capability injects a framework-synthesized `search_tools` assistant turn
+        with tool calls but no thinking. A `'field'`-mode provider (one that round-trips thinking in a
+        custom field) 400s if such a turn omits that field while the run is thinking, so it must be sent
+        empty when thinking is active and left off otherwise. Parametrized over the three providers that
+        use this mode — DeepSeek and MoonshotAI (`reasoning_content`) and OpenRouter (`reasoning`) — to
+        pin that the backfill is field-name-agnostic (it reads `openai_chat_thinking_field`). The
+        real-API counterpart is `test_deepseek.py::test_deepseek_deferred_capability_with_thinking`.
+        """
+        load_capability_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_load',
+                    type='function',
+                    function=Function(name='load_capability', arguments=json.dumps({'id': 'DICE_ROLL'})),
+                )
+            ],
+        )
+        roll_dice_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_roll', type='function', function=Function(name='roll_dice', arguments='{}')
+                )
+            ],
+        )
+        if thinking:
+            # The provider returns its reasoning in the profile's custom field; the model parses it into a
+            # `ThinkingPart`, which makes the run thinking-active so the synthetic turn gets backfilled.
+            setattr(load_capability_message, thinking_field, 'I should load the dice capability.')
+            setattr(roll_dice_message, thinking_field, 'Now I can roll.')
+        load_capability_turn = completion_message(load_capability_message)
+        roll_dice_turn = completion_message(roll_dice_message)
+        final_turn = completion_message(ChatCompletionMessage.model_construct(content='You win!', role='assistant'))
+        mock = MockOpenAI.create_mock([load_capability_turn, roll_dice_turn, final_turn])
+        model = OpenAIChatModel(
+            'foobar',
+            provider=OpenAIProvider(openai_client=mock),
+            profile=OpenAIModelProfile(
+                openai_chat_thinking_field=thinking_field,
+                openai_chat_send_back_thinking_parts='field',
+            ),
+        )
+    
+        def roll_dice() -&gt; str:
+            return '4'
+    
+        agent = Agent(model, capabilities=[Capability(id='DICE_ROLL', tools=[roll_dice], defer_loading=True)])
+        await agent.run('My guess is 4')
+    
+        # The second request is the one made after `load_capability` returned; it carries the
+        # synthetic `search_tools` assistant turn that the load injected into history.
+        second_request_messages = get_mock_chat_completion_kwargs(mock)[1]['messages']
+&gt;       synthetic_turn = next(
+            message
+            for message in second_request_messages
+            if message.get('role') == 'assistant'
+            and any(call['function']['name'] == 'search_tools' for call in message.get('tool_calls', ()))
+        )
+E       StopIteration
+
+tests/models/test_openai.py:4472: StopIteration
+
+The above exception was the direct cause of the following exception:
+
+pyfuncitem = &lt;Function test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[openrouter-False]&gt;
+
+    @pytest.hookimpl(tryfirst=True)
+    def pytest_pyfunc_call(pyfuncitem: Any) -&gt; bool | None:
+        def run_with_hypothesis(**kwargs: Any) -&gt; None:
+            with get_runner(backend_name, backend_options) as runner:
+                runner.run_test(original_func, kwargs)
+    
+        backend = pyfuncitem.funcargs.get("anyio_backend")
+        if backend:
+            backend_name, backend_options = extract_backend_and_options(backend)
+    
+            if hasattr(pyfuncitem.obj, "hypothesis"):
+                # Wrap the inner test function unless it's already wrapped
+                original_func = pyfuncitem.obj.hypothesis.inner_test
+                if original_func.__qualname__ != run_with_hypothesis.__qualname__:
+                    if iscoroutinefunction(original_func):
+                        pyfuncitem.obj.hypothesis.inner_test = run_with_hypothesis
+    
+                return None
+    
+            if iscoroutinefunction(pyfuncitem.obj):
+                funcargs = pyfuncitem.funcargs
+                testargs = {arg: funcargs[arg] for arg in pyfuncitem._fixtureinfo.argnames}
+                with get_runner(backend_name, backend_options) as runner:
+                    try:
+&gt;                       runner.run_test(pyfuncitem.obj, testargs)
+
+.venv/lib/python3.13/site-packages/anyio/pytest_plugin.py:251: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2322: in run_test
+    self._raise_async_exceptions()
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2225: in _raise_async_exceptions
+    raise exceptions[0]
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2316: in run_test
+    self.get_loop().run_until_complete(
+/usr/local/lib/python3.13/asyncio/base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2276: in _call_in_runner_task
+    return await future
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;anyio._backends._asyncio.TestRunner object at 0x2b1498c06c40&gt;
+receive_stream = MemoryObjectReceiveStream(_state=_MemoryObjectStreamState(max_buffer_size=1, buffer=deque([]), open_send_channels=1, o...k_info=AsyncIOTaskInfo(id=47367468435424, name='Task-40'), item=None)}), waiting_senders=OrderedDict()), _closed=False)
+
+    async def _run_tests_and_fixtures(
+        self,
+        receive_stream: MemoryObjectReceiveStream[
+            tuple[Awaitable[T_Retval], asyncio.Future[T_Retval]]
+        ],
+    ) -&gt; None:
+        from _pytest.outcomes import OutcomeException
+    
+        with receive_stream, self._send_stream:
+            async for coro, future in receive_stream:
+                try:
+&gt;                   retval = await coro
+                             ^^^^^^^^^^
+E                   RuntimeError: coroutine raised StopIteration
+
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2242: RuntimeError</failure></testcase><testcase classname="tests.models.test_openai" name="test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[moonshotai-True]" time="0.015"><failure message="RuntimeError: coroutine raised StopIteration">allow_model_requests = None, thinking_field = 'reasoning_content'
+thinking = True
+
+    @pytest.mark.parametrize('thinking', [True, False])
+    @pytest.mark.parametrize(
+        'thinking_field',
+        [
+            pytest.param('reasoning_content', id='deepseek'),
+            pytest.param('reasoning', id='openrouter'),
+            pytest.param('reasoning_content', id='moonshotai'),
+        ],
+    )
+    async def test_field_mode_thinking_backfill_on_synthetic_tool_search_turn(
+        allow_model_requests: None, thinking_field: str, thinking: bool
+    ):
+        """Regression test for #5829: deterministic per-CI guard for the wire mapping.
+    
+        Loading a deferred capability injects a framework-synthesized `search_tools` assistant turn
+        with tool calls but no thinking. A `'field'`-mode provider (one that round-trips thinking in a
+        custom field) 400s if such a turn omits that field while the run is thinking, so it must be sent
+        empty when thinking is active and left off otherwise. Parametrized over the three providers that
+        use this mode — DeepSeek and MoonshotAI (`reasoning_content`) and OpenRouter (`reasoning`) — to
+        pin that the backfill is field-name-agnostic (it reads `openai_chat_thinking_field`). The
+        real-API counterpart is `test_deepseek.py::test_deepseek_deferred_capability_with_thinking`.
+        """
+        load_capability_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_load',
+                    type='function',
+                    function=Function(name='load_capability', arguments=json.dumps({'id': 'DICE_ROLL'})),
+                )
+            ],
+        )
+        roll_dice_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_roll', type='function', function=Function(name='roll_dice', arguments='{}')
+                )
+            ],
+        )
+        if thinking:
+            # The provider returns its reasoning in the profile's custom field; the model parses it into a
+            # `ThinkingPart`, which makes the run thinking-active so the synthetic turn gets backfilled.
+            setattr(load_capability_message, thinking_field, 'I should load the dice capability.')
+            setattr(roll_dice_message, thinking_field, 'Now I can roll.')
+        load_capability_turn = completion_message(load_capability_message)
+        roll_dice_turn = completion_message(roll_dice_message)
+        final_turn = completion_message(ChatCompletionMessage.model_construct(content='You win!', role='assistant'))
+        mock = MockOpenAI.create_mock([load_capability_turn, roll_dice_turn, final_turn])
+        model = OpenAIChatModel(
+            'foobar',
+            provider=OpenAIProvider(openai_client=mock),
+            profile=OpenAIModelProfile(
+                openai_chat_thinking_field=thinking_field,
+                openai_chat_send_back_thinking_parts='field',
+            ),
+        )
+    
+        def roll_dice() -&gt; str:
+            return '4'
+    
+        agent = Agent(model, capabilities=[Capability(id='DICE_ROLL', tools=[roll_dice], defer_loading=True)])
+        await agent.run('My guess is 4')
+    
+        # The second request is the one made after `load_capability` returned; it carries the
+        # synthetic `search_tools` assistant turn that the load injected into history.
+        second_request_messages = get_mock_chat_completion_kwargs(mock)[1]['messages']
+&gt;       synthetic_turn = next(
+            message
+            for message in second_request_messages
+            if message.get('role') == 'assistant'
+            and any(call['function']['name'] == 'search_tools' for call in message.get('tool_calls', ()))
+        )
+E       StopIteration
+
+tests/models/test_openai.py:4472: StopIteration
+
+The above exception was the direct cause of the following exception:
+
+pyfuncitem = &lt;Function test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[moonshotai-True]&gt;
+
+    @pytest.hookimpl(tryfirst=True)
+    def pytest_pyfunc_call(pyfuncitem: Any) -&gt; bool | None:
+        def run_with_hypothesis(**kwargs: Any) -&gt; None:
+            with get_runner(backend_name, backend_options) as runner:
+                runner.run_test(original_func, kwargs)
+    
+        backend = pyfuncitem.funcargs.get("anyio_backend")
+        if backend:
+            backend_name, backend_options = extract_backend_and_options(backend)
+    
+            if hasattr(pyfuncitem.obj, "hypothesis"):
+                # Wrap the inner test function unless it's already wrapped
+                original_func = pyfuncitem.obj.hypothesis.inner_test
+                if original_func.__qualname__ != run_with_hypothesis.__qualname__:
+                    if iscoroutinefunction(original_func):
+                        pyfuncitem.obj.hypothesis.inner_test = run_with_hypothesis
+    
+                return None
+    
+            if iscoroutinefunction(pyfuncitem.obj):
+                funcargs = pyfuncitem.funcargs
+                testargs = {arg: funcargs[arg] for arg in pyfuncitem._fixtureinfo.argnames}
+                with get_runner(backend_name, backend_options) as runner:
+                    try:
+&gt;                       runner.run_test(pyfuncitem.obj, testargs)
+
+.venv/lib/python3.13/site-packages/anyio/pytest_plugin.py:251: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2322: in run_test
+    self._raise_async_exceptions()
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2225: in _raise_async_exceptions
+    raise exceptions[0]
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2316: in run_test
+    self.get_loop().run_until_complete(
+/usr/local/lib/python3.13/asyncio/base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2276: in _call_in_runner_task
+    return await future
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;anyio._backends._asyncio.TestRunner object at 0x2b1499249130&gt;
+receive_stream = MemoryObjectReceiveStream(_state=_MemoryObjectStreamState(max_buffer_size=1, buffer=deque([]), open_send_channels=1, o...k_info=AsyncIOTaskInfo(id=47367468441584, name='Task-49'), item=None)}), waiting_senders=OrderedDict()), _closed=False)
+
+    async def _run_tests_and_fixtures(
+        self,
+        receive_stream: MemoryObjectReceiveStream[
+            tuple[Awaitable[T_Retval], asyncio.Future[T_Retval]]
+        ],
+    ) -&gt; None:
+        from _pytest.outcomes import OutcomeException
+    
+        with receive_stream, self._send_stream:
+            async for coro, future in receive_stream:
+                try:
+&gt;                   retval = await coro
+                             ^^^^^^^^^^
+E                   RuntimeError: coroutine raised StopIteration
+
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2242: RuntimeError</failure></testcase><testcase classname="tests.models.test_openai" name="test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[moonshotai-False]" time="0.016"><failure message="RuntimeError: coroutine raised StopIteration">allow_model_requests = None, thinking_field = 'reasoning_content'
+thinking = False
+
+    @pytest.mark.parametrize('thinking', [True, False])
+    @pytest.mark.parametrize(
+        'thinking_field',
+        [
+            pytest.param('reasoning_content', id='deepseek'),
+            pytest.param('reasoning', id='openrouter'),
+            pytest.param('reasoning_content', id='moonshotai'),
+        ],
+    )
+    async def test_field_mode_thinking_backfill_on_synthetic_tool_search_turn(
+        allow_model_requests: None, thinking_field: str, thinking: bool
+    ):
+        """Regression test for #5829: deterministic per-CI guard for the wire mapping.
+    
+        Loading a deferred capability injects a framework-synthesized `search_tools` assistant turn
+        with tool calls but no thinking. A `'field'`-mode provider (one that round-trips thinking in a
+        custom field) 400s if such a turn omits that field while the run is thinking, so it must be sent
+        empty when thinking is active and left off otherwise. Parametrized over the three providers that
+        use this mode — DeepSeek and MoonshotAI (`reasoning_content`) and OpenRouter (`reasoning`) — to
+        pin that the backfill is field-name-agnostic (it reads `openai_chat_thinking_field`). The
+        real-API counterpart is `test_deepseek.py::test_deepseek_deferred_capability_with_thinking`.
+        """
+        load_capability_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_load',
+                    type='function',
+                    function=Function(name='load_capability', arguments=json.dumps({'id': 'DICE_ROLL'})),
+                )
+            ],
+        )
+        roll_dice_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_roll', type='function', function=Function(name='roll_dice', arguments='{}')
+                )
+            ],
+        )
+        if thinking:
+            # The provider returns its reasoning in the profile's custom field; the model parses it into a
+            # `ThinkingPart`, which makes the run thinking-active so the synthetic turn gets backfilled.
+            setattr(load_capability_message, thinking_field, 'I should load the dice capability.')
+            setattr(roll_dice_message, thinking_field, 'Now I can roll.')
+        load_capability_turn = completion_message(load_capability_message)
+        roll_dice_turn = completion_message(roll_dice_message)
+        final_turn = completion_message(ChatCompletionMessage.model_construct(content='You win!', role='assistant'))
+        mock = MockOpenAI.create_mock([load_capability_turn, roll_dice_turn, final_turn])
+        model = OpenAIChatModel(
+            'foobar',
+            provider=OpenAIProvider(openai_client=mock),
+            profile=OpenAIModelProfile(
+                openai_chat_thinking_field=thinking_field,
+                openai_chat_send_back_thinking_parts='field',
+            ),
+        )
+    
+        def roll_dice() -&gt; str:
+            return '4'
+    
+        agent = Agent(model, capabilities=[Capability(id='DICE_ROLL', tools=[roll_dice], defer_loading=True)])
+        await agent.run('My guess is 4')
+    
+        # The second request is the one made after `load_capability` returned; it carries the
+        # synthetic `search_tools` assistant turn that the load injected into history.
+        second_request_messages = get_mock_chat_completion_kwargs(mock)[1]['messages']
+&gt;       synthetic_turn = next(
+            message
+            for message in second_request_messages
+            if message.get('role') == 'assistant'
+            and any(call['function']['name'] == 'search_tools' for call in message.get('tool_calls', ()))
+        )
+E       StopIteration
+
+tests/models/test_openai.py:4472: StopIteration
+
+The above exception was the direct cause of the following exception:
+
+pyfuncitem = &lt;Function test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[moonshotai-False]&gt;
+
+    @pytest.hookimpl(tryfirst=True)
+    def pytest_pyfunc_call(pyfuncitem: Any) -&gt; bool | None:
+        def run_with_hypothesis(**kwargs: Any) -&gt; None:
+            with get_runner(backend_name, backend_options) as runner:
+                runner.run_test(original_func, kwargs)
+    
+        backend = pyfuncitem.funcargs.get("anyio_backend")
+        if backend:
+            backend_name, backend_options = extract_backend_and_options(backend)
+    
+            if hasattr(pyfuncitem.obj, "hypothesis"):
+                # Wrap the inner test function unless it's already wrapped
+                original_func = pyfuncitem.obj.hypothesis.inner_test
+                if original_func.__qualname__ != run_with_hypothesis.__qualname__:
+                    if iscoroutinefunction(original_func):
+                        pyfuncitem.obj.hypothesis.inner_test = run_with_hypothesis
+    
+                return None
+    
+            if iscoroutinefunction(pyfuncitem.obj):
+                funcargs = pyfuncitem.funcargs
+                testargs = {arg: funcargs[arg] for arg in pyfuncitem._fixtureinfo.argnames}
+                with get_runner(backend_name, backend_options) as runner:
+                    try:
+&gt;                       runner.run_test(pyfuncitem.obj, testargs)
+
+.venv/lib/python3.13/site-packages/anyio/pytest_plugin.py:251: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2322: in run_test
+    self._raise_async_exceptions()
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2225: in _raise_async_exceptions
+    raise exceptions[0]
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2316: in run_test
+    self.get_loop().run_until_complete(
+/usr/local/lib/python3.13/asyncio/base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2276: in _call_in_runner_task
+    return await future
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;anyio._backends._asyncio.TestRunner object at 0x2b14991dcc00&gt;
+receive_stream = MemoryObjectReceiveStream(_state=_MemoryObjectStreamState(max_buffer_size=1, buffer=deque([]), open_send_channels=1, o...k_info=AsyncIOTaskInfo(id=47367468435600, name='Task-58'), item=None)}), waiting_senders=OrderedDict()), _closed=False)
+
+    async def _run_tests_and_fixtures(
+        self,
+        receive_stream: MemoryObjectReceiveStream[
+            tuple[Awaitable[T_Retval], asyncio.Future[T_Retval]]
+        ],
+    ) -&gt; None:
+        from _pytest.outcomes import OutcomeException
+    
+        with receive_stream, self._send_stream:
+            async for coro, future in receive_stream:
+                try:
+&gt;                   retval = await coro
+                             ^^^^^^^^^^
+E                   RuntimeError: coroutine raised StopIteration
+
+.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2242: RuntimeError</failure></testcase></testsuite></testsuites>Updated 2 paths from 1b254885
+SWE-rebench parser: parse_log_pytest
+SWE-rebench results:
+FAILED

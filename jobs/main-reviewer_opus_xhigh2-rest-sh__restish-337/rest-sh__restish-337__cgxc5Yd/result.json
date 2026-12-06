@@ -1,0 +1,146 @@
+{
+    "id": "7838e469-9d6c-4cf1-ae8b-7e288f3ac32d",
+    "task_name": "ibragim-badertdinov/rest-sh__restish-337",
+    "trial_name": "rest-sh__restish-337__cgxc5Yd",
+    "trial_uri": "file:///Users/ayberkkarataban/CMPE586/jobs/main-reviewer_opus_xhigh2-rest-sh__restish-337/rest-sh__restish-337__cgxc5Yd",
+    "task_id": {
+        "path": "tasks/swe-rebench-07-2026/rest-sh__restish-337"
+    },
+    "source": "swe-rebench-07-2026",
+    "task_checksum": "1bac06d8da6c15542298d3cdca02b58802aacf4becde338659b4cbddeaf18f33",
+    "config": {
+        "task": {
+            "path": "tasks/swe-rebench-07-2026/rest-sh__restish-337",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench-07-2026"
+        },
+        "trial_name": "rest-sh__restish-337__cgxc5Yd",
+        "trials_dir": "jobs/main-reviewer_opus_xhigh2-rest-sh__restish-337",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 6.9,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.agent:HarnessAgent",
+            "import_path": null,
+            "model_name": "qwen3.8-flash-next",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "backend": "evren",
+                "mode": "harness",
+                "arm": "reviewer",
+                "advisor_model": "claude-opus-5-5",
+                "advisor_effort": "xhigh",
+                "resume_from": "jobs/main-harness-rest-sh__restish-337"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {
+                "sandbox_timeout_secs": 21600,
+                "sandbox_idle_timeout_secs": 3600
+            },
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "51987a99-69dc-402d-bed9-2ddb419f4e33",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "cmpe586-harness",
+        "version": "0.1.0",
+        "model_info": {
+            "name": "qwen3.8-flash-next",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 1678373,
+        "n_cache_tokens": 1321600,
+        "n_output_tokens": 33385,
+        "cost_usd": 0.0423543,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "exit_status": "Submitted",
+            "cap": null,
+            "n_calls": 70,
+            "arm": "reviewer",
+            "consults": 2,
+            "advisor_list_cost": 0.0746222,
+            "gate_rejections": 0,
+            "detectors_fired": [
+                "no_progress",
+                "thrash"
+            ],
+            "harness_dir": "jobs/main-reviewer_opus_xhigh2-rest-sh__restish-337/rest-sh__restish-337__cgxc5Yd/agent/harness"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-21T02:24:45.178307Z",
+    "finished_at": "2026-11-21T02:48:00.584332Z",
+    "environment_setup": {
+        "started_at": "2026-11-21T02:24:45.203658Z",
+        "finished_at": "2026-11-21T02:24:47.583126Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-21T02:24:47.583322Z",
+        "finished_at": "2026-11-21T02:24:47.583507Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-21T02:24:47.583753Z",
+        "finished_at": "2026-11-21T02:47:14.366197Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-21T02:47:19.617270Z",
+        "finished_at": "2026-11-21T02:47:59.709063Z"
+    },
+    "step_results": null
+}

@@ -1,0 +1,47 @@
+Traceback (most recent call last):
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 609, in run
+    await self._run()
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/single_step.py", line 51, in _run
+    await self._run_verifier()
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/single_step.py", line 105, in _run_verifier
+    self.result.verifier_result = await self._run_shared_verifier(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 1011, in _run_shared_verifier
+    return await self._verify_with_timeout(verifier, timeout_sec)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 974, in _verify_with_timeout
+    return await asyncio.wait_for(verifier.verify(), timeout=timeout_sec)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/verifier/verifier.py", line 269, in verify
+    await self.environment.exec(
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/environments/modal.py", line 1569, in exec
+    return await self._strategy.exec(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/environments/modal.py", line 357, in exec
+    return await self._env._sdk_exec(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/environments/modal.py", line 1373, in _sdk_exec
+    stdout = await process.stdout.read.aio()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/modal/io_streams.py", line 603, in read
+    return cast(T, await self._impl.read())
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/modal/io_streams.py", line 444, in read
+    async for part in self:
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/modal/io_streams.py", line 382, in _consume_stream
+    item = await self.__anext__()
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/modal/io_streams.py", line 376, in __anext__
+    return await self._stream.__anext__()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/modal/io_streams.py", line 453, in _iterate_stream
+    async for data, next_offset in stream:
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/modal/io_streams.py", line 324, in _stdio_stream_from_sandbox_exec_command_router
+    async for item in stream:
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/modal/sandbox/_task_command_router_client.py", line 665, in exec_stdio_read
+    with grpc_error_converter():
+         ^^^^^^^^^^^^^^^^^^^^^^
+modal.exception.ConflictError: Failed to read exec stdio stream: exec not found. If the exec already completed, its output and exit status were discarded; exec state is retained for 10 minutes after the exec completes. Read exec output promptly after completion.

@@ -1,0 +1,27 @@
+{
+    "task": {
+        "path": "tasks/tuning/pingcap__tiproxy-820",
+        "source": "tuning"
+    },
+    "trial_name": "pingcap__tiproxy-820__KxbKbfg",
+    "trials_dir": "jobs/tune2-r1-harness-pingcap__tiproxy-820",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "a267b3e9-d9fd-4875-8ef8-26e3220b9d1e"
+}

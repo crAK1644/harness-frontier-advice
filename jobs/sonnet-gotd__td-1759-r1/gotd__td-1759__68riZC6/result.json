@@ -1,0 +1,135 @@
+{
+    "id": "b7e1c55d-1593-4b58-ace7-7819f2e6e72b",
+    "task_name": "ibragim-badertdinov/gotd__td-1759",
+    "trial_name": "gotd__td-1759__68riZC6",
+    "trial_uri": "file:///Users/ayberkkarataban/CMPE586/jobs/sonnet-gotd__td-1759-r1/gotd__td-1759__68riZC6",
+    "task_id": {
+        "path": "tasks/swe-rebench-07-2026/gotd__td-1759"
+    },
+    "source": "swe-rebench-07-2026",
+    "task_checksum": "4366d5bcda224baad60e2b07e3ea307f7d7570af272c2bd45cd8ce371537e800",
+    "config": {
+        "task": {
+            "path": "tasks/swe-rebench-07-2026/gotd__td-1759",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench-07-2026"
+        },
+        "trial_name": "gotd__td-1759__68riZC6",
+        "trials_dir": "/Users/ayberkkarataban/CMPE586/jobs/sonnet-gotd__td-1759-r1",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 3.0,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "claude-code",
+            "import_path": null,
+            "model_name": "anthropic/claude-sonnet-5-5",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [
+                "api.anthropic.com"
+            ],
+            "kwargs": {
+                "max_turns": 150,
+                "disable_web_search": true,
+                "version": "2.1.308",
+                "reasoning_effort": "xhigh"
+            },
+            "env": {
+                "CLAUDE_CODE_SUBAGENT_MODEL": "claude-sonnet-5-5",
+                "DISABLE_AUTOUPDATER": "1"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {
+                "sandbox_timeout_secs": 21600,
+                "sandbox_idle_timeout_secs": 3600
+            },
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "6b7e5b49-40ba-4a4b-92b2-4247123e3e9a",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "claude-code",
+        "version": "2.1.308",
+        "model_info": {
+            "name": "claude-sonnet-5-5",
+            "provider": "anthropic"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": null,
+    "verifier_environment_mode": "shared",
+    "exception_info": {
+        "exception_type": "NotFoundError",
+        "exception_message": "Modal Sandbox with container ID ta-01M6VFWZV4SBPBJ1YT5FQNBN8V not found. This means this Sandbox has already shut down. (Error code: BMP2YSDF)",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/trial.py\", line 609, in run\n    await self._run()\n  File \"/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 40, in _run\n    await self._run_agent()\n  File \"/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 76, in _run_agent\n    await self._run_agent_phase(\n  File \"/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/trial.py\", line 743, in _run_agent_phase\n    async with self._phase_network_policy(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.12/3.12.15_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py\", line 231, in __aexit__\n    await self.gen.athrow(value)\n  File \"/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/trial.py\", line 466, in _phase_network_policy\n    await environment.set_network_policy(baseline_policy)\n  File \"/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/environments/base.py\", line 1054, in set_network_policy\n    await self._apply_network_policy(network_policy)\n  File \"/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/environments/modal.py\", line 1282, in _apply_network_policy\n    await self._sandbox._experimental_set_outbound_network_policy.aio(\n  File \"/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/modal/sandbox/_sandbox.py\", line 1375, in _experimental_set_outbound_network_policy\n    await command_router_client.set_network_access(req)\n  File \"/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/modal/sandbox/_task_command_router_client.py\", line 1197, in set_network_access\n    with grpc_error_converter():\n         ^^^^^^^^^^^^^^^^^^^^^^\nmodal.exception.NotFoundError: Modal Sandbox with container ID ta-01M6VFWZV4SBPBJ1YT5FQNBN8V not found. This means this Sandbox has already shut down. (Error code: BMP2YSDF)\n",
+        "occurred_at": "2026-11-07T17:17:01.453948Z"
+    },
+    "started_at": "2026-11-07T17:11:33.197799Z",
+    "finished_at": "2026-11-07T17:17:02.430398Z",
+    "environment_setup": {
+        "started_at": "2026-11-07T17:11:33.249446Z",
+        "finished_at": "2026-11-07T17:11:35.712596Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-07T17:11:35.712774Z",
+        "finished_at": "2026-11-07T17:12:29.804752Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-07T17:12:29.805065Z",
+        "finished_at": "2026-11-07T17:17:00.872659Z"
+    },
+    "verifier": null,
+    "step_results": null
+}

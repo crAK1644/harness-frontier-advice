@@ -1,0 +1,31 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/pydantic__pydantic-ai-5842",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "pydantic__pydantic-ai-5842__vE4PMFi",
+    "trials_dir": "jobs/main-reviewer_sonnet_max1-pydantic__pydantic-ai-5842",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "arm": "reviewer",
+            "advisor_model": "claude-sonnet-5-5",
+            "advisor_effort": "max",
+            "resume_from": "jobs/main-harness-pydantic__pydantic-ai-5842"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "9c1bbe46-0c07-459e-a314-254cc1a8ce60"
+}

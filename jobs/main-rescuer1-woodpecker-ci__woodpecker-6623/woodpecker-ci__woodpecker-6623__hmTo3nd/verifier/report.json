@@ -1,0 +1,21 @@
+{
+  "log_parser": "parse_log_gotest",
+  "parsed_counts": {
+    "PASSED": 5,
+    "FAILED": 0,
+    "SKIPPED": 0,
+    "ERROR": 0
+  },
+  "fail_to_pass": {
+    "go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/kubernetes::TestWaitStepIgnoresUnrelatedPodDeletion": "PASSED",
+    "go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/kubernetes::TestWaitStepReturnsOnAlreadyDeletedPod": "PASSED",
+    "go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/kubernetes::TestWaitStepReturnsWhenWatchedPodIsDeleted": "PASSED"
+  },
+  "pass_to_pass": {
+    "go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/kubernetes::TestWaitStepNoGoroutineLeak": "PASSED",
+    "go.woodpecker-ci.org/woodpecker/v3/pipeline/backend/kubernetes::TestWaitStepReturnsOnContextCancel": "PASSED"
+  },
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": true,
+  "resolved": true
+}

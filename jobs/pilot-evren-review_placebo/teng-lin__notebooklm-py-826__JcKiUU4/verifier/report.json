@@ -1,0 +1,29 @@
+{
+  "log_parser": "parse_log_pytest",
+  "parsed_counts": {
+    "PASSED": 12,
+    "FAILED": 1,
+    "SKIPPED": 0,
+    "ERROR": 0
+  },
+  "fail_to_pass": {
+    "tests/integration/concurrency/test_refresh_cmd_race.py::test_cancel_before_register_with_warm_registry_no_phantom_bump": "NOT_FOUND",
+    "tests/integration/concurrency/test_refresh_cmd_race.py::test_cancel_before_subprocess_registers_no_phantom_bump": "PASSED"
+  },
+  "pass_to_pass": {
+    "tests/integration/concurrency/test_refresh_cmd_race.py::test_cancel_settle_race_does_not_bump_on_failure": "PASSED",
+    "tests/integration/concurrency/test_refresh_cmd_race.py::test_concurrent_refresh_failure_followup_sees_attempt": "PASSED",
+    "tests/integration/concurrency/test_refresh_cmd_race.py::test_failed_refresh_does_not_skip_concurrent_waiter": "PASSED",
+    "tests/integration/concurrency/test_refresh_cmd_race.py::test_waiter_cancellation_does_not_kill_inflight_subprocess": "PASSED",
+    "tests/unit/test_refresh_lock_registry.py::TestCrossLoopGenerationGuard::test_two_loops_at_most_two_refreshes": "PASSED",
+    "tests/unit/test_refresh_lock_registry.py::TestPerLoopLockIdentity::test_different_loops_get_different_locks": "PASSED",
+    "tests/unit/test_refresh_lock_registry.py::TestPerLoopLockIdentity::test_same_loop_different_paths_get_different_locks": "PASSED",
+    "tests/unit/test_refresh_lock_registry.py::TestPerLoopLockIdentity::test_same_loop_same_path_returns_same_lock": "PASSED",
+    "tests/unit/test_refresh_lock_registry.py::TestResolvedPathEquivalence::test_none_with_profile_and_explicit_path_share_lock": "PASSED",
+    "tests/unit/test_refresh_lock_registry.py::TestResolvedPathEquivalence::test_symlink_and_real_path_share_lock_via_refresh": "PASSED",
+    "tests/unit/test_refresh_lock_registry.py::TestWeakKeyDictionaryCleanup::test_loops_are_garbage_collected": "PASSED"
+  },
+  "fail_to_pass_ok": false,
+  "pass_to_pass_ok": true,
+  "resolved": false
+}

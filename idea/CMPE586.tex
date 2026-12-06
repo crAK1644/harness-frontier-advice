@@ -1,0 +1,71 @@
+\documentclass{article}
+
+\usepackage[preprint,nonatbib]{neurips_2024}
+\makeatletter
+\renewcommand{\@noticestring}{CMPE586 project idea, October 2026.}
+\makeatother
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\renewcommand{\ttdefault}{lmtt} % Type 1 typewriter font; BasicTeX lacks cm-super
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{microtype}
+
+\title{How Far Can a Harness and a Few Frontier Consults\\Lift an Open-Source Model?}
+
+\author{Ayberk Karataban \\ Department of Computer Engineering \quad \texttt{ayberk.karataban@gmail.com}}
+
+\begin{document}
+\maketitle
+
+\paragraph{Idea.}
+Frontier agents solve most GitHub issues but cost up to \$3.3 per task and see your code.
+Open models could keep code local but are weaker: on my 41 SWE-rebench tasks~[1], Qwen3.6-27B scores 33\% and Claude Code (Fable~5) 60\%.
+I will let Qwen3.8-Flash-Next (open weights; 180B, 6B active; fits 128\,GB at 4-bit) do the work in a better harness, with Sonnet~5.5 advising, never coding, at most twice per task.
+I ask: (1)~What does the harness add over the bare model? (2)~Does Sonnet's advice beat a generic message at the same point, and which timing gains most per frontier dollar? (3)~How much of the gap to Sonnet alone does this close, at what cost and code exposure?
+
+\paragraph{What I will change.}
+My baseline is mini-SWE-agent~[2] (v2.4.6, stock prompts), a bash-only loop; every Qwen row gets the same caps (150 steps, \$1, 4\,h), and I change two things (Table~1).
+First, a harness: a stricter workflow (localize, run repo tests, review the diff), history elision, nudges when stuck~[3], a pre-submit compile or syntax check, and budget awareness.
+Second, Sonnet advises at one of three points, seeing at most 20K tokens: a review at submit, a rescue when stuck or a plan before the first edit.
+Each timing has a placebo, a generic message at the same point, so gains are credited to the advice, not the extra turn.
+Unlike query routing~[4], I escalate mid-run; unlike executor/advisor setups~[5,\,6], my executor is local-class and my control is a placebo, not a same-model reviewer.
+
+\begin{table}[!h]
+  \caption{Configurations (Qwen3.8-Flash-Next unless noted); ``+'' rows resume the harness run.}
+  \centering\footnotesize
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Configuration & Adds & Tier \\
+    \midrule
+    Bare model & mini-SWE-agent's stock setup & must-run \\
+    Harness & workflow, elision, stuck nudges, gate, budget awareness & must-run \\
+    + reviewer / placebo & at submit: Sonnet review / ``re-check your work'' & must-run \\
+    + rescuer / placebo & when stuck: Sonnet advice / the harness's nudge & optional \\
+    + planner / placebo & before first edit: Sonnet plan / ``plan first'' & optional \\
+    Sonnet alone & Sonnet 5.5 (xhigh, not the default) in Claude Code & Max plan, seeded 20 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Feasibility.}
+\emph{Data:} all 41 tasks (20 Python, 21 Go; 31 repositories) of SWE-rebench's July 2026 release, plus 10 separate tuning tasks.
+\emph{Money:} at most \$60 out of pocket.
+The executor runs free on \href{https://evren.ssyz.org.tr}{EVREN}, Turkey's public AI platform, pinned, at list price; Harbor runs the sandboxes on Modal ($\le$\$5 with usage billing and free credits); Sonnet uses my Claude Max plan (not in the \$60), at list price.
+A 3-task pilot used 0.35--3.78M of the 15M daily quota per run; with cache-aware scheduling the must-run rows end by mid-November, and spare quota buys three samples per task for reviewer and placebo.
+\emph{Protocol:} before any test run, I freeze and pre-register the stuck definition, model id, tool versions, caps, task split and one test: reviewer beats placebo (one-sided exact McNemar, or a sign-flip test with three samples).
+\emph{Measurement:} resolve rates alongside paired per-task outcomes, with 95\% CIs; \$ per resolved task; tokens sent to Sonnet; a cost/accuracy Pareto plot.
+\emph{Risks:} low power at $n=41$; EVREN and Max quotas; restoring sandboxes for resumed runs; too small a gap for RQ3; contamination (both models and the 60\% entry postdate the tasks; I probe for memorization).
+
+{\footnotesize
+\textbf{References.}
+[1]~I.~Badertdinov et al. SWE-rebench. NeurIPS 2025 (Datasets and Benchmarks).
+[2]~J.~Yang et al. SWE-agent. NeurIPS 2024; \href{https://github.com/SWE-agent/mini-swe-agent}{mini-SWE-agent} v2.4.6.
+[3]~R.~Nanda et al. Wink. arXiv:2602.17037, 2026.
+[4]~L.~Chen et al. FrugalGPT. arXiv:2305.05176, 2023.
+[5]~Fireworks AI. \href{https://fireworks.ai/blog/frontier-open-source-worker-with-closed-source-advisor}{Blog post}: open-source worker, closed-source advisor, June 2026.
+[6]~Anthropic. Advisor tool (\texttt{advisor\_20260301}). Claude API docs, 2026.
+\par}
+
+\end{document}

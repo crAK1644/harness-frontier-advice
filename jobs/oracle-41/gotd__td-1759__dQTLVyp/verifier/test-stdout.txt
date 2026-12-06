@@ -1,0 +1,31 @@
+{"Time":"2026-10-26T13:21:30.369315384Z","Action":"start","Package":"github.com/gotd/td/telegram/message"}
+{"Time":"2026-10-26T13:21:30.375284742Z","Action":"run","Package":"github.com/gotd/td/telegram/message","Test":"TestStickerByIndex"}
+{"Time":"2026-10-26T13:21:30.375324825Z","Action":"output","Package":"github.com/gotd/td/telegram/message","Test":"TestStickerByIndex","Output":"=== RUN   TestStickerByIndex\n"}
+{"Time":"2026-10-26T13:21:30.37541Z","Action":"output","Package":"github.com/gotd/td/telegram/message","Test":"TestStickerByIndex","Output":"--- PASS: TestStickerByIndex (0.00s)\n"}
+{"Time":"2026-10-26T13:21:30.375414896Z","Action":"pass","Package":"github.com/gotd/td/telegram/message","Test":"TestStickerByIndex","Elapsed":0}
+{"Time":"2026-10-26T13:21:30.375420478Z","Action":"run","Package":"github.com/gotd/td/telegram/message","Test":"TestStickerByIndexOutOfRange"}
+{"Time":"2026-10-26T13:21:30.375423098Z","Action":"output","Package":"github.com/gotd/td/telegram/message","Test":"TestStickerByIndexOutOfRange","Output":"=== RUN   TestStickerByIndexOutOfRange\n"}
+{"Time":"2026-10-26T13:21:30.375431553Z","Action":"output","Package":"github.com/gotd/td/telegram/message","Test":"TestStickerByIndexOutOfRange","Output":"--- PASS: TestStickerByIndexOutOfRange (0.00s)\n"}
+{"Time":"2026-10-26T13:21:30.375477581Z","Action":"pass","Package":"github.com/gotd/td/telegram/message","Test":"TestStickerByIndexOutOfRange","Elapsed":0}
+{"Time":"2026-10-26T13:21:30.375481856Z","Action":"run","Package":"github.com/gotd/td/telegram/message","Test":"TestStickerByEmoji"}
+{"Time":"2026-10-26T13:21:30.375484599Z","Action":"output","Package":"github.com/gotd/td/telegram/message","Test":"TestStickerByEmoji","Output":"=== RUN   TestStickerByEmoji\n"}
+{"Time":"2026-10-26T13:21:30.375489736Z","Action":"output","Package":"github.com/gotd/td/telegram/message","Test":"TestStickerByEmoji","Output":"--- PASS: TestStickerByEmoji (0.00s)\n"}
+{"Time":"2026-10-26T13:21:30.375494255Z","Action":"pass","Package":"github.com/gotd/td/telegram/message","Test":"TestStickerByEmoji","Elapsed":0}
+{"Time":"2026-10-26T13:21:30.37549666Z","Action":"run","Package":"github.com/gotd/td/telegram/message","Test":"TestStickerByEmojiNotFound"}
+{"Time":"2026-10-26T13:21:30.375499278Z","Action":"output","Package":"github.com/gotd/td/telegram/message","Test":"TestStickerByEmojiNotFound","Output":"=== RUN   TestStickerByEmojiNotFound\n"}
+{"Time":"2026-10-26T13:21:30.375544557Z","Action":"output","Package":"github.com/gotd/td/telegram/message","Test":"TestStickerByEmojiNotFound","Output":"--- PASS: TestStickerByEmojiNotFound (0.00s)\n"}
+{"Time":"2026-10-26T13:21:30.375548547Z","Action":"pass","Package":"github.com/gotd/td/telegram/message","Test":"TestStickerByEmojiNotFound","Elapsed":0}
+{"Time":"2026-10-26T13:21:30.375558054Z","Action":"run","Package":"github.com/gotd/td/telegram/message","Test":"TestStickerSetFirst"}
+{"Time":"2026-10-26T13:21:30.375560844Z","Action":"output","Package":"github.com/gotd/td/telegram/message","Test":"TestStickerSetFirst","Output":"=== RUN   TestStickerSetFirst\n"}
+{"Time":"2026-10-26T13:21:30.375646051Z","Action":"output","Package":"github.com/gotd/td/telegram/message","Test":"TestStickerSetFirst","Output":"--- PASS: TestStickerSetFirst (0.00s)\n"}
+{"Time":"2026-10-26T13:21:30.3756524Z","Action":"pass","Package":"github.com/gotd/td/telegram/message","Test":"TestStickerSetFirst","Elapsed":0}
+{"Time":"2026-10-26T13:21:30.375656264Z","Action":"run","Package":"github.com/gotd/td/telegram/message","Test":"TestStickerNotModified"}
+{"Time":"2026-10-26T13:21:30.37565882Z","Action":"output","Package":"github.com/gotd/td/telegram/message","Test":"TestStickerNotModified","Output":"=== RUN   TestStickerNotModified\n"}
+{"Time":"2026-10-26T13:21:30.375703785Z","Action":"output","Package":"github.com/gotd/td/telegram/message","Test":"TestStickerNotModified","Output":"--- PASS: TestStickerNotModified (0.00s)\n"}
+{"Time":"2026-10-26T13:21:30.375867487Z","Action":"pass","Package":"github.com/gotd/td/telegram/message","Test":"TestStickerNotModified","Elapsed":0}
+{"Time":"2026-10-26T13:21:30.375881663Z","Action":"output","Package":"github.com/gotd/td/telegram/message","Output":"PASS\n"}
+{"Time":"2026-10-26T13:21:30.376171968Z","Action":"output","Package":"github.com/gotd/td/telegram/message","Output":"ok  \tgithub.com/gotd/td/telegram/message\t0.007s\n"}
+{"Time":"2026-10-26T13:21:30.376185539Z","Action":"pass","Package":"github.com/gotd/td/telegram/message","Elapsed":0.007}
+SWE-rebench parser: parse_log_gotest
+SWE-rebench results:
+PASSED

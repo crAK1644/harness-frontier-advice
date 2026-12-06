@@ -1,0 +1,125 @@
+diff --git a/verl/trainer/ppo/v1/trainer_base.py b/verl/trainer/ppo/v1/trainer_base.py
+index ab8e97ee3ce..6e5b286e960 100644
+--- a/verl/trainer/ppo/v1/trainer_base.py
++++ b/verl/trainer/ppo/v1/trainer_base.py
+@@ -116,6 +116,14 @@ def _tq_supports_checkpoint() -> bool:
+     )
+ 
+ 
++def _count_tq_prompt_groups(partition_id: str = "train") -> int:
++    """Number of prompt groups currently registered in a TransferQueue partition."""
++    data = tq.kv_list(partition_id)
++    if not data:
++        return 0
++    return sum(1 for tag in data.get(partition_id, {}).values() if tag.get("is_prompt", False))
++
++
+ class PPOTrainer(ABC):
+     """Base class for PPO trainer.
+ 
+@@ -140,6 +148,7 @@ def __init__(self, config: DictConfig):
+         )
+         # track mini-batch index within a parameter_sync_step cycle for Decoupled PPO
+         self.local_trigger_step = 0
++        self._restored_tq_prompt_count = 0
+ 
+     def _build_replay_buffer(self) -> ReplayBuffer:
+         """Instantiate the replay buffer (or a user-provided custom sampler).
+@@ -429,7 +438,6 @@ def fit(self, agent_loop_manager: AgentLoopManager):
+ 
+         # we start from step 1
+         self.global_steps += 1
+-        # SkipManager skips warmup batches in async trainers, so it doesn't conflict with reissue.
+         SkipManager.set_step(self.global_steps)
+         self._reissue_inflight_prompts()
+         self.prev_step_profile = False
+@@ -599,6 +607,27 @@ def on_train_begin(self):
+         """Called before the training loop starts."""
+         return
+ 
++    def _add_async_warmup_batches(self, num_warmup_batches: int) -> None:
++        """Fill the async prefetch window without duplicating checkpointed prompt groups."""
++        if self.config.skip.rollout_tq.enable or num_warmup_batches <= 0:
++            return
++
++        restored_prompts = self._restored_tq_prompt_count
++        target_prompts = num_warmup_batches * self.config.data.train_batch_size
++        missing_prompts = max(0, target_prompts - restored_prompts)
++        if missing_prompts == 0:
++            logger.info(
++                f"Skipping async warmup: {restored_prompts} restored prompt groups already fill the "
++                f"{target_prompts}-prompt prefetch window"
++            )
++            return
++
++        self._add_prompts_to_generate(missing_prompts)
++        logger.info(
++            f"Added {missing_prompts} warmup prompts after restoring {restored_prompts} of "
++            f"{target_prompts} target prompt groups"
++        )
++
+     def on_train_end(self):
+         """Called after the training loop ends."""
+         return
+@@ -847,6 +876,8 @@ def _load_checkpoint(self):
+             if os.path.exists(tq_ckpt_path):
+                 logger.info(f"Loading TransferQueue state from {tq_ckpt_path}")
+                 tq.load_checkpoint(tq_ckpt_path)
++                self._restored_tq_prompt_count = _count_tq_prompt_groups()
++                logger.info(f"Restored {self._restored_tq_prompt_count} training prompt groups from TransferQueue")
+ 
+     def _reissue_inflight_prompts(self, partition_id: str = "train") -> int:
+         """Restart checkpointed pending/running prompt groups from their persisted prompt data."""
+diff --git a/verl/trainer/ppo/v1/trainer_colocate_async.py b/verl/trainer/ppo/v1/trainer_colocate_async.py
+index 3176979034b..400de9f666b 100644
+--- a/verl/trainer/ppo/v1/trainer_colocate_async.py
++++ b/verl/trainer/ppo/v1/trainer_colocate_async.py
+@@ -11,16 +11,10 @@
+ # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ # See the License for the specific language governing permissions and
+ # limitations under the License.
+-import logging
+-import os
+-
+ from verl.trainer.ppo.v1.trainer_base import PPOTrainer, register_trainer
+ from verl.utils.debug import marked_timer
+ from verl.workers.rollout.llm_server import FullyAsyncLLMServerClient
+ 
+-logger = logging.getLogger(__name__)
+-logger.setLevel(os.getenv("VERL_LOGGING_LEVEL", "INFO"))
+-
+ 
+ @register_trainer("colocate_async")
+ class PPOTrainerColocateAsync(PPOTrainer):
+@@ -38,12 +32,7 @@ def on_init_end(self):
+         self.checkpoint_manager.update_weights(self.global_steps)
+ 
+     def on_train_begin(self):
+-        if self.config.skip.rollout_tq.enable:
+-            return
+-        num_warmup_batches = self.config.trainer.v1.colocate_async.num_warmup_batches
+-        for _ in range(num_warmup_batches):
+-            self._add_batch_to_generate()
+-        logger.info(f"Added {num_warmup_batches} warmup batches to the agent loop manager")
++        self._add_async_warmup_batches(self.config.trainer.v1.colocate_async.num_warmup_batches)
+ 
+     def on_step_end(self):
+         with marked_timer("update_weights", self.timing_raw, color="red"):
+diff --git a/verl/trainer/ppo/v1/trainer_separate_async.py b/verl/trainer/ppo/v1/trainer_separate_async.py
+index f04d5521165..02f1db27ded 100644
+--- a/verl/trainer/ppo/v1/trainer_separate_async.py
++++ b/verl/trainer/ppo/v1/trainer_separate_async.py
+@@ -194,12 +194,7 @@ def on_init_end(self):
+         self.checkpoint_manager.update_weights(self.global_steps)
+ 
+     def on_train_begin(self):
+-        if self.config.skip.rollout_tq.enable:
+-            return
+-        num_warmup_batches = self.config.trainer.v1.separate_async.num_warmup_batches
+-        for _ in range(num_warmup_batches):
+-            self._add_batch_to_generate()
+-        logger.info(f"Added {num_warmup_batches} warmup batches to the agent loop manager")
++        self._add_async_warmup_batches(self.config.trainer.v1.separate_async.num_warmup_batches)
+ 
+     def on_validate_begin(self):
+         if self.current_mode == HybridEngineMode.TRAINER:

@@ -1,0 +1,4 @@
+{"event": "plan_trigger", "step": 71, "elapsed": 2351.92, "fallback": false, "action": 0, "command": "cd /kueue && sed -i '507s/time.Since(acs.LastTransitionTime.Time)/w.clock.Since(acs.LastTransitionTime.Time)/' pkg/controller/admissionchecks/multikueue/workload.go && sed -n '504,514p' pkg/controller/admissionchecks/multikueue/workload.go && timeout 600 go test ./pkg/controller/admissionchecks/multikueue/ -run TestZZRepro 2>&1 | tail -12"}
+{"event": "nudge", "step": 106, "elapsed": 6978.48, "detector": "thrash", "delivered": false}
+{"event": "submit_pass", "step": 114, "elapsed": 7688.44, "diff_sha": "103619e1f1ac576850272f63789993052198ba55"}
+{"event": "exit", "step": 114, "elapsed": 7689.09, "exit_status": "Submitted", "cap": null}

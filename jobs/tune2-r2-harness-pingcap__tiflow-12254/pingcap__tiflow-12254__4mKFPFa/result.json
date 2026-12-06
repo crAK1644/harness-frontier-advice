@@ -1,0 +1,140 @@
+{
+    "id": "5254b86f-39c9-4299-b3c3-636368921748",
+    "task_name": "cmpe586-tuning/pingcap__tiflow-12254",
+    "trial_name": "pingcap__tiflow-12254__4mKFPFa",
+    "trial_uri": "file:///Users/ayberkkarataban/CMPE586/jobs/tune2-r2-harness-pingcap__tiflow-12254/pingcap__tiflow-12254__4mKFPFa",
+    "task_id": {
+        "path": "tasks/tuning/pingcap__tiflow-12254"
+    },
+    "source": "tuning",
+    "task_checksum": "dd8232520667b6ba8589520ecf62798fdebfa89d8c368b2120daf9acfd396827",
+    "config": {
+        "task": {
+            "path": "tasks/tuning/pingcap__tiflow-12254",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "tuning"
+        },
+        "trial_name": "pingcap__tiflow-12254__4mKFPFa",
+        "trials_dir": "jobs/tune2-r2-harness-pingcap__tiflow-12254",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 6.9,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.agent:HarnessAgent",
+            "import_path": null,
+            "model_name": "qwen3.8-flash-next",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "backend": "evren",
+                "mode": "harness",
+                "effort": "off"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {
+                "sandbox_timeout_secs": 21600,
+                "sandbox_idle_timeout_secs": 3600
+            },
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "5a105288-7e0d-4686-862c-e64bc03b86f9",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "cmpe586-harness",
+        "version": "0.1.0",
+        "model_info": {
+            "name": "qwen3.8-flash-next",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 1230555,
+        "n_cache_tokens": 910400,
+        "n_output_tokens": 11907,
+        "cost_usd": 0.034396899999999994,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "exit_status": "Submitted",
+            "cap": null,
+            "n_calls": 74,
+            "arm": "none",
+            "consults": 0,
+            "advisor_list_cost": 0.0,
+            "gate_rejections": 0,
+            "detectors_fired": [],
+            "harness_dir": "jobs/tune2-r2-harness-pingcap__tiflow-12254/pingcap__tiflow-12254__4mKFPFa/agent/harness"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-04T08:26:46.585005Z",
+    "finished_at": "2026-11-04T09:02:33.448030Z",
+    "environment_setup": {
+        "started_at": "2026-11-04T08:26:46.686068Z",
+        "finished_at": "2026-11-04T08:26:49.161407Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-04T08:26:49.161503Z",
+        "finished_at": "2026-11-04T08:26:49.161585Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-04T08:26:49.161716Z",
+        "finished_at": "2026-11-04T08:57:10.495171Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-04T08:57:15.301888Z",
+        "finished_at": "2026-11-04T09:02:32.294571Z"
+    },
+    "step_results": null
+}

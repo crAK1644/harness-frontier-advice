@@ -1,0 +1,31 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/HKUDS__nanobot-4048",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "HKUDS__nanobot-4048__36GzW5Q",
+    "trials_dir": "jobs/main-reviewer_fable_med1-HKUDS__nanobot-4048",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "arm": "reviewer",
+            "advisor_model": "claude-fable-5-2",
+            "advisor_effort": "medium",
+            "resume_from": "jobs/main-harness-HKUDS__nanobot-4048"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "1d42755f-bb7e-4ec1-a4fc-534920b876ee"
+}

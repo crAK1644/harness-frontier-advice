@@ -1,0 +1,625 @@
+diff --git a/docs/getting-started/configuration.md b/docs/getting-started/configuration.md
+index 5d6f0d7d25..13a9dfd863 100644
+--- a/docs/getting-started/configuration.md
++++ b/docs/getting-started/configuration.md
+@@ -1088,7 +1088,9 @@ OpenJarvis respects the following environment variables:
+ | `ANTHROPIC_API_KEY` | API key for Anthropic cloud inference. Required for the `cloud` engine with Claude models. |
+ | `GOOGLE_API_KEY` | API key for Google Gemini inference. Required for the `google` engine. |
+ | `MINIMAX_API_KEY` | API key for MiniMax cloud inference. Required for the `cloud` engine with MiniMax models (MiniMax-M3, MiniMax-M2.7, MiniMax-M2.7-highspeed, MiniMax-M2.5, MiniMax-M2.5-highspeed). |
+-| `TAVILY_API_KEY` | API key for the Tavily web search tool. Required for the `web_search` tool. |
++| `TAVILY_API_KEY` | API key for the Tavily web search engine. Optional — when set, `auto` engine selection prefers Tavily. |
++| `YOUDOTCOM_API_KEY` | API key for the You.com web search engine. Optional — raises the keyless free-tier limits and enables You.com Contents extraction for URL queries. |
++| `OPENJARVIS_WEB_SEARCH_ENGINE` | Web search engine for the `web_search` tool: `auto` (default), `youcom`, `tavily`, or `duckduckgo`. |
+ 
+ ## Next Steps
+ 
+diff --git a/docs/getting-started/quickstart.md b/docs/getting-started/quickstart.md
+index 1942629e52..f7c3597ecf 100644
+--- a/docs/getting-started/quickstart.md
++++ b/docs/getting-started/quickstart.md
+@@ -135,15 +135,23 @@ cd OpenJarvis
+ This launches the backend API server and a React frontend at [http://localhost:5173](http://localhost:5173).
+ You get a ChatGPT-like interface with streaming responses, tool use, energy monitoring, and a telemetry dashboard — all running locally on your hardware.
+ 
+-Web search is available through the built-in DuckDuckGo fallback. To use
+-Tavily, add `TAVILY_API_KEY` under **Settings → Tools → Web Search** after the
+-app starts, or export it before starting quickstart:
++Web search works with no configuration: queries go to the You.com keyless
++free tier, which is rate limited per IP and needs no signup. To raise those
++limits, or to use Tavily instead, add `YOUDOTCOM_API_KEY` or `TAVILY_API_KEY`
++under **Settings → Tools → Web Search** after the app starts, or export one
++before starting quickstart:
+ 
+ ```bash
+-export TAVILY_API_KEY="tvly-..."
++export YOUDOTCOM_API_KEY="..."   # free key: https://you.com/platform
+ ./scripts/quickstart.sh
+ ```
+ 
++Set `OPENJARVIS_WEB_SEARCH_ENGINE` to pick an engine explicitly — `youcom`,
++`tavily`, or `duckduckgo`. The default, `auto`, uses Tavily when
++`TAVILY_API_KEY` is set and You.com otherwise. DuckDuckGo remains the fallback
++for every engine; dropping to it is logged at `WARNING`, since its scraped
++results are unranked.
++
+ The script does not automatically source `.env` files. Run `source .env`
+ first if that is where you keep the key. Stop any existing OpenJarvis server
+ before restarting so it inherits the updated environment.
+@@ -272,7 +280,7 @@ Agents add multi-turn reasoning and tool-calling capabilities. The `orchestrator
+ | `retrieval` | Search the memory store for relevant context. |
+ | `llm` | Make sub-queries to another model. |
+ | `file_read` | Read files with path validation. |
+-| `web_search` | Web search via the Tavily API (requires `tools-search` extra). |
++| `web_search` | Web search via You.com (keyless by default) or Tavily, with a DuckDuckGo fallback. |
+ 
+ ### CLI Example
+ 
+diff --git a/docs/user-guide/deep-research.md b/docs/user-guide/deep-research.md
+index 5d8724c365..98c1ccbb96 100644
+--- a/docs/user-guide/deep-research.md
++++ b/docs/user-guide/deep-research.md
+@@ -160,6 +160,6 @@ Smaller chunk sizes work better for code, where each function or class is a natu
+ 
+ **Slow responses** -- The agent makes multiple search passes. Each turn involves a model call. Reduce `max_turns` or use a smaller model (`qwen3.5:4b`) for faster but less thorough results.
+ 
+-**Web search not working** -- The `web_search` tool requires the Tavily API. Install with `uv sync --extra tools-search` and set `TAVILY_API_KEY`.
++**Web search not working** -- The `web_search` tool needs no API key by default; it uses the You.com keyless free tier, which is rate limited per IP. Set `YOUDOTCOM_API_KEY` (free key at [you.com/platform](https://you.com/platform?utm_source=open-jarvis-openjarvis&utm_medium=oss_integration&utm_campaign=2026-09-oss-integrations&utm_content=docs)) for higher limits, or install Tavily with `uv sync --extra tools-search` and set `TAVILY_API_KEY`. A `WARNING` naming the failed engine is logged whenever search drops to the DuckDuckGo fallback.
+ 
+ **Wrong chunks retrieved** -- Try re-indexing with different chunk sizes. For technical documents, smaller chunks (`256`) often retrieve more precisely. For narrative text, larger chunks (`1024`) preserve more context.
+diff --git a/src/openjarvis/core/credentials.py b/src/openjarvis/core/credentials.py
+index 4858901f02..7535a4bea4 100644
+--- a/src/openjarvis/core/credentials.py
++++ b/src/openjarvis/core/credentials.py
+@@ -33,7 +33,7 @@ def _default_path() -> Path:
+ 
+ 
+ TOOL_CREDENTIALS: dict[str, list[str]] = {
+-    "web_search": ["TAVILY_API_KEY"],
++    "web_search": ["TAVILY_API_KEY", "YOUDOTCOM_API_KEY"],
+     "image_generate": ["OPENAI_API_KEY"],
+     "slack": ["SLACK_BOT_TOKEN", "SLACK_APP_TOKEN"],
+     "telegram": ["TELEGRAM_BOT_TOKEN"],
+@@ -65,6 +65,28 @@ def _default_path() -> Path:
+ }
+ 
+ 
++# Keys that unlock or upgrade a tool but are not prerequisites for it. Every
++# key in TOOL_CREDENTIALS is otherwise treated as required — by the Settings UI,
++# by ``jarvis doctor``, and by anything else reading credential status — which
++# leaves no way to describe a tool that also works without one. ``web_search``
++# is the first such tool: the You.com keyless tier serves it with no key at all,
++# and both listed keys only raise limits or result quality.
++OPTIONAL_TOOL_CREDENTIALS: dict[str, frozenset[str]] = {
++    "web_search": frozenset({"TAVILY_API_KEY", "YOUDOTCOM_API_KEY"}),
++}
++
++
++def is_credential_optional(tool_name: str, key: str) -> bool:
++    """Return whether ``key`` is an upgrade for ``tool_name`` rather than required."""
++    return key in OPTIONAL_TOOL_CREDENTIALS.get(tool_name, frozenset())
++
++
++def get_required_credentials(tool_name: str) -> list[str]:
++    """Return only the keys ``tool_name`` cannot run without."""
++    optional = OPTIONAL_TOOL_CREDENTIALS.get(tool_name, frozenset())
++    return [k for k in TOOL_CREDENTIALS.get(tool_name, []) if k not in optional]
++
++
+ def load_credentials(path: Path | None = None) -> dict[str, dict[str, str]]:
+     """Load credentials, preserving malformed input as a recoverable backup."""
+     p = Path(path) if path else _default_path()
+@@ -154,7 +176,11 @@ def delete_credential(
+ 
+ 
+ def get_credential_status(tool_name: str) -> dict[str, bool]:
+-    """Return {KEY: bool} for each required key indicating if set in env."""
++    """Return {KEY: bool} for each declared key indicating if set in env.
++
++    Includes optional keys; use :func:`is_credential_optional` to tell whether a
++    missing key actually blocks the tool.
++    """
+     keys = TOOL_CREDENTIALS.get(tool_name, [])
+     return {k: bool(os.environ.get(k)) for k in keys}
+ 
+diff --git a/src/openjarvis/security/data_boundary_audit.py b/src/openjarvis/security/data_boundary_audit.py
+index d104d4f94a..a071d1ff0b 100644
+--- a/src/openjarvis/security/data_boundary_audit.py
++++ b/src/openjarvis/security/data_boundary_audit.py
+@@ -64,6 +64,7 @@
+     "OPENAI_API_KEY": ("OpenAI cloud inference", {"openai", "gpt"}),
+     "OPENROUTER_API_KEY": ("OpenRouter cloud inference", {"openrouter"}),
+     "TAVILY_API_KEY": ("Tavily web search", {"tavily", "web_search"}),
++    "YOUDOTCOM_API_KEY": ("You.com web search", {"youcom", "web_search"}),
+ }
+ 
+ CHANNEL_SECRET_FIELDS: tuple[tuple[str, str, str], ...] = (
+@@ -944,12 +945,15 @@ def _audit_tool_surfaces(config: Any, builder: _FindingBuilder) -> None:
+     tools = _configured_tools(config)
+ 
+     if tools & WEB_SEARCH_TOOLS:
++        destination = _web_search_destination()
+         builder.add(
+             finding_id="web-search-tool-configured",
+             status="warn",
+             title="Web search tool is configured",
+-            potential_data_path="user or agent search query -> external search service",
+-            evidence=f"configured tool(s) = {_format_tools(tools & WEB_SEARCH_TOOLS)}",
++            potential_data_path=(f"user or agent search query -> {destination}"),
++            evidence=(
++                f"configured tool(s) = {_format_tools(tools & WEB_SEARCH_TOOLS)}"
++            ),
+             recommendation=(
+                 "Review search queries before using web search with sensitive prompts."
+             ),
+@@ -1051,6 +1055,28 @@ def _audit_tool_surfaces(config: Any, builder: _FindingBuilder) -> None:
+         )
+ 
+ 
++def _web_search_destination() -> str:
++    """Name the service ``web_search`` sends queries to, from env keys alone.
++
++    The default engine is keyless, so no credential is involved and the
++    credential-driven findings above cannot see this egress — hence a separate
++    resolution here. It mirrors ``WebSearchTool._resolve_engine``, which is the
++    source of truth; ``test_data_boundary_audit`` asserts the two agree.
++    """
++    engine = (os.environ.get("OPENJARVIS_WEB_SEARCH_ENGINE") or "auto").strip().lower()
++    if engine not in {"auto", "youcom", "tavily", "duckduckgo"}:
++        engine = "auto"
++    if engine == "auto":
++        engine = "tavily" if os.environ.get("TAVILY_API_KEY") else "youcom"
++
++    if engine == "tavily":
++        return "Tavily web search API"
++    if engine == "duckduckgo":
++        return "DuckDuckGo (HTML scrape)"
++    tier = "keyed" if os.environ.get("YOUDOTCOM_API_KEY") else "keyless free tier"
++    return f"You.com web search API ({tier})"
++
++
+ def _iter_local_store_targets(
+     root: Path,
+     config: Any | None,
+diff --git a/src/openjarvis/tools/web_search.py b/src/openjarvis/tools/web_search.py
+index 3d71f5de81..61b29fd24b 100644
+--- a/src/openjarvis/tools/web_search.py
++++ b/src/openjarvis/tools/web_search.py
+@@ -1,4 +1,19 @@
+-"""Web search tool — Tavily API with DuckDuckGo fallback."""
++"""Web search tool — You.com or Tavily, with a DuckDuckGo fallback.
++
++Engine selection is explicit (``engine=`` or ``OPENJARVIS_WEB_SEARCH_ENGINE``)
++rather than a chain of ``try``/``except`` layers. The default, ``"auto"``,
++resolves to whichever engine the environment can actually serve, preferring an
++API-backed engine over the DuckDuckGo HTML scrape:
++
++* ``TAVILY_API_KEY`` set → Tavily (unchanged for existing installs)
++* ``YOUDOTCOM_API_KEY`` set → You.com, keyed
++* neither → You.com, keyless free tier (no signup, rate limited per IP)
++
++The keyless tier is what makes a fresh install API-backed with zero config.
++DuckDuckGo remains the last resort for every engine, and dropping to it is now
++logged at WARNING with the reason, so a typo'd key no longer looks identical to
++a working install with quieter results.
++"""
+ 
+ from __future__ import annotations
+ 
+@@ -6,6 +21,7 @@
+ import os
+ from typing import Any
+ 
++from openjarvis import __version__
+ from openjarvis.core.registry import ToolRegistry
+ from openjarvis.core.types import ToolResult
+ from openjarvis.security.ssrf import check_ssrf
+@@ -14,19 +30,91 @@
+ logger = logging.getLogger(__name__)
+ 
+ 
++YOUCOM_KEYED_SEARCH_URL = "https://api.you.com/v1/search"
++YOUCOM_KEYLESS_SEARCH_URL = "https://api.you.com/v1/agents/search"
++YOUCOM_CONTENTS_URL = "https://api.you.com/v1/contents"
++YOUCOM_API_KEY_ENV = "YOUDOTCOM_API_KEY"
++
++ENGINE_ENV = "OPENJARVIS_WEB_SEARCH_ENGINE"
++ENGINES = ("auto", "youcom", "tavily", "duckduckgo")
++
++# Identifies OpenJarvis to You.com. The keyless tier carries no API key, so the
++# User-Agent is the only attribution signal; sent to You.com hosts only.
++YOUCOM_USER_AGENT = (
++    f"openjarvis/{__version__} youdotcom-integration/open-jarvis-openjarvis"
++)
++
++# Keyless tier exhaustion (402) and per-IP throttling (429) both mean "get a
++# key", which is a different remedy from a generic HTTP failure.
++_KEYLESS_LIMIT_STATUSES = (402, 429)
++YOUCOM_PLATFORM_URL = (
++    "https://you.com/platform"
++    "?utm_source=open-jarvis-openjarvis&utm_medium=oss_integration"
++    "&utm_campaign=2026-09-oss-integrations&utm_content=error-message"
++)
++_KEY_UPGRADE_HINT = (
++    f"You.com keyless free-tier limit reached. Set {YOUCOM_API_KEY_ENV} for "
++    f"higher limits — a free key is available at {YOUCOM_PLATFORM_URL}"
++)
++
++
++class _WebSearchEngineError(RuntimeError):
++    """An engine failed in a way that should be reported, not swallowed."""
++
++
+ @ToolRegistry.register("web_search")
+ class WebSearchTool(BaseTool):
+-    """Search the web via Tavily API."""
++    """Search the web via You.com or Tavily, falling back to DuckDuckGo."""
+ 
+     tool_id = "web_search"
+     is_local = False
+ 
+-    def __init__(self, api_key: str | None = None, max_results: int = 5):
++    def __init__(
++        self,
++        api_key: str | None = None,
++        max_results: int = 5,
++        *,
++        engine: str | None = None,
++        youcom_api_key: str | None = None,
++    ):
++        """Configure the search engine.
++
++        ``api_key`` remains the Tavily key, positionally, for backwards
++        compatibility. ``engine`` is one of :data:`ENGINES`; when omitted it
++        comes from ``OPENJARVIS_WEB_SEARCH_ENGINE`` and defaults to ``"auto"``.
++        An unknown engine name falls back to ``"auto"`` with a warning rather
++        than raising, so a typo in the environment cannot break tool loading.
++        """
+         self._api_key = api_key or os.environ.get("TAVILY_API_KEY")
++        self._youcom_api_key = youcom_api_key or os.environ.get(YOUCOM_API_KEY_ENV)
+         self._max_results = max_results
+ 
++        requested = (engine or os.environ.get(ENGINE_ENV) or "auto").strip().lower()
++        if requested not in ENGINES:
++            logger.warning(
++                "Unknown web search engine %r (expected one of %s); using 'auto'",
++                requested,
++                ", ".join(ENGINES),
++            )
++            requested = "auto"
++        self._engine = requested
++
++    def _resolve_engine(self) -> str:
++        """Resolve ``auto`` to a concrete engine from what the env can serve.
++
++        Tavily wins when its key is set so existing installs are unchanged.
++        Otherwise You.com handles the query — keyed if a key is present,
++        keyless if not, which is the zero-config API-backed path.
++        """
++        if self._engine != "auto":
++            return self._engine
++        if self._api_key:
++            return "tavily"
++        return "youcom"
++
+     @property
+     def spec(self) -> ToolSpec:
++        engine = self._resolve_engine()
+         return ToolSpec(
+             name="web_search",
+             description=(
+@@ -45,7 +133,17 @@ def spec(self) -> ToolSpec:
+                 "required": ["query"],
+             },
+             category="search",
+-            metadata={"requires_api_key": "TAVILY_API_KEY", "fallback": "duckduckgo"},
++            metadata={
++                # Kept for backwards compatibility: existing readers (Settings
++                # UI, tools endpoint) expect a single Tavily key name here.
++                "requires_api_key": "TAVILY_API_KEY",
++                # web_search needs no key at all on the You.com keyless tier,
++                # so the keys above are upgrades rather than prerequisites.
++                "optional_api_keys": ["TAVILY_API_KEY", YOUCOM_API_KEY_ENV],
++                "engine": engine,
++                "engines": list(ENGINES),
++                "fallback": "duckduckgo",
++            },
+         )
+ 
+     @staticmethod
+@@ -115,6 +213,121 @@ def _fetch_url(url: str, max_chars: int = 6000) -> str:
+             text = text[:max_chars] + "\n\n[Content truncated]"
+         return text
+ 
++    def _youcom_request(self, path_is_keyed: bool) -> tuple[str, dict[str, str]]:
++        """Pick the You.com endpoint and its headers together.
++
++        The keyless endpoint rejects an API key, and the keyed endpoint
++        requires one, so URL and headers must be chosen in one step — a stale
++        key sent to the keyless path 401s.
++        """
++        headers = {"Accept": "application/json", "User-Agent": YOUCOM_USER_AGENT}
++        if path_is_keyed:
++            headers["X-API-Key"] = self._youcom_api_key or ""
++            return YOUCOM_KEYED_SEARCH_URL, headers
++        return YOUCOM_KEYLESS_SEARCH_URL, headers
++
++    @staticmethod
++    def _format_youcom_results(payload: dict[str, Any]) -> tuple[str, int]:
++        """Render a You.com search payload in the shared result format.
++
++        Web results come before news. Snippets carry the page text the agent
++        should synthesize from; ``description`` is the fallback when a result
++        has none.
++        """
++        results = payload.get("results") or {}
++        parts: list[str] = []
++        count = 0
++        for section in ("web", "news"):
++            for item in results.get(section) or []:
++                title = item.get("title") or "Untitled"
++                url = item.get("url", "")
++                snippets = item.get("snippets") or []
++                content = (
++                    "\n".join(snippets) if snippets else item.get("description", "")
++                )
++                parts.append(f"### {title}\nSource: {url}\nSummary: {content}")
++                count += 1
++        return "\n\n---\n\n".join(parts), count
++
++    def _youcom_search(self, query: str, max_results: int) -> ToolResult:
++        """Search via You.com, keyed when a key is set and keyless otherwise."""
++        import httpx
++
++        keyed = bool(self._youcom_api_key)
++        url, headers = self._youcom_request(keyed)
++        try:
++            response = httpx.get(
++                url,
++                params={"query": query, "count": max_results},
++                headers=headers,
++                timeout=30.0,
++            )
++            response.raise_for_status()
++            payload = response.json()
++        except httpx.HTTPStatusError as exc:
++            status = exc.response.status_code
++            if not keyed and status in _KEYLESS_LIMIT_STATUSES:
++                raise _WebSearchEngineError(_KEY_UPGRADE_HINT) from exc
++            raise _WebSearchEngineError(
++                f"You.com search failed with HTTP {status}"
++            ) from exc
++        except (httpx.HTTPError, ValueError) as exc:
++            raise _WebSearchEngineError(f"You.com search failed: {exc}") from exc
++
++        formatted, count = self._format_youcom_results(payload)
++        return ToolResult(
++            tool_name="web_search",
++            content=formatted or "No results found.",
++            success=True,
++            metadata={
++                "num_results": count,
++                "engine": "youcom",
++                "youcom_tier": "keyed" if keyed else "keyless",
++            },
++        )
++
++    def _youcom_extract(self, url: str) -> str | None:
++        """Return You.com-extracted markdown for ``url``, or ``None``.
++
++        The Contents API needs a key, so this is an upgrade over the regex HTML
++        strip in :meth:`_fetch_url` rather than a replacement for it. Any
++        failure returns ``None`` and the caller falls back to the local fetch.
++        """
++        if not self._youcom_api_key:
++            return None
++
++        import httpx
++
++        try:
++            response = httpx.post(
++                YOUCOM_CONTENTS_URL,
++                json={"urls": [url], "formats": ["markdown"]},
++                headers={
++                    "Accept": "application/json",
++                    "Content-Type": "application/json",
++                    "User-Agent": YOUCOM_USER_AGENT,
++                    "X-API-Key": self._youcom_api_key,
++                },
++                timeout=30.0,
++            )
++            response.raise_for_status()
++            payload = response.json()
++        except (httpx.HTTPError, ValueError) as exc:
++            logger.warning(
++                "You.com Contents extraction failed for %s (%s); falling back to "
++                "local HTML extraction",
++                url,
++                type(exc).__name__,
++            )
++            return None
++
++        items = payload if isinstance(payload, list) else payload.get("results") or []
++        for item in items:
++            markdown = (item or {}).get("markdown")
++            if markdown:
++                return str(markdown)
++        return None
++
+     def _duckduckgo_search(self, query: str, max_results: int) -> str:
+         """Search using DuckDuckGo as fallback."""
+         from ddgs import DDGS
+@@ -143,13 +356,33 @@ def execute(self, **params: Any) -> ToolResult:
+         # If the query contains a URL, fetch it directly instead of searching
+         url = self._extract_url(query) if not self._is_url(query) else query.strip()
+         if url:
++            if self._resolve_engine() == "youcom":
++                ssrf_error = check_ssrf(self._normalize_url(url))
++                if ssrf_error:
++                    return ToolResult(
++                        tool_name="web_search",
++                        content=f"Failed to fetch URL: {ssrf_error}",
++                        success=False,
++                    )
++                extracted = self._youcom_extract(url)
++                if extracted:
++                    return ToolResult(
++                        tool_name="web_search",
++                        content=extracted,
++                        success=True,
++                        metadata={
++                            "url": url,
++                            "mode": "fetch",
++                            "extractor": "youcom_contents",
++                        },
++                    )
+             try:
+                 content = self._fetch_url(url)
+                 return ToolResult(
+                     tool_name="web_search",
+                     content=content or "No content found at URL.",
+                     success=True,
+-                    metadata={"url": url, "mode": "fetch"},
++                    metadata={"url": url, "mode": "fetch", "extractor": "local"},
+                 )
+             except Exception as exc:
+                 return ToolResult(
+@@ -159,42 +392,78 @@ def execute(self, **params: Any) -> ToolResult:
+                 )
+ 
+         max_results = params.get("max_results", self._max_results)
++        engine = self._resolve_engine()
++
++        if engine == "duckduckgo":
++            return self._duckduckgo_result(query, max_results)
+ 
+         try:
+-            from tavily import TavilyClient
+-
+-            client = TavilyClient(api_key=self._api_key)
+-            response = client.search(
+-                query,
+-                max_results=max_results,
+-                search_depth="advanced",
+-                include_usage=True,
+-            )
+-            results = response.get("results", [])
+-            formatted_parts = []
+-            for r in results:
+-                title = r.get("title", "Untitled")
+-                url = r.get("url", "")
+-                content = r.get("content", "") or r.get("snippet", "")
+-                formatted_parts.append(
+-                    f"### {title}\nSource: {url}\nSummary: {content}"
+-                )
++            if engine == "youcom":
++                return self._youcom_search(query, max_results)
++            return self._tavily_search(query, max_results)
++        except _WebSearchEngineError as exc:
++            reason = str(exc)
++        except Exception as exc:  # engine SDKs raise their own error types
++            reason = f"{type(exc).__name__}: {exc}"
+ 
+-            formatted = "\n\n---\n\n".join(formatted_parts)
+-            return ToolResult(
+-                tool_name="web_search",
+-                content=formatted or "No results found.",
+-                success=True,
+-                metadata={
+-                    "num_results": len(results),
+-                    "engine": "tavily",
+-                    "credits": (response.get("usage") or {}).get("credits"),
+-                },
+-            )
+-        except Exception as exc:
+-            logger.debug(
+-                "Tavily error (%s), falling back to DuckDuckGo", type(exc).__name__
+-            )
++        # Falling back is a degradation in result quality, so say so at WARNING
++        # rather than DEBUG — a typo'd key used to look like a quiet install.
++        logger.warning(
++            "%s engine failed (%s); falling back to DuckDuckGo, which returns "
++            "unranked scraped results",
++            engine,
++            reason,
++        )
++        return self._duckduckgo_result(
++            query, max_results, fallback_from=engine, reason=reason
++        )
++
++    def _tavily_search(self, query: str, max_results: int) -> ToolResult:
++        """Search via the Tavily API."""
++        from tavily import TavilyClient
++
++        client = TavilyClient(api_key=self._api_key)
++        response = client.search(
++            query,
++            max_results=max_results,
++            search_depth="advanced",
++            include_usage=True,
++        )
++        results = response.get("results", [])
++        formatted_parts = []
++        for r in results:
++            title = r.get("title", "Untitled")
++            url = r.get("url", "")
++            content = r.get("content", "") or r.get("snippet", "")
++            formatted_parts.append(f"### {title}\nSource: {url}\nSummary: {content}")
++
++        formatted = "\n\n---\n\n".join(formatted_parts)
++        return ToolResult(
++            tool_name="web_search",
++            content=formatted or "No results found.",
++            success=True,
++            metadata={
++                "num_results": len(results),
++                "engine": "tavily",
++                "credits": (response.get("usage") or {}).get("credits"),
++            },
++        )
++
++    def _duckduckgo_result(
++        self,
++        query: str,
++        max_results: int,
++        *,
++        fallback_from: str | None = None,
++        reason: str | None = None,
++    ) -> ToolResult:
++        """Run the DuckDuckGo scrape and record why it was used."""
++        metadata: dict[str, Any] = {"engine": "duckduckgo"}
++        if fallback_from:
++            metadata["fallback_from"] = fallback_from
++            metadata["degraded"] = True
++            if reason:
++                metadata["fallback_reason"] = reason
+ 
+         try:
+             formatted = self._duckduckgo_search(query, max_results)
+@@ -202,22 +471,24 @@ def execute(self, **params: Any) -> ToolResult:
+                 tool_name="web_search",
+                 content=formatted or "No results found.",
+                 success=True,
+-                metadata={"engine": "duckduckgo"},
++                metadata=metadata,
+             )
+         except ImportError:
+             return ToolResult(
+                 tool_name="web_search",
+                 content=(
+-                    "tavily-python not installed and ddgs not available."
+-                    " Install with: pip install tavily-python ddgs"
++                    "No search engine available: ddgs is not installed."
++                    " Install with: pip install ddgs"
+                 ),
+                 success=False,
++                metadata=metadata,
+             )
+         except Exception as exc:
+             return ToolResult(
+                 tool_name="web_search",
+                 content=f"Search error: {exc}",
+                 success=False,
++                metadata=metadata,
+             )
+ 
+ 

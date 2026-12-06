@@ -1,0 +1,39 @@
+{
+  "log_parser": "parse_log_pytest",
+  "parsed_counts": {
+    "PASSED": 23,
+    "FAILED": 0,
+    "SKIPPED": 0,
+    "ERROR": 0
+  },
+  "fail_to_pass": {
+    "tests/unit/test_codex_version.py::test_falls_back_to_npm_when_github_raises_network_error": "PASSED",
+    "tests/unit/test_codex_version.py::test_falls_back_to_npm_when_github_rate_limited": "PASSED",
+    "tests/unit/test_codex_version.py::test_falls_back_to_npm_when_github_returns_500": "PASSED",
+    "tests/unit/test_codex_version.py::test_falls_back_to_npm_when_github_returns_invalid_name": "PASSED",
+    "tests/unit/test_codex_version.py::test_npm_sourced_version_is_cached_within_ttl": "PASSED",
+    "tests/unit/test_codex_version.py::test_npm_sourced_version_refetches_after_ttl": "PASSED"
+  },
+  "pass_to_pass": {
+    "tests/unit/test_codex_version.py::test_fallback_on_network_exception": "PASSED",
+    "tests/unit/test_codex_version.py::test_fallback_to_settings_default_when_no_cache": "PASSED",
+    "tests/unit/test_codex_version.py::test_fallback_to_stale_cache_on_github_failure": "PASSED",
+    "tests/unit/test_codex_version.py::test_falls_back_to_stale_cache_when_both_sources_fail": "PASSED",
+    "tests/unit/test_codex_version.py::test_fetches_version_from_github": "PASSED",
+    "tests/unit/test_codex_version.py::test_github_skipped_when_returning_valid_version": "PASSED",
+    "tests/unit/test_codex_version.py::test_invalidate_clears_cache": "PASSED",
+    "tests/unit/test_codex_version.py::test_missing_name_field_falls_back": "PASSED",
+    "tests/unit/test_codex_version.py::test_npm_invalid_json_falls_back_to_settings_default": "PASSED",
+    "tests/unit/test_codex_version.py::test_npm_invalid_version_falls_back_to_settings_default": "PASSED",
+    "tests/unit/test_codex_version.py::test_npm_missing_version_field_falls_back_to_settings_default": "PASSED",
+    "tests/unit/test_codex_version.py::test_npm_transport_exception_falls_back_to_settings_default": "PASSED",
+    "tests/unit/test_codex_version.py::test_refetches_after_ttl_expires": "PASSED",
+    "tests/unit/test_codex_version.py::test_rejects_alpha_version_name": "PASSED",
+    "tests/unit/test_codex_version.py::test_rejects_invalid_version_name": "PASSED",
+    "tests/unit/test_codex_version.py::test_returns_cached_version_within_ttl": "PASSED",
+    "tests/unit/test_codex_version.py::test_ttl_must_be_positive": "PASSED"
+  },
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": true,
+  "resolved": true
+}

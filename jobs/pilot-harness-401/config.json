@@ -1,0 +1,29 @@
+{
+    "job_name": "pilot-harness",
+    "agent_timeout_multiplier": 1.2,
+    "n_concurrent_trials": 3,
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit"
+    },
+    "agents": [
+        {
+            "name": "harness.agent:HarnessAgent",
+            "model_name": "qwen/qwen3.8-27b",
+            "kwargs": {
+                "mode": "harness"
+            }
+        }
+    ],
+    "datasets": [
+        {
+            "path": "tasks/swe-rebench-07-2026",
+            "task_names": [
+                "*teng-lin__notebooklm-py-826",
+                "*rest-sh__restish-337",
+                "*kubernetes-sigs__kueue-11559"
+            ]
+        }
+    ]
+}

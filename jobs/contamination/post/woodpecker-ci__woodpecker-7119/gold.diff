@@ -1,0 +1,74 @@
+diff --git a/web/src/components/repo/pipeline/PipelineLog.vue b/web/src/components/repo/pipeline/PipelineLog.vue
+index 38076894a46..372f4f4f6f1 100644
+--- a/web/src/components/repo/pipeline/PipelineLog.vue
++++ b/web/src/components/repo/pipeline/PipelineLog.vue
+@@ -485,10 +485,11 @@ async function deleteLogs() {
+   }
+ }
+ 
++// A stepless workflow has no `children`, so the deref is guarded.
+ function findStep(workflows: PipelineWorkflow[], pid: number): PipelineStep | undefined {
+   return workflows.reduce(
+     (prev, workflow) => {
+-      const result = workflow.children.reduce(
++      const result = (workflow.children ?? []).reduce(
+         (prevChild, step) => {
+           if (step.pid === pid) {
+             return step;
+diff --git a/web/src/components/repo/pipeline/PipelineStepList.vue b/web/src/components/repo/pipeline/PipelineStepList.vue
+index 271dd47398e..f85d860178b 100644
+--- a/web/src/components/repo/pipeline/PipelineStepList.vue
++++ b/web/src/components/repo/pipeline/PipelineStepList.vue
+@@ -108,7 +108,7 @@
+               class="hover:bg-wp-control-neutral-200 flex w-full cursor-pointer items-center gap-2 rounded-md border-2 border-transparent p-2"
+               :class="{
+                 'bg-wp-control-neutral-200': selectedStepId && selectedStepId === step.pid,
+-                'mt-1': !singleConfig || (workflow.children && step.pid !== workflow.children[0].pid),
++                'mt-1': !singleConfig || step.pid !== workflow.children?.[0]?.pid,
+               }"
+               @click="$emit('update:selectedStepId', step.pid)"
+             >
+@@ -157,7 +157,7 @@ const workflowsCollapsed = ref<Record<PipelineStep['id'], boolean>>(
+           ...collapsed,
+           [workflow.id]:
+             ['success', 'skipped', 'blocked'].includes(workflow.state) &&
+-            !workflow.children.some((child) => child.pid === selectedStepId.value),
++            !(workflow.children ?? []).some((child) => child.pid === selectedStepId.value),
+         }),
+         {},
+       )
+diff --git a/web/src/lib/api/types/pipeline.ts b/web/src/lib/api/types/pipeline.ts
+index 87fcdcde2b8..3e300378b33 100644
+--- a/web/src/lib/api/types/pipeline.ts
++++ b/web/src/lib/api/types/pipeline.ts
+@@ -123,7 +123,7 @@ export interface PipelineWorkflow {
+   finished?: number;
+   agent_id?: number;
+   error?: string;
+-  children: PipelineStep[];
++  children?: PipelineStep[];
+ }
+ 
+ export interface PipelineStep {
+diff --git a/web/src/views/repo/pipeline/Pipeline.vue b/web/src/views/repo/pipeline/Pipeline.vue
+index 755d0875192..82f60715796 100644
+--- a/web/src/views/repo/pipeline/Pipeline.vue
++++ b/web/src/views/repo/pipeline/Pipeline.vue
+@@ -91,7 +91,7 @@ const repoPermissions = requiredInject('repo-permissions');
+ 
+ const stepId = toRef(props, 'stepId');
+ 
+-const defaultStepId = computed(() => pipeline.value?.workflows?.[0].children?.[0].pid ?? null);
++const defaultStepId = computed(() => pipeline.value?.workflows?.[0]?.children?.[0]?.pid ?? null);
+ 
+ // Replace the log view with the error panel for parse errors, or for workflow
+ // runtime errors when no step produced logs yet. If steps already ran (e.g.
+@@ -108,7 +108,7 @@ const selectedStepId = computed({
+     if (stepId.value !== '' && stepId.value !== null && stepId.value !== undefined) {
+       const id = Number.parseInt(stepId.value, 10);
+ 
+-      let step = pipeline.value.workflows?.find((workflow) => workflow.pid === id)?.children[0];
++      let step = pipeline.value.workflows?.find((workflow) => workflow.pid === id)?.children?.[0];
+       if (step) {
+         return step.pid;
+       }

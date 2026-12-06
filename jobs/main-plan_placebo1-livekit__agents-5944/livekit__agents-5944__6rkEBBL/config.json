@@ -1,0 +1,29 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/livekit__agents-5944",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "livekit__agents-5944__6rkEBBL",
+    "trials_dir": "jobs/main-plan_placebo1-livekit__agents-5944",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "arm": "plan_placebo",
+            "resume_from": "jobs/main-harness-livekit__agents-5944"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "32bc9ff8-efcb-4c0a-89fd-fe21ea7580b7"
+}

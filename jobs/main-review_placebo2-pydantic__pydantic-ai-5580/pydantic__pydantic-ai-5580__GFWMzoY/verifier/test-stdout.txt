@@ -1,0 +1,430 @@
+Updated 0 paths from 98ac75c4
+   Building pydantic-graph @ file:///pydantic-ai/pydantic_graph
+      Built pydantic-graph @ file:///pydantic-ai/pydantic_graph
+Uninstalled 4 packages in 1ms
+Installed 4 packages in 4ms
+============================= test session starts ==============================
+collecting ... collected 58 items
+
+tests/models/bedrock/test_strict_tool_calls.py::test_bedrock_strict_tool_definition_supported_model PASSED [  1%]
+tests/models/bedrock/test_strict_tool_calls.py::test_bedrock_strict_tool_definition_unsupported_model PASSED [  3%]
+tests/models/bedrock/test_strict_tool_calls.py::test_bedrock_strict_tool_definition_none PASSED [  5%]
+tests/models/bedrock/test_strict_tool_calls.py::test_bedrock_strict_none_not_auto_promoted_end_to_end PASSED [  6%]
+tests/models/bedrock/test_strict_tool_calls.py::test_bedrock_strict_true_preserved_end_to_end PASSED [  8%]
+tests/models/bedrock/test_strict_tool_calls.py::test_bedrock_mixed_strict_none_and_true_large_toolset PASSED [ 10%]
+tests/models/bedrock/test_strict_tool_calls.py::test_bedrock_strict_tool_supported_model PASSED [ 12%]
+tests/models/bedrock/test_strict_tool_calls.py::test_bedrock_mixed_strict_tool_run PASSED [ 13%]
+tests/models/bedrock/test_strict_tool_calls.py::test_bedrock_strict_false_tool_with_nested_objects PASSED [ 15%]
+tests/models/bedrock/test_strict_tool_calls.py::test_bedrock_strict_tool_with_native_output PASSED [ 17%]
+tests/providers/test_bedrock.py::test_bedrock_provider PASSED            [ 18%]
+tests/providers/test_bedrock.py::test_bedrock_provider_client_setter PASSED [ 20%]
+tests/providers/test_bedrock.py::test_bedrock_provider_bearer_token_env_var PASSED [ 22%]
+tests/providers/test_bedrock.py::test_bedrock_provider_timeout PASSED    [ 24%]
+tests/providers/test_bedrock.py::test_bedrock_provider_model_profile PASSED [ 25%]
+tests/providers/test_bedrock.py::test_remove_inference_geo_prefix[us.anthropic.claude-sonnet-4-20250514-v1:0-anthropic.claude-sonnet-4-20250514-v1:0] PASSED [ 27%]
+tests/providers/test_bedrock.py::test_remove_inference_geo_prefix[eu.amazon.nova-micro-v1:0-amazon.nova-micro-v1:0] PASSED [ 29%]
+tests/providers/test_bedrock.py::test_remove_inference_geo_prefix[apac.meta.llama3-8b-instruct-v1:0-meta.llama3-8b-instruct-v1:0] PASSED [ 31%]
+tests/providers/test_bedrock.py::test_remove_inference_geo_prefix[anthropic.claude-3-7-sonnet-20250219-v1:0-anthropic.claude-3-7-sonnet-20250219-v1:0] PASSED [ 32%]
+tests/providers/test_bedrock.py::test_split_bedrock_model_id[us.anthropic.claude-haiku-4-5-20251001-v1:0-expected0] PASSED [ 34%]
+tests/providers/test_bedrock.py::test_split_bedrock_model_id[anthropic.claude-haiku-4-5-20251001-v1:0-expected1] PASSED [ 36%]
+tests/providers/test_bedrock.py::test_split_bedrock_model_id[anthropic.claude-haiku-4-5-expected2] PASSED [ 37%]
+tests/providers/test_bedrock.py::test_split_bedrock_model_id[eu.amazon.nova-micro-v1:0-expected3] PASSED [ 39%]
+tests/providers/test_bedrock.py::test_split_bedrock_model_id[cohere.command-r-v1:0-expected4] PASSED [ 41%]
+tests/providers/test_bedrock.py::test_split_bedrock_model_id[meta.llama3-8b-instruct-v14-expected5] PASSED [ 43%]
+tests/providers/test_bedrock.py::test_split_bedrock_model_id[claude-haiku-4-5-expected6] PASSED [ 44%]
+tests/providers/test_bedrock.py::test_split_bedrock_model_id[claude-haiku-4-5@20251001-expected7] PASSED [ 46%]
+tests/providers/test_bedrock.py::test_bedrock_provider_model_profile_all_geo_prefixes[us] PASSED [ 48%]
+tests/providers/test_bedrock.py::test_bedrock_provider_model_profile_all_geo_prefixes[eu] PASSED [ 50%]
+tests/providers/test_bedrock.py::test_bedrock_provider_model_profile_all_geo_prefixes[apac] PASSED [ 51%]
+tests/providers/test_bedrock.py::test_bedrock_provider_model_profile_all_geo_prefixes[jp] PASSED [ 53%]
+tests/providers/test_bedrock.py::test_bedrock_provider_model_profile_all_geo_prefixes[au] PASSED [ 55%]
+tests/providers/test_bedrock.py::test_bedrock_provider_model_profile_all_geo_prefixes[ca] PASSED [ 56%]
+tests/providers/test_bedrock.py::test_bedrock_provider_model_profile_all_geo_prefixes[global] PASSED [ 58%]
+tests/providers/test_bedrock.py::test_bedrock_provider_model_profile_all_geo_prefixes[us-gov] PASSED [ 60%]
+tests/providers/test_bedrock.py::test_bedrock_provider_model_profile_with_unknown_geo_prefix PASSED [ 62%]
+tests/providers/test_bedrock.py::test_latest_bedrock_model_names_geo_prefixes_are_supported PASSED [ 63%]
+tests/providers/test_bedrock.py::test_strict_true_simple_schema PASSED   [ 65%]
+tests/providers/test_bedrock.py::test_strict_true_schema_with_constraints PASSED [ 67%]
+tests/providers/test_bedrock.py::test_strict_true_nested_model PASSED    [ 68%]
+tests/providers/test_bedrock.py::test_strict_false_preserves_schema PASSED [ 70%]
+tests/providers/test_bedrock.py::test_strict_none_preserves_schema FAILED [ 72%] [ 72%]
+tests/providers/test_bedrock.py:481 test_strict_none_preserves_schema
+tests/providers/test_bedrock.py::test_strict_none_simple_schema FAILED   [ 74%] [ 74%]
+tests/providers/test_bedrock.py:509 test_strict_none_simple_schema
+tests/providers/test_bedrock.py::test_strict_none_never_strict_compatible FAILED [ 75%] [ 75%]
+tests/providers/test_bedrock.py:529 test_strict_none_never_strict_compatible
+tests/providers/test_bedrock.py::test_strict_none_with_additional_properties_true PASSED [ 77%]
+tests/providers/test_bedrock.py::test_strict_true_strips_numeric_constraints PASSED [ 79%]
+tests/providers/test_bedrock.py::test_strict_true_strips_exclusive_bounds PASSED [ 81%]
+tests/providers/test_bedrock.py::test_strict_true_strips_array_max_items PASSED [ 82%]
+tests/providers/test_bedrock.py::test_strict_true_strips_array_min_items_gt1 PASSED [ 84%]
+tests/providers/test_bedrock.py::test_strict_true_preserves_array_min_items_0_and_1 PASSED [ 86%]
+tests/providers/test_bedrock.py::test_strict_true_preserves_string_constraints PASSED [ 87%]
+tests/providers/test_bedrock.py::test_strict_true_mixed_constraints PASSED [ 89%]
+tests/providers/test_bedrock.py::test_strict_true_description_appended PASSED [ 91%]
+tests/providers/test_bedrock.py::test_strict_true_preserves_default_values PASSED [ 93%]
+tests/providers/test_bedrock.py::test_strict_true_preserves_any_of_with_null PASSED [ 94%]
+tests/providers/test_bedrock.py::test_strict_true_preserves_literal_unions PASSED [ 96%]
+tests/providers/test_bedrock.py::test_strict_false_preserves_numeric_constraints PASSED [ 98%]
+tests/providers/test_bedrock.py::test_strict_none_preserves_numeric_constraints FAILED [100%] [100%]
+tests/providers/test_bedrock.py:861 test_strict_none_preserves_numeric_constraints
+
+═══════════════════════════════ inline-snapshot ════════════════════════════════
+INFO: CI run was detected because environment variable "CI" was defined. 
+inline-snapshot runs with --inline-snapshot=disable by default in CI. This means
+that tests with snapshots will continue to run, but snapshot(x) will only return
+x and inline-snapshot will not be able to fix snapshots or generate reports. You
+can change this by using --inline-snapshot=report for example.
+
+
+=================================== FAILURES ===================================
+______________________ test_strict_none_preserves_schema _______________________
+
+    def test_strict_none_preserves_schema():
+        """With strict=None, strict-mode rewrites are skipped and is_strict_compatible=False.
+    
+        Mirrors Anthropic: strict=None never auto-promotes to True — the caller must opt in
+        explicitly. See https://github.com/pydantic/pydantic-ai/issues/5579. `title` and
+        `$schema` are still stripped (always-on transformer behavior).
+        """
+    
+        class User(BaseModel):
+            username: Annotated[str, Field(min_length=3)]
+            age: int
+    
+        transformer = BedrockJsonSchemaTransformer(User.model_json_schema(), strict=None)
+        transformed = transformer.walk()
+    
+        assert transformer.is_strict_compatible is False
+>       assert transformed == snapshot(
+            {
+                'type': 'object',
+                'properties': {
+                    'username': {'minLength': 3, 'type': 'string'},
+                    'age': {'type': 'integer'},
+                },
+                'required': ['username', 'age'],
+            }
+        )
+
+tests/providers/test_bedrock.py:498: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = {'type': 'object', 'properties': {'username': {'minLength': 3, 'type': 'string'}, 'age': {'type': 'integer'}}, 'required': ['username', 'age']}
+other = {'additionalProperties': False, 'properties': {'age': {'type': 'integer'}, 'username': {'minLength': 3, 'type': 'string'}}, 'required': ['username', 'age'], 'type': 'object'}
+
+    def __eq__(self, other: object) -> bool:
+        result = other == self._value
+        if not result:
+>           warnings.warn(
+                f'Snapshot mismatch: {other!r} != {self._value!r}\n'
+                'Re-run with --inline-snapshot=fix to update snapshots.',
+                stacklevel=2,
+            )
+E           UserWarning: Snapshot mismatch: {'properties': {'username': {'minLength': 3, 'type': 'string'}, 'age': {'type': 'integer'}}, 'required': ['username', 'age'], 'type': 'object', 'additionalProperties': False} != {'type': 'object', 'properties': {'username': {'minLength': 3, 'type': 'string'}, 'age': {'type': 'integer'}}, 'required': ['username', 'age']}
+E           Re-run with --inline-snapshot=fix to update snapshots.
+
+tests/_inline_snapshot.py:64: UserWarning
+________________________ test_strict_none_simple_schema ________________________
+
+    def test_strict_none_simple_schema():
+        """With strict=None, even simple schemas are not strict-compatible — opt-in required."""
+    
+        class Person(BaseModel):
+            name: str
+            age: int
+    
+        transformer = BedrockJsonSchemaTransformer(Person.model_json_schema(), strict=None)
+        transformed = transformer.walk()
+    
+        assert transformer.is_strict_compatible is False
+>       assert transformed == snapshot(
+            {
+                'type': 'object',
+                'properties': {'name': {'type': 'string'}, 'age': {'type': 'integer'}},
+                'required': ['name', 'age'],
+            }
+        )
+
+tests/providers/test_bedrock.py:521: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = {'type': 'object', 'properties': {'name': {'type': 'string'}, 'age': {'type': 'integer'}}, 'required': ['name', 'age']}
+other = {'additionalProperties': False, 'properties': {'age': {'type': 'integer'}, 'name': {'type': 'string'}}, 'required': ['name', 'age'], 'type': 'object'}
+
+    def __eq__(self, other: object) -> bool:
+        result = other == self._value
+        if not result:
+>           warnings.warn(
+                f'Snapshot mismatch: {other!r} != {self._value!r}\n'
+                'Re-run with --inline-snapshot=fix to update snapshots.',
+                stacklevel=2,
+            )
+E           UserWarning: Snapshot mismatch: {'properties': {'name': {'type': 'string'}, 'age': {'type': 'integer'}}, 'required': ['name', 'age'], 'type': 'object', 'additionalProperties': False} != {'type': 'object', 'properties': {'name': {'type': 'string'}, 'age': {'type': 'integer'}}, 'required': ['name', 'age']}
+E           Re-run with --inline-snapshot=fix to update snapshots.
+
+tests/_inline_snapshot.py:64: UserWarning
+___________________ test_strict_none_never_strict_compatible ___________________
+
+    def test_strict_none_never_strict_compatible():
+        """With strict=None and constrained fields, is_strict_compatible=False and constraints survive.
+    
+        Mirrors the Anthropic transformer's stance — strict=None is never auto-promoted.
+        """
+    
+        class ConstrainedInput(BaseModel):
+            username: Annotated[str, Field(min_length=3)]
+            count: Annotated[int, Field(ge=0)]
+    
+        transformer = BedrockJsonSchemaTransformer(ConstrainedInput.model_json_schema(), strict=None)
+        transformed = transformer.walk()
+    
+        assert transformer.is_strict_compatible is False
+        # Constraints are preserved (no stripping when strict is not True)
+>       assert transformed == snapshot(
+            {
+                'type': 'object',
+                'properties': {
+                    'username': {'minLength': 3, 'type': 'string'},
+                    'count': {'minimum': 0, 'type': 'integer'},
+                },
+                'required': ['username', 'count'],
+            }
+        )
+
+tests/providers/test_bedrock.py:545: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = {'type': 'object', 'properties': {'username': {'minLength': 3, 'type': 'string'}, 'count': {'minimum': 0, 'type': 'integer'}}, 'required': ['username', 'count']}
+other = {'additionalProperties': False, 'properties': {'count': {'minimum': 0, 'type': 'integer'}, 'username': {'minLength': 3, 'type': 'string'}}, 'required': ['username', 'count'], 'type': 'object'}
+
+    def __eq__(self, other: object) -> bool:
+        result = other == self._value
+        if not result:
+>           warnings.warn(
+                f'Snapshot mismatch: {other!r} != {self._value!r}\n'
+                'Re-run with --inline-snapshot=fix to update snapshots.',
+                stacklevel=2,
+            )
+E           UserWarning: Snapshot mismatch: {'properties': {'username': {'minLength': 3, 'type': 'string'}, 'count': {'minimum': 0, 'type': 'integer'}}, 'required': ['username', 'count'], 'type': 'object', 'additionalProperties': False} != {'type': 'object', 'properties': {'username': {'minLength': 3, 'type': 'string'}, 'count': {'minimum': 0, 'type': 'integer'}}, 'required': ['username', 'count']}
+E           Re-run with --inline-snapshot=fix to update snapshots.
+
+tests/_inline_snapshot.py:64: UserWarning
+________________ test_strict_none_preserves_numeric_constraints ________________
+
+    def test_strict_none_preserves_numeric_constraints():
+        """With strict=None, numeric constraints are preserved — no stripping, no auto-promotion."""
+    
+        class Task(BaseModel):
+            score: Annotated[float, Field(ge=0.0, le=100.0)]
+    
+        transformer = BedrockJsonSchemaTransformer(Task.model_json_schema(), strict=None)
+        transformed = transformer.walk()
+    
+        assert transformer.is_strict_compatible is False
+>       assert transformed == snapshot(
+            {
+                'type': 'object',
+                'properties': {
+                    'score': {'type': 'number', 'minimum': 0.0, 'maximum': 100.0},
+                },
+                'required': ['score'],
+            }
+        )
+
+tests/providers/test_bedrock.py:872: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = {'type': 'object', 'properties': {'score': {'type': 'number', 'minimum': 0.0, 'maximum': 100.0}}, 'required': ['score']}
+other = {'additionalProperties': False, 'properties': {'score': {'maximum': 100.0, 'minimum': 0.0, 'type': 'number'}}, 'required': ['score'], 'type': 'object'}
+
+    def __eq__(self, other: object) -> bool:
+        result = other == self._value
+        if not result:
+>           warnings.warn(
+                f'Snapshot mismatch: {other!r} != {self._value!r}\n'
+                'Re-run with --inline-snapshot=fix to update snapshots.',
+                stacklevel=2,
+            )
+E           UserWarning: Snapshot mismatch: {'properties': {'score': {'maximum': 100.0, 'minimum': 0.0, 'type': 'number'}}, 'required': ['score'], 'type': 'object', 'additionalProperties': False} != {'type': 'object', 'properties': {'score': {'type': 'number', 'minimum': 0.0, 'maximum': 100.0}}, 'required': ['score']}
+E           Re-run with --inline-snapshot=fix to update snapshots.
+
+tests/_inline_snapshot.py:64: UserWarning
+-------------- generated xml file: /tmp/rebench-test-results.xml ---------------
+                              Summary of Failures                               
+┏━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃               ┃               ┃  Function     ┃              ┃               ┃
+┃  File         ┃  Function     ┃  Line         ┃  Error Line  ┃  Error        ┃
+┡━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│  tests/prov…  │  test_stric…  │  482          │  498         │  UserWarning  │
+│  tests/prov…  │  test_stric…  │  510          │  521         │  UserWarning  │
+│  tests/prov…  │  test_stric…  │  530          │  545         │  UserWarning  │
+│  tests/prov…  │  test_stric…  │  862          │  872         │  UserWarning  │
+└───────────────┴───────────────┴───────────────┴──────────────┴───────────────┘
+Results (31.08s):
+         4 failed
+        54 passed
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="58" time="31.081" timestamp="2026-11-12T01:06:43.348488+00:00" hostname="modal"><testcase classname="tests.models.bedrock.test_strict_tool_calls" name="test_bedrock_strict_tool_definition_supported_model" time="0.922" /><testcase classname="tests.models.bedrock.test_strict_tool_calls" name="test_bedrock_strict_tool_definition_unsupported_model" time="0.004" /><testcase classname="tests.models.bedrock.test_strict_tool_calls" name="test_bedrock_strict_tool_definition_none" time="0.004" /><testcase classname="tests.models.bedrock.test_strict_tool_calls" name="test_bedrock_strict_none_not_auto_promoted_end_to_end" time="0.011" /><testcase classname="tests.models.bedrock.test_strict_tool_calls" name="test_bedrock_strict_true_preserved_end_to_end" time="0.004" /><testcase classname="tests.models.bedrock.test_strict_tool_calls" name="test_bedrock_mixed_strict_none_and_true_large_toolset" time="0.004" /><testcase classname="tests.models.bedrock.test_strict_tool_calls" name="test_bedrock_strict_tool_supported_model" time="0.034" /><testcase classname="tests.models.bedrock.test_strict_tool_calls" name="test_bedrock_mixed_strict_tool_run" time="0.017" /><testcase classname="tests.models.bedrock.test_strict_tool_calls" name="test_bedrock_strict_false_tool_with_nested_objects" time="0.013" /><testcase classname="tests.models.bedrock.test_strict_tool_calls" name="test_bedrock_strict_tool_with_native_output" time="0.014" /><testcase classname="tests.providers.test_bedrock" name="test_bedrock_provider" time="2.097" /><testcase classname="tests.providers.test_bedrock" name="test_bedrock_provider_client_setter" time="4.188" /><testcase classname="tests.providers.test_bedrock" name="test_bedrock_provider_bearer_token_env_var" time="0.005" /><testcase classname="tests.providers.test_bedrock" name="test_bedrock_provider_timeout" time="2.120" /><testcase classname="tests.providers.test_bedrock" name="test_bedrock_provider_model_profile" time="2.091" /><testcase classname="tests.providers.test_bedrock" name="test_remove_inference_geo_prefix[us.anthropic.claude-sonnet-4-20250514-v1:0-anthropic.claude-sonnet-4-20250514-v1:0]" time="0.004" /><testcase classname="tests.providers.test_bedrock" name="test_remove_inference_geo_prefix[eu.amazon.nova-micro-v1:0-amazon.nova-micro-v1:0]" time="0.003" /><testcase classname="tests.providers.test_bedrock" name="test_remove_inference_geo_prefix[apac.meta.llama3-8b-instruct-v1:0-meta.llama3-8b-instruct-v1:0]" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_remove_inference_geo_prefix[anthropic.claude-3-7-sonnet-20250219-v1:0-anthropic.claude-3-7-sonnet-20250219-v1:0]" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_split_bedrock_model_id[us.anthropic.claude-haiku-4-5-20251001-v1:0-expected0]" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_split_bedrock_model_id[anthropic.claude-haiku-4-5-20251001-v1:0-expected1]" time="0.003" /><testcase classname="tests.providers.test_bedrock" name="test_split_bedrock_model_id[anthropic.claude-haiku-4-5-expected2]" time="0.003" /><testcase classname="tests.providers.test_bedrock" name="test_split_bedrock_model_id[eu.amazon.nova-micro-v1:0-expected3]" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_split_bedrock_model_id[cohere.command-r-v1:0-expected4]" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_split_bedrock_model_id[meta.llama3-8b-instruct-v14-expected5]" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_split_bedrock_model_id[claude-haiku-4-5-expected6]" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_split_bedrock_model_id[claude-haiku-4-5@20251001-expected7]" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_bedrock_provider_model_profile_all_geo_prefixes[us]" time="2.090" /><testcase classname="tests.providers.test_bedrock" name="test_bedrock_provider_model_profile_all_geo_prefixes[eu]" time="2.088" /><testcase classname="tests.providers.test_bedrock" name="test_bedrock_provider_model_profile_all_geo_prefixes[apac]" time="2.165" /><testcase classname="tests.providers.test_bedrock" name="test_bedrock_provider_model_profile_all_geo_prefixes[jp]" time="2.084" /><testcase classname="tests.providers.test_bedrock" name="test_bedrock_provider_model_profile_all_geo_prefixes[au]" time="2.085" /><testcase classname="tests.providers.test_bedrock" name="test_bedrock_provider_model_profile_all_geo_prefixes[ca]" time="2.087" /><testcase classname="tests.providers.test_bedrock" name="test_bedrock_provider_model_profile_all_geo_prefixes[global]" time="2.088" /><testcase classname="tests.providers.test_bedrock" name="test_bedrock_provider_model_profile_all_geo_prefixes[us-gov]" time="2.096" /><testcase classname="tests.providers.test_bedrock" name="test_bedrock_provider_model_profile_with_unknown_geo_prefix" time="2.170" /><testcase classname="tests.providers.test_bedrock" name="test_latest_bedrock_model_names_geo_prefixes_are_supported" time="0.004" /><testcase classname="tests.providers.test_bedrock" name="test_strict_true_simple_schema" time="0.004" /><testcase classname="tests.providers.test_bedrock" name="test_strict_true_schema_with_constraints" time="0.004" /><testcase classname="tests.providers.test_bedrock" name="test_strict_true_nested_model" time="0.003" /><testcase classname="tests.providers.test_bedrock" name="test_strict_false_preserves_schema" time="0.003" /><testcase classname="tests.providers.test_bedrock" name="test_strict_none_preserves_schema" time="0.003"><failure message="UserWarning: Snapshot mismatch: {'properties': {'username': {'minLength': 3, 'type': 'string'}, 'age': {'type': 'integer'}}, 'required': ['username', 'age'], 'type': 'object', 'additionalProperties': False} != {'type': 'object', 'properties': {'username': {'minLength': 3, 'type': 'string'}, 'age': {'type': 'integer'}}, 'required': ['username', 'age']}&#10;Re-run with --inline-snapshot=fix to update snapshots.">def test_strict_none_preserves_schema():
+        """With strict=None, strict-mode rewrites are skipped and is_strict_compatible=False.
+    
+        Mirrors Anthropic: strict=None never auto-promotes to True — the caller must opt in
+        explicitly. See https://github.com/pydantic/pydantic-ai/issues/5579. `title` and
+        `$schema` are still stripped (always-on transformer behavior).
+        """
+    
+        class User(BaseModel):
+            username: Annotated[str, Field(min_length=3)]
+            age: int
+    
+        transformer = BedrockJsonSchemaTransformer(User.model_json_schema(), strict=None)
+        transformed = transformer.walk()
+    
+        assert transformer.is_strict_compatible is False
+&gt;       assert transformed == snapshot(
+            {
+                'type': 'object',
+                'properties': {
+                    'username': {'minLength': 3, 'type': 'string'},
+                    'age': {'type': 'integer'},
+                },
+                'required': ['username', 'age'],
+            }
+        )
+
+tests/providers/test_bedrock.py:498: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = {'type': 'object', 'properties': {'username': {'minLength': 3, 'type': 'string'}, 'age': {'type': 'integer'}}, 'required': ['username', 'age']}
+other = {'additionalProperties': False, 'properties': {'age': {'type': 'integer'}, 'username': {'minLength': 3, 'type': 'string'}}, 'required': ['username', 'age'], 'type': 'object'}
+
+    def __eq__(self, other: object) -&gt; bool:
+        result = other == self._value
+        if not result:
+&gt;           warnings.warn(
+                f'Snapshot mismatch: {other!r} != {self._value!r}\n'
+                'Re-run with --inline-snapshot=fix to update snapshots.',
+                stacklevel=2,
+            )
+E           UserWarning: Snapshot mismatch: {'properties': {'username': {'minLength': 3, 'type': 'string'}, 'age': {'type': 'integer'}}, 'required': ['username', 'age'], 'type': 'object', 'additionalProperties': False} != {'type': 'object', 'properties': {'username': {'minLength': 3, 'type': 'string'}, 'age': {'type': 'integer'}}, 'required': ['username', 'age']}
+E           Re-run with --inline-snapshot=fix to update snapshots.
+
+tests/_inline_snapshot.py:64: UserWarning</failure></testcase><testcase classname="tests.providers.test_bedrock" name="test_strict_none_simple_schema" time="0.006"><failure message="UserWarning: Snapshot mismatch: {'properties': {'name': {'type': 'string'}, 'age': {'type': 'integer'}}, 'required': ['name', 'age'], 'type': 'object', 'additionalProperties': False} != {'type': 'object', 'properties': {'name': {'type': 'string'}, 'age': {'type': 'integer'}}, 'required': ['name', 'age']}&#10;Re-run with --inline-snapshot=fix to update snapshots.">def test_strict_none_simple_schema():
+        """With strict=None, even simple schemas are not strict-compatible — opt-in required."""
+    
+        class Person(BaseModel):
+            name: str
+            age: int
+    
+        transformer = BedrockJsonSchemaTransformer(Person.model_json_schema(), strict=None)
+        transformed = transformer.walk()
+    
+        assert transformer.is_strict_compatible is False
+&gt;       assert transformed == snapshot(
+            {
+                'type': 'object',
+                'properties': {'name': {'type': 'string'}, 'age': {'type': 'integer'}},
+                'required': ['name', 'age'],
+            }
+        )
+
+tests/providers/test_bedrock.py:521: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = {'type': 'object', 'properties': {'name': {'type': 'string'}, 'age': {'type': 'integer'}}, 'required': ['name', 'age']}
+other = {'additionalProperties': False, 'properties': {'age': {'type': 'integer'}, 'name': {'type': 'string'}}, 'required': ['name', 'age'], 'type': 'object'}
+
+    def __eq__(self, other: object) -&gt; bool:
+        result = other == self._value
+        if not result:
+&gt;           warnings.warn(
+                f'Snapshot mismatch: {other!r} != {self._value!r}\n'
+                'Re-run with --inline-snapshot=fix to update snapshots.',
+                stacklevel=2,
+            )
+E           UserWarning: Snapshot mismatch: {'properties': {'name': {'type': 'string'}, 'age': {'type': 'integer'}}, 'required': ['name', 'age'], 'type': 'object', 'additionalProperties': False} != {'type': 'object', 'properties': {'name': {'type': 'string'}, 'age': {'type': 'integer'}}, 'required': ['name', 'age']}
+E           Re-run with --inline-snapshot=fix to update snapshots.
+
+tests/_inline_snapshot.py:64: UserWarning</failure></testcase><testcase classname="tests.providers.test_bedrock" name="test_strict_none_never_strict_compatible" time="0.004"><failure message="UserWarning: Snapshot mismatch: {'properties': {'username': {'minLength': 3, 'type': 'string'}, 'count': {'minimum': 0, 'type': 'integer'}}, 'required': ['username', 'count'], 'type': 'object', 'additionalProperties': False} != {'type': 'object', 'properties': {'username': {'minLength': 3, 'type': 'string'}, 'count': {'minimum': 0, 'type': 'integer'}}, 'required': ['username', 'count']}&#10;Re-run with --inline-snapshot=fix to update snapshots.">def test_strict_none_never_strict_compatible():
+        """With strict=None and constrained fields, is_strict_compatible=False and constraints survive.
+    
+        Mirrors the Anthropic transformer's stance — strict=None is never auto-promoted.
+        """
+    
+        class ConstrainedInput(BaseModel):
+            username: Annotated[str, Field(min_length=3)]
+            count: Annotated[int, Field(ge=0)]
+    
+        transformer = BedrockJsonSchemaTransformer(ConstrainedInput.model_json_schema(), strict=None)
+        transformed = transformer.walk()
+    
+        assert transformer.is_strict_compatible is False
+        # Constraints are preserved (no stripping when strict is not True)
+&gt;       assert transformed == snapshot(
+            {
+                'type': 'object',
+                'properties': {
+                    'username': {'minLength': 3, 'type': 'string'},
+                    'count': {'minimum': 0, 'type': 'integer'},
+                },
+                'required': ['username', 'count'],
+            }
+        )
+
+tests/providers/test_bedrock.py:545: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = {'type': 'object', 'properties': {'username': {'minLength': 3, 'type': 'string'}, 'count': {'minimum': 0, 'type': 'integer'}}, 'required': ['username', 'count']}
+other = {'additionalProperties': False, 'properties': {'count': {'minimum': 0, 'type': 'integer'}, 'username': {'minLength': 3, 'type': 'string'}}, 'required': ['username', 'count'], 'type': 'object'}
+
+    def __eq__(self, other: object) -&gt; bool:
+        result = other == self._value
+        if not result:
+&gt;           warnings.warn(
+                f'Snapshot mismatch: {other!r} != {self._value!r}\n'
+                'Re-run with --inline-snapshot=fix to update snapshots.',
+                stacklevel=2,
+            )
+E           UserWarning: Snapshot mismatch: {'properties': {'username': {'minLength': 3, 'type': 'string'}, 'count': {'minimum': 0, 'type': 'integer'}}, 'required': ['username', 'count'], 'type': 'object', 'additionalProperties': False} != {'type': 'object', 'properties': {'username': {'minLength': 3, 'type': 'string'}, 'count': {'minimum': 0, 'type': 'integer'}}, 'required': ['username', 'count']}
+E           Re-run with --inline-snapshot=fix to update snapshots.
+
+tests/_inline_snapshot.py:64: UserWarning</failure></testcase><testcase classname="tests.providers.test_bedrock" name="test_strict_none_with_additional_properties_true" time="0.003" /><testcase classname="tests.providers.test_bedrock" name="test_strict_true_strips_numeric_constraints" time="0.003" /><testcase classname="tests.providers.test_bedrock" name="test_strict_true_strips_exclusive_bounds" time="0.003" /><testcase classname="tests.providers.test_bedrock" name="test_strict_true_strips_array_max_items" time="0.003" /><testcase classname="tests.providers.test_bedrock" name="test_strict_true_strips_array_min_items_gt1" time="0.003" /><testcase classname="tests.providers.test_bedrock" name="test_strict_true_preserves_array_min_items_0_and_1" time="0.003" /><testcase classname="tests.providers.test_bedrock" name="test_strict_true_preserves_string_constraints" time="0.003" /><testcase classname="tests.providers.test_bedrock" name="test_strict_true_mixed_constraints" time="0.003" /><testcase classname="tests.providers.test_bedrock" name="test_strict_true_description_appended" time="0.003" /><testcase classname="tests.providers.test_bedrock" name="test_strict_true_preserves_default_values" time="0.004" /><testcase classname="tests.providers.test_bedrock" name="test_strict_true_preserves_any_of_with_null" time="0.003" /><testcase classname="tests.providers.test_bedrock" name="test_strict_true_preserves_literal_unions" time="0.003" /><testcase classname="tests.providers.test_bedrock" name="test_strict_false_preserves_numeric_constraints" time="0.003" /><testcase classname="tests.providers.test_bedrock" name="test_strict_none_preserves_numeric_constraints" time="0.006"><failure message="UserWarning: Snapshot mismatch: {'properties': {'score': {'maximum': 100.0, 'minimum': 0.0, 'type': 'number'}}, 'required': ['score'], 'type': 'object', 'additionalProperties': False} != {'type': 'object', 'properties': {'score': {'type': 'number', 'minimum': 0.0, 'maximum': 100.0}}, 'required': ['score']}&#10;Re-run with --inline-snapshot=fix to update snapshots.">def test_strict_none_preserves_numeric_constraints():
+        """With strict=None, numeric constraints are preserved — no stripping, no auto-promotion."""
+    
+        class Task(BaseModel):
+            score: Annotated[float, Field(ge=0.0, le=100.0)]
+    
+        transformer = BedrockJsonSchemaTransformer(Task.model_json_schema(), strict=None)
+        transformed = transformer.walk()
+    
+        assert transformer.is_strict_compatible is False
+&gt;       assert transformed == snapshot(
+            {
+                'type': 'object',
+                'properties': {
+                    'score': {'type': 'number', 'minimum': 0.0, 'maximum': 100.0},
+                },
+                'required': ['score'],
+            }
+        )
+
+tests/providers/test_bedrock.py:872: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = {'type': 'object', 'properties': {'score': {'type': 'number', 'minimum': 0.0, 'maximum': 100.0}}, 'required': ['score']}
+other = {'additionalProperties': False, 'properties': {'score': {'maximum': 100.0, 'minimum': 0.0, 'type': 'number'}}, 'required': ['score'], 'type': 'object'}
+
+    def __eq__(self, other: object) -&gt; bool:
+        result = other == self._value
+        if not result:
+&gt;           warnings.warn(
+                f'Snapshot mismatch: {other!r} != {self._value!r}\n'
+                'Re-run with --inline-snapshot=fix to update snapshots.',
+                stacklevel=2,
+            )
+E           UserWarning: Snapshot mismatch: {'properties': {'score': {'maximum': 100.0, 'minimum': 0.0, 'type': 'number'}}, 'required': ['score'], 'type': 'object', 'additionalProperties': False} != {'type': 'object', 'properties': {'score': {'type': 'number', 'minimum': 0.0, 'maximum': 100.0}}, 'required': ['score']}
+E           Re-run with --inline-snapshot=fix to update snapshots.
+
+tests/_inline_snapshot.py:64: UserWarning</failure></testcase></testsuite></testsuites>Updated 2 paths from 98ac75c4
+SWE-rebench parser: parse_log_pytest
+SWE-rebench results:
+FAILED

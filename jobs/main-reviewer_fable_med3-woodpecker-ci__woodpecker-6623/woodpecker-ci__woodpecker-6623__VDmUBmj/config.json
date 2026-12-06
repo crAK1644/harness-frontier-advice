@@ -1,0 +1,31 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/woodpecker-ci__woodpecker-6623",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "woodpecker-ci__woodpecker-6623__VDmUBmj",
+    "trials_dir": "jobs/main-reviewer_fable_med3-woodpecker-ci__woodpecker-6623",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "arm": "reviewer",
+            "advisor_model": "claude-fable-5-2",
+            "advisor_effort": "medium",
+            "resume_from": "jobs/main-harness-woodpecker-ci__woodpecker-6623"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "6afa74f0-c8bc-4225-9542-136a218bc8dc"
+}

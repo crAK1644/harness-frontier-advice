@@ -1,0 +1,18 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/gotd__td-1759",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "gotd__td-1759__LfjuT5q",
+    "trials_dir": "jobs/oracle-gotd-td-1759-1107",
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "07b8f001-eecd-410f-aac7-bd63d53aac92"
+}

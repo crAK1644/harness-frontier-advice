@@ -1,0 +1,145 @@
+{
+    "id": "0a963000-fc73-4a75-aac8-afa189a9b878",
+    "task_name": "ibragim-badertdinov/verl-project__verl-6506",
+    "trial_name": "verl-project__verl-6506__UPcyCnk",
+    "trial_uri": "file:///Users/ayberkkarataban/CMPE586/jobs/main-reviewer_sonnet_max2-verl-project__verl-6506/verl-project__verl-6506__UPcyCnk",
+    "task_id": {
+        "path": "tasks/swe-rebench-07-2026/verl-project__verl-6506"
+    },
+    "source": "swe-rebench-07-2026",
+    "task_checksum": "52bf860a4a413bc0b238175d67df6cd9f23199a2ebb8236b512bf6de2b186143",
+    "config": {
+        "task": {
+            "path": "tasks/swe-rebench-07-2026/verl-project__verl-6506",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench-07-2026"
+        },
+        "trial_name": "verl-project__verl-6506__UPcyCnk",
+        "trials_dir": "jobs/main-reviewer_sonnet_max2-verl-project__verl-6506",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 6.9,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.agent:HarnessAgent",
+            "import_path": null,
+            "model_name": "qwen3.8-flash-next",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "backend": "evren",
+                "mode": "harness",
+                "arm": "reviewer",
+                "advisor_model": "claude-sonnet-5-5",
+                "advisor_effort": "max",
+                "resume_from": "jobs/main-harness-verl-project__verl-6506"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {
+                "sandbox_timeout_secs": 21600,
+                "sandbox_idle_timeout_secs": 3600
+            },
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "e174f41c-c26b-4554-a06e-d1642abfd1a7",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "cmpe586-harness",
+        "version": "0.1.0",
+        "model_info": {
+            "name": "qwen3.8-flash-next",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 2268131,
+        "n_cache_tokens": 1780800,
+        "n_output_tokens": 58140,
+        "cost_usd": 0.0603611,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "exit_status": "Submitted",
+            "cap": null,
+            "n_calls": 72,
+            "arm": "reviewer",
+            "consults": 1,
+            "advisor_list_cost": 0.2739065,
+            "gate_rejections": 0,
+            "detectors_fired": [
+                "no_progress"
+            ],
+            "harness_dir": "jobs/main-reviewer_sonnet_max2-verl-project__verl-6506/verl-project__verl-6506__UPcyCnk/agent/harness"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-20T00:00:15.157945Z",
+    "finished_at": "2026-11-20T00:24:27.528298Z",
+    "environment_setup": {
+        "started_at": "2026-11-20T00:00:15.183879Z",
+        "finished_at": "2026-11-20T00:00:17.667444Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-20T00:00:17.667627Z",
+        "finished_at": "2026-11-20T00:00:17.667788Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-20T00:00:17.668093Z",
+        "finished_at": "2026-11-20T00:24:09.565097Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-20T00:24:14.735545Z",
+        "finished_at": "2026-11-20T00:24:26.744463Z"
+    },
+    "step_results": null
+}

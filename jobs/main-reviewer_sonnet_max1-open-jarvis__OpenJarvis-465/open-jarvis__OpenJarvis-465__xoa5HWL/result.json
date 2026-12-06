@@ -1,0 +1,145 @@
+{
+    "id": "97a75643-90f4-454d-811d-ac99c8aceca6",
+    "task_name": "ibragim-badertdinov/open-jarvis__OpenJarvis-465",
+    "trial_name": "open-jarvis__OpenJarvis-465__xoa5HWL",
+    "trial_uri": "file:///Users/ayberkkarataban/CMPE586/jobs/main-reviewer_sonnet_max1-open-jarvis__OpenJarvis-465/open-jarvis__OpenJarvis-465__xoa5HWL",
+    "task_id": {
+        "path": "tasks/swe-rebench-07-2026/open-jarvis__OpenJarvis-465"
+    },
+    "source": "swe-rebench-07-2026",
+    "task_checksum": "57cd10c2b4df56d9641e7445eee1d262fdffddda9af220fcdfc9bfcae02af216",
+    "config": {
+        "task": {
+            "path": "tasks/swe-rebench-07-2026/open-jarvis__OpenJarvis-465",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench-07-2026"
+        },
+        "trial_name": "open-jarvis__OpenJarvis-465__xoa5HWL",
+        "trials_dir": "jobs/main-reviewer_sonnet_max1-open-jarvis__OpenJarvis-465",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 6.9,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.agent:HarnessAgent",
+            "import_path": null,
+            "model_name": "qwen3.8-flash-next",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "backend": "evren",
+                "mode": "harness",
+                "arm": "reviewer",
+                "advisor_model": "claude-sonnet-5-5",
+                "advisor_effort": "max",
+                "resume_from": "jobs/main-harness-open-jarvis__OpenJarvis-465"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {
+                "sandbox_timeout_secs": 21600,
+                "sandbox_idle_timeout_secs": 3600
+            },
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "ae149759-4f72-4a4f-a25b-41bb7abdc6fd",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "cmpe586-harness",
+        "version": "0.1.0",
+        "model_info": {
+            "name": "qwen3.8-flash-next",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 3508340,
+        "n_cache_tokens": 2913600,
+        "n_output_tokens": 68344,
+        "cost_usd": 0.07314279999999998,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "exit_status": "Submitted",
+            "cap": null,
+            "n_calls": 96,
+            "arm": "reviewer",
+            "consults": 2,
+            "advisor_list_cost": 0.8331485999999999,
+            "gate_rejections": 0,
+            "detectors_fired": [
+                "thrash"
+            ],
+            "harness_dir": "jobs/main-reviewer_sonnet_max1-open-jarvis__OpenJarvis-465/open-jarvis__OpenJarvis-465__xoa5HWL/agent/harness"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-20T01:46:46.116442Z",
+    "finished_at": "2026-11-20T02:03:01.465938Z",
+    "environment_setup": {
+        "started_at": "2026-11-20T01:46:46.150920Z",
+        "finished_at": "2026-11-20T01:46:48.789372Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-20T01:46:48.789473Z",
+        "finished_at": "2026-11-20T01:46:48.789564Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-20T01:46:48.789729Z",
+        "finished_at": "2026-11-20T02:02:47.307049Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-20T02:02:52.635570Z",
+        "finished_at": "2026-11-20T02:03:00.786175Z"
+    },
+    "step_results": null
+}

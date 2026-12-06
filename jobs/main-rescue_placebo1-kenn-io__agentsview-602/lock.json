@@ -1,0 +1,77 @@
+{
+    "schema_version": 3,
+    "created_at": "2026-11-23T08:08:05.334705Z",
+    "harbor": {
+        "version": "0.25.0",
+        "is_editable": false
+    },
+    "n_concurrent_trials": 1,
+    "retry": {
+        "max_retries": 0,
+        "exclude_exceptions": [
+            "RewardFileEmptyError",
+            "AgentSafetyRefusalError",
+            "AgentAuthenticationError",
+            "ModelNotFoundError",
+            "AgentTimeoutError",
+            "VerifierOutputParseError",
+            "UnsupportedModelParametersError",
+            "RewardFileNotFoundError",
+            "ApiUsageLimitError",
+            "VerifierTimeoutError"
+        ],
+        "wait_multiplier": 1.0,
+        "min_wait_sec": 1.0,
+        "max_wait_sec": 60.0
+    },
+    "trials": [
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "kenn-io__agentsview-602",
+                "type": "local",
+                "digest": "sha256:0a4b176702f297606fdf875b875a5c5df4a7ccc9ca72f55cad356eb0d15de5eb",
+                "source": "swe-rebench-07-2026",
+                "path": "tasks/swe-rebench-07-2026/kenn-io__agentsview-602"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent_timeout_multiplier": 6.9,
+            "agent": {
+                "name": "harness.agent:HarnessAgent",
+                "model_name": "qwen3.8-flash-next",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {
+                    "backend": "evren",
+                    "mode": "harness",
+                    "arm": "rescue_placebo",
+                    "resume_from": "jobs/main-harness-kenn-io__agentsview-602"
+                },
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "modal",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "limit",
+                "memory_enforcement_policy": "limit",
+                "extra_docker_compose": [],
+                "kwargs": {
+                    "sandbox_timeout_secs": 21600,
+                    "sandbox_idle_timeout_secs": 3600
+                },
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": false,
+                "environment_mode": "shared"
+            }
+        }
+    ]
+}

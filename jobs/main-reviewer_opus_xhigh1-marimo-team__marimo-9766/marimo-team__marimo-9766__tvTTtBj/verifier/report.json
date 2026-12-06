@@ -1,0 +1,43 @@
+{
+  "log_parser": "parse_log_pytest",
+  "parsed_counts": {
+    "PASSED": 20,
+    "FAILED": 7,
+    "SKIPPED": 11,
+    "ERROR": 0
+  },
+  "fail_to_pass": {
+    "tests/_runtime/test_threads.py::test_print_is_builtin_without_threads": "PASSED"
+  },
+  "pass_to_pass": {
+    "tests/_runtime/test_patches.py::TestMicropip::test_micropip_add_mock_package": "PASSED",
+    "tests/_runtime/test_patches.py::TestMicropip::test_micropip_available": "PASSED",
+    "tests/_runtime/test_patches.py::TestMicropip::test_micropip_freeze": "PASSED",
+    "tests/_runtime/test_patches.py::TestMicropip::test_micropip_install": "PASSED",
+    "tests/_runtime/test_patches.py::TestMicropip::test_micropip_list": "PASSED",
+    "tests/_runtime/test_patches.py::TestMicropip::test_micropip_list_mock_packages": "PASSED",
+    "tests/_runtime/test_patches.py::TestMicropip::test_micropip_once": "PASSED",
+    "tests/_runtime/test_patches.py::TestMicropip::test_micropip_set_index_urls": "PASSED",
+    "tests/_runtime/test_patches.py::TestMicropip::test_micropip_uninstall": "PASSED",
+    "tests/_runtime/test_patches.py::TestWasmPatchSet::test_fallback_failure_chains_original_error": "PASSED",
+    "tests/_runtime/test_patches.py::TestWasmPatchSet::test_fallback_on_caught_exception": "PASSED",
+    "tests/_runtime/test_patches.py::TestWasmPatchSet::test_noop_outside_pyodide": "PASSED",
+    "tests/_runtime/test_patches.py::TestWasmPatchSet::test_skips_missing_attr": "PASSED",
+    "tests/_runtime/test_patches.py::test_fetch_url_bytes_forwards_request_and_urlopen_kwargs": "PASSED",
+    "tests/_runtime/test_patches.py::test_webbrowser_easter_egg": "PASSED",
+    "tests/_runtime/test_patches.py::test_webbrowser_injection": "PASSED",
+    "tests/_runtime/test_threads.py::test_concurrent_threads_keep_print_routing": "NOT_FOUND",
+    "tests/_runtime/test_threads.py::test_thread_has_own_stream": "NOT_FOUND",
+    "tests/_runtime/test_threads.py::test_thread_output_append": "NOT_FOUND",
+    "tests/_runtime/test_threads.py::test_thread_print": "NOT_FOUND",
+    "tests/_runtime/test_threads.py::test_thread_print_is_routed_after_construction": "NOT_FOUND",
+    "tests/_runtime/test_threads.py::test_thread_set_global": "NOT_FOUND",
+    "tests/_runtime/test_threads.py::test_thread_should_exit_on_deletion": "PASSED",
+    "tests/_runtime/test_threads.py::test_thread_should_exit_on_rerun": "PASSED",
+    "tests/_runtime/test_threads.py::test_thread_should_not_exit_on_other_cell_run": "PASSED",
+    "tests/_runtime/test_threads.py::test_threads_share_output_list_with_parent": "NOT_FOUND"
+  },
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": false,
+  "resolved": false
+}

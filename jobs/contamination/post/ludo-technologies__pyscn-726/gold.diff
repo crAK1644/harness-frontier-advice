@@ -1,0 +1,103 @@
+diff --git a/app/analyze_usecase.go b/app/analyze_usecase.go
+index 0770b44c..43807e36 100644
+--- a/app/analyze_usecase.go
++++ b/app/analyze_usecase.go
+@@ -988,7 +988,9 @@ func (uc *AnalyzeUseCase) calculateSummary(summary *domain.AnalyzeSummary, respo
+ 		totalClones := response.Clone.Statistics.TotalClones
+ 
+ 		if totalFragments > 0 && totalClones > 0 {
+-			summary.CodeDuplication = math.Min(domain.DuplicationThresholdHigh, float64(totalClones)/float64(totalFragments)*100)
++			// Store the true ratio; DuplicationPenalty saturates at
++			// DuplicationThresholdHigh on its own, so no clamp is needed here.
++			summary.CodeDuplication = float64(totalClones) / float64(totalFragments) * 100
+ 		}
+ 	}
+ 
+diff --git a/website/docs/fr/output/health-score.md b/website/docs/fr/output/health-score.md
+index a6762095..c3f02535 100644
+--- a/website/docs/fr/output/health-score.md
++++ b/website/docs/fr/output/health-score.md
+@@ -120,7 +120,7 @@ Source : `domain/analyze.go:283-296`. Facteur de normalisation dérivé dans `Ca
+ 
+ ### Duplication
+ 
+-**Entrées.** `CodeDuplication` (float64). Ce champ est le ratio de fragments : le pourcentage de tous les fragments de code extraits qui participent à une paire ou un groupe de clones, plafonné à 30 par le calcul en amont.
++**Entrées.** `CodeDuplication` (float64). Ce champ est le ratio de fragments : le pourcentage de tous les fragments de code extraits qui participent à une paire ou un groupe de clones. La valeur n'est pas plafonnée ; la formule de pénalité ci-dessous sature d'elle-même à `DuplicationThresholdHigh`.
+ 
+ **Formule.**
+ 
+@@ -142,7 +142,7 @@ else:
+ **Calcul en amont.** `CodeDuplication` est calculé dans `app/analyze_usecase.go` :
+ 
+ ```
+-CodeDuplication = min(DuplicationThresholdHigh, TotalClones / TotalFragments * 100)
++CodeDuplication = TotalClones / TotalFragments * 100
+ ```
+ 
+ Où `TotalClones` est le nombre de fragments uniques participant à au moins une paire ou un groupe de clones, et `TotalFragments` est le nombre total de fragments de code extraits (`domain/clone.go:128-131`).
+diff --git a/website/docs/ja/output/health-score.md b/website/docs/ja/output/health-score.md
+index a7922629..c25c36ce 100644
+--- a/website/docs/ja/output/health-score.md
++++ b/website/docs/ja/output/health-score.md
+@@ -120,7 +120,7 @@ else:
+ 
+ ### 重複
+ 
+-**入力.** `CodeDuplication` (float64)。このフィールドはフラグメント比率で、抽出されたコードフラグメントのうちクローンペアまたはグループに含まれるユニークなフラグメントの割合を表します。上流の計算で 30 に上限が設定されています。
++**入力.** `CodeDuplication` (float64)。このフィールドはフラグメント比率で、抽出されたコードフラグメントのうちクローンペアまたはグループに含まれるユニークなフラグメントの割合を表します。この値にクランプはなく、下記のペナルティ計算式自体が `DuplicationThresholdHigh` で飽和します。
+ 
+ **計算式.**
+ 
+@@ -142,7 +142,7 @@ else:
+ **上流の計算.** `CodeDuplication` 自体は `app/analyze_usecase.go` で計算されます:
+ 
+ ```
+-CodeDuplication = min(DuplicationThresholdHigh, TotalClones / TotalFragments * 100)
++CodeDuplication = TotalClones / TotalFragments * 100
+ ```
+ 
+ ここで `TotalClones` はクローンペアまたはグループに含まれるユニークなフラグメント数、`TotalFragments` は抽出されたコードフラグメントの総数です（`domain/clone.go:128-131`）。
+diff --git a/website/docs/output/health-score.md b/website/docs/output/health-score.md
+index 2de937c0..88dbaf62 100644
+--- a/website/docs/output/health-score.md
++++ b/website/docs/output/health-score.md
+@@ -120,7 +120,7 @@ Source: `domain/analyze.go:283-296`. Normalization factor derived in `CalculateH
+ 
+ ### Duplication
+ 
+-**Inputs.** `CodeDuplication` (float64). This field is the fragment ratio: the percentage of all extracted code fragments that participate in clone pairs or groups, capped at 30 by the upstream calculation.
++**Inputs.** `CodeDuplication` (float64). This field is the fragment ratio: the percentage of all extracted code fragments that participate in clone pairs or groups. The value is not clamped; the penalty formula below saturates on its own at `DuplicationThresholdHigh`.
+ 
+ **Formula.**
+ 
+@@ -142,7 +142,7 @@ else:
+ **Upstream computation.** `CodeDuplication` itself is computed in `app/analyze_usecase.go`:
+ 
+ ```
+-CodeDuplication = min(DuplicationThresholdHigh, TotalClones / TotalFragments * 100)
++CodeDuplication = TotalClones / TotalFragments * 100
+ ```
+ 
+ Where `TotalClones` is the number of unique fragments that participate in at least one clone pair or group, and `TotalFragments` is the total number of extracted code fragments (`domain/clone.go:128-131`).
+diff --git a/website/docs/zh/output/health-score.md b/website/docs/zh/output/health-score.md
+index 3f3600bb..25a50cf2 100644
+--- a/website/docs/zh/output/health-score.md
++++ b/website/docs/zh/output/health-score.md
+@@ -120,7 +120,7 @@ else:
+ 
+ ### 代码重复
+ 
+-**输入。** `CodeDuplication`（float64）。此字段是片段比率：所有提取出的代码片段中，参与克隆对或克隆组的唯一片段所占百分比，上游计算限制为 30。
++**输入。** `CodeDuplication`（float64）。此字段是片段比率：所有提取出的代码片段中，参与克隆对或克隆组的唯一片段所占百分比。该值不做截断；下方的惩罚公式自身会在 `DuplicationThresholdHigh` 处饱和。
+ 
+ **公式。**
+ 
+@@ -142,7 +142,7 @@ else:
+ **上游计算。** `CodeDuplication` 本身在 `app/analyze_usecase.go` 中计算：
+ 
+ ```
+-CodeDuplication = min(DuplicationThresholdHigh, TotalClones / TotalFragments * 100)
++CodeDuplication = TotalClones / TotalFragments * 100
+ ```
+ 
+ 其中 `TotalClones` 是至少参与一个克隆对或克隆组的唯一片段数量，`TotalFragments` 是提取出的代码片段总数（`domain/clone.go:128-131`）。

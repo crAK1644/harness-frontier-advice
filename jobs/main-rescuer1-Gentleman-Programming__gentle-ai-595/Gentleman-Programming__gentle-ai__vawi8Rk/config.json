@@ -1,0 +1,29 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/Gentleman-Programming__gentle-ai-595",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "Gentleman-Programming__gentle-ai__vawi8Rk",
+    "trials_dir": "jobs/main-rescuer1-Gentleman-Programming__gentle-ai-595",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "arm": "rescuer",
+            "resume_from": "jobs/main-harness-Gentleman-Programming__gentle-ai-595"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "8bcb2cb5-a875-4784-895f-1ed6ed99662b"
+}

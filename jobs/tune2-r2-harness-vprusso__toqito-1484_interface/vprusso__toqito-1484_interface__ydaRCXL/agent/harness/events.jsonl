@@ -1,0 +1,14 @@
+{"event": "plan_trigger", "step": 5, "elapsed": 102.15, "fallback": true}
+{"event": "elide", "step": 20, "elapsed": 281.05, "watermark": 10}
+{"event": "nudge", "step": 20, "elapsed": 281.06, "detector": "no_progress", "delivered": true}
+{"event": "elide", "step": 30, "elapsed": 386.98, "watermark": 20}
+{"event": "gate", "step": 34, "elapsed": 429.23, "reason": "errors", "rejected": true, "text": "Submission rejected by the pre-submit check. Fix these problems, then submit again:\n\ntoqito/rand/random_linearly_independent_vectors.py: `import toqito.rand.random_linearly_independent_vectors` fails: ModuleNotFoundError: No module named 'numpy'"}
+{"event": "elide", "step": 40, "elapsed": 511.08, "watermark": 30}
+{"event": "gate", "step": 49, "elapsed": 609.72, "reason": "errors", "rejected": true, "text": "Submission rejected by the pre-submit check. Fix these problems, then submit again:\n\ntoqito/rand/random_linearly_independent_vectors.py: `import toqito.rand.random_linearly_independent_vectors` fails: ModuleNotFoundError: No module named 'numpy'"}
+{"event": "elide", "step": 50, "elapsed": 620.43, "watermark": 40}
+{"event": "elide", "step": 60, "elapsed": 833.48, "watermark": 50}
+{"event": "nudge", "step": 67, "elapsed": 973.23, "detector": "thrash", "delivered": true}
+{"event": "elide", "step": 70, "elapsed": 1039.87, "watermark": 60}
+{"event": "elide", "step": 80, "elapsed": 1486.23, "watermark": 70}
+{"event": "submit_pass", "step": 88, "elapsed": 1620.31, "diff_sha": "3c578a452a5675fc4f153c2efb0c9d0d1d9ed835"}
+{"event": "exit", "step": 88, "elapsed": 1620.9, "exit_status": "Submitted", "cap": null}

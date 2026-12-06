@@ -1,0 +1,49 @@
+Traceback (most recent call last):
+  File "/Users/ayberkkarataban/CMPE586/harness/loop.py", line 258, in execute_actions
+    outputs.append(self.env.execute(action))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/agent.py", line 108, in execute
+    self._check_finished(output)
+  File "/Users/ayberkkarataban/CMPE586/harness/agent.py", line 115, in _check_finished
+    raise Submitted({"role": "exit", "content": submission,
+minisweagent.exceptions.Submitted
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 609, in run
+    await self._run()
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/single_step.py", line 40, in _run
+    await self._run_agent()
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/single_step.py", line 76, in _run_agent
+    await self._run_agent_phase(
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 769, in _run_agent_phase
+    await asyncio.wait_for(
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/agent.py", line 218, in run
+    await asyncio.to_thread(loop.run, instruction, resume)
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/loop.py", line 193, in run
+    self.step()
+  File "/Users/ayberkkarataban/CMPE586/harness/loop.py", line 221, in step
+    return self.execute_actions(message)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/loop.py", line 260, in execute_actions
+    text = self._on_submit()
+           ^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/loop.py", line 373, in _on_submit
+    return texts.REVIEW_WRAPPER.format(text=self._consult("review"))
+                                            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/loop.py", line 351, in _consult
+    text, info = self.advisor(texts.ADVISOR_ASK[kind].format(reason=reason), context)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/advisor.py", line 79, in __call__
+    raise AdvisorError(f"claude usage limit reached ({limit.get('rateLimitType')}, "
+harness.advisor.AdvisorError: claude usage limit reached (five_hour, resets at 1795150800)

@@ -1,0 +1,26 @@
+{
+  "log_parser": "parse_log_gotest",
+  "parsed_counts": {
+    "PASSED": 10,
+    "FAILED": 0,
+    "SKIPPED": 0,
+    "ERROR": 0
+  },
+  "fail_to_pass": {
+    "github.com/sipeed/picoclaw/pkg/providers/openai_compat::TestBuildRequestBody_MapsDeepSeekThinkingLevels": "PASSED",
+    "github.com/sipeed/picoclaw/pkg/providers/openai_compat::TestBuildRequestBody_MapsDeepSeekThinkingLevels/high": "PASSED",
+    "github.com/sipeed/picoclaw/pkg/providers/openai_compat::TestBuildRequestBody_MapsDeepSeekThinkingLevels/low": "PASSED",
+    "github.com/sipeed/picoclaw/pkg/providers/openai_compat::TestBuildRequestBody_MapsDeepSeekThinkingLevels/medium": "PASSED",
+    "github.com/sipeed/picoclaw/pkg/providers/openai_compat::TestBuildRequestBody_MapsDeepSeekThinkingLevels/off": "PASSED",
+    "github.com/sipeed/picoclaw/pkg/providers/openai_compat::TestBuildRequestBody_MapsDeepSeekThinkingLevels/xhigh": "PASSED",
+    "github.com/sipeed/picoclaw/pkg/providers/openai_compat::TestBuildRequestBody_MapsDeepSeekThinkingLevelsByHost": "PASSED",
+    "github.com/sipeed/picoclaw/pkg/providers::TestCreateProviderFromConfig_DeepSeekSupportsThinking": "PASSED"
+  },
+  "pass_to_pass": {
+    "github.com/sipeed/picoclaw/pkg/agent::TestProcessMessage_PassesDeepSeekThinkingLevelToThinkingCapableProvider": "PASSED",
+    "github.com/sipeed/picoclaw/pkg/providers/openai_compat::TestBuildRequestBody_DeepSeekExtraBodyStillOverridesThinkingFields": "PASSED"
+  },
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": true,
+  "resolved": true
+}

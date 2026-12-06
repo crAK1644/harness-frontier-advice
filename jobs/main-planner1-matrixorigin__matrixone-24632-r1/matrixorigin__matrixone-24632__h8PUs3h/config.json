@@ -1,0 +1,29 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/matrixorigin__matrixone-24632",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "matrixorigin__matrixone-24632__h8PUs3h",
+    "trials_dir": "jobs/main-planner1-matrixorigin__matrixone-24632-r1",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "arm": "planner",
+            "resume_from": "jobs/main-harness-matrixorigin__matrixone-24632"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "881dd147-2222-406a-a547-10a28835531c"
+}

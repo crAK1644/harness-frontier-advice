@@ -1,0 +1,29 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/kubernetes-sigs__kueue-11559",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "kubernetes-sigs__kueue-11559__L32TxvJ",
+    "trials_dir": "jobs/main-reviewer2-kubernetes-sigs__kueue-11559",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "arm": "reviewer",
+            "resume_from": "jobs/main-harness-kubernetes-sigs__kueue-11559"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "d54855b7-f021-4ce4-8ec2-1376e90a4705"
+}

@@ -1,0 +1,640 @@
+diff --git a/internal/generator/generator.go b/internal/generator/generator.go
+index 8964df9c03..0f8f29b71f 100644
+--- a/internal/generator/generator.go
++++ b/internal/generator/generator.go
+@@ -337,6 +337,8 @@ func New(s *spec.APISpec, outputDir string) *Generator {
+ 		"composeMCPSubDesc":                   composeMCPSubDesc,
+ 		"mcpParamDesc":                        g.mcpParamDescription,
+ 		"hasDefaultSyncResources":             hasDefaultSyncResources,
++		"syncHintInvocation":                  g.syncHintInvocation,
++		"syncHintIsBare":                      g.syncHintIsBare,
+ 		"flagName":                            flagName,
+ 		"paramIdent":                          paramIdent,
+ 		"paramWireName":                       paramWireName,
+@@ -597,6 +599,10 @@ func New(s *spec.APISpec, outputDir string) *Generator {
+ 		"goRawSafe": func(s string) string {
+ 			return strings.ReplaceAll(s, "`", "'")
+ 		},
++		// goString escapes a value so it is safe to interpolate inside a
++		// generated double-quoted Go string literal. Resource keys and
++		// other spec-derived tokens can carry ", \, or newlines.
++		"goString": goStringLiteralContent,
+ 		// truncate clips a string to max runes with an ellipsis. Used to
+ 		// enforce the root --help Long size budget: LLM-authored headlines
+ 		// and novel-feature descriptions have no inherent length ceiling,
+@@ -4884,12 +4890,76 @@ func paginationSupportedResources(syncable []profiler.SyncableResource, dependen
+ }
+ 
+ func hasDefaultSyncResources(syncable []profiler.SyncableResource) bool {
++	return len(defaultSyncResourceNames(syncable)) > 0
++}
++
++func defaultSyncResourceNames(syncable []profiler.SyncableResource) []string {
++	names := make([]string, 0, len(syncable))
+ 	for _, resource := range syncable {
+-		if !resource.SkipDefaultSync {
+-			return true
++		if resource.SkipDefaultSync {
++			continue
++		}
++		if name := strings.TrimSpace(resource.Name); name != "" {
++			names = append(names, name)
+ 		}
+ 	}
+-	return false
++	sort.Strings(names)
++	return names
++}
++
++func syncableHintResourceNames(syncable []profiler.SyncableResource) []string {
++	names := make([]string, 0, len(syncable))
++	for _, resource := range syncable {
++		if isVestigialSyncResource(resource) {
++			continue
++		}
++		if name := strings.TrimSpace(resource.Name); name != "" {
++			names = append(names, name)
++		}
++	}
++	sort.Strings(names)
++	return names
++}
++
++// Quote, backslash, or newline in spec-derived tokens break generated "..." literals.
++func goStringLiteralContent(s string) string {
++	quoted := strconv.Quote(s)
++	return quoted[1 : len(quoted)-1]
++}
++
++// syncHintInvocation is the working sync command for generated hints and
++// help. Bare `sync` when defaultSyncResources is populated; `sync --resources
++// a,b` when resources exist but none are default; empty when no hint should
++// name sync.
++func syncHintInvocation(cliName string, syncable []profiler.SyncableResource) string {
++	cliName = strings.TrimSpace(cliName)
++	if cliName == "" {
++		return ""
++	}
++	bin := cliName + "-pp-cli"
++	if len(defaultSyncResourceNames(syncable)) > 0 {
++		return shellargs.Join([]string{bin, "sync"})
++	}
++	if names := syncableHintResourceNames(syncable); len(names) > 0 {
++		return shellargs.Join([]string{bin, "sync", "--resources", strings.Join(names, ",")})
++	}
++	return ""
++}
++
++func (g *Generator) syncHintInvocation() string {
++	if g == nil || g.Spec == nil || !g.hasGeneratedSyncImplementation() {
++		return ""
++	}
++	var syncable []profiler.SyncableResource
++	if g.profile != nil {
++		syncable = g.profile.SyncableResources
++	}
++	return syncHintInvocation(g.Spec.Name, syncable)
++}
++
++func (g *Generator) syncHintIsBare() bool {
++	inv := g.syncHintInvocation()
++	return strings.HasSuffix(inv, " sync")
+ }
+ 
+ func specDateTimeFieldNames(api *spec.APISpec) []string {
+diff --git a/internal/generator/templates/analytics.go.tmpl b/internal/generator/templates/analytics.go.tmpl
+index de1bb705e8..2b7dce1d98 100644
+--- a/internal/generator/templates/analytics.go.tmpl
++++ b/internal/generator/templates/analytics.go.tmpl
+@@ -42,7 +42,7 @@ Data must be synced first with the sync command.`,
+ 
+ 			db, err := store.OpenWithContext(cmd.Context(), dbPath)
+ 			if err != nil {
+-				return fmt.Errorf("opening local database: %w\nRun '{{.Name}}-pp-cli sync' first.", err)
++				return fmt.Errorf("opening local database: %w\n{{if syncHintInvocation}}Run '{{goString (syncHintInvocation)}}' first.{{else}}Populate the local store through a custom store-backed command first.{{end}}", err)
+ 			}
+ 			defer db.Close()
+ 
+diff --git a/internal/generator/templates/data_source.go.tmpl b/internal/generator/templates/data_source.go.tmpl
+index e3ee293265..3637a53436 100644
+--- a/internal/generator/templates/data_source.go.tmpl
++++ b/internal/generator/templates/data_source.go.tmpl
+@@ -238,7 +238,7 @@ func resolveReadWithStrategyResponsePathAndJSONGuard(ctx context.Context, c *cli
+ 		// Network error — try local fallback
+ 		fallbackData, fallbackProv, fallbackErr := resolveLocal(ctx, flags, hintWriter, resourceType, isList, path, params, networkFallbackReason)
+ 		if fallbackErr != nil {
+-			return nil, DataProvenance{}, fmt.Errorf("API unreachable and no local data. Run '{{.Name}}-pp-cli sync' to enable offline access.\n\nOriginal error: %w", err)
++			return nil, DataProvenance{}, fmt.Errorf("API unreachable and no local data. {{if syncHintInvocation}}Run '{{goString (syncHintInvocation)}}' to enable offline access.{{else}}Populate the local store through a custom store-backed command first.{{end}}\n\nOriginal error: %w", err)
+ 		}
+ 		return fallbackData, attachFreshness(fallbackProv, flags), nil
+ 	}
+@@ -336,7 +336,7 @@ func resolvePaginatedReadWithStrategyAndJSONGuard(ctx context.Context, c *client
+ 		}
+ 		fallbackData, fallbackProv, fallbackErr := resolveLocal(ctx, flags, hintWriter, resourceType, true, path, params, networkFallbackReason)
+ 		if fallbackErr != nil {
+-			return nil, DataProvenance{}, fmt.Errorf("API unreachable and no local data. Run '{{.Name}}-pp-cli sync' to enable offline access.\n\nOriginal error: %w", err)
++			return nil, DataProvenance{}, fmt.Errorf("API unreachable and no local data. {{if syncHintInvocation}}Run '{{goString (syncHintInvocation)}}' to enable offline access.{{else}}Populate the local store through a custom store-backed command first.{{end}}\n\nOriginal error: %w", err)
+ 		}
+ 		return fallbackData, attachFreshness(fallbackProv, flags), nil
+ 	}
+@@ -719,10 +719,10 @@ func mutationResponseHasID(resourceType string, data json.RawMessage) bool {
+ func resolveLocal(ctx context.Context, flags *rootFlags, hintWriter io.Writer, resourceType string, isList bool, path string, params map[string]string, reason string) (json.RawMessage, DataProvenance, error) {
+ 	db, err := openStoreForRead(ctx, "{{.Name}}-pp-cli")
+ 	if err != nil {
+-		return nil, DataProvenance{}, fmt.Errorf("opening local database: %w\n{{if .HasSync}}Run '{{.Name}}-pp-cli sync' first.{{else}}Populate the local store through a custom store-backed command first.{{end}}", err)
++		return nil, DataProvenance{}, fmt.Errorf("opening local database: %w\n{{if syncHintInvocation}}Run '{{goString (syncHintInvocation)}}' first.{{else}}Populate the local store through a custom store-backed command first.{{end}}", err)
+ 	}
+ 	if db == nil {
+-		return nil, DataProvenance{}, fmt.Errorf("no local data. {{if .HasSync}}Run '{{.Name}}-pp-cli sync' first{{else}}Populate the local store through a custom store-backed command first.{{end}}")
++		return nil, DataProvenance{}, fmt.Errorf("no local data. {{if syncHintInvocation}}Run '{{goString (syncHintInvocation)}}' first{{else}}Populate the local store through a custom store-backed command first.{{end}}")
+ 	}
+ 	defer db.Close()
+ 
+@@ -755,7 +755,7 @@ func resolveLocal(ctx context.Context, flags *rootFlags, hintWriter io.Writer, r
+ 			items = append(items, r)
+ 		}
+ 		if len(items) == 0 {
+-			return nil, DataProvenance{}, fmt.Errorf("no local data for %q. {{if .HasSync}}Run '{{.Name}}-pp-cli sync' first{{else}}Populate the local store through a custom store-backed command first.{{end}}", resourceType)
++			return nil, DataProvenance{}, fmt.Errorf("no local data for %q. {{if syncHintInvocation}}Run '{{goString (syncHintInvocation)}}' first{{else}}Populate the local store through a custom store-backed command first.{{end}}", resourceType)
+ 		}
+ 		// Marshal []json.RawMessage into a single JSON array
+ 		data, err := json.Marshal(items)
+@@ -772,7 +772,7 @@ func resolveLocal(ctx context.Context, flags *rootFlags, hintWriter io.Writer, r
+ 	item, err := db.Get(resourceType, id)
+ 	if err != nil {
+ 		if errors.Is(err, sql.ErrNoRows) {
+-			return nil, DataProvenance{}, fmt.Errorf("resource %q with ID %q not found in local store. {{if .HasSync}}Run '{{.Name}}-pp-cli sync' first{{else}}Populate the local store through a custom store-backed command first.{{end}}", resourceType, id)
++			return nil, DataProvenance{}, fmt.Errorf("resource %q with ID %q not found in local store. {{if syncHintInvocation}}Run '{{goString (syncHintInvocation)}}' first{{else}}Populate the local store through a custom store-backed command first.{{end}}", resourceType, id)
+ 		}
+ 		return nil, DataProvenance{}, fmt.Errorf("querying local store: %w", err)
+ 	}
+diff --git a/internal/generator/templates/doctor.go.tmpl b/internal/generator/templates/doctor.go.tmpl
+index b661b5c7b6..9c13bb0731 100644
+--- a/internal/generator/templates/doctor.go.tmpl
++++ b/internal/generator/templates/doctor.go.tmpl
+@@ -875,7 +875,7 @@ func newDoctorCmd(flags *rootFlags) *cobra.Command {
+ 			return doctorExitForFailOn(failOn, report)
+ 		},
+ 	}
+-	cmd.Flags().StringVar(&failOn, "fail-on", "", "Exit non-zero for selected health gates. stale: cache freshness plus errors; warn: credential/path warnings plus errors; error: errors only. Default is never.")
++	cmd.Flags().StringVar(&failOn, "fail-on", "", "Exit non-zero for selected health gates. stale: cache freshness plus errors; warn: {{if .HasAuthCommand}}credential/path warnings plus errors{{else}}path warnings plus errors{{end}}; error: errors only. Default is never.")
+ {{- if .BearerRefresh.Enabled}}
+ 	cmd.Flags().BoolVar(&refreshBearer, "refresh-bearer", false, "Fetch and store the current public bearer token")
+ 	cmd.Flags().StringVar(&refreshBearerBundleURL, "bearer-bundle-url", {{printf "%q" .BearerRefresh.BundleURL}}, "Override the browser bundle URL used by --refresh-bearer")
+@@ -1273,7 +1273,7 @@ func collectCacheReport(ctx context.Context, staleAfterSpec string) map[string]a
+ 	if err != nil {
+ 		if os.IsNotExist(err) {
+ 			report["status"] = "unknown"
+-			report["hint"] = "Database not created yet; run '{{.Name}}-pp-cli sync' to hydrate."
++			report["hint"] = "Database not created yet{{if syncHintInvocation}}; run '{{goString (syncHintInvocation)}}' to hydrate{{end}}."
+ 			return report
+ 		}
+ 		report["status"] = "error"
+@@ -1306,7 +1306,7 @@ func collectCacheReport(ctx context.Context, staleAfterSpec string) map[string]a
+ 		// sync_state may not exist on a fresh DB that has migrated but not
+ 		// yet had any sync runs — treat as unknown rather than error.
+ 		report["status"] = "unknown"
+-		report["hint"] = "No sync state recorded; run '{{.Name}}-pp-cli sync' to populate."
++		report["hint"] = "No sync state recorded{{if syncHintInvocation}}; run '{{goString (syncHintInvocation)}}' to populate{{end}}."
+ 		return report
+ 	}
+ 	defer rows.Close()
+@@ -1349,13 +1349,13 @@ func collectCacheReport(ctx context.Context, staleAfterSpec string) map[string]a
+ 		// Only sync-tracked resources are counted here. A store seeded by
+ 		// other paths (built-in reference data, local writes) can hold rows
+ 		// while sync_state stays empty, so say what was measured.
+-		report["hint"] = "No sync recorded; run '{{.Name}}-pp-cli sync' to hydrate API-backed resources. Rows written by other paths are not tracked in sync_state."
++		report["hint"] = "No sync recorded{{if syncHintInvocation}}; run '{{goString (syncHintInvocation)}}' to hydrate API-backed resources{{end}}. Rows written by other paths are not tracked in sync_state."
+ 	case fresh:
+ 		report["status"] = "fresh"
+ 	default:
+ 		report["status"] = "stale"
+ 		report["oldest_age"] = oldest.Round(time.Minute).String()
+-		report["hint"] = "Some resources are older than stale_after; run '{{.Name}}-pp-cli sync' to refresh."
++		report["hint"] = "Some resources are older than stale_after{{if syncHintInvocation}}; run '{{goString (syncHintInvocation)}}' to refresh{{end}}."
+ 	}
+ 	return report
+ }
+diff --git a/internal/generator/templates/insights/health_score.go.tmpl b/internal/generator/templates/insights/health_score.go.tmpl
+index 8780acceb1..3c0ddad283 100644
+--- a/internal/generator/templates/insights/health_score.go.tmpl
++++ b/internal/generator/templates/insights/health_score.go.tmpl
+@@ -36,7 +36,7 @@ A score of 100 means all items are fresh, assigned, and actively worked on.`,
+ 
+ 			db, err := store.OpenWithContext(cmd.Context(), dbPath)
+ 			if err != nil {
+-				return fmt.Errorf("opening local database: %w\nRun '{{.Name}}-pp-cli sync' first.", err)
++				return fmt.Errorf("opening local database: %w\n{{if syncHintInvocation}}Run '{{goString (syncHintInvocation)}}' first.{{else}}Populate the local store through a custom store-backed command first.{{end}}", err)
+ 			}
+ 			defer db.Close()
+ 
+diff --git a/internal/generator/templates/insights/similar.go.tmpl b/internal/generator/templates/insights/similar.go.tmpl
+index e17f45e846..6c53b86b31 100644
+--- a/internal/generator/templates/insights/similar.go.tmpl
++++ b/internal/generator/templates/insights/similar.go.tmpl
+@@ -44,7 +44,7 @@ work items, tickets, or tasks.`,
+ 
+ 			db, err := store.OpenWithContext(cmd.Context(), dbPath)
+ 			if err != nil {
+-				return fmt.Errorf("opening local database: %w\nRun '{{.Name}}-pp-cli sync' first.", err)
++				return fmt.Errorf("opening local database: %w\n{{if syncHintInvocation}}Run '{{goString (syncHintInvocation)}}' first.{{else}}Populate the local store through a custom store-backed command first.{{end}}", err)
+ 			}
+ 			defer db.Close()
+ 
+diff --git a/internal/generator/templates/learn/recall.go.tmpl b/internal/generator/templates/learn/recall.go.tmpl
+index 31938338e7..65b7b3c5f5 100644
+--- a/internal/generator/templates/learn/recall.go.tmpl
++++ b/internal/generator/templates/learn/recall.go.tmpl
+@@ -587,7 +587,7 @@ func Recall(ctx context.Context, db *sql.DB, query string, opts Opts) (Result, e
+ 	// healing print-time seed staleness without a reprint. No candidate
+ 	// row backs this; the warning is recomputed each call and clears on
+ 	// its own once the entity resolves.
+-	{{- if .HasSync}}
++	{{- if syncHintInvocation}}
+ 	if !result.Found {
+ 		for _, e := range unresolvedEntities {
+ 			result.Warnings = append(result.Warnings,
+diff --git a/internal/generator/templates/mcp_tools.go.tmpl b/internal/generator/templates/mcp_tools.go.tmpl
+index c05c46f054..61a9203ad2 100644
+--- a/internal/generator/templates/mcp_tools.go.tmpl
++++ b/internal/generator/templates/mcp_tools.go.tmpl
+@@ -1212,9 +1212,9 @@ func openMCPReadOnlyStore(path string) (*store.Store, *mcplib.CallToolResult) {
+ 	db, err := store.OpenReadOnly(path)
+ 	if err != nil {
+ {{- if .APISpec.IsLocalSQLiteSource}}
+-		return nil, mcplib.NewToolResultError(fmt.Sprintf("opening local data store %s: %v. Run {{.Name}}-pp-cli sync to refresh the store before using MCP search/sql.", path, err))
++		return nil, mcplib.NewToolResultError(fmt.Sprintf("opening local data store %s: %v. {{if syncHintInvocation}}Run {{goString (syncHintInvocation)}} to refresh the store before using MCP search/sql.{{else}}Populate the local store through a store-backed command before using MCP search/sql.{{end}}", path, err))
+ {{- else}}
+-		return nil, mcplib.NewToolResultError(fmt.Sprintf("opening local data store %s: %v. Run {{.Name}}-pp-cli sync to refresh the store, or use live endpoint MCP tools for unsynced data.", path, err))
++		return nil, mcplib.NewToolResultError(fmt.Sprintf("opening local data store %s: %v. {{if syncHintInvocation}}Run {{goString (syncHintInvocation)}} to refresh the store, or use live endpoint MCP tools for unsynced data.{{else}}Use live endpoint MCP tools for unsynced data, or populate the local store through a store-backed command.{{end}}", path, err))
+ {{- end}}
+ 	}
+ 	return db, nil
+@@ -1222,9 +1222,9 @@ func openMCPReadOnlyStore(path string) (*store.Store, *mcplib.CallToolResult) {
+ 
+ func mcpMissingStoreMessage(path string) string {
+ {{- if .APISpec.IsLocalSQLiteSource}}
+-	return fmt.Sprintf("No local data store found at %s. Run {{.Name}}-pp-cli sync before using MCP search/sql.", path)
++	return fmt.Sprintf("No local data store found at %s. {{if syncHintInvocation}}Run {{goString (syncHintInvocation)}} before using MCP search/sql.{{else}}Populate the local store through a store-backed command before using MCP search/sql.{{end}}", path)
+ {{- else}}
+-	return fmt.Sprintf("No local data store found at %s. Run {{.Name}}-pp-cli sync before using MCP search/sql, or use live endpoint MCP tools for unsynced data.", path)
++	return fmt.Sprintf("No local data store found at %s. {{if syncHintInvocation}}Run {{goString (syncHintInvocation)}} before using MCP search/sql, or use live endpoint MCP tools for unsynced data.{{else}}Use live endpoint MCP tools for unsynced data, or populate the local store through a store-backed command.{{end}}", path)
+ {{- end}}
+ }
+ 
+@@ -1283,7 +1283,11 @@ func mcpSyncStateUnavailable(err error) bool {
+ {{- end}}
+ 
+ func mcpEmptyStoreNextStep() string {
+-	return "Run {{.Name}}-pp-cli sync to populate the local SQLite store before using MCP search/sql."
++{{- if syncHintInvocation}}
++	return "Run {{goString (syncHintInvocation)}} to populate the local SQLite store before using MCP search/sql."
++{{- else}}
++	return "The local SQLite store is empty. Use live endpoint MCP tools or populate the store through a store-backed command before using MCP search/sql."
++{{- end}}
+ }
+ {{- end}}
+ 
+@@ -1601,7 +1605,7 @@ func mcpSQLEnvelope(rows []map[string]any, columns []string, storeStatus mcpStor
+ 		if storeStatus == mcpStoreStatusEmpty {
+ 			out["next_step"] = mcpEmptyStoreNextStep()
+ 		} else {
+-			out["next_step"] = "The read-only SQL query returned no rows. Check resource_type filters, json_extract paths, or run sync again if data may be stale."
++			out["next_step"] = "The read-only SQL query returned no rows. Check resource_type filters, json_extract paths{{if syncHintInvocation}}, or run {{if syncHintIsBare}}sync{{else}}{{goString (syncHintInvocation)}}{{end}} again if data may be stale{{end}}."
+ 		}
+ 	}
+ 	return out
+diff --git a/internal/generator/templates/mcp_tools_test.go.tmpl b/internal/generator/templates/mcp_tools_test.go.tmpl
+index 01d162ce11..46235524c6 100644
+--- a/internal/generator/templates/mcp_tools_test.go.tmpl
++++ b/internal/generator/templates/mcp_tools_test.go.tmpl
+@@ -135,11 +135,22 @@ func TestMCPSearchMissingStoreIsActionable(t *testing.T) {
+ 		t.Fatalf("handleSearch missing store IsError = %v, want true", result != nil && result.IsError)
+ 	}
+ 	text := mcpTextContent(t, result)
+-	for _, want := range []string{"No local data store found", "data.db", "Run", "sync"} {
++	for _, want := range []string{"No local data store found", "data.db"} {
+ 		if !strings.Contains(text, want) {
+ 			t.Fatalf("missing-store error %q missing %q", text, want)
+ 		}
+ 	}
++{{- if syncHintInvocation}}
++	for _, want := range []string{"Run", "sync"} {
++		if !strings.Contains(text, want) {
++			t.Fatalf("missing-store error %q missing %q", text, want)
++		}
++	}
++{{- else}}
++	if !strings.Contains(text, "populate") {
++		t.Fatalf("missing-store error %q should tell the operator how to populate the store", text)
++	}
++{{- end}}
+ }
+ 
+ func TestMCPSearchEmptyStoreReturnsActionableEnvelope(t *testing.T) {
+@@ -196,9 +207,15 @@ func TestMCPSearchEmptyStoreReturnsActionableEnvelope(t *testing.T) {
+ 		t.Fatalf("empty-store meta.source = %#v, want local in %s", envelope.Meta["source"], text)
+ 	}
+ {{- end}}
++{{- if syncHintInvocation}}
+ 	if !strings.Contains(envelope.NextStep, "sync") {
+ 		t.Fatalf("empty-store next_step should mention sync: %s", text)
+ 	}
++{{- else}}
++	if !strings.Contains(envelope.NextStep, "populate") {
++		t.Fatalf("empty-store next_step should tell the operator how to populate the store: %s", text)
++	}
++{{- end}}
+ }
+ {{- end}}
+ 
+@@ -249,11 +266,22 @@ func TestMCPSQLMissingStoreIsActionable(t *testing.T) {
+ 		t.Fatalf("handleSQL missing store IsError = %v, want true", result != nil && result.IsError)
+ 	}
+ 	text := mcpTextContent(t, result)
+-	for _, want := range []string{"No local data store found", "data.db", "Run", "sync"} {
++	for _, want := range []string{"No local data store found", "data.db"} {
+ 		if !strings.Contains(text, want) {
+ 			t.Fatalf("missing-store error %q missing %q", text, want)
+ 		}
+ 	}
++{{- if syncHintInvocation}}
++	for _, want := range []string{"Run", "sync"} {
++		if !strings.Contains(text, want) {
++			t.Fatalf("missing-store error %q missing %q", text, want)
++		}
++	}
++{{- else}}
++	if !strings.Contains(text, "populate") {
++		t.Fatalf("missing-store error %q should tell the operator how to populate the store", text)
++	}
++{{- end}}
+ }
+ 
+ func TestMCPSQLEmptyStoreReturnsActionableEnvelope(t *testing.T) {
+@@ -314,9 +342,15 @@ func TestMCPSQLEmptyStoreReturnsActionableEnvelope(t *testing.T) {
+ 		t.Fatalf("empty-store SQL meta.source = %#v, want local in %s", envelope.Meta["source"], text)
+ 	}
+ {{- end}}
++{{- if syncHintInvocation}}
+ 	if !strings.Contains(envelope.NextStep, "sync") {
+ 		t.Fatalf("empty-store SQL next_step should mention sync: %s", text)
+ 	}
++{{- else}}
++	if !strings.Contains(envelope.NextStep, "populate") {
++		t.Fatalf("empty-store SQL next_step should tell the operator how to populate the store: %s", text)
++	}
++{{- end}}
+ }
+ 
+ func TestMCPSQLDomainTableMismatchIsActionable(t *testing.T) {
+diff --git a/internal/generator/templates/root.go.tmpl b/internal/generator/templates/root.go.tmpl
+index f00be808d7..6c3f88881c 100644
+--- a/internal/generator/templates/root.go.tmpl
++++ b/internal/generator/templates/root.go.tmpl
+@@ -366,23 +366,23 @@ Highlights (not in the official API docs):
+ {{- end}}
+ 
+ Agent mode: add --agent to any command for JSON output + non-interactive mode.
+-Health check: run '{{.Name}}-pp-cli doctor' to verify auth and connectivity.
++Health check: run '{{.Name}}-pp-cli doctor' to {{if .HasAuthCommand}}verify auth and connectivity{{else}}verify connectivity{{end}}.
+ See README.md or the bundled SKILL.md for recipes.{{backtick}},
+ {{- else if .CLIDescription}}
+ 		Long: {{backtick}}{{goRawSafe .CLIDescription}}
+ 
+ Add --agent to any command for JSON output + non-interactive mode.
+-Run '{{.Name}}-pp-cli doctor' to verify auth and connectivity.{{backtick}},
++Run '{{.Name}}-pp-cli doctor' to {{if .HasAuthCommand}}verify auth and connectivity{{else}}verify connectivity{{end}}.{{backtick}},
+ {{- else if and .Narrative .Narrative.Headline}}
+ 		Long: {{backtick}}{{humanName .Name}} CLI — {{goRawSafe .Narrative.Headline}}
+ 
+ Add --agent to any command for JSON output + non-interactive mode.
+-Run '{{.Name}}-pp-cli doctor' to verify auth and connectivity.{{backtick}},
++Run '{{.Name}}-pp-cli doctor' to {{if .HasAuthCommand}}verify auth and connectivity{{else}}verify connectivity{{end}}.{{backtick}},
+ {{- else}}
+ 		Long: {{backtick}}Manage {{.Name}} resources via the {{.Name}} API.
+ 
+ Add --agent to any command for JSON output + non-interactive mode.
+-Run '{{.Name}}-pp-cli doctor' to verify auth and connectivity.{{backtick}},
++Run '{{.Name}}-pp-cli doctor' to {{if .HasAuthCommand}}verify auth and connectivity{{else}}verify connectivity{{end}}.{{backtick}},
+ {{- end}}
+ 		SilenceUsage: true,
+ 		Version:      version,
+diff --git a/internal/generator/templates/search.go.tmpl b/internal/generator/templates/search.go.tmpl
+index 405d8f3969..109e7f19fe 100644
+--- a/internal/generator/templates/search.go.tmpl
++++ b/internal/generator/templates/search.go.tmpl
+@@ -191,7 +191,7 @@ Run sync first to populate the local search index.`,
+ 
+ 			db, err := store.OpenWithContext(cmd.Context(), dbPath)
+ 			if err != nil {
+-				return fmt.Errorf("opening local database: %w\nRun '{{.Name}}-pp-cli sync' first to populate the local database.", err)
++				return fmt.Errorf("opening local database: %w\n{{if syncHintInvocation}}Run '{{goString (syncHintInvocation)}}' first to populate the local database.{{else}}Populate the local store through a custom store-backed command first.{{end}}", err)
+ 			}
+ 			defer db.Close()
+ 
+diff --git a/internal/generator/templates/skill.md.tmpl b/internal/generator/templates/skill.md.tmpl
+index cbb4749ef4..c870df850d 100644
+--- a/internal/generator/templates/skill.md.tmpl
++++ b/internal/generator/templates/skill.md.tmpl
+@@ -383,7 +383,7 @@ Agents should treat the CLI's path resolver as part of the runtime contract:
+ - Resolution order is per-kind env var, `--home`, `{{envName .Name}}_HOME`, XDG (`XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_STATE_HOME`, `XDG_CACHE_HOME`), then platform defaults.
+ - `config` contains settings like `config.toml` and profiles. `data` contains `credentials.toml`, `data.db`, cookies, and auth sidecars. `state` contains persisted queries, jobs, and `teach.log`. `cache` contains regenerable HTTP/cache files.
+ - Stored secrets live in `credentials.toml` under the data dir. Existing legacy `config.toml` secrets are read for compatibility and leave `config.toml` on the first auth write.
+-- Run `{{.Name}}-pp-cli doctor --fail-on warn` to surface path and credential-location warnings. `agent-context` exposes a schema v4 `paths` block for agents that need the resolved dirs.
++- Run `{{.Name}}-pp-cli doctor --fail-on warn` to surface {{if .HasAuthCommand}}path and credential-location warnings{{else}}path warnings{{end}}. `agent-context` exposes a schema v4 `paths` block for agents that need the resolved dirs.
+ - For MCP, pass relocation through the MCP host config. The MCP binary does not inherit CLI flags:
+ 
+   ```json
+@@ -518,7 +518,7 @@ Graceful degradation: if `learnings confirm` is an unknown command, you are driv
+ - `ambiguous_alias` (top-level): a single query entity resolved to multiple canonicals (e.g., "Cards" → Arizona Cardinals + St. Louis Cardinals). Surface the ambiguity from context before committing to a resource.
+ - `candidates_present` (top-level): the envelope carries a `candidates` section. Handle it via the candidates branch in Step 2 before anything else.
+ {{- if .HasSync}}
+-- `lookup_refresh_available` (top-level): an entity in the query has no lookup row yet, but synced data could provide one. Run `{{.Name}}-pp-cli sync` to refresh entity lookups.
++- `lookup_refresh_available` (top-level): an entity in the query has no lookup row yet, but synced data could provide one.{{if syncHintInvocation}} Run `{{syncHintInvocation}}` to refresh entity lookups.{{end}}
+ {{- end}}
+ - Top-level `no_learnings_for_query_family`: the table had no rows above the Jaccard floor. Pure cold start.
+ 
+diff --git a/internal/generator/templates/sync_hint.go.tmpl b/internal/generator/templates/sync_hint.go.tmpl
+index 644885fcb8..ab51c408ad 100644
+--- a/internal/generator/templates/sync_hint.go.tmpl
++++ b/internal/generator/templates/sync_hint.go.tmpl
+@@ -15,6 +15,8 @@ import (
+ 	"github.com/spf13/cobra"
+ )
+ 
++const syncHintCommand = {{printf "%q" (syncHintInvocation)}}
++
+ type syncHintState struct {
+ 	hasState   bool
+ 	lastSynced time.Time
+@@ -28,12 +30,15 @@ func maybeEmitSyncHints(cmd *cobra.Command, db *store.Store, resourceType string
+ }
+ 
+ func emitSyncHints(w io.Writer, db *store.Store, resourceType string, maxAge time.Duration) {
++	if syncHintCommand == "" {
++		return
++	}
+ 	state, err := readSyncHintState(db, resourceType)
+ 	if err != nil || w == nil {
+ 		return
+ 	}
+ 	if !state.hasState {
+-		fmt.Fprintf(w, "hint: local store has not been synced yet. Run '{{.Name}}-pp-cli sync' before trusting local results.\n")
++		fmt.Fprintf(w, "hint: local store has not been synced yet. Run '%s' before trusting local results.\n", syncHintCommand)
+ 		return
+ 	}
+ 	if maxAge <= 0 {
+@@ -43,23 +48,23 @@ func emitSyncHints(w io.Writer, db *store.Store, resourceType string, maxAge tim
+ 	if age <= maxAge {
+ 		return
+ 	}
+-	fmt.Fprintf(w, "hint: local store data is %s old, older than --max-age=%s. Run '{{.Name}}-pp-cli sync' to refresh.\n", syncHintRoundAge(age), maxAge)
++	fmt.Fprintf(w, "hint: local store data is %s old, older than --max-age=%s. Run '%s' to refresh.\n", syncHintRoundAge(age), maxAge, syncHintCommand)
+ }
+ 
+ func hintIfUnsynced(cmd *cobra.Command, db *store.Store, resourceType string) bool {
+-	if cmd == nil || db == nil {
++	if syncHintCommand == "" || cmd == nil || db == nil {
+ 		return false
+ 	}
+ 	state, err := readSyncHintState(db, resourceType)
+ 	if err != nil || state.hasState {
+ 		return false
+ 	}
+-	fmt.Fprintf(cmd.ErrOrStderr(), "hint: local store has not been synced yet. Run '{{.Name}}-pp-cli sync' before trusting local results.\n")
++	fmt.Fprintf(cmd.ErrOrStderr(), "hint: local store has not been synced yet. Run '%s' before trusting local results.\n", syncHintCommand)
+ 	return true
+ }
+ 
+ func hintIfStale(cmd *cobra.Command, db *store.Store, resourceType string, maxAge time.Duration) bool {
+-	if cmd == nil || db == nil || maxAge <= 0 {
++	if syncHintCommand == "" || cmd == nil || db == nil || maxAge <= 0 {
+ 		return false
+ 	}
+ 	state, err := readSyncHintState(db, resourceType)
+@@ -70,7 +75,7 @@ func hintIfStale(cmd *cobra.Command, db *store.Store, resourceType string, maxAg
+ 	if age <= maxAge {
+ 		return false
+ 	}
+-	fmt.Fprintf(cmd.ErrOrStderr(), "hint: local store data is %s old, older than --max-age=%s. Run '{{.Name}}-pp-cli sync' to refresh.\n", syncHintRoundAge(age), maxAge)
++	fmt.Fprintf(cmd.ErrOrStderr(), "hint: local store data is %s old, older than --max-age=%s. Run '%s' to refresh.\n", syncHintRoundAge(age), maxAge, syncHintCommand)
+ 	return true
+ }
+ 
+diff --git a/internal/generator/templates/sync_hint_test.go.tmpl b/internal/generator/templates/sync_hint_test.go.tmpl
+index f6a87e8da6..8fba3ab15d 100644
+--- a/internal/generator/templates/sync_hint_test.go.tmpl
++++ b/internal/generator/templates/sync_hint_test.go.tmpl
+@@ -32,19 +32,38 @@ func newSyncHintTestCmd() (*cobra.Command, *bytes.Buffer) {
+ 	return cmd, &stderr
+ }
+ 
++func requireSyncHintCommand(t *testing.T) {
++	t.Helper()
++	if syncHintCommand == "" {
++		t.Skip("no working sync invocation")
++	}
++}
++
+ func TestHintIfUnsynced_EmptySyncStateWritesHintToStderr(t *testing.T) {
++	if syncHintCommand == "" {
++		db := newSyncHintTestStore(t)
++		cmd, stderr := newSyncHintTestCmd()
++		if hintIfUnsynced(cmd, db, "") {
++			t.Fatalf("hintIfUnsynced returned true when no working sync invocation exists")
++		}
++		if stderr.Len() != 0 {
++			t.Fatalf("stderr = %q, want no sync hint", stderr.String())
++		}
++		return
++	}
+ 	db := newSyncHintTestStore(t)
+ 	cmd, stderr := newSyncHintTestCmd()
+ 
+ 	if !hintIfUnsynced(cmd, db, "") {
+ 		t.Fatalf("hintIfUnsynced returned false for empty sync_state")
+ 	}
+-	if got := stderr.String(); !strings.Contains(got, "Run '{{.Name}}-pp-cli sync'") {
++	if got := stderr.String(); !strings.Contains(got, "Run '"+syncHintCommand+"'") {
+ 		t.Fatalf("stderr = %q, want sync hint", got)
+ 	}
+ }
+ 
+ func TestHintIfStale_BackdatedSyncStateWritesHintToStderr(t *testing.T) {
++	requireSyncHintCommand(t)
+ 	db := newSyncHintTestStore(t)
+ 	if _, err := db.DB().Exec(
+ 		`INSERT INTO sync_state(resource_type, last_synced_at, total_count) VALUES (?, ?, ?)`,
+@@ -61,7 +80,7 @@ func TestHintIfStale_BackdatedSyncStateWritesHintToStderr(t *testing.T) {
+ 		t.Fatalf("hintIfStale returned false for stale sync_state")
+ 	}
+ 	got := stderr.String()
+-	if !strings.Contains(got, "older than --max-age=30m0s") || !strings.Contains(got, "Run '{{.Name}}-pp-cli sync'") {
++	if !strings.Contains(got, "older than --max-age=30m0s") || !strings.Contains(got, "Run '"+syncHintCommand+"'") {
+ 		t.Fatalf("stderr = %q, want stale sync hint", got)
+ 	}
+ }
+@@ -85,6 +104,7 @@ func TestHintIfStale_MaxAgeZeroDisablesHint(t *testing.T) {
+ }
+ 
+ func TestHintIfUnsynced_NullTimestampWritesHint(t *testing.T) {
++	requireSyncHintCommand(t)
+ 	db := newSyncHintTestStore(t)
+ 	if _, err := db.DB().Exec(
+ 		`INSERT INTO sync_state(resource_type, last_synced_at, total_count) VALUES (?, ?, ?)`,
+@@ -103,6 +123,7 @@ func TestHintIfUnsynced_NullTimestampWritesHint(t *testing.T) {
+ }
+ 
+ func TestHintIfStale_AllResourcesIgnoresNullTimestampRows(t *testing.T) {
++	requireSyncHintCommand(t)
+ 	db := newSyncHintTestStore(t)
+ 	now := time.Now()
+ 	for _, row := range []struct {
+@@ -133,6 +154,7 @@ func TestHintIfStale_AllResourcesIgnoresNullTimestampRows(t *testing.T) {
+ }
+ 
+ func TestHintIfStale_ResourceFilterUsesRequestedResource(t *testing.T) {
++	requireSyncHintCommand(t)
+ 	db := newSyncHintTestStore(t)
+ 	now := time.Now()
+ 	for _, row := range []struct {
+diff --git a/internal/generator/templates/workflows/pm_load.go.tmpl b/internal/generator/templates/workflows/pm_load.go.tmpl
+index ee3244e448..61733deaba 100644
+--- a/internal/generator/templates/workflows/pm_load.go.tmpl
++++ b/internal/generator/templates/workflows/pm_load.go.tmpl
+@@ -37,7 +37,7 @@ person. Helps identify overloaded team members and unbalanced workload.`,
+ 
+ 			db, err := store.OpenWithContext(cmd.Context(), dbPath)
+ 			if err != nil {
+-				return fmt.Errorf("opening local database: %w\nRun '{{.Name}}-pp-cli sync' first.", err)
++				return fmt.Errorf("opening local database: %w\n{{if syncHintInvocation}}Run '{{goString (syncHintInvocation)}}' first.{{else}}Populate the local store through a custom store-backed command first.{{end}}", err)
+ 			}
+ 			defer db.Close()
+ 
+diff --git a/internal/generator/templates/workflows/pm_orphans.go.tmpl b/internal/generator/templates/workflows/pm_orphans.go.tmpl
+index bd8abe8845..0011be0736 100644
+--- a/internal/generator/templates/workflows/pm_orphans.go.tmpl
++++ b/internal/generator/templates/workflows/pm_orphans.go.tmpl
+@@ -34,7 +34,7 @@ such as assignee, project, priority, or labels. Useful for triaging unowned work
+ 
+ 			db, err := store.OpenWithContext(cmd.Context(), dbPath)
+ 			if err != nil {
+-				return fmt.Errorf("opening local database: %w\nRun '{{.Name}}-pp-cli sync' first.", err)
++				return fmt.Errorf("opening local database: %w\n{{if syncHintInvocation}}Run '{{goString (syncHintInvocation)}}' first.{{else}}Populate the local store through a custom store-backed command first.{{end}}", err)
+ 			}
+ 			defer db.Close()
+ 
+diff --git a/internal/generator/templates/workflows/pm_stale.go.tmpl b/internal/generator/templates/workflows/pm_stale.go.tmpl
+index 2061fb13bd..a0d2695b22 100644
+--- a/internal/generator/templates/workflows/pm_stale.go.tmpl
++++ b/internal/generator/templates/workflows/pm_stale.go.tmpl
+@@ -127,7 +127,7 @@ the specified number of days. Useful for identifying forgotten or blocked work.`
+ 
+ 			db, err := store.OpenWithContext(cmd.Context(), dbPath)
+ 			if err != nil {
+-				return fmt.Errorf("opening local database: %w\nRun '{{.Name}}-pp-cli sync' first.", err)
++				return fmt.Errorf("opening local database: %w\n{{if syncHintInvocation}}Run '{{goString (syncHintInvocation)}}' first.{{else}}Populate the local store through a custom store-backed command first.{{end}}", err)
+ 			}
+ 			defer db.Close()
+ 

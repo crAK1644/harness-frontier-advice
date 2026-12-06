@@ -1,0 +1,21 @@
+{
+  "log_parser": "parse_log_gotest",
+  "parsed_counts": {
+    "PASSED": 6,
+    "FAILED": 0,
+    "SKIPPED": 0,
+    "ERROR": 0
+  },
+  "fail_to_pass": {
+    "github.com/gotd/td/telegram/message::TestStickerByEmoji": "PASSED",
+    "github.com/gotd/td/telegram/message::TestStickerByEmojiNotFound": "PASSED",
+    "github.com/gotd/td/telegram/message::TestStickerByIndex": "PASSED",
+    "github.com/gotd/td/telegram/message::TestStickerByIndexOutOfRange": "PASSED",
+    "github.com/gotd/td/telegram/message::TestStickerNotModified": "PASSED",
+    "github.com/gotd/td/telegram/message::TestStickerSetFirst": "PASSED"
+  },
+  "pass_to_pass": {},
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": true,
+  "resolved": true
+}

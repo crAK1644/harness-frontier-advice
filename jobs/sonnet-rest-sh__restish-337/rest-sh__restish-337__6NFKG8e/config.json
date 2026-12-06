@@ -1,0 +1,36 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/rest-sh__restish-337",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "rest-sh__restish-337__6NFKG8e",
+    "trials_dir": "/Users/ayberkkarataban/CMPE586/jobs/sonnet-rest-sh__restish-337",
+    "agent_timeout_multiplier": 3.0,
+    "agent": {
+        "name": "claude-code",
+        "model_name": "anthropic/claude-sonnet-5-5",
+        "extra_allowed_hosts": [
+            "api.anthropic.com"
+        ],
+        "kwargs": {
+            "max_turns": 150,
+            "disable_web_search": true,
+            "version": "2.1.308",
+            "reasoning_effort": "xhigh"
+        },
+        "env": {
+            "CLAUDE_CODE_SUBAGENT_MODEL": "claude-sonnet-5-5",
+            "DISABLE_AUTOUPDATER": "1"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "a6a27137-2604-438d-b825-0040b6c2582f"
+}

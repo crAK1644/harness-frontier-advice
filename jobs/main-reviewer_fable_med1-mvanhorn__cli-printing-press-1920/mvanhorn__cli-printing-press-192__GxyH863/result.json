@@ -1,0 +1,146 @@
+{
+    "id": "a0e17dcf-8636-415c-b03b-d79a5053913f",
+    "task_name": "ibragim-badertdinov/mvanhorn__cli-printing-press-1920",
+    "trial_name": "mvanhorn__cli-printing-press-192__GxyH863",
+    "trial_uri": "file:///Users/ayberkkarataban/CMPE586/jobs/main-reviewer_fable_med1-mvanhorn__cli-printing-press-1920/mvanhorn__cli-printing-press-192__GxyH863",
+    "task_id": {
+        "path": "tasks/swe-rebench-07-2026/mvanhorn__cli-printing-press-1920"
+    },
+    "source": "swe-rebench-07-2026",
+    "task_checksum": "1b6c41b228575af481165f9ec65c02fe20e0ddedf4f83d08528a466f1c6295a3",
+    "config": {
+        "task": {
+            "path": "tasks/swe-rebench-07-2026/mvanhorn__cli-printing-press-1920",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench-07-2026"
+        },
+        "trial_name": "mvanhorn__cli-printing-press-192__GxyH863",
+        "trials_dir": "jobs/main-reviewer_fable_med1-mvanhorn__cli-printing-press-1920",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 6.9,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.agent:HarnessAgent",
+            "import_path": null,
+            "model_name": "qwen3.8-flash-next",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "backend": "evren",
+                "mode": "harness",
+                "arm": "reviewer",
+                "advisor_model": "claude-fable-5-2",
+                "advisor_effort": "medium",
+                "resume_from": "jobs/main-harness-mvanhorn__cli-printing-press-1920"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {
+                "sandbox_timeout_secs": 21600,
+                "sandbox_idle_timeout_secs": 3600
+            },
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "e00968dc-a33e-42bf-8b0d-9f54c91337c7",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "cmpe586-harness",
+        "version": "0.1.0",
+        "model_info": {
+            "name": "qwen3.8-flash-next",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 5207145,
+        "n_cache_tokens": 3859200,
+        "n_output_tokens": 85726,
+        "cost_usd": 0.15193969999999996,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "exit_status": "Submitted",
+            "cap": null,
+            "n_calls": 138,
+            "arm": "reviewer",
+            "consults": 2,
+            "advisor_list_cost": 0.117038,
+            "gate_rejections": 0,
+            "detectors_fired": [
+                "no_progress",
+                "thrash"
+            ],
+            "harness_dir": "jobs/main-reviewer_fable_med1-mvanhorn__cli-printing-press-1920/mvanhorn__cli-printing-press-192__GxyH863/agent/harness"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-17T14:39:01.074647Z",
+    "finished_at": "2026-11-17T15:13:29.511268Z",
+    "environment_setup": {
+        "started_at": "2026-11-17T14:39:01.110770Z",
+        "finished_at": "2026-11-17T14:39:04.113328Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-17T14:39:04.113458Z",
+        "finished_at": "2026-11-17T14:39:04.113686Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-17T14:39:04.113936Z",
+        "finished_at": "2026-11-17T15:11:52.341856Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-17T15:12:01.999724Z",
+        "finished_at": "2026-11-17T15:13:28.322629Z"
+    },
+    "step_results": null
+}

@@ -1,0 +1,10 @@
+{"event": "replay", "step": 112, "elapsed": 6712.0, "command": "cd /cli-printing-press && python3 - <<'PY'\np=\"internal/generator/zz_e2e_scratch_test.go\"\ns=open(p).read()\nold='''\t\tfor _, args := range [][]string{{\"run\", \"./cmd/zzseed\", dbPath, tc.field}, {\"build\", \"-o\", filepath.Join(\"/tmp/pp-e2e\", tc.name+\"-bin\"), \".\"}} {\n\t\t\tcmd := exec.Command(\"go\", args...)\n\t\t\tcmd.Dir = out\n\t\t\tif b, err := cmd.CombinedOutput(); err != nil {\n\t\t\t\tt.Fatalf(\"go %v: %v\\\\n%s\", args, err, b)\n\t\t\t}\n\t\t}'''\nnew='''\t\tenv := append(os.Environ(), \"GOFLAGS=-mod=mod\")\n\t\t{\n\t\t\tcmd := exec.C", "returncode": 0}
+{"event": "restore", "step": 111, "elapsed": 6713.81, "diff_ok": true, "untracked_ok": true}
+{"event": "resume", "step": 112, "elapsed": 6713.83, "trigger": {"event": "submit_pass", "step": 112, "elapsed": 6662.22, "diff_sha": "3e2dc486011fc2c2ce4a79b0b580c0f8505027b5"}, "cut": 111, "before": true}
+{"event": "gate", "step": 112, "elapsed": 6716.42, "reason": "", "rejected": false, "text": ""}
+{"event": "submit_pass", "step": 112, "elapsed": 6716.43, "diff_sha": "3e2dc486011fc2c2ce4a79b0b580c0f8505027b5"}
+{"event": "consult", "step": 112, "elapsed": 6716.43, "kind": "review", "advisor": false, "detector": ""}
+{"event": "elide", "step": 120, "elapsed": 6872.71, "watermark": 110}
+{"event": "gate", "step": 122, "elapsed": 7190.35, "reason": "", "rejected": false, "text": ""}
+{"event": "submit_pass", "step": 122, "elapsed": 7190.35, "diff_sha": "3e2dc486011fc2c2ce4a79b0b580c0f8505027b5"}
+{"event": "exit", "step": 122, "elapsed": 7190.72, "exit_status": "Submitted", "cap": null}

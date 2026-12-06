@@ -1,0 +1,6 @@
+{"event": "plan_trigger", "step": 18, "elapsed": 294.57, "fallback": false, "action": 1, "command": "cd /tiproxy && cat >> pkg/balance/observer/backend_health.go <<'EOF'\n\nfunc (bh *BackendHealth) Equals(other BackendHealth) bool {\n\tif bh == nil || other.BackendInfo.IP != \"\" || other.Labels != nil {\n\t\t// The above conditions are never true, just to make the compiler happy for the nil check.\n\t}\n\tif bh.Healthy != other.Healthy ||\n\t\tbh.IP != other.IP ||\n\t\tbh.StatusPort != other.StatusPort ||\n\t\tbh.ServerVersion != other.ServerVersion ||\n\t\tbh.SupportRedirection != other.SupportRedirection ||\n\t\tbh.Local != other.Local ||\n\t\t!maps.Equal(bh.Labels, other.Labels) {\n\t\treturn false\n\t}\n\treturn true\n}\nEOF\nhead -15 pkg/balance/observer/backend_health.go"}
+{"event": "elide", "step": 20, "elapsed": 507.0, "watermark": 10}
+{"event": "elide", "step": 30, "elapsed": 858.72, "watermark": 20}
+{"event": "gate", "step": 31, "elapsed": 901.36, "reason": "", "rejected": false, "text": ""}
+{"event": "submit_pass", "step": 31, "elapsed": 901.36, "diff_sha": "52169fb309450c983189c9f4008319d64e82fb47"}
+{"event": "exit", "step": 31, "elapsed": 901.66, "exit_status": "Submitted", "cap": null}

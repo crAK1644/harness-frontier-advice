@@ -1,0 +1,146 @@
+{
+    "id": "58cf7382-83ff-47ac-b7d8-f65c434f485d",
+    "task_name": "cmpe586-tuning/authelia__authelia-9714",
+    "trial_name": "authelia__authelia-9714__rLyUPMv",
+    "trial_uri": "file:///Users/ayberkkarataban/CMPE586/jobs/tune2-r3-harness-authelia__authelia-9714/authelia__authelia-9714__rLyUPMv",
+    "task_id": {
+        "path": "tasks/tuning/authelia__authelia-9714"
+    },
+    "source": "tuning",
+    "task_checksum": "9157837820bf49ee549f58bb59bbd628fe71e52c27e5a8771dadf43f6063b107",
+    "config": {
+        "task": {
+            "path": "tasks/tuning/authelia__authelia-9714",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "tuning"
+        },
+        "trial_name": "authelia__authelia-9714__rLyUPMv",
+        "trials_dir": "jobs/tune2-r3-harness-authelia__authelia-9714",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 6.9,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.agent:HarnessAgent",
+            "import_path": null,
+            "model_name": "qwen3.8-flash-next",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "backend": "evren",
+                "mode": "harness",
+                "overrides": {
+                    "elide_every": 20,
+                    "elide_keep": 10
+                }
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {
+                "sandbox_timeout_secs": 21600,
+                "sandbox_idle_timeout_secs": 3600
+            },
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "2c09737e-3bd4-4ea9-b3a0-ca7eaa5aace5",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "cmpe586-harness",
+        "version": "0.1.0",
+        "model_info": {
+            "name": "qwen3.8-flash-next",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 5128740,
+        "n_cache_tokens": 4598400,
+        "n_output_tokens": 69668,
+        "cost_usd": 0.06696759999999999,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "exit_status": "Submitted",
+            "cap": null,
+            "n_calls": 112,
+            "arm": "none",
+            "consults": 0,
+            "advisor_list_cost": 0.0,
+            "gate_rejections": 0,
+            "detectors_fired": [
+                "no_progress",
+                "thrash"
+            ],
+            "harness_dir": "jobs/tune2-r3-harness-authelia__authelia-9714/authelia__authelia-9714__rLyUPMv/agent/harness"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-05T00:00:34.042048Z",
+    "finished_at": "2026-11-05T00:55:45.536434Z",
+    "environment_setup": {
+        "started_at": "2026-11-05T00:00:34.511141Z",
+        "finished_at": "2026-11-05T00:00:37.667266Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-05T00:00:37.667634Z",
+        "finished_at": "2026-11-05T00:00:37.667845Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-05T00:00:37.668229Z",
+        "finished_at": "2026-11-05T00:54:25.807770Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-05T00:54:31.586332Z",
+        "finished_at": "2026-11-05T00:55:44.441297Z"
+    },
+    "step_results": null
+}

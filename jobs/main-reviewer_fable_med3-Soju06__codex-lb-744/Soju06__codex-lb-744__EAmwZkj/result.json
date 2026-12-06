@@ -1,0 +1,145 @@
+{
+    "id": "54fcfcbc-3364-4c63-8f49-540e69307895",
+    "task_name": "ibragim-badertdinov/Soju06__codex-lb-744",
+    "trial_name": "Soju06__codex-lb-744__EAmwZkj",
+    "trial_uri": "file:///Users/ayberkkarataban/CMPE586/jobs/main-reviewer_fable_med3-Soju06__codex-lb-744/Soju06__codex-lb-744__EAmwZkj",
+    "task_id": {
+        "path": "tasks/swe-rebench-07-2026/Soju06__codex-lb-744"
+    },
+    "source": "swe-rebench-07-2026",
+    "task_checksum": "d70f719c1e95e2945d21387113dcf4df58216abac3096fe67f377a3905ff0f3b",
+    "config": {
+        "task": {
+            "path": "tasks/swe-rebench-07-2026/Soju06__codex-lb-744",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench-07-2026"
+        },
+        "trial_name": "Soju06__codex-lb-744__EAmwZkj",
+        "trials_dir": "jobs/main-reviewer_fable_med3-Soju06__codex-lb-744",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 6.9,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.agent:HarnessAgent",
+            "import_path": null,
+            "model_name": "qwen3.8-flash-next",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "backend": "evren",
+                "mode": "harness",
+                "arm": "reviewer",
+                "advisor_model": "claude-fable-5-2",
+                "advisor_effort": "medium",
+                "resume_from": "jobs/main-harness-Soju06__codex-lb-744"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {
+                "sandbox_timeout_secs": 21600,
+                "sandbox_idle_timeout_secs": 3600
+            },
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "b61d66e1-3ef8-4a10-b4fb-14e680ff2b38",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "cmpe586-harness",
+        "version": "0.1.0",
+        "model_info": {
+            "name": "qwen3.8-flash-next",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 1730873,
+        "n_cache_tokens": 1348800,
+        "n_output_tokens": 49121,
+        "cost_usd": 0.0480315,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "exit_status": "Submitted",
+            "cap": null,
+            "n_calls": 52,
+            "arm": "reviewer",
+            "consults": 2,
+            "advisor_list_cost": 0.106278,
+            "gate_rejections": 0,
+            "detectors_fired": [
+                "thrash"
+            ],
+            "harness_dir": "jobs/main-reviewer_fable_med3-Soju06__codex-lb-744/Soju06__codex-lb-744__EAmwZkj/agent/harness"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-18T01:22:22.593070Z",
+    "finished_at": "2026-11-18T01:46:56.824029Z",
+    "environment_setup": {
+        "started_at": "2026-11-18T01:22:22.624127Z",
+        "finished_at": "2026-11-18T01:22:24.994699Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-18T01:22:24.994837Z",
+        "finished_at": "2026-11-18T01:22:24.994943Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-18T01:22:24.995120Z",
+        "finished_at": "2026-11-18T01:46:48.138533Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-18T01:46:50.297548Z",
+        "finished_at": "2026-11-18T01:46:55.471893Z"
+    },
+    "step_results": null
+}

@@ -1,0 +1,984 @@
+Updated 0 paths from 89afac08f
+warning: Failed to parse `pyproject.toml` during settings discovery:
+  TOML parse error at line 293, column 17
+      |
+  293 | exclude-newer = "7 days"
+      |                 ^^^^^^^^
+  failed to parse year in date "7 days": failed to parse "7 da" as year (a four digit integer): invalid digit, expected 0-9 but got  
+
+Ignoring existing lockfile due to removal of timestamp cutoff: `0001-01-01T00:00:00Z`
+   Building marimo @ file:///marimo
+Downloading grpcio (7.0MiB)
+Downloading pygments (1.2MiB)
+Downloading openai (2.3MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading pyarrow (52.5MiB)
+Downloading fonttools (5.2MiB)
+Downloading tiktoken (1.1MiB)
+Downloading ruff (10.1MiB)
+Downloading duckdb (23.2MiB)
+Downloading numpy (15.9MiB)
+Downloading kiwisolver (1.4MiB)
+Downloading pydantic-ai-slim (2.8MiB)
+Downloading sqlglotc (17.5MiB)
+Downloading loro (3.7MiB)
+ Downloading tiktoken
+ Downloading kiwisolver
+ Downloading pydantic-core
+      Built marimo @ file:///marimo
+ Downloading loro
+ Downloading pygments
+ Downloading fonttools
+ Downloading grpcio
+ Downloading pydantic-ai-slim
+ Downloading ruff
+ Downloading sqlglotc
+ Downloading duckdb
+ Downloading numpy
+ Downloading openai
+ Downloading pyarrow
+Uninstalled 59 packages in 273ms
+Installed 59 packages in 302ms
+============================= test session starts ==============================
+platform linux -- Python 3.13.14, pytest-9.0.3, pluggy-1.7.0 -- /marimo/.venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default' -> database=DirectoryBasedExampleDatabase(PosixPath('/marimo/.hypothesis/examples'))
+rootdir: /marimo
+configfile: pyproject.toml
+plugins: rerunfailures-16.7, anyio-4.16.0, hypothesis-6.102.6, inline-snapshot-0.29.4, asyncio-1.3.0, codecov-0.7.0, cov-7.1.0, picked-0.5.1, sugar-1.1.1, timeout-2.4.0, xdist-3.8.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+timeout: 120.0s
+timeout method: signal
+timeout func_only: False
+collecting ... collected 38 items
+
+tests/_runtime/test_threads.py::test_thread_set_global FAILED            [  2%]
+tests/_runtime/test_threads.py::test_thread_has_own_stream FAILED        [  5%]
+tests/_runtime/test_threads.py::test_thread_output_append FAILED         [  7%]
+tests/_runtime/test_threads.py::test_print_is_builtin_without_threads PASSED [ 10%]
+tests/_runtime/test_threads.py::test_numba_njit_print_uses_builtin SKIPPED [ 13%]
+tests/_runtime/test_threads.py::test_thread_print_is_routed_after_construction FAILED [ 15%]
+tests/_runtime/test_threads.py::test_concurrent_threads_keep_print_routing FAILED [ 18%]
+tests/_runtime/test_threads.py::test_thread_print FAILED                 [ 21%]
+tests/_runtime/test_threads.py::test_thread_should_exit_on_rerun PASSED  [ 23%]
+tests/_runtime/test_threads.py::test_thread_should_not_exit_on_other_cell_run PASSED [ 26%]
+tests/_runtime/test_threads.py::test_thread_should_exit_on_deletion PASSED [ 28%]
+tests/_runtime/test_threads.py::test_threads_share_output_list_with_parent FAILED [ 31%]
+tests/_runtime/test_patches.py::TestMicropip::test_micropip_available PASSED [ 34%]
+tests/_runtime/test_patches.py::TestMicropip::test_micropip_once PASSED  [ 36%]
+tests/_runtime/test_patches.py::TestMicropip::test_micropip_install PASSED [ 39%]
+tests/_runtime/test_patches.py::TestMicropip::test_micropip_list PASSED  [ 42%]
+tests/_runtime/test_patches.py::TestMicropip::test_micropip_freeze PASSED [ 44%]
+tests/_runtime/test_patches.py::TestMicropip::test_micropip_add_mock_package PASSED [ 47%]
+tests/_runtime/test_patches.py::TestMicropip::test_micropip_list_mock_packages PASSED [ 50%]
+tests/_runtime/test_patches.py::TestMicropip::test_micropip_uninstall PASSED [ 52%]
+tests/_runtime/test_patches.py::TestMicropip::test_micropip_set_index_urls PASSED [ 55%]
+tests/_runtime/test_patches.py::test_webbrowser_injection PASSED         [ 57%]
+tests/_runtime/test_patches.py::test_webbrowser_easter_egg PASSED        [ 60%]
+tests/_runtime/test_patches.py::test_polars_write_json_patch SKIPPED     [ 63%]
+tests/_runtime/test_patches.py::TestWasmPatchSet::test_noop_outside_pyodide PASSED [ 65%]
+tests/_runtime/test_patches.py::TestWasmPatchSet::test_fallback_on_caught_exception PASSED [ 68%]
+tests/_runtime/test_patches.py::TestWasmPatchSet::test_fallback_failure_chains_original_error PASSED [ 71%]
+tests/_runtime/test_patches.py::TestWasmPatchSet::test_skips_missing_attr PASSED [ 73%]
+tests/_runtime/test_patches.py::test_fetch_url_bytes_forwards_request_and_urlopen_kwargs PASSED [ 76%]
+tests/_runtime/test_patches.py::TestPolarsIoWasmPatch::test_noop_outside_pyodide SKIPPED [ 78%]
+tests/_runtime/test_patches.py::TestPolarsIoWasmPatch::test_read_csv_falls_back_on_name_error SKIPPED [ 81%]
+tests/_runtime/test_patches.py::TestPolarsIoWasmPatch::test_read_csv_falls_back_on_generic_exception SKIPPED [ 84%]
+tests/_runtime/test_patches.py::TestPolarsIoWasmPatch::test_scan_csv_returns_lazyframe SKIPPED [ 86%]
+tests/_runtime/test_patches.py::TestPolarsIoWasmPatch::test_read_parquet_falls_back SKIPPED [ 89%]
+tests/_runtime/test_patches.py::TestPolarsIoWasmPatch::test_unpatch_restores_original SKIPPED [ 92%]
+tests/_runtime/test_patches.py::TestPolarsIoWasmPatch::test_unpatch_is_idempotent SKIPPED [ 94%]
+tests/_runtime/test_patches.py::TestPolarsIoWasmPatch::test_fallback_propagates_original_error_when_fallback_fails SKIPPED [ 97%]
+tests/_runtime/test_patches.py::TestPolarsIoWasmPatch::test_missing_pyarrow_bubbles_module_not_found_error SKIPPED [100%]
+
+=================================== FAILURES ===================================
+____________________________ test_thread_set_global ____________________________
+
+k = <marimo._runtime.runtime.Kernel object at 0x2b9379858440>
+exec_req = <tests.conftest.ExecReqProvider object at 0x2b937985b4d0>
+
+    async def test_thread_set_global(k: Kernel, exec_req: ExecReqProvider) -> None:
+        """Test that a thread starts and runs."""
+    
+        await k.run(
+            [
+                exec_req.get("import marimo as mo"),
+                exec_req.get(
+                    """
+                    value = 0
+                    def target():
+                        global value
+                        value = 1
+                    """
+                ),
+                exec_req.get("t = mo.Thread(target=target); t.start(); t.join()"),
+            ]
+        )
+    
+        # thread run should be basically instantaneous, but sleep just in case ...
+        assert not k.errors
+        time.sleep(0.01)  # noqa: ASYNC251
+>       assert k.globals["value"] == 1
+E       assert 0 == 1
+
+tests/_runtime/test_threads.py:35: AssertionError
+__________________________ test_thread_has_own_stream __________________________
+
+k = <marimo._runtime.runtime.Kernel object at 0x2b937983a490>
+exec_req = <tests.conftest.ExecReqProvider object at 0x2b937a0d8e10>
+
+    async def test_thread_has_own_stream(
+        k: Kernel, exec_req: ExecReqProvider
+    ) -> None:
+        """Test that a thread starts, runs, has its own stream."""
+    
+        await k.run(
+            [
+                exec_req.get("import marimo as mo"),
+                exec_req.get("ctx_main = mo._runtime.context.get_context()"),
+                exec_req.get(
+                    """
+                    cell_id = ctx_main.stream.cell_id
+                    thread_ctx = None
+                    def target():
+                        global thread_ctx
+                        thread_ctx = mo._runtime.context.get_context()
+                    t = mo.Thread(target=target); t.start(); t.join()
+                    """
+                ),
+            ]
+        )
+    
+        # thread run should be basically instantaneous, but sleep just in case ...
+        assert not k.errors
+        time.sleep(0.01)  # noqa: ASYNC251
+        # thread gets its own context
+        assert k.globals["thread_ctx"] != k.globals["ctx_main"]
+>       stream = k.globals["thread_ctx"].stream
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'stream'
+
+tests/_runtime/test_threads.py:65: AttributeError
+__________________________ test_thread_output_append ___________________________
+
+k = <marimo._runtime.runtime.Kernel object at 0x2b937a0d8410>
+exec_req = <tests.conftest.ExecReqProvider object at 0x2b937a0cc690>
+
+    async def test_thread_output_append(
+        k: Kernel, exec_req: ExecReqProvider
+    ) -> None:
+        """Test that a thread starts, runs, and appends to output."""
+    
+        await k.run(
+            [
+                exec_req.get("import marimo as mo"),
+                exec_req.get(
+                    """
+                    stream = mo._runtime.context.get_context().stream
+                    thread_stream = None
+                    def target():
+                        global thread_stream
+                        import marimo as mo
+                        mo.output.append("hello")
+                        mo.output.append("world")
+                        thread_stream = mo._runtime.context.get_context().stream
+                    t = mo.Thread(target=target); t.start(); t.join()
+                    """
+                ),
+            ]
+        )
+    
+        # thread run should be basically instantaneous, but sleep just in case ...
+        assert not k.errors
+        time.sleep(0.01)  # noqa: ASYNC251
+        # The main thread should not have any output, but the new thread should
+        cell_notifications = MockStream(k.globals["stream"]).cell_notifications
+        for m in cell_notifications:
+            if m.output is not None:
+                assert "hello" not in m.output.data
+                assert "world" not in m.output.data
+        thread_stream_cell_notifications = MockStream(
+            k.globals["thread_stream"]
+        ).cell_notifications
+>       assert "hello" in thread_stream_cell_notifications[0].output.data
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+tests/_runtime/test_threads.py:105: IndexError
+________________ test_thread_print_is_routed_after_construction ________________
+
+k = <marimo._runtime.runtime.Kernel object at 0x2b937a0d8b90>
+exec_req = <tests.conftest.ExecReqProvider object at 0x2b937a0eda30>
+
+    async def test_thread_print_is_routed_after_construction(
+        k: Kernel, exec_req: ExecReqProvider
+    ) -> None:
+        """A thread's print is delivered to the cell that spawned it."""
+        await k.run(
+            [
+                exec_req.get("import marimo as mo"),
+                exec_req.get(
+                    """
+                    thread_stream = None
+                    def target():
+                        global thread_stream
+                        thread_stream = mo._runtime.context.get_context().stream
+                        print("from-thread")
+                    t = mo.Thread(target=target)
+                    t.start()
+                    t.join()
+                    """
+                ),
+            ]
+        )
+    
+        assert not k.errors
+        thread_stream = MockStream(k.globals["thread_stream"])
+        output = [
+            operation["console"]["data"]
+            for operation in thread_stream.operations
+            if "console" in operation and operation["console"] is not None
+        ]
+>       assert output == ["from-thread\n"]
+E       AssertionError: assert [] == ['from-thread\n']
+E         
+E         Right contains one more item: 'from-thread\n'
+E         
+E         Full diff:
+E         + []
+E         - [
+E         -     'from-thread\n',
+E         - ]
+
+tests/_runtime/test_threads.py:194: AssertionError
+__________________ test_concurrent_threads_keep_print_routing __________________
+
+k = <marimo._runtime.runtime.Kernel object at 0x2b937a0dbb10>
+exec_req = <tests.conftest.ExecReqProvider object at 0x2b937a0f6f10>
+
+    async def test_concurrent_threads_keep_print_routing(
+        k: Kernel, exec_req: ExecReqProvider
+    ) -> None:
+        """Concurrent threads keep output in their respective spawning cells."""
+        await k.run(
+            [
+                exec_req.get("import marimo as mo; import threading"),
+                exec_req.get(
+                    """
+                    a_ready = threading.Event()
+                    b_ready = threading.Event()
+                    a_done = threading.Event()
+                    thread_stream_a = None
+    
+                    def target_a():
+                        global thread_stream_a
+                        a_ready.set()
+                        b_ready.wait()
+                        thread_stream_a = mo._runtime.context.get_context().stream
+                        print("from-a")
+                        a_done.set()
+    
+                    thread_a = mo.Thread(target=target_a)
+                    thread_a.start()
+                    """
+                ),
+                exec_req.get(
+                    """
+                    thread_stream_b = None
+    
+                    def target_b():
+                        global thread_stream_b
+                        b_ready.set()
+                        a_done.wait()
+                        thread_stream_b = mo._runtime.context.get_context().stream
+                        print("from-b")
+    
+                    thread_b = mo.Thread(target=target_b)
+                    thread_b.start()
+                    thread_a.join()
+                    thread_b.join()
+                    """
+                ),
+            ]
+        )
+    
+        assert not k.errors
+        output_a = MockStream(k.globals["thread_stream_a"]).operations
+        output_b = MockStream(k.globals["thread_stream_b"]).operations
+        data_a = [
+            operation["console"]["data"]
+            for operation in output_a
+            if "console" in operation and operation["console"] is not None
+        ]
+        data_b = [
+            operation["console"]["data"]
+            for operation in output_b
+            if "console" in operation and operation["console"] is not None
+        ]
+>       assert data_a == ["from-a\n"]
+E       AssertionError: assert [] == ['from-a\n']
+E         
+E         Right contains one more item: 'from-a\n'
+E         
+E         Full diff:
+E         + []
+E         - [
+E         -     'from-a\n',
+E         - ]
+
+tests/_runtime/test_threads.py:256: AssertionError
+______________________________ test_thread_print _______________________________
+
+k = <marimo._runtime.runtime.Kernel object at 0x2b937a0cc190>
+exec_req = <tests.conftest.ExecReqProvider object at 0x2b937a12d9d0>
+
+    async def test_thread_print(k: Kernel, exec_req: ExecReqProvider) -> None:
+        """Test that a thread starts, runs, and prints."""
+    
+        await k.run(
+            [
+                exec_req.get("import marimo as mo"),
+                exec_req.get(
+                    """
+                    stream = mo._runtime.context.get_context().stream
+                    thread_stream = None
+                    def target():
+                        global thread_stream
+                        import marimo as mo
+                        print("hello")
+                        print("world")
+                        thread_stream = mo._runtime.context.get_context().stream
+                    t = mo.Thread(target=target); t.start(); t.join()
+                    """
+                ),
+            ]
+        )
+    
+        # thread run should be basically instantaneous, but sleep just in case ...
+        assert not k.errors
+        time.sleep(0.01)  # noqa: ASYNC251
+        # The main thread should not have any output, but the new thread should
+        stream = MockStream(k.globals["stream"])
+        for m in stream.operations:
+            assert ("console" not in m) or not m["console"]
+    
+        thread_stream = MockStream(k.globals["thread_stream"])
+>       assert len(thread_stream.operations) == 2
+E       assert 0 == 2
+E        +  where 0 = len([])
+E        +    where [] = <tests._messaging.mocks.MockStream object at 0x2b937a12e360>.operations
+
+tests/_runtime/test_threads.py:291: AssertionError
+__________________ test_threads_share_output_list_with_parent __________________
+
+k = <marimo._runtime.runtime.Kernel object at 0x2b937a0cdd10>
+exec_req = <tests.conftest.ExecReqProvider object at 0x2b937a184410>
+
+    async def test_threads_share_output_list_with_parent(
+        k: Kernel, exec_req: ExecReqProvider
+    ) -> None:
+        """Test that mo.Threads share the parent's output list.
+    
+        Sharing ensures that accumulated_output is non-None after cell
+        execution, so the post-execution hook doesn't wipe thread output.
+        """
+    
+        await k.run(
+            [
+                exec_req.get("import marimo as mo"),
+                exec_req.get(
+                    """
+                    output_ids = []
+                    def target():
+                        import marimo as mo
+                        ctx = mo._runtime.context.get_context()
+                        output_ids.append(id(ctx.execution_context.output))
+                        mo.output.append("from thread")
+                    """
+                ),
+                exec_req.get(
+                    """
+                    mo.output.append("some output")
+                    threads = [mo.Thread(target=target) for _ in range(3)]
+                    for t in threads:
+                        t.start()
+                    for t in threads:
+                        t.join()
+                    """
+                ),
+            ]
+        )
+    
+        assert not k.errors
+        time.sleep(0.01)  # noqa: ASYNC251
+    
+        output_ids = k.globals["output_ids"]
+        # All threads should share the same output list as the parent
+>       assert len(output_ids) == 3
+E       assert 0 == 3
+E        +  where 0 = len([])
+
+tests/_runtime/test_threads.py:436: AssertionError
+=============================== warnings summary ===============================
+tests/_runtime/test_threads.py::test_thread_set_global
+  /marimo/.venv/lib/python3.13/site-packages/_pytest/threadexception.py:58: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-4 (target)
+  
+  Traceback (most recent call last):
+    File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+      self.run()
+      ~~~~~~~~^^
+    File "/marimo/marimo/_runtime/threads.py", line 173, in run
+      from marimo._messaging.print_override import (
+      ...<2 lines>...
+      )
+  ImportError: cannot import name 'install_print_override' from 'marimo._messaging.print_override' (/marimo/marimo/_messaging/print_override.py)
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+tests/_runtime/test_threads.py::test_thread_has_own_stream
+  /marimo/.venv/lib/python3.13/site-packages/_pytest/threadexception.py:58: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-7 (target)
+  
+  Traceback (most recent call last):
+    File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+      self.run()
+      ~~~~~~~~^^
+    File "/marimo/marimo/_runtime/threads.py", line 173, in run
+      from marimo._messaging.print_override import (
+      ...<2 lines>...
+      )
+  ImportError: cannot import name 'install_print_override' from 'marimo._messaging.print_override' (/marimo/marimo/_messaging/print_override.py)
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+tests/_runtime/test_threads.py::test_thread_output_append
+  /marimo/.venv/lib/python3.13/site-packages/_pytest/threadexception.py:58: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-10 (target)
+  
+  Traceback (most recent call last):
+    File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+      self.run()
+      ~~~~~~~~^^
+    File "/marimo/marimo/_runtime/threads.py", line 173, in run
+      from marimo._messaging.print_override import (
+      ...<2 lines>...
+      )
+  ImportError: cannot import name 'install_print_override' from 'marimo._messaging.print_override' (/marimo/marimo/_messaging/print_override.py)
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+tests/_runtime/test_threads.py::test_thread_print_is_routed_after_construction
+  /marimo/.venv/lib/python3.13/site-packages/_pytest/threadexception.py:58: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-17 (target)
+  
+  Traceback (most recent call last):
+    File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+      self.run()
+      ~~~~~~~~^^
+    File "/marimo/marimo/_runtime/threads.py", line 173, in run
+      from marimo._messaging.print_override import (
+      ...<2 lines>...
+      )
+  ImportError: cannot import name 'install_print_override' from 'marimo._messaging.print_override' (/marimo/marimo/_messaging/print_override.py)
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+tests/_runtime/test_threads.py::test_concurrent_threads_keep_print_routing
+  /marimo/.venv/lib/python3.13/site-packages/_pytest/threadexception.py:58: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-21 (target_b)
+  
+  Traceback (most recent call last):
+    File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+      self.run()
+      ~~~~~~~~^^
+    File "/marimo/marimo/_runtime/threads.py", line 173, in run
+      from marimo._messaging.print_override import (
+      ...<2 lines>...
+      )
+  ImportError: cannot import name 'install_print_override' from 'marimo._messaging.print_override' (/marimo/marimo/_messaging/print_override.py)
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+tests/_runtime/test_threads.py::test_concurrent_threads_keep_print_routing
+  /marimo/.venv/lib/python3.13/site-packages/_pytest/threadexception.py:58: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-20 (target_a)
+  
+  Traceback (most recent call last):
+    File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+      self.run()
+      ~~~~~~~~^^
+    File "/marimo/marimo/_runtime/threads.py", line 173, in run
+      from marimo._messaging.print_override import (
+      ...<2 lines>...
+      )
+  ImportError: cannot import name 'install_print_override' from 'marimo._messaging.print_override' (/marimo/marimo/_messaging/print_override.py)
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+tests/_runtime/test_threads.py::test_thread_print
+  /marimo/.venv/lib/python3.13/site-packages/_pytest/threadexception.py:58: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-24 (target)
+  
+  Traceback (most recent call last):
+    File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+      self.run()
+      ~~~~~~~~^^
+    File "/marimo/marimo/_runtime/threads.py", line 173, in run
+      from marimo._messaging.print_override import (
+      ...<2 lines>...
+      )
+  ImportError: cannot import name 'install_print_override' from 'marimo._messaging.print_override' (/marimo/marimo/_messaging/print_override.py)
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+tests/_runtime/test_threads.py::test_thread_should_exit_on_rerun
+  /marimo/.venv/lib/python3.13/site-packages/_pytest/threadexception.py:58: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-28 (target)
+  
+  Traceback (most recent call last):
+    File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+      self.run()
+      ~~~~~~~~^^
+    File "/marimo/marimo/_runtime/threads.py", line 173, in run
+      from marimo._messaging.print_override import (
+      ...<2 lines>...
+      )
+  ImportError: cannot import name 'install_print_override' from 'marimo._messaging.print_override' (/marimo/marimo/_messaging/print_override.py)
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+tests/_runtime/test_threads.py::test_thread_should_exit_on_rerun
+  /marimo/.venv/lib/python3.13/site-packages/_pytest/threadexception.py:58: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-27 (target)
+  
+  Traceback (most recent call last):
+    File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+      self.run()
+      ~~~~~~~~^^
+    File "/marimo/marimo/_runtime/threads.py", line 173, in run
+      from marimo._messaging.print_override import (
+      ...<2 lines>...
+      )
+  ImportError: cannot import name 'install_print_override' from 'marimo._messaging.print_override' (/marimo/marimo/_messaging/print_override.py)
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+tests/_runtime/test_threads.py::test_thread_should_not_exit_on_other_cell_run
+  /marimo/.venv/lib/python3.13/site-packages/_pytest/threadexception.py:58: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-31 (target)
+  
+  Traceback (most recent call last):
+    File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+      self.run()
+      ~~~~~~~~^^
+    File "/marimo/marimo/_runtime/threads.py", line 173, in run
+      from marimo._messaging.print_override import (
+      ...<2 lines>...
+      )
+  ImportError: cannot import name 'install_print_override' from 'marimo._messaging.print_override' (/marimo/marimo/_messaging/print_override.py)
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+tests/_runtime/test_threads.py::test_thread_should_exit_on_deletion
+  /marimo/.venv/lib/python3.13/site-packages/_pytest/threadexception.py:58: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-34 (target)
+  
+  Traceback (most recent call last):
+    File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+      self.run()
+      ~~~~~~~~^^
+    File "/marimo/marimo/_runtime/threads.py", line 173, in run
+      from marimo._messaging.print_override import (
+      ...<2 lines>...
+      )
+  ImportError: cannot import name 'install_print_override' from 'marimo._messaging.print_override' (/marimo/marimo/_messaging/print_override.py)
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+tests/_runtime/test_threads.py::test_threads_share_output_list_with_parent
+  /marimo/.venv/lib/python3.13/site-packages/_pytest/threadexception.py:58: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-39 (target)
+  
+  Traceback (most recent call last):
+    File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+      self.run()
+      ~~~~~~~~^^
+    File "/marimo/marimo/_runtime/threads.py", line 173, in run
+      from marimo._messaging.print_override import (
+      ...<2 lines>...
+      )
+  ImportError: cannot import name 'install_print_override' from 'marimo._messaging.print_override' (/marimo/marimo/_messaging/print_override.py)
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+tests/_runtime/test_threads.py::test_threads_share_output_list_with_parent
+  /marimo/.venv/lib/python3.13/site-packages/_pytest/threadexception.py:58: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-38 (target)
+  
+  Traceback (most recent call last):
+    File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+      self.run()
+      ~~~~~~~~^^
+    File "/marimo/marimo/_runtime/threads.py", line 173, in run
+      from marimo._messaging.print_override import (
+      ...<2 lines>...
+      )
+  ImportError: cannot import name 'install_print_override' from 'marimo._messaging.print_override' (/marimo/marimo/_messaging/print_override.py)
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+tests/_runtime/test_threads.py::test_threads_share_output_list_with_parent
+  /marimo/.venv/lib/python3.13/site-packages/_pytest/threadexception.py:58: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-37 (target)
+  
+  Traceback (most recent call last):
+    File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+      self.run()
+      ~~~~~~~~^^
+    File "/marimo/marimo/_runtime/threads.py", line 173, in run
+      from marimo._messaging.print_override import (
+      ...<2 lines>...
+      )
+  ImportError: cannot import name 'install_print_override' from 'marimo._messaging.print_override' (/marimo/marimo/_messaging/print_override.py)
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+-------------- generated xml file: /tmp/rebench-test-results.xml ---------------
+=========================== short test summary info ============================
+SKIPPED [1] tests/_runtime/test_threads.py:135: could not import 'numba': No module named 'numba'
+SKIPPED [1] tests/_runtime/test_patches.py:211: requires polars
+SKIPPED [9] tests/_runtime/test_patches.py: requires polars
+FAILED tests/_runtime/test_threads.py::test_thread_set_global - assert 0 == 1
+FAILED tests/_runtime/test_threads.py::test_thread_has_own_stream - Attribute...
+FAILED tests/_runtime/test_threads.py::test_thread_output_append - IndexError...
+FAILED tests/_runtime/test_threads.py::test_thread_print_is_routed_after_construction
+FAILED tests/_runtime/test_threads.py::test_concurrent_threads_keep_print_routing
+FAILED tests/_runtime/test_threads.py::test_thread_print - assert 0 == 2
+FAILED tests/_runtime/test_threads.py::test_threads_share_output_list_with_parent
+============ 7 failed, 20 passed, 11 skipped, 14 warnings in 1.35s =============
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="7" skipped="11" tests="38" time="1.121" timestamp="2026-11-15T00:29:39.569896+00:00" hostname="modal"><testcase classname="tests._runtime.test_threads" name="test_thread_set_global" time="0.068"><failure message="assert 0 == 1">k = &lt;marimo._runtime.runtime.Kernel object at 0x2b9379858440&gt;
+exec_req = &lt;tests.conftest.ExecReqProvider object at 0x2b937985b4d0&gt;
+
+    async def test_thread_set_global(k: Kernel, exec_req: ExecReqProvider) -&gt; None:
+        """Test that a thread starts and runs."""
+    
+        await k.run(
+            [
+                exec_req.get("import marimo as mo"),
+                exec_req.get(
+                    """
+                    value = 0
+                    def target():
+                        global value
+                        value = 1
+                    """
+                ),
+                exec_req.get("t = mo.Thread(target=target); t.start(); t.join()"),
+            ]
+        )
+    
+        # thread run should be basically instantaneous, but sleep just in case ...
+        assert not k.errors
+        time.sleep(0.01)  # noqa: ASYNC251
+&gt;       assert k.globals["value"] == 1
+E       assert 0 == 1
+
+tests/_runtime/test_threads.py:35: AssertionError</failure></testcase><testcase classname="tests._runtime.test_threads" name="test_thread_has_own_stream" time="0.038"><failure message="AttributeError: 'NoneType' object has no attribute 'stream'">k = &lt;marimo._runtime.runtime.Kernel object at 0x2b937983a490&gt;
+exec_req = &lt;tests.conftest.ExecReqProvider object at 0x2b937a0d8e10&gt;
+
+    async def test_thread_has_own_stream(
+        k: Kernel, exec_req: ExecReqProvider
+    ) -&gt; None:
+        """Test that a thread starts, runs, has its own stream."""
+    
+        await k.run(
+            [
+                exec_req.get("import marimo as mo"),
+                exec_req.get("ctx_main = mo._runtime.context.get_context()"),
+                exec_req.get(
+                    """
+                    cell_id = ctx_main.stream.cell_id
+                    thread_ctx = None
+                    def target():
+                        global thread_ctx
+                        thread_ctx = mo._runtime.context.get_context()
+                    t = mo.Thread(target=target); t.start(); t.join()
+                    """
+                ),
+            ]
+        )
+    
+        # thread run should be basically instantaneous, but sleep just in case ...
+        assert not k.errors
+        time.sleep(0.01)  # noqa: ASYNC251
+        # thread gets its own context
+        assert k.globals["thread_ctx"] != k.globals["ctx_main"]
+&gt;       stream = k.globals["thread_ctx"].stream
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'stream'
+
+tests/_runtime/test_threads.py:65: AttributeError</failure></testcase><testcase classname="tests._runtime.test_threads" name="test_thread_output_append" time="0.039"><failure message="IndexError: list index out of range">k = &lt;marimo._runtime.runtime.Kernel object at 0x2b937a0d8410&gt;
+exec_req = &lt;tests.conftest.ExecReqProvider object at 0x2b937a0cc690&gt;
+
+    async def test_thread_output_append(
+        k: Kernel, exec_req: ExecReqProvider
+    ) -&gt; None:
+        """Test that a thread starts, runs, and appends to output."""
+    
+        await k.run(
+            [
+                exec_req.get("import marimo as mo"),
+                exec_req.get(
+                    """
+                    stream = mo._runtime.context.get_context().stream
+                    thread_stream = None
+                    def target():
+                        global thread_stream
+                        import marimo as mo
+                        mo.output.append("hello")
+                        mo.output.append("world")
+                        thread_stream = mo._runtime.context.get_context().stream
+                    t = mo.Thread(target=target); t.start(); t.join()
+                    """
+                ),
+            ]
+        )
+    
+        # thread run should be basically instantaneous, but sleep just in case ...
+        assert not k.errors
+        time.sleep(0.01)  # noqa: ASYNC251
+        # The main thread should not have any output, but the new thread should
+        cell_notifications = MockStream(k.globals["stream"]).cell_notifications
+        for m in cell_notifications:
+            if m.output is not None:
+                assert "hello" not in m.output.data
+                assert "world" not in m.output.data
+        thread_stream_cell_notifications = MockStream(
+            k.globals["thread_stream"]
+        ).cell_notifications
+&gt;       assert "hello" in thread_stream_cell_notifications[0].output.data
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+tests/_runtime/test_threads.py:105: IndexError</failure></testcase><testcase classname="tests._runtime.test_threads" name="test_print_is_builtin_without_threads" time="0.027" /><testcase classname="tests._runtime.test_threads" name="test_numba_njit_print_uses_builtin" time="0.019"><skipped type="pytest.skip" message="could not import 'numba': No module named 'numba'">/marimo/tests/_runtime/test_threads.py:135: could not import 'numba': No module named 'numba'</skipped></testcase><testcase classname="tests._runtime.test_threads" name="test_thread_print_is_routed_after_construction" time="0.030"><failure message="AssertionError: assert [] == ['from-thread\n']&#10;  &#10;  Right contains one more item: 'from-thread\n'&#10;  &#10;  Full diff:&#10;  + []&#10;  - [&#10;  -     'from-thread\n',&#10;  - ]">k = &lt;marimo._runtime.runtime.Kernel object at 0x2b937a0d8b90&gt;
+exec_req = &lt;tests.conftest.ExecReqProvider object at 0x2b937a0eda30&gt;
+
+    async def test_thread_print_is_routed_after_construction(
+        k: Kernel, exec_req: ExecReqProvider
+    ) -&gt; None:
+        """A thread's print is delivered to the cell that spawned it."""
+        await k.run(
+            [
+                exec_req.get("import marimo as mo"),
+                exec_req.get(
+                    """
+                    thread_stream = None
+                    def target():
+                        global thread_stream
+                        thread_stream = mo._runtime.context.get_context().stream
+                        print("from-thread")
+                    t = mo.Thread(target=target)
+                    t.start()
+                    t.join()
+                    """
+                ),
+            ]
+        )
+    
+        assert not k.errors
+        thread_stream = MockStream(k.globals["thread_stream"])
+        output = [
+            operation["console"]["data"]
+            for operation in thread_stream.operations
+            if "console" in operation and operation["console"] is not None
+        ]
+&gt;       assert output == ["from-thread\n"]
+E       AssertionError: assert [] == ['from-thread\n']
+E         
+E         Right contains one more item: 'from-thread\n'
+E         
+E         Full diff:
+E         + []
+E         - [
+E         -     'from-thread\n',
+E         - ]
+
+tests/_runtime/test_threads.py:194: AssertionError</failure></testcase><testcase classname="tests._runtime.test_threads" name="test_concurrent_threads_keep_print_routing" time="0.030"><failure message="AssertionError: assert [] == ['from-a\n']&#10;  &#10;  Right contains one more item: 'from-a\n'&#10;  &#10;  Full diff:&#10;  + []&#10;  - [&#10;  -     'from-a\n',&#10;  - ]">k = &lt;marimo._runtime.runtime.Kernel object at 0x2b937a0dbb10&gt;
+exec_req = &lt;tests.conftest.ExecReqProvider object at 0x2b937a0f6f10&gt;
+
+    async def test_concurrent_threads_keep_print_routing(
+        k: Kernel, exec_req: ExecReqProvider
+    ) -&gt; None:
+        """Concurrent threads keep output in their respective spawning cells."""
+        await k.run(
+            [
+                exec_req.get("import marimo as mo; import threading"),
+                exec_req.get(
+                    """
+                    a_ready = threading.Event()
+                    b_ready = threading.Event()
+                    a_done = threading.Event()
+                    thread_stream_a = None
+    
+                    def target_a():
+                        global thread_stream_a
+                        a_ready.set()
+                        b_ready.wait()
+                        thread_stream_a = mo._runtime.context.get_context().stream
+                        print("from-a")
+                        a_done.set()
+    
+                    thread_a = mo.Thread(target=target_a)
+                    thread_a.start()
+                    """
+                ),
+                exec_req.get(
+                    """
+                    thread_stream_b = None
+    
+                    def target_b():
+                        global thread_stream_b
+                        b_ready.set()
+                        a_done.wait()
+                        thread_stream_b = mo._runtime.context.get_context().stream
+                        print("from-b")
+    
+                    thread_b = mo.Thread(target=target_b)
+                    thread_b.start()
+                    thread_a.join()
+                    thread_b.join()
+                    """
+                ),
+            ]
+        )
+    
+        assert not k.errors
+        output_a = MockStream(k.globals["thread_stream_a"]).operations
+        output_b = MockStream(k.globals["thread_stream_b"]).operations
+        data_a = [
+            operation["console"]["data"]
+            for operation in output_a
+            if "console" in operation and operation["console"] is not None
+        ]
+        data_b = [
+            operation["console"]["data"]
+            for operation in output_b
+            if "console" in operation and operation["console"] is not None
+        ]
+&gt;       assert data_a == ["from-a\n"]
+E       AssertionError: assert [] == ['from-a\n']
+E         
+E         Right contains one more item: 'from-a\n'
+E         
+E         Full diff:
+E         + []
+E         - [
+E         -     'from-a\n',
+E         - ]
+
+tests/_runtime/test_threads.py:256: AssertionError</failure></testcase><testcase classname="tests._runtime.test_threads" name="test_thread_print" time="0.038"><failure message="assert 0 == 2&#10; +  where 0 = len([])&#10; +    where [] = &lt;tests._messaging.mocks.MockStream object at 0x2b937a12e360&gt;.operations">k = &lt;marimo._runtime.runtime.Kernel object at 0x2b937a0cc190&gt;
+exec_req = &lt;tests.conftest.ExecReqProvider object at 0x2b937a12d9d0&gt;
+
+    async def test_thread_print(k: Kernel, exec_req: ExecReqProvider) -&gt; None:
+        """Test that a thread starts, runs, and prints."""
+    
+        await k.run(
+            [
+                exec_req.get("import marimo as mo"),
+                exec_req.get(
+                    """
+                    stream = mo._runtime.context.get_context().stream
+                    thread_stream = None
+                    def target():
+                        global thread_stream
+                        import marimo as mo
+                        print("hello")
+                        print("world")
+                        thread_stream = mo._runtime.context.get_context().stream
+                    t = mo.Thread(target=target); t.start(); t.join()
+                    """
+                ),
+            ]
+        )
+    
+        # thread run should be basically instantaneous, but sleep just in case ...
+        assert not k.errors
+        time.sleep(0.01)  # noqa: ASYNC251
+        # The main thread should not have any output, but the new thread should
+        stream = MockStream(k.globals["stream"])
+        for m in stream.operations:
+            assert ("console" not in m) or not m["console"]
+    
+        thread_stream = MockStream(k.globals["thread_stream"])
+&gt;       assert len(thread_stream.operations) == 2
+E       assert 0 == 2
+E        +  where 0 = len([])
+E        +    where [] = &lt;tests._messaging.mocks.MockStream object at 0x2b937a12e360&gt;.operations
+
+tests/_runtime/test_threads.py:291: AssertionError</failure></testcase><testcase classname="tests._runtime.test_threads" name="test_thread_should_exit_on_rerun" time="0.039" /><testcase classname="tests._runtime.test_threads" name="test_thread_should_not_exit_on_other_cell_run" time="0.037" /><testcase classname="tests._runtime.test_threads" name="test_thread_should_exit_on_deletion" time="0.037" /><testcase classname="tests._runtime.test_threads" name="test_threads_share_output_list_with_parent" time="0.049"><failure message="assert 0 == 3&#10; +  where 0 = len([])">k = &lt;marimo._runtime.runtime.Kernel object at 0x2b937a0cdd10&gt;
+exec_req = &lt;tests.conftest.ExecReqProvider object at 0x2b937a184410&gt;
+
+    async def test_threads_share_output_list_with_parent(
+        k: Kernel, exec_req: ExecReqProvider
+    ) -&gt; None:
+        """Test that mo.Threads share the parent's output list.
+    
+        Sharing ensures that accumulated_output is non-None after cell
+        execution, so the post-execution hook doesn't wipe thread output.
+        """
+    
+        await k.run(
+            [
+                exec_req.get("import marimo as mo"),
+                exec_req.get(
+                    """
+                    output_ids = []
+                    def target():
+                        import marimo as mo
+                        ctx = mo._runtime.context.get_context()
+                        output_ids.append(id(ctx.execution_context.output))
+                        mo.output.append("from thread")
+                    """
+                ),
+                exec_req.get(
+                    """
+                    mo.output.append("some output")
+                    threads = [mo.Thread(target=target) for _ in range(3)]
+                    for t in threads:
+                        t.start()
+                    for t in threads:
+                        t.join()
+                    """
+                ),
+            ]
+        )
+    
+        assert not k.errors
+        time.sleep(0.01)  # noqa: ASYNC251
+    
+        output_ids = k.globals["output_ids"]
+        # All threads should share the same output list as the parent
+&gt;       assert len(output_ids) == 3
+E       assert 0 == 3
+E        +  where 0 = len([])
+
+tests/_runtime/test_threads.py:436: AssertionError</failure></testcase><testcase classname="tests._runtime.test_patches.TestMicropip" name="test_micropip_available" time="0.022" /><testcase classname="tests._runtime.test_patches.TestMicropip" name="test_micropip_once" time="0.022" /><testcase classname="tests._runtime.test_patches.TestMicropip" name="test_micropip_install" time="0.032" /><testcase classname="tests._runtime.test_patches.TestMicropip" name="test_micropip_list" time="0.024" /><testcase classname="tests._runtime.test_patches.TestMicropip" name="test_micropip_freeze" time="0.022" /><testcase classname="tests._runtime.test_patches.TestMicropip" name="test_micropip_add_mock_package" time="0.022" /><testcase classname="tests._runtime.test_patches.TestMicropip" name="test_micropip_list_mock_packages" time="0.023" /><testcase classname="tests._runtime.test_patches.TestMicropip" name="test_micropip_uninstall" time="0.022" /><testcase classname="tests._runtime.test_patches.TestMicropip" name="test_micropip_set_index_urls" time="0.021" /><testcase classname="tests._runtime.test_patches" name="test_webbrowser_injection" time="0.038" /><testcase classname="tests._runtime.test_patches" name="test_webbrowser_easter_egg" time="0.043" /><testcase classname="tests._runtime.test_patches" name="test_polars_write_json_patch" time="0.000"><skipped type="pytest.skip" message="requires polars">/marimo/tests/_runtime/test_patches.py:211: requires polars</skipped></testcase><testcase classname="tests._runtime.test_patches.TestWasmPatchSet" name="test_noop_outside_pyodide" time="0.001" /><testcase classname="tests._runtime.test_patches.TestWasmPatchSet" name="test_fallback_on_caught_exception" time="0.001" /><testcase classname="tests._runtime.test_patches.TestWasmPatchSet" name="test_fallback_failure_chains_original_error" time="0.001" /><testcase classname="tests._runtime.test_patches.TestWasmPatchSet" name="test_skips_missing_attr" time="0.001" /><testcase classname="tests._runtime.test_patches" name="test_fetch_url_bytes_forwards_request_and_urlopen_kwargs" time="0.002" /><testcase classname="tests._runtime.test_patches.TestPolarsIoWasmPatch" name="test_noop_outside_pyodide" time="0.000"><skipped type="pytest.skip" message="requires polars">/marimo/tests/_runtime/test_patches.py:366: requires polars</skipped></testcase><testcase classname="tests._runtime.test_patches.TestPolarsIoWasmPatch" name="test_read_csv_falls_back_on_name_error" time="0.000"><skipped type="pytest.skip" message="requires polars">/marimo/tests/_runtime/test_patches.py:376: requires polars</skipped></testcase><testcase classname="tests._runtime.test_patches.TestPolarsIoWasmPatch" name="test_read_csv_falls_back_on_generic_exception" time="0.000"><skipped type="pytest.skip" message="requires polars">/marimo/tests/_runtime/test_patches.py:395: requires polars</skipped></testcase><testcase classname="tests._runtime.test_patches.TestPolarsIoWasmPatch" name="test_scan_csv_returns_lazyframe" time="0.000"><skipped type="pytest.skip" message="requires polars">/marimo/tests/_runtime/test_patches.py:412: requires polars</skipped></testcase><testcase classname="tests._runtime.test_patches.TestPolarsIoWasmPatch" name="test_read_parquet_falls_back" time="0.000"><skipped type="pytest.skip" message="requires polars">/marimo/tests/_runtime/test_patches.py:430: requires polars</skipped></testcase><testcase classname="tests._runtime.test_patches.TestPolarsIoWasmPatch" name="test_unpatch_restores_original" time="0.000"><skipped type="pytest.skip" message="requires polars">/marimo/tests/_runtime/test_patches.py:452: requires polars</skipped></testcase><testcase classname="tests._runtime.test_patches.TestPolarsIoWasmPatch" name="test_unpatch_is_idempotent" time="0.000"><skipped type="pytest.skip" message="requires polars">/marimo/tests/_runtime/test_patches.py:467: requires polars</skipped></testcase><testcase classname="tests._runtime.test_patches.TestPolarsIoWasmPatch" name="test_fallback_propagates_original_error_when_fallback_fails" time="0.000"><skipped type="pytest.skip" message="requires polars">/marimo/tests/_runtime/test_patches.py:474: requires polars</skipped></testcase><testcase classname="tests._runtime.test_patches.TestPolarsIoWasmPatch" name="test_missing_pyarrow_bubbles_module_not_found_error" time="0.001"><skipped type="pytest.skip" message="requires polars">/marimo/tests/_runtime/test_patches.py:491: requires polars</skipped></testcase></testsuite></testsuites>Updated 2 paths from 89afac08f
+SWE-rebench parser: parse_log_pytest
+SWE-rebench results:
+FAILED

@@ -1,0 +1,29 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/tailscale__tailscale-19847",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "tailscale__tailscale-19847__PDgF5VC",
+    "trials_dir": "jobs/main-reviewer3-tailscale__tailscale-19847",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "arm": "reviewer",
+            "resume_from": "jobs/main-harness-tailscale__tailscale-19847"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "b587c806-3a52-4244-8bfd-4ad8b3cd8866"
+}

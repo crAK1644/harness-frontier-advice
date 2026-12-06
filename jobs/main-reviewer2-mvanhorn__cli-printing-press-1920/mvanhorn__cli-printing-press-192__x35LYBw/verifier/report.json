@@ -1,0 +1,21 @@
+{
+  "log_parser": "parse_log_gotest",
+  "parsed_counts": {
+    "PASSED": 5,
+    "FAILED": 0,
+    "SKIPPED": 0,
+    "ERROR": 0
+  },
+  "fail_to_pass": {
+    "github.com/mvanhorn/cli-printing-press/v4/internal/generator::TestStaleWorkflowMergesSpecTimestampFields": "PASSED",
+    "github.com/mvanhorn/cli-printing-press/v4/internal/generator::TestStaleWorkflowMergesSpecTimestampFields/adds_spec_date-time_fields": "PASSED"
+  },
+  "pass_to_pass": {
+    "github.com/mvanhorn/cli-printing-press/v4/internal/generator::TestStaleWorkflowMergesSpecTimestampFields/dedups_spec_date-time_field_already_in_the_hardcoded_allowlist": "PASSED",
+    "github.com/mvanhorn/cli-printing-press/v4/internal/generator::TestStaleWorkflowMergesSpecTimestampFields/excludes_non-date-time_fields_from_stale_timestamp_fields": "PASSED",
+    "github.com/mvanhorn/cli-printing-press/v4/internal/generator::TestStaleWorkflowMergesSpecTimestampFields/keeps_hardcoded_fields_and_no_extras_when_no_spec_date-time_names": "PASSED"
+  },
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": true,
+  "resolved": true
+}

@@ -1,0 +1,29 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/marimo-team__marimo-9754",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "marimo-team__marimo-9754__tJRjHsA",
+    "trials_dir": "jobs/main-reviewer1-marimo-team__marimo-9754",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "arm": "reviewer",
+            "resume_from": "jobs/main-harness-marimo-team__marimo-9754"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "ea28df59-dff2-450d-9491-63bae5fc35fa"
+}

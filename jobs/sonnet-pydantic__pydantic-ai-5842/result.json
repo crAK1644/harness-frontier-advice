@@ -1,0 +1,39 @@
+{
+    "id": "71eb68c2-23a6-4449-89f2-8b3a8147023e",
+    "started_at": "2026-11-07T23:54:36.557640",
+    "updated_at": "2026-11-08T00:01:57.965018",
+    "finished_at": "2026-11-08T00:01:57.965018",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "claude-code__claude-sonnet-5-5__swe-rebench-07-2026": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "pydantic__pydantic-ai-5842__QNRH8En"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 1460635,
+        "n_cache_tokens": 1357809,
+        "n_output_tokens": 19089,
+        "cost_usd": 0.7378909
+    }
+}

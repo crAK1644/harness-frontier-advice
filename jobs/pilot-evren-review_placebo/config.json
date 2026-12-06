@@ -1,0 +1,30 @@
+{
+    "job_name": "pilot-evren-review_placebo",
+    "agent_timeout_multiplier": 5.5,
+    "n_concurrent_trials": 1,
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit"
+    },
+    "agents": [
+        {
+            "name": "harness.agent:HarnessAgent",
+            "model_name": "qwen3.8-flash-next",
+            "kwargs": {
+                "backend": "evren",
+                "mode": "harness",
+                "arm": "review_placebo",
+                "resume_from": "jobs/pilot-evren-harness"
+            }
+        }
+    ],
+    "datasets": [
+        {
+            "path": "tasks/swe-rebench-07-2026",
+            "task_names": [
+                "*teng-lin__notebooklm-py-826"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,424 @@
+diff --git a/internal/generator/templates/client.go.tmpl b/internal/generator/templates/client.go.tmpl
+index 8b525a3b37..df6fbeaccb 100644
+--- a/internal/generator/templates/client.go.tmpl
++++ b/internal/generator/templates/client.go.tmpl
+@@ -1057,6 +1057,11 @@ func (c *Client) cacheKeyFor(method, path string, params map[string]string, head
+ 		key += "|body_sha256=" + hex.EncodeToString(bodyHash[:])
+ 	}
+ 	key += "|representation=" + canonicalRepresentationHeaders(c.Config, headers)
++	// Tenant-selecting headers choose which resource comes back (MSP org,
++	// workspace). Fold them into the cache identity so two invocations that
++	// differ only by that header never share a row. Representation headers
++	// stay in canonicalRepresentationHeaders and are not treated as tenancy.
++	key += "|tenant=" + canonicalTenantSelectingHeaders(c.Config, headers)
+ {{- if .EndpointTemplateVars}}
+ 	// Include resolved template-var values in the cache identity so two
+ 	// tenants (different SHOPIFY_SHOP) never collide on the same path, and
+@@ -1110,6 +1115,73 @@ func canonicalRepresentationHeaders(cfg *config.Config, overrides map[string]str
+ 	return canonicalStringMap(values)
+ }
+ 
++func canonicalTenantSelectingHeaders(cfg *config.Config, overrides map[string]string) string {
++	values := map[string]string{}
++	add := func(headers map[string]string) {
++		for name, value := range headers {
++			if !isTenantSelectingHeader(name) {
++				continue
++			}
++			values[strings.ToLower(strings.TrimSpace(name))] = strings.TrimSpace(value)
++		}
++	}
++	if cfg != nil {
++		add(cfg.Headers)
++	}
++	add(overrides)
++	return canonicalStringMap(values)
++}
++
++func foldHeaderName(name string) string {
++	normalized := strings.ToLower(strings.TrimSpace(name))
++	if normalized == "" {
++		return ""
++	}
++	var b strings.Builder
++	b.Grow(len(normalized))
++	for _, r := range normalized {
++		if (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') {
++			b.WriteRune(r)
++		}
++	}
++	return b.String()
++}
++
++func isRepresentationHeaderName(folded string) bool {
++	return folded == "accept" || folded == "contenttype" || folded == "revision" ||
++		folded == "version" || strings.Contains(folded, "apiversion")
++}
++
++func isNonTenantHeaderName(folded string) bool {
++	switch folded {
++	case "useragent", "authorization", "cookie", "host", "connection",
++		"acceptencoding", "contentlength", "transferencoding", "cachecontrol",
++		"pragma", "te", "upgrade", "via", "forwarded", "xforwardedfor",
++		"xforwardedproto", "xforwardedhost", "xrealip", "traceparent", "tracestate":
++		return true
++	}
++	for _, stem := range []string{
++		"requestid", "correlationid", "traceid", "spanid", "idempotencykey",
++	} {
++		if folded == stem || strings.HasSuffix(folded, stem) {
++			return true
++		}
++	}
++	return false
++}
++
++func isTenantSelectingHeader(name string) bool {
++	folded := foldHeaderName(name)
++	if folded == "" || isRepresentationHeaderName(folded) || isNonTenantHeaderName(folded) {
++		return false
++	}
++	switch folded {
++	case "tenant", "workspace", "organization", "organisation", "org", "region", "account":
++		return true
++	}
++	return strings.HasSuffix(folded, "id") || strings.HasSuffix(folded, "filter")
++}
++
+ func requestIdempotencyKey(cfg *config.Config, overrides map[string]string) string {
+ 	value := ""
+ 	read := func(headers map[string]string) {
+diff --git a/internal/generator/templates/client_test.go.tmpl b/internal/generator/templates/client_test.go.tmpl
+index 04382f11a4..4bb3ef1cbd 100644
+--- a/internal/generator/templates/client_test.go.tmpl
++++ b/internal/generator/templates/client_test.go.tmpl
+@@ -105,6 +105,56 @@ func TestCacheKeyDelimitsSortedQueryParams(t *testing.T) {
+ 	}
+ }
+ 
++func TestCacheKeyPartitionsTenantSelectingHeaders(t *testing.T) {
++	t.Parallel()
++
++	newClient := func(org string, extra map[string]string) *Client {
++		headers := map[string]string{}
++		for k, v := range extra {
++			headers[k] = v
++		}
++		if org != "" {
++			headers["ManagedOrganizationId"] = org
++		}
++		return &Client{
++			BaseURL: "https://api.example.test",
++			Config:  &config.Config{Path: "/home/user/.config/example-pp-cli/config.toml", Headers: headers},
++		}
++	}
++
++	keyA := newClient("customer-A", nil).cacheKeyFor(http.MethodGet, "/widgets", nil, nil, nil)
++	keyB := newClient("customer-B", nil).cacheKeyFor(http.MethodGet, "/widgets", nil, nil, nil)
++	if keyA == keyB {
++		t.Fatalf("tenant header did not partition cache keys: both produced %q", keyA)
++	}
++
++	acceptA := newClient("", map[string]string{"Accept": "application/json"}).cacheKeyFor(http.MethodGet, "/widgets", nil, nil, nil)
++	acceptB := newClient("", map[string]string{"Accept": "application/xml"}).cacheKeyFor(http.MethodGet, "/widgets", nil, nil, nil)
++	if acceptA == acceptB {
++		t.Fatalf("representation Accept header should still partition via the representation fold")
++	}
++
++	uaA := newClient("", map[string]string{"User-Agent": "cli-a"}).cacheKeyFor(http.MethodGet, "/widgets", nil, nil, nil)
++	uaB := newClient("", map[string]string{"User-Agent": "cli-b"}).cacheKeyFor(http.MethodGet, "/widgets", nil, nil, nil)
++	if uaA != uaB {
++		t.Fatalf("representation-only / transport headers must not partition as tenancy: %q != %q", uaA, uaB)
++	}
++
++	for _, header := range []string{"X-Customer-Id", "X-Shop-Id", "X-Project-Id"} {
++		keyA := newClient("", map[string]string{header: "tenant-a"}).cacheKeyFor(http.MethodGet, "/widgets", nil, nil, nil)
++		keyB := newClient("", map[string]string{header: "tenant-b"}).cacheKeyFor(http.MethodGet, "/widgets", nil, nil, nil)
++		if keyA == keyB {
++			t.Fatalf("%s tenant header did not partition cache keys: both produced %q", header, keyA)
++		}
++	}
++
++	reqA := newClient("", map[string]string{"X-Request-Id": "req-a"}).cacheKeyFor(http.MethodGet, "/widgets", nil, nil, nil)
++	reqB := newClient("", map[string]string{"X-Request-Id": "req-b"}).cacheKeyFor(http.MethodGet, "/widgets", nil, nil, nil)
++	if reqA != reqB {
++		t.Fatalf("tracing request-id headers must not partition as tenancy: %q != %q", reqA, reqB)
++	}
++}
++
+ func TestPlatformCacheKeyContract(t *testing.T) {
+ 	newClient := func() *Client {
+ 		c := &Client{BaseURL: "https://api.example.test"}
+diff --git a/internal/generator/templates/command_endpoint.go.tmpl b/internal/generator/templates/command_endpoint.go.tmpl
+index d67b848e89..982f6d48b3 100644
+--- a/internal/generator/templates/command_endpoint.go.tmpl
++++ b/internal/generator/templates/command_endpoint.go.tmpl
+@@ -83,7 +83,7 @@ func new{{cmdIdent .FuncPrefix .EndpointName}}Cmd(flags *rootFlags) *cobra.Comma
+ 		// TODO: replace placeholder example values before relying on this for live dogfood.
+ {{- end}}
+ 		Example: {{printf "%q" $example}},
+-		Annotations: map[string]string{ {{- if not .APISpec.IsLocalSQLiteSource}}"pp:endpoint": {{printf "%q" (printf "%s.%s" .ResourceName .EndpointName)}}, {{end}}"pp:method": {{printf "%q" (upper .Endpoint.Method)}}, "pp:path": {{printf "%q" .EffectivePath}}{{if .IsReadOnly}}, "mcp:read-only": "true"{{end}}{{if endpointSkipsErrorPathProbe .Endpoint}}, "pp:no-error-path-probe": "true"{{end}}{{if .Endpoint.HappyArgs}}, "pp:happy-args": {{printf "%q" .Endpoint.HappyArgs}}{{end}}{{if .Endpoint.HappyStdin}}, "pp:happy-stdin": {{printf "%q" .Endpoint.HappyStdin}}{{end}}{{if .Endpoint.LiveDogfoodRequiresTier}}, "pp:requires-tier": {{printf "%q" .Endpoint.LiveDogfoodRequiresTier}}{{end}}},
++		Annotations: map[string]string{ {{- if not .APISpec.IsLocalSQLiteSource}}"pp:endpoint": {{printf "%q" (printf "%s.%s" .ResourceName .EndpointName)}}, {{end}}"pp:method": {{printf "%q" (upper .Endpoint.Method)}}, "pp:path": {{printf "%q" .EffectivePath}}{{if .IsReadOnly}}, "mcp:read-only": "true"{{end}}{{if endpointHasRequiredInput .Endpoint}}, "pp:requires-input": "true"{{end}}{{if endpointSkipsErrorPathProbe .Endpoint}}, "pp:no-error-path-probe": "true"{{end}}{{if .Endpoint.HappyArgs}}, "pp:happy-args": {{printf "%q" .Endpoint.HappyArgs}}{{end}}{{if .Endpoint.HappyStdin}}, "pp:happy-stdin": {{printf "%q" .Endpoint.HappyStdin}}{{end}}{{if .Endpoint.LiveDogfoodRequiresTier}}, "pp:requires-tier": {{printf "%q" .Endpoint.LiveDogfoodRequiresTier}}{{end}}},
+ 		RunE: func(cmd *cobra.Command, args []string) error {
+ {{- if endpointHasRequiredInput .Endpoint}}
+ 			// Bare invocation of a command with required input prints help
+diff --git a/internal/generator/templates/command_promoted.go.tmpl b/internal/generator/templates/command_promoted.go.tmpl
+index 46539c0854..2aa3bf5194 100644
+--- a/internal/generator/templates/command_promoted.go.tmpl
++++ b/internal/generator/templates/command_promoted.go.tmpl
+@@ -69,7 +69,7 @@ func new{{cmdIdent .PromotedName}}PromotedCmd(flags *rootFlags) *cobra.Command {
+ 		// TODO: replace placeholder example values before relying on this for live dogfood.
+ {{- end}}
+ 		Example: {{printf "%q" $example}},
+-		Annotations: map[string]string{ {{- if not .APISpec.IsLocalSQLiteSource}}"pp:endpoint": {{printf "%q" (printf "%s.%s" .ResourceName .EndpointName)}}, {{end}}"pp:method": {{printf "%q" (upper .Endpoint.Method)}}, "pp:path": {{printf "%q" .EffectivePath}}{{if .IsReadOnly}}, "mcp:read-only": "true"{{end}}{{if endpointSkipsErrorPathProbe .Endpoint}}, "pp:no-error-path-probe": "true"{{end}}{{if .Endpoint.HappyArgs}}, "pp:happy-args": {{printf "%q" .Endpoint.HappyArgs}}{{end}}{{if .Endpoint.HappyStdin}}, "pp:happy-stdin": {{printf "%q" .Endpoint.HappyStdin}}{{end}}{{if .Endpoint.LiveDogfoodRequiresTier}}, "pp:requires-tier": {{printf "%q" .Endpoint.LiveDogfoodRequiresTier}}{{end}}},
++		Annotations: map[string]string{ {{- if not .APISpec.IsLocalSQLiteSource}}"pp:endpoint": {{printf "%q" (printf "%s.%s" .ResourceName .EndpointName)}}, {{end}}"pp:method": {{printf "%q" (upper .Endpoint.Method)}}, "pp:path": {{printf "%q" .EffectivePath}}{{if .IsReadOnly}}, "mcp:read-only": "true"{{end}}{{if endpointHasRequiredInput .Endpoint}}, "pp:requires-input": "true"{{end}}{{if endpointSkipsErrorPathProbe .Endpoint}}, "pp:no-error-path-probe": "true"{{end}}{{if .Endpoint.HappyArgs}}, "pp:happy-args": {{printf "%q" .Endpoint.HappyArgs}}{{end}}{{if .Endpoint.HappyStdin}}, "pp:happy-stdin": {{printf "%q" .Endpoint.HappyStdin}}{{end}}{{if .Endpoint.LiveDogfoodRequiresTier}}, "pp:requires-tier": {{printf "%q" .Endpoint.LiveDogfoodRequiresTier}}{{end}}},
+ 		RunE: func(cmd *cobra.Command, args []string) error {
+ {{- if endpointHasRequiredInput .Endpoint}}
+ 			// Bare invocation of a command with a required flag/body prints help
+diff --git a/internal/generator/templates/doctor.go.tmpl b/internal/generator/templates/doctor.go.tmpl
+index b661b5c7b6..e980b29de4 100644
+--- a/internal/generator/templates/doctor.go.tmpl
++++ b/internal/generator/templates/doctor.go.tmpl
+@@ -119,11 +119,12 @@ func looksLikeDoctorInterstitial(body []byte) string {
+ // an operator can run to confirm credentials work end-to-end. Picks the
+ // first leaf that (a) carries the `pp:endpoint` annotation, so it actually
+ // dials the API rather than reading a local file like `feedback list` or
+-// `profile list`; (b) has a list/get verb; and (c) takes no positional
+-// arguments, so the suggestion is copy-paste runnable. Returns the dotted
+-// command path (e.g. "issues list") or "" when no such command exists —
+-// common in mutation-only CLIs and in CLIs where every read command has
+-// required positional arguments.
++// `profile list`; (b) has a list/get verb; (c) takes no positional
++// arguments; and (d) has no required flags (`pp:requires-input`), so a
++// bare invocation actually dials instead of printing help and exiting 0.
++// Returns the command path (e.g. "issues list") or "" when no such
++// command exists — common in mutation-only CLIs and in CLIs where every
++// read command has required input.
+ func suggestReadCommand(root *cobra.Command) string {
+ 	if root == nil {
+ 		return ""
+@@ -154,6 +155,8 @@ func suggestReadCommand(root *cobra.Command) string {
+ 	return found
+ }
+ 
++const requiresInputAnnotation = "pp:requires-input"
++
+ func isSuggestableReadLeaf(cmd *cobra.Command) bool {
+ 	if cmd == nil || cmd.Hidden || cmd.HasSubCommands() || !cmd.Runnable() {
+ 		return false
+@@ -165,6 +168,11 @@ func isSuggestableReadLeaf(cmd *cobra.Command) bool {
+ 	if cmd.Annotations["pp:endpoint"] == "" {
+ 		return false
+ 	}
++	// Required non-positional flags print help and exit 0 in default
++	// mode. Suggesting one would look like a successful token check.
++	if cmd.Annotations[requiresInputAnnotation] != "" {
++		return false
++	}
+ 	verb := strings.ToLower(strings.SplitN(cmd.Use, " ", 2)[0])
+ 	if verb != "list" && verb != "get" {
+ 		return false
+diff --git a/internal/pipeline/mcpsync/sync.go b/internal/pipeline/mcpsync/sync.go
+index 77be697122..1722379234 100644
+--- a/internal/pipeline/mcpsync/sync.go
++++ b/internal/pipeline/mcpsync/sync.go
+@@ -38,7 +38,7 @@ var (
+ 	errAnnotationSoftFail = errors.New("endpoint annotation skipped")
+ )
+ 
+-var endpointAnnotationLine = regexp.MustCompile(`(?m)^\s*Annotations: map\[string\]string\{"pp:endpoint": "[^"]+", "pp:method": "[^"]+", "pp:path": "[^"]+"(?:, "mcp:read-only": "true")?\},\s*$`)
++var endpointAnnotationLine = regexp.MustCompile(`(?m)^\s*Annotations: map\[string\]string\{"pp:endpoint": "[^"]+", "pp:method": "[^"]+", "pp:path": "[^"]+"(?:, "[^"]+": "[^"]+")*\},\s*$`)
+ var staleEndpointAnnotationLine = regexp.MustCompile(`(?m)^\s*Annotations: map\[string\]string\{"pp:endpoint": "[^"]+"(?:, "mcp:read-only": "true")?\},\s*$`)
+ 
+ type Result struct {
+diff --git a/internal/profiler/profiler.go b/internal/profiler/profiler.go
+index 42d5b49558..c1c08ff05d 100644
+--- a/internal/profiler/profiler.go
++++ b/internal/profiler/profiler.go
+@@ -569,6 +569,8 @@ func Profile(s *spec.APISpec) *APIProfile {
+ 				pathCallable := !strings.Contains(endpoint.Path, "{") || resolvable || endpoint.Syncable
+ 				requiredScope := hasRequiredScopeParams(endpoint)
+ 				standaloneList := pathCallable && (!requiredScope || endpoint.Syncable)
++				queryKeyParams := requiredQueryParentKeyCandidates(endpoint)
++				queryDependentCandidate := len(queryKeyParams) == 1 && !endpoint.Syncable && (!strings.Contains(endpoint.Path, "{") || resolvable) && !hasUnsatisfiedDependentScopeParams(endpoint, queryKeyParams[0])
+ 				addStandaloneCandidate := func() {
+ 					meta := metaFromEndpoint(s, resourceName, r, endpoint, s.Types, resourceNameIndex)
+ 					if requiredScope && !endpoint.Syncable {
+@@ -576,6 +578,18 @@ func Profile(s *spec.APISpec) *APIProfile {
+ 					}
+ 					addSyncCandidate(resourceName, endpointName, meta)
+ 				}
++				trackParameterized := func(queryKeys []string) {
++					key := strings.ToUpper(endpoint.Method) + " " + endpoint.Path
++					if _, ok := parameterized[key]; ok {
++						return
++					}
++					parameterized[key] = parameterizedEntry{
++						name:           name,
++						parentName:     parentName,
++						meta:           metaFromEndpoint(s, resourceName, r, endpoint, s.Types, resourceNameIndex),
++						queryKeyParams: queryKeys,
++					}
++				}
+ 
+ 				if endpoint.Pagination != nil {
+ 					p.ListEndpoints++
+@@ -604,19 +618,19 @@ func Profile(s *spec.APISpec) *APIProfile {
+ 						// annotations on a child path-item flow into the override
+ 						// and critical-resource maps. Store raw names so
+ 						// detectDependentResources can snake-case downstream.
+-						key := strings.ToUpper(endpoint.Method) + " " + endpoint.Path
+-						if _, ok := parameterized[key]; !ok {
+-							parameterized[key] = parameterizedEntry{
+-								name:       name,
+-								parentName: parentName,
+-								meta:       metaFromEndpoint(s, resourceName, r, endpoint, s.Types, resourceNameIndex),
+-							}
+-						}
++						trackParameterized(nil)
++					} else if queryDependentCandidate {
++						// Child collection keyed by a required query param
++						// (GET /files?organization_id=) — same parent-child
++						// inference as a path {placeholder}.
++						trackParameterized(queryKeyParams)
+ 					} else if standaloneList {
+ 						addStandaloneCandidate()
+ 					} else if pathCallable && requiredScope {
+ 						addStandaloneCandidate()
+ 					}
++				} else if queryDependentCandidate {
++					trackParameterized(queryKeyParams)
+ 				} else if standaloneList {
+ 					addStandaloneCandidate()
+ 				} else if pathCallable && requiredScope {
+@@ -1174,6 +1188,14 @@ func hasRequiredDependentScopeParams(endpoint spec.Endpoint) bool {
+ }
+ 
+ func hasRequiredScopeParamsForSync(endpoint spec.Endpoint, allowEnumExpansion bool) bool {
++	return hasRequiredScopeParamsForSyncExcluding(endpoint, allowEnumExpansion, "")
++}
++
++func hasUnsatisfiedDependentScopeParams(endpoint spec.Endpoint, satisfiedParam string) bool {
++	return hasRequiredScopeParamsForSyncExcluding(endpoint, false, satisfiedParam)
++}
++
++func hasRequiredScopeParamsForSyncExcluding(endpoint spec.Endpoint, allowEnumExpansion bool, satisfiedParam string) bool {
+ 	temporalOrFormatParams := map[string]bool{
+ 		"since": true, "updated_after": true, "modified_since": true, "since_id": true,
+ 		"from": true, "to": true, "start_date": true, "end_date": true,
+@@ -1188,6 +1210,9 @@ func hasRequiredScopeParamsForSync(endpoint spec.Endpoint, allowEnumExpansion bo
+ 		if loc := strings.TrimSpace(param.In); loc != "" && !strings.EqualFold(loc, "query") {
+ 			continue
+ 		}
++		if satisfiedParam != "" && strings.EqualFold(param.Name, satisfiedParam) {
++			continue
++		}
+ 		if param.Required && !param.Positional && !param.PathParam {
+ 			if param.GlobalScope && strings.EqualFold(param.Type, "string") {
+ 				continue
+@@ -1208,6 +1233,43 @@ func hasRequiredScopeParamsForSync(endpoint spec.Endpoint, allowEnumExpansion bo
+ 	return false
+ }
+ 
++func requiredQueryParentKeyCandidates(endpoint spec.Endpoint) []string {
++	var out []string
++	for _, param := range endpoint.Params {
++		if loc := strings.TrimSpace(param.In); loc != "" && !strings.EqualFold(loc, "query") {
++			continue
++		}
++		if !param.Required || param.Positional || param.PathParam || param.GlobalScope {
++			continue
++		}
++		lower := strings.ToLower(param.Name)
++		if pageSizeParamCandidates[lower] || cursorParamCandidates[lower] {
++			continue
++		}
++		if !looksLikeParentKeyParam(param.Name) {
++			continue
++		}
++		out = append(out, param.Name)
++	}
++	return out
++}
++
++func looksLikeParentKeyParam(name string) bool {
++	name = strings.TrimSpace(name)
++	if name == "" {
++		return false
++	}
++	if strings.HasSuffix(name, "_id") || strings.HasSuffix(name, "Id") || strings.HasSuffix(name, "ID") {
++		return true
++	}
++	switch strings.ToLower(name) {
++	case "tenant", "workspace", "organization", "organisation", "org", "account", "region":
++		return true
++	default:
++		return false
++	}
++}
++
+ // samplerPathSegments mark endpoints that return a non-deterministic sample
+ // rather than a stable, ordered collection. Each call yields a fresh full set,
+ // so page-based pagination never reaches a natural end and a sync loop runs
+@@ -1878,7 +1940,7 @@ func addUnresolvedPathTemplateCollections(syncable map[string]syncableMeta, para
+ 		if _, ok := dependentPaths[entry.meta.Path]; ok {
+ 			continue
+ 		}
+-		if !isPathTemplateCollection(entry.meta.Path) {
++		if !isPathTemplateCollection(entry.meta.Path) && len(entry.queryKeyParams) == 0 {
+ 			continue
+ 		}
+ 		meta := entry.meta
+@@ -1981,7 +2043,7 @@ type dependentContext struct {
+ func dependentPathContext(entry parameterizedEntry, knownParents map[string]bool, shardedSubResources spec.SubResourceShards) (dependentContext, bool) {
+ 	firstParam, ok := firstPathParam(entry.meta.Path)
+ 	if !ok {
+-		return dependentContext{}, false
++		return queryParamDependentContext(entry, knownParents)
+ 	}
+ 
+ 	segments := pathSegments(entry.meta.Path)
+@@ -2030,6 +2092,29 @@ func dependentPathContext(entry parameterizedEntry, knownParents map[string]bool
+ 	}, true
+ }
+ 
++func queryParamDependentContext(entry parameterizedEntry, knownParents map[string]bool) (dependentContext, bool) {
++	if len(entry.queryKeyParams) != 1 {
++		return dependentContext{}, false
++	}
++	paramName := entry.queryKeyParams[0]
++	parentResource := resolveParentResourceName(entry.parentName, paramName, knownParents)
++	if parentResource == "" {
++		return dependentContext{}, false
++	}
++	parentSegment := parentResource
++	if entry.parentName != "" {
++		if candidate := spec.ToSnakeCase(entry.parentName); knownParents[candidate] {
++			parentSegment = candidate
++		}
++	}
++	return dependentContext{
++		name:              spec.ToSnakeCase(entry.name),
++		parentResource:    parentResource,
++		parentPathSegment: parentSegment,
++		firstParam:        paramName,
++	}, true
++}
++
+ func pathCollectionContext(segments []string) (child, parent string, ok bool) {
+ 	lastPlaceholder := -1
+ 	for i, segment := range segments {
+@@ -2537,9 +2622,10 @@ type syncableCandidate struct {
+ // empty for top-level resources whose paths happen to be parameterized;
+ // detectDependentResources then falls back to the path-param heuristic.
+ type parameterizedEntry struct {
+-	name       string
+-	parentName string
+-	meta       syncableMeta
++	name           string
++	parentName     string
++	meta           syncableMeta
++	queryKeyParams []string
+ }
+ 
+ // metaFromEndpoint extracts the IDField and Critical fields a parser populated

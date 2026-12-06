@@ -1,0 +1,17 @@
+{"event": "elide", "step": 20, "elapsed": 637.42, "watermark": 10}
+{"event": "elide", "step": 30, "elapsed": 1009.05, "watermark": 20}
+{"event": "elide", "step": 40, "elapsed": 1529.31, "watermark": 30}
+{"event": "elide", "step": 50, "elapsed": 1979.67, "watermark": 40}
+{"event": "elide", "step": 60, "elapsed": 2517.38, "watermark": 50}
+{"event": "elide", "step": 70, "elapsed": 3493.85, "watermark": 60}
+{"event": "elide", "step": 80, "elapsed": 4977.87, "watermark": 70}
+{"event": "plan_trigger", "step": 82, "elapsed": 5086.7, "fallback": false, "action": 0, "command": "cd /marimo && cat > marimo/_messaging/print_override.py <<'EOF'\n# Copyright 2026 Marimo. All rights reserved.\nfrom __future__ import annotations\n\nimport dataclasses\nimport functools\nimport threading\nfrom typing import TYPE_CHECKING, Any\n\nfrom marimo._messaging.cell_output import CellOutput\nfrom marimo._messaging.notification import CellNotification\nfrom marimo._messaging.notification_utils import broadcast_notification\nfrom marimo._runtime.context.types import (\n    ContextNotInitializedError,\n    get_context,\n)\nfrom marimo._runtime.threads import THREADS\n\nif TYPE_CHECKING:\n    import builtins\n\n_original_print = print\n\n\n@functools.wraps(print)\ndef print_override(*args: Any, **kwargs: Any) -> None:\n    \"\"\"Override print to be aware of marimo threads.\n\n    When running marimo without mo.Threads, this just forwards to the built-in\n    print. When running with mo.Threads, it gets the threads cell ID and\n    forwards the print message to the appropriate cell.\n\n    This method is only necessary because the file descriptors for standard\n    out and standard in are currently redirected, and sys.stdout is not\n    always patched / is not aware of mo.Threads.\n    \"\"\"\n    tid = threading.get_ident()\n    if tid not in THREADS:\n        _original_print(*args, **kwargs)\n        return\n\n    try:\n        ctx = get_context()\n    except ContextNotInitializedError:\n        _original_print(*args, **kwargs)\n        return\n\n    execution_context = ctx.execution_context\n    if execution_context is None:\n        _original_print(*args, **kwargs)\n        return\n\n    cell_id = execution_context.cell_id\n\n    sep = kwargs.get(\"sep\", \" \")\n    end = kwargs.get(\"end\", \"\\n\")\n    msg = sep.join([str(arg) for arg in args]) + end\n\n    broadcast_notification(\n        CellNotification(\n            cell_id=cell_id,\n            console=CellOutput.stdout(msg),\n        ),\n        ctx.stream,\n    )\n\n\n# `print` is deliberately *not* installed into a kernel module's globals when\n# the module is created (see `pat"}
+{"event": "elide", "step": 90, "elapsed": 5330.5, "watermark": 80}
+{"event": "elide", "step": 100, "elapsed": 5609.56, "watermark": 90}
+{"event": "elide", "step": 110, "elapsed": 5891.45, "watermark": 100}
+{"event": "nudge", "step": 113, "elapsed": 5932.85, "detector": "no_progress", "delivered": true}
+{"event": "elide", "step": 120, "elapsed": 6205.23, "watermark": 110}
+{"event": "elide", "step": 130, "elapsed": 6531.3, "watermark": 120}
+{"event": "gate", "step": 137, "elapsed": 6685.67, "reason": "", "rejected": false, "text": ""}
+{"event": "submit_pass", "step": 137, "elapsed": 6685.68, "diff_sha": "45587cbbcd561282a67adb636c08d9521c8eb839"}
+{"event": "exit", "step": 137, "elapsed": 6686.27, "exit_status": "Submitted", "cap": null}

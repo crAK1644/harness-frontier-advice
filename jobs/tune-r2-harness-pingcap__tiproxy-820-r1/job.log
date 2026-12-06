@@ -1,0 +1,151 @@
+Agent 'cmpe586-harness' does not declare an options_model; leftover kwargs are ignored
+Selected strategy: _ModalDirect
+Trial pingcap__tiproxy-820__hpGiRFo failed: Workspace ac-5qP3GB18KdMKw2xspj3mzz has exceeded its spend limit
+Failed to download logs to jobs/tune-r2-harness-pingcap__tiproxy-820-r1/pingcap__tiproxy-820__hpGiRFo/agent: Sandbox not found. Please start the environment first.
+Traceback (most recent call last):
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 606, in run
+    await self._prepare()
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 645, in _prepare
+    await self._setup_agent_environment()
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 1849, in _setup_agent_environment
+    await self._start_agent_environment()
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 1855, in _start_agent_environment
+    await asyncio.wait_for(
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/environments/modal.py", line 1528, in start
+    await self._strategy.start(force_build)
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/environments/modal.py", line 326, in start
+    env._sandbox = await env._create_sandbox(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/environments/modal.py", line 1214, in _create_sandbox
+    sandbox = await Sandbox.create.aio(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/modal/sandbox/_sandbox.py", line 552, in create
+    return await _Sandbox._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/modal/sandbox/_sandbox.py", line 641, in _create
+    return await _Sandbox._experimental_create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/modal/sandbox/_sandbox.py", line 994, in _experimental_create
+    await resolver.load(obj, load_context)
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/modal/sandbox/_sandbox.py", line 960, in _load
+    create_resp = await load_context.client._stub.SandboxCreateV2(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+modal.exception.ResourceExhaustedError: Workspace ac-5qP3GB18KdMKw2xspj3mzz has exceeded its spend limit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 824, in _download_role_logs
+    await self.agent_environment.download_dir(
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/environments/modal.py", line 1591, in download_dir
+    return await self._strategy.download_dir(source_dir, target_dir)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/environments/modal.py", line 212, in download_dir
+    await self._env._sdk_download_dir(source_dir, target_dir)
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/environments/modal.py", line 1495, in _sdk_download_dir
+    raise RuntimeError("Sandbox not found. Please start the environment first.")
+RuntimeError: Sandbox not found. Please start the environment first.
+Collecting main service artifacts
+Failed to download artifact '/logs/artifacts' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 606, in run
+    await self._prepare()
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 645, in _prepare
+    await self._setup_agent_environment()
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 1849, in _setup_agent_environment
+    await self._start_agent_environment()
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 1855, in _start_agent_environment
+    await asyncio.wait_for(
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/environments/modal.py", line 1528, in start
+    await self._strategy.start(force_build)
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/environments/modal.py", line 326, in start
+    env._sandbox = await env._create_sandbox(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/environments/modal.py", line 1214, in _create_sandbox
+    sandbox = await Sandbox.create.aio(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/modal/sandbox/_sandbox.py", line 552, in create
+    return await _Sandbox._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/modal/sandbox/_sandbox.py", line 641, in _create
+    return await _Sandbox._experimental_create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/modal/sandbox/_sandbox.py", line 994, in _experimental_create
+    await resolver.load(obj, load_context)
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/modal/sandbox/_sandbox.py", line 960, in _load
+    create_resp = await load_context.client._stub.SandboxCreateV2(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+modal.exception.ResourceExhaustedError: Workspace ac-5qP3GB18KdMKw2xspj3mzz has exceeded its spend limit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/artifact_handler.py", line 343, in _download_artifact
+    await source_env.service_download_dir(
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/environments/compose_service_ops.py", line 140, in service_download_dir
+    await self.download_dir(source_dir, target_dir)
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/environments/modal.py", line 1591, in download_dir
+    return await self._strategy.download_dir(source_dir, target_dir)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/environments/modal.py", line 212, in download_dir
+    await self._env._sdk_download_dir(source_dir, target_dir)
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/environments/modal.py", line 1495, in _sdk_download_dir
+    raise RuntimeError("Sandbox not found. Please start the environment first.")
+RuntimeError: Sandbox not found. Please start the environment first.
+Not retrying trial because the maximum number of retries has been reached

@@ -1,0 +1,36 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/HKUDS__nanobot-4129",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "HKUDS__nanobot-4129__cojT4NF",
+    "trials_dir": "/Users/ayberkkarataban/CMPE586/jobs/sonnet-HKUDS__nanobot-4129",
+    "agent_timeout_multiplier": 3.0,
+    "agent": {
+        "name": "claude-code",
+        "model_name": "anthropic/claude-sonnet-5-5",
+        "extra_allowed_hosts": [
+            "api.anthropic.com"
+        ],
+        "kwargs": {
+            "max_turns": 150,
+            "disable_web_search": true,
+            "version": "2.1.308",
+            "reasoning_effort": "xhigh"
+        },
+        "env": {
+            "CLAUDE_CODE_SUBAGENT_MODEL": "claude-sonnet-5-5",
+            "DISABLE_AUTOUPDATER": "1"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "c756b00e-d807-4ffc-be90-ddb88815e1a7"
+}

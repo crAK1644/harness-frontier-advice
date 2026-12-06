@@ -1,0 +1,144 @@
+{
+    "id": "6f60efee-bca2-4819-aa3b-814cff393864",
+    "task_name": "ibragim-badertdinov/mozilla-ai__any-llm-1121",
+    "trial_name": "mozilla-ai__any-llm-1121__tmYgnSY",
+    "trial_uri": "file:///Users/ayberkkarataban/CMPE586/jobs/main-reviewer3-mozilla-ai__any-llm-1121/mozilla-ai__any-llm-1121__tmYgnSY",
+    "task_id": {
+        "path": "tasks/swe-rebench-07-2026/mozilla-ai__any-llm-1121"
+    },
+    "source": "swe-rebench-07-2026",
+    "task_checksum": "2e942961dc8de50d68b9d190291b12e07aca0f48e4f2f03683c408b78353a1d9",
+    "config": {
+        "task": {
+            "path": "tasks/swe-rebench-07-2026/mozilla-ai__any-llm-1121",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench-07-2026"
+        },
+        "trial_name": "mozilla-ai__any-llm-1121__tmYgnSY",
+        "trials_dir": "jobs/main-reviewer3-mozilla-ai__any-llm-1121",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 6.9,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.agent:HarnessAgent",
+            "import_path": null,
+            "model_name": "qwen3.8-flash-next",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "backend": "evren",
+                "mode": "harness",
+                "arm": "reviewer",
+                "resume_from": "jobs/main-harness-mozilla-ai__any-llm-1121"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {
+                "sandbox_timeout_secs": 21600,
+                "sandbox_idle_timeout_secs": 3600
+            },
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "9e33f05c-f382-440c-b0de-0b1d6985c6f9",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "cmpe586-harness",
+        "version": "0.1.0",
+        "model_info": {
+            "name": "qwen3.8-flash-next",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 3406256,
+        "n_cache_tokens": 2707200,
+        "n_output_tokens": 66560,
+        "cost_usd": 0.08321760000000002,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "exit_status": "Submitted",
+            "cap": null,
+            "n_calls": 97,
+            "arm": "reviewer",
+            "consults": 1,
+            "advisor_list_cost": 0.0360165,
+            "gate_rejections": 0,
+            "detectors_fired": [
+                "no_progress",
+                "thrash"
+            ],
+            "harness_dir": "jobs/main-reviewer3-mozilla-ai__any-llm-1121/mozilla-ai__any-llm-1121__tmYgnSY/agent/harness"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-13T04:09:51.523902Z",
+    "finished_at": "2026-11-13T04:27:07.881072Z",
+    "environment_setup": {
+        "started_at": "2026-11-13T04:09:51.555634Z",
+        "finished_at": "2026-11-13T04:09:54.582132Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-13T04:09:54.582296Z",
+        "finished_at": "2026-11-13T04:09:54.582465Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-13T04:09:54.582748Z",
+        "finished_at": "2026-11-13T04:26:39.684205Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-13T04:26:47.080975Z",
+        "finished_at": "2026-11-13T04:27:06.905014Z"
+    },
+    "step_results": null
+}

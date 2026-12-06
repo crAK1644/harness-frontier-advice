@@ -1,0 +1,19 @@
+{
+  "log_parser": "parse_log_pytest",
+  "parsed_counts": {
+    "PASSED": 3,
+    "FAILED": 0,
+    "SKIPPED": 0,
+    "ERROR": 0
+  },
+  "fail_to_pass": {
+    "tests/unit_tests/test_middleware.py::TestFilesystemMiddleware::test_glob_timeout_does_not_stall_subsequent_calls": "PASSED",
+    "tests/unit_tests/test_middleware.py::TestFilesystemMiddleware::test_glob_timeout_returns_error_message": "PASSED"
+  },
+  "pass_to_pass": {
+    "tests/unit_tests/test_middleware_async.py::TestFilesystemMiddlewareAsync::test_glob_timeout_returns_error_message_async": "PASSED"
+  },
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": true,
+  "resolved": true
+}

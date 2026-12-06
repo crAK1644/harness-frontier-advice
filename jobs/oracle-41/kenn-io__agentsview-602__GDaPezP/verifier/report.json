@@ -1,0 +1,33 @@
+{
+  "log_parser": "parse_log_gotest",
+  "parsed_counts": {
+    "PASSED": 17,
+    "FAILED": 0,
+    "SKIPPED": 0,
+    "ERROR": 0
+  },
+  "fail_to_pass": {
+    "go.kenn.io/agentsview/internal/parser::TestDiscoverClaudeProjects": "PASSED",
+    "go.kenn.io/agentsview/internal/parser::TestDiscoverClaudeProjects/Nested_workflow_subagents": "PASSED",
+    "go.kenn.io/agentsview/internal/parser::TestFindClaudeSourceFile": "PASSED",
+    "go.kenn.io/agentsview/internal/parser::TestFindClaudeSourceFile/Nested_workflow_subagent": "PASSED",
+    "go.kenn.io/agentsview/internal/sync::TestSyncPathsClaudeNestedWorkflowSubagent": "PASSED"
+  },
+  "pass_to_pass": {
+    "go.kenn.io/agentsview/internal/parser::TestDiscoverClaudeProjects/Basic": "PASSED",
+    "go.kenn.io/agentsview/internal/parser::TestDiscoverClaudeProjects/Empty": "PASSED",
+    "go.kenn.io/agentsview/internal/parser::TestDiscoverClaudeProjects/Nonexistent": "PASSED",
+    "go.kenn.io/agentsview/internal/parser::TestDiscoverClaudeProjects/Subagents": "PASSED",
+    "go.kenn.io/agentsview/internal/parser::TestFindClaudeSourceFile/Found": "PASSED",
+    "go.kenn.io/agentsview/internal/parser::TestFindClaudeSourceFile/Nonexistent": "PASSED",
+    "go.kenn.io/agentsview/internal/parser::TestFindClaudeSourceFile/Subagent": "PASSED",
+    "go.kenn.io/agentsview/internal/parser::TestFindClaudeSourceFile/Validation": "PASSED",
+    "go.kenn.io/agentsview/internal/parser::TestFindClaudeSourceFile_Symlink": "PASSED",
+    "go.kenn.io/agentsview/internal/sync::TestSyncPathsClaudeRejectsNested": "PASSED",
+    "go.kenn.io/agentsview/internal/sync::TestSyncPathsClaudeSubagent": "PASSED",
+    "go.kenn.io/agentsview/internal/sync::TestSyncSubagentSetsParentSessionID": "PASSED"
+  },
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": true,
+  "resolved": true
+}

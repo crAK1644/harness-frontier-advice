@@ -1,0 +1,424 @@
+Updated 1 path from 9afcef581
+warning: Failed to parse `pyproject.toml` during settings discovery:
+  TOML parse error at line 293, column 17
+      |
+  293 | exclude-newer = "7 days"
+      |                 ^^^^^^^^
+  failed to parse year in date "7 days": failed to parse "7 da" as year (a four digit integer): invalid digit, expected 0-9 but got  
+
+Ignoring existing lockfile due to removal of timestamp cutoff: `0001-01-01T00:00:00Z`
+   Building marimo @ file:///marimo
+Downloading pydantic-core (2.2MiB)
+Downloading openai (2.3MiB)
+Downloading pyarrow (52.5MiB)
+Downloading duckdb (23.2MiB)
+Downloading pygments (1.2MiB)
+Downloading grpcio (7.0MiB)
+Downloading kiwisolver (1.4MiB)
+Downloading pydantic-ai-slim (2.8MiB)
+Downloading numpy (15.9MiB)
+Downloading sqlglotc (17.5MiB)
+Downloading tiktoken (1.1MiB)
+Downloading ruff (10.1MiB)
+Downloading fonttools (5.2MiB)
+Downloading loro (3.7MiB)
+ Downloading tiktoken
+ Downloading kiwisolver
+ Downloading pygments
+ Downloading pydantic-core
+      Built marimo @ file:///marimo
+ Downloading pydantic-ai-slim
+ Downloading loro
+ Downloading fonttools
+ Downloading grpcio
+ Downloading openai
+ Downloading ruff
+ Downloading numpy
+ Downloading sqlglotc
+ Downloading duckdb
+ Downloading pyarrow
+Uninstalled 59 packages in 170ms
+Installed 59 packages in 205ms
+============================= test session starts ==============================
+platform linux -- Python 3.13.14, pytest-9.0.3, pluggy-1.7.0 -- /marimo/.venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default' -> database=DirectoryBasedExampleDatabase(PosixPath('/marimo/.hypothesis/examples'))
+rootdir: /marimo
+configfile: pyproject.toml
+plugins: rerunfailures-16.7, anyio-4.16.0, hypothesis-6.102.6, inline-snapshot-0.29.4, asyncio-1.3.0, codecov-0.7.0, cov-7.1.0, picked-0.5.1, sugar-1.1.1, timeout-2.4.0, xdist-3.8.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+timeout: 120.0s
+timeout method: signal
+timeout func_only: False
+collecting ... collected 73 items
+
+tests/_lint/test_validate_graph.py::test_multiple_definition_error PASSED [  1%]
+tests/_lint/test_validate_graph.py::test_overlapping_multiple_definition_errors PASSED [  2%]
+tests/_lint/test_validate_graph.py::test_sql_multiple_definition_errors_use_qualified_names PASSED [  4%]
+tests/_lint/test_validate_graph.py::test_underscore_variables_are_private PASSED [  5%]
+tests/_lint/test_validate_graph.py::test_two_node_cycle PASSED           [  6%]
+tests/_lint/test_validate_graph.py::test_three_node_cycle PASSED         [  8%]
+tests/_lint/test_validate_graph.py::test_cycle_and_multiple_def PASSED   [  9%]
+tests/_lint/test_validate_graph.py::test_del_ref_cycle PASSED            [ 10%]
+tests/_lint/test_validate_graph.py::test_setup_has_refs PASSED           [ 12%]
+tests/_runtime/test_dataflow.py::test_graph_single_node PASSED           [ 13%]
+tests/_runtime/test_dataflow.py::test_graph_two_chains PASSED            [ 15%]
+tests/_runtime/test_dataflow.py::test_graph_unconnected PASSED           [ 16%]
+tests/_runtime/test_dataflow.py::test_graph_closure PASSED               [ 17%]
+tests/_runtime/test_dataflow.py::test_graph_closure_predicate PASSED     [ 19%]
+tests/_runtime/test_dataflow.py::test_graph_closure_inclusive PASSED     [ 20%]
+tests/_runtime/test_dataflow.py::test_graph_closure_predicate_with_inclusive_false PASSED [ 21%]
+tests/_runtime/test_dataflow.py::test_graph_closure_empty PASSED         [ 23%]
+tests/_runtime/test_dataflow.py::test_graph_redefine PASSED              [ 24%]
+tests/_runtime/test_dataflow.py::test_set_stale PASSED                   [ 26%]
+tests/_runtime/test_dataflow.py::test_ancestors PASSED                   [ 27%]
+tests/_runtime/test_dataflow.py::test_descendants PASSED                 [ 28%]
+tests/_runtime/test_dataflow.py::test_register_with_stale_ancestor PASSED [ 30%]
+tests/_runtime/test_dataflow.py::test_topological_sort_single_node PASSED [ 31%]
+tests/_runtime/test_dataflow.py::test_topological_sort_linear_chain PASSED [ 32%]
+tests/_runtime/test_dataflow.py::test_topological_sort_diamond_dependency PASSED [ 34%]
+tests/_runtime/test_dataflow.py::test_topological_sort_with_unrelated_nodes PASSED [ 35%]
+tests/_runtime/test_dataflow.py::test_topological_sort_with_cycle PASSED [ 36%]
+tests/_runtime/test_dataflow.py::test_topological_sort_complex PASSED    [ 38%]
+tests/_runtime/test_dataflow.py::TestSQL::test_sql_chain[mo.sql("CREATE TABLE t1 (i INTEGER, j INTEGER)")-mo.sql("SELECT * from t1")] PASSED [ 39%]
+tests/_runtime/test_dataflow.py::TestSQL::test_sql_chain[duckdb.sql("CREATE TABLE t1 (i INTEGER, j INTEGER)")-duckdb.sql("SELECT * from t1")] PASSED [ 41%]
+tests/_runtime/test_dataflow.py::TestSQL::test_sql_chain[duckdb.sql("CREATE TABLE t1 (i INTEGER, j INTEGER)")-mo.sql("SELECT * from t1")] PASSED [ 42%]
+tests/_runtime/test_dataflow.py::TestSQL::test_sql_chain[duckdb.sql("CREATE TABLE t1 (i INTEGER, j INTEGER)")-duckdb.execute("SELECT * from t1")] PASSED [ 43%]
+tests/_runtime/test_dataflow.py::TestSQL::test_sql_tree_with_declared_df PASSED [ 45%]
+tests/_runtime/test_dataflow.py::TestSQL::test_redefine_sql_table_diff_schema PASSED [ 46%]
+tests/_runtime/test_dataflow.py::TestSQL::test_qualified_sql_table_in_defining_cells PASSED [ 47%]
+tests/_runtime/test_dataflow.py::TestSQL::test_redefine_sql_table_same_name_diff_schema PASSED [ 49%]
+tests/_runtime/test_dataflow.py::TestSQL::test_redefine_sql_table_same_name_diff_catalog PASSED [ 50%]
+tests/_runtime/test_dataflow.py::TestSQL::test_redefine_sql_table_same_qualified_name FAILED [ 52%]
+tests/_runtime/test_dataflow.py::TestSQL::test_redefine_sql_table_unqualified_same_name FAILED [ 53%]
+tests/_runtime/test_dataflow.py::TestSQL::test_delete_redefined_sql_table_clears_conflict FAILED [ 54%]
+tests/_runtime/test_dataflow.py::TestSQL::test_sql_table_schema_to_python_ref FAILED [ 56%]
+tests/_runtime/test_dataflow.py::TestSQL::test_sql_table_schema_to_python_ref_rev FAILED [ 57%]
+tests/_runtime/test_dataflow.py::TestSQL::test_no_sql_table_to_python_ref PASSED [ 58%]
+tests/_runtime/test_dataflow.py::TestSQL::test_python_to_sql_ref PASSED  [ 60%]
+tests/_runtime/test_dataflow.py::TestSQL::test_sql_creation_and_select_from_same_cell PASSED [ 61%]
+tests/_runtime/test_dataflow.py::TestSQL::test_get_referring_cells_sql_and_python PASSED [ 63%]
+tests/_runtime/test_dataflow.py::TestSQL::test_referring_cells_sql_and_python PASSED [ 64%]
+tests/_runtime/test_dataflow.py::TestSQL::test_attached_db PASSED        [ 65%]
+tests/_runtime/test_dataflow.py::test_disable_enable_cell PASSED         [ 67%]
+tests/_runtime/test_dataflow.py::test_is_disabled PASSED                 [ 68%]
+tests/_runtime/test_dataflow.py::test_runner_sync PASSED                 [ 69%]
+tests/_runtime/test_dataflow.py::test_runner_ancestors PASSED            [ 71%]
+tests/_runtime/test_dataflow.py::test_cycles PASSED                      [ 72%]
+tests/_runtime/test_dataflow.py::test_del_del_cycle PASSED               [ 73%]
+tests/_runtime/test_dataflow.py::test_del_ref_cycle PASSED               [ 75%]
+tests/_runtime/test_dataflow.py::test_del_child_of_ref PASSED            [ 76%]
+tests/_runtime/test_dataflow.py::test_get_path PASSED                    [ 78%]
+tests/_runtime/test_dataflow.py::test_import_block_relatives PASSED      [ 79%]
+tests/_runtime/test_dataflow.py::test_get_transitive_references PASSED   [ 80%]
+tests/_runtime/test_dataflow.py::test_class_method_references PASSED     [ 82%]
+tests/_runtime/test_dataflow.py::test_private_variables PASSED           [ 83%]
+tests/_runtime/test_dataflow.py::test_directed_graph_copy PASSED         [ 84%]
+tests/_runtime/test_dataflow.py::test_directed_graph_copy_no_filename PASSED [ 86%]
+tests/_runtime/test_dataflow.py::test_prune_cells_for_overrides_empty PASSED [ 87%]
+tests/_runtime/test_dataflow.py::test_prune_cells_for_overrides_single_cell PASSED [ 89%]
+tests/_runtime/test_dataflow.py::test_prune_cells_for_overrides_multiple_defs PASSED [ 90%]
+tests/_runtime/test_dataflow.py::test_prune_cells_for_overrides_incomplete_refs_error PASSED [ 91%]
+tests/_runtime/test_dataflow.py::test_prune_cells_for_overrides_multiple_cells PASSED [ 93%]
+tests/_runtime/test_dataflow.py::test_prune_cells_for_overrides_partial_override PASSED [ 94%]
+tests/_runtime/test_dataflow.py::test_prune_cells_for_overrides_nonexistent_variable PASSED [ 95%]
+tests/_runtime/test_dataflow.py::test_prune_cells_for_overrides_preserves_order PASSED [ 97%]
+tests/_runtime/test_dataflow.py::test_is_any_ancestor_errored PASSED     [ 98%]
+tests/_runtime/test_dataflow.py::test_is_any_ancestor_errored_marimo_error PASSED [100%]
+
+=================================== FAILURES ===================================
+_____________ TestSQL.test_redefine_sql_table_same_qualified_name ______________
+
+self = <test_dataflow.TestSQL object at 0x2b0eae878320>
+
+    def test_redefine_sql_table_same_qualified_name(self):
+        graph = dataflow.DirectedGraph()
+        code = 'mo.sql("CREATE TABLE finance.datalake.xx (id INT)")'
+        first_cell = parse_cell(code)
+        graph.register_cell(CellId_t("0"), first_cell)
+    
+        code = 'mo.sql("CREATE TABLE finance.datalake.xx (id INT)")'
+        second_cell = parse_cell(code)
+        graph.register_cell(CellId_t("1"), second_cell)
+    
+>       assert graph.get_multiply_defined() == ["xx"]
+E       AssertionError: assert [('xx', {'0', '1'})] == ['xx']
+E         
+E         At index 0 diff: ('xx', {'1', '0'}) != 'xx'
+E         
+E         Full diff:
+E           [
+E         +     (
+E         -     'xx',...
+E         
+E         ...Full output truncated (8 lines hidden), use '-vv' to show
+
+tests/_runtime/test_dataflow.py:635: AssertionError
+____________ TestSQL.test_redefine_sql_table_unqualified_same_name _____________
+
+self = <test_dataflow.TestSQL object at 0x2b0eae878410>
+
+    def test_redefine_sql_table_unqualified_same_name(self):
+        graph = dataflow.DirectedGraph()
+        code = 'mo.sql("CREATE TABLE xx (id INT)")'
+        first_cell = parse_cell(code)
+        graph.register_cell(CellId_t("0"), first_cell)
+    
+        code = 'mo.sql("CREATE TABLE xx (id INT)")'
+        second_cell = parse_cell(code)
+        graph.register_cell(CellId_t("1"), second_cell)
+    
+>       assert graph.get_multiply_defined() == ["xx"]
+E       AssertionError: assert [('xx', {'0', '1'})] == ['xx']
+E         
+E         At index 0 diff: ('xx', {'1', '0'}) != 'xx'
+E         
+E         Full diff:
+E           [
+E         +     (
+E         -     'xx',...
+E         
+E         ...Full output truncated (8 lines hidden), use '-vv' to show
+
+tests/_runtime/test_dataflow.py:647: AssertionError
+___________ TestSQL.test_delete_redefined_sql_table_clears_conflict ____________
+
+self = <test_dataflow.TestSQL object at 0x2b0eadfddfd0>
+
+    def test_delete_redefined_sql_table_clears_conflict(self):
+        graph = dataflow.DirectedGraph()
+        code = 'mo.sql("CREATE TABLE finance.datalake.xx (id INT)")'
+        first_cell = parse_cell(code)
+        graph.register_cell(CellId_t("0"), first_cell)
+    
+        code = 'mo.sql("CREATE TABLE finance.datalake.xx (id INT)")'
+        second_cell = parse_cell(code)
+        graph.register_cell(CellId_t("1"), second_cell)
+    
+>       assert graph.get_multiply_defined() == ["xx"]
+E       AssertionError: assert [('xx', {'0', '1'})] == ['xx']
+E         
+E         At index 0 diff: ('xx', {'1', '0'}) != 'xx'
+E         
+E         Full diff:
+E           [
+E         +     (
+E         -     'xx',...
+E         
+E         ...Full output truncated (8 lines hidden), use '-vv' to show
+
+tests/_runtime/test_dataflow.py:659: AssertionError
+_________________ TestSQL.test_sql_table_schema_to_python_ref __________________
+
+self = <test_dataflow.TestSQL object at 0x2b0eadfdda90>
+
+    def test_sql_table_schema_to_python_ref(self):
+        graph = dataflow.DirectedGraph()
+        code = 'df = mo.sql("CREATE TABLE t1 (i INTEGER, j INTEGER)")'
+        first_cell = parse_cell(code)
+        graph.register_cell("0", first_cell)
+    
+        code = "t1 = 123"
+        second_cell = parse_cell(code)
+        graph.register_cell("1", second_cell)
+    
+        assert graph.cells == {
+            "0": first_cell,
+            "1": second_cell,
+        }
+    
+        multiply_defined = graph.get_multiply_defined()
+        # Without the qualification, t1 is considered multiply defined
+>       assert multiply_defined == ["t1"]
+E       AssertionError: assert [('t1', {'0', '1'})] == ['t1']
+E         
+E         At index 0 diff: ('t1', {'1', '0'}) != 't1'
+E         
+E         Full diff:
+E           [
+E         +     (
+E         -     't1',...
+E         
+E         ...Full output truncated (8 lines hidden), use '-vv' to show
+
+tests/_runtime/test_dataflow.py:682: AssertionError
+_______________ TestSQL.test_sql_table_schema_to_python_ref_rev ________________
+
+self = <test_dataflow.TestSQL object at 0x2b0eae74b110>
+
+    def test_sql_table_schema_to_python_ref_rev(self):
+        graph = dataflow.DirectedGraph()
+        code = "t1 = 123"
+        first_cell = parse_cell(code)
+        graph.register_cell("0", first_cell)
+    
+        code = 'df = mo.sql("CREATE TABLE t1 (i INTEGER, j INTEGER)")'
+        second_cell = parse_cell(code)
+        graph.register_cell("1", second_cell)
+    
+        assert graph.cells == {
+            "0": first_cell,
+            "1": second_cell,
+        }
+    
+        multiply_defined = graph.get_multiply_defined()
+        # Without the qualification, t1 is considered multiply defined
+>       assert multiply_defined == ["t1"]
+E       AssertionError: assert [('t1', {'0', '1'})] == ['t1']
+E         
+E         At index 0 diff: ('t1', {'1', '0'}) != 't1'
+E         
+E         Full diff:
+E           [
+E         +     (
+E         -     't1',...
+E         
+E         ...Full output truncated (8 lines hidden), use '-vv' to show
+
+tests/_runtime/test_dataflow.py:701: AssertionError
+-------------- generated xml file: /tmp/rebench-test-results.xml ---------------
+=========================== short test summary info ============================
+FAILED tests/_runtime/test_dataflow.py::TestSQL::test_redefine_sql_table_same_qualified_name
+FAILED tests/_runtime/test_dataflow.py::TestSQL::test_redefine_sql_table_unqualified_same_name
+FAILED tests/_runtime/test_dataflow.py::TestSQL::test_delete_redefined_sql_table_clears_conflict
+FAILED tests/_runtime/test_dataflow.py::TestSQL::test_sql_table_schema_to_python_ref
+FAILED tests/_runtime/test_dataflow.py::TestSQL::test_sql_table_schema_to_python_ref_rev
+========================= 5 failed, 68 passed in 0.88s =========================
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="73" time="0.697" timestamp="2026-11-15T03:58:39.295768+00:00" hostname="modal"><testcase classname="tests._lint.test_validate_graph" name="test_multiple_definition_error" time="0.003" /><testcase classname="tests._lint.test_validate_graph" name="test_overlapping_multiple_definition_errors" time="0.001" /><testcase classname="tests._lint.test_validate_graph" name="test_sql_multiple_definition_errors_use_qualified_names" time="0.239" /><testcase classname="tests._lint.test_validate_graph" name="test_underscore_variables_are_private" time="0.001" /><testcase classname="tests._lint.test_validate_graph" name="test_two_node_cycle" time="0.001" /><testcase classname="tests._lint.test_validate_graph" name="test_three_node_cycle" time="0.001" /><testcase classname="tests._lint.test_validate_graph" name="test_cycle_and_multiple_def" time="0.001" /><testcase classname="tests._lint.test_validate_graph" name="test_del_ref_cycle" time="0.001" /><testcase classname="tests._lint.test_validate_graph" name="test_setup_has_refs" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_graph_single_node" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_graph_two_chains" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_graph_unconnected" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_graph_closure" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_graph_closure_predicate" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_graph_closure_inclusive" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_graph_closure_predicate_with_inclusive_false" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_graph_closure_empty" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_graph_redefine" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_set_stale" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_ancestors" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_descendants" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_register_with_stale_ancestor" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_topological_sort_single_node" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_topological_sort_linear_chain" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_topological_sort_diamond_dependency" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_topological_sort_with_unrelated_nodes" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_topological_sort_with_cycle" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_topological_sort_complex" time="0.002" /><testcase classname="tests._runtime.test_dataflow.TestSQL" name="test_sql_chain[mo.sql(&quot;CREATE TABLE t1 (i INTEGER, j INTEGER)&quot;)-mo.sql(&quot;SELECT * from t1&quot;)]" time="0.003" /><testcase classname="tests._runtime.test_dataflow.TestSQL" name="test_sql_chain[duckdb.sql(&quot;CREATE TABLE t1 (i INTEGER, j INTEGER)&quot;)-duckdb.sql(&quot;SELECT * from t1&quot;)]" time="0.002" /><testcase classname="tests._runtime.test_dataflow.TestSQL" name="test_sql_chain[duckdb.sql(&quot;CREATE TABLE t1 (i INTEGER, j INTEGER)&quot;)-mo.sql(&quot;SELECT * from t1&quot;)]" time="0.002" /><testcase classname="tests._runtime.test_dataflow.TestSQL" name="test_sql_chain[duckdb.sql(&quot;CREATE TABLE t1 (i INTEGER, j INTEGER)&quot;)-duckdb.execute(&quot;SELECT * from t1&quot;)]" time="0.002" /><testcase classname="tests._runtime.test_dataflow.TestSQL" name="test_sql_tree_with_declared_df" time="0.002" /><testcase classname="tests._runtime.test_dataflow.TestSQL" name="test_redefine_sql_table_diff_schema" time="0.001" /><testcase classname="tests._runtime.test_dataflow.TestSQL" name="test_qualified_sql_table_in_defining_cells" time="0.001" /><testcase classname="tests._runtime.test_dataflow.TestSQL" name="test_redefine_sql_table_same_name_diff_schema" time="0.002" /><testcase classname="tests._runtime.test_dataflow.TestSQL" name="test_redefine_sql_table_same_name_diff_catalog" time="0.002" /><testcase classname="tests._runtime.test_dataflow.TestSQL" name="test_redefine_sql_table_same_qualified_name" time="0.003"><failure message="AssertionError: assert [('xx', {'0', '1'})] == ['xx']&#10;  &#10;  At index 0 diff: ('xx', {'1', '0'}) != 'xx'&#10;  &#10;  Full diff:&#10;    [&#10;  +     (&#10;  -     'xx',...&#10;  &#10;  ...Full output truncated (8 lines hidden), use '-vv' to show">self = &lt;test_dataflow.TestSQL object at 0x2b0eae878320&gt;
+
+    def test_redefine_sql_table_same_qualified_name(self):
+        graph = dataflow.DirectedGraph()
+        code = 'mo.sql("CREATE TABLE finance.datalake.xx (id INT)")'
+        first_cell = parse_cell(code)
+        graph.register_cell(CellId_t("0"), first_cell)
+    
+        code = 'mo.sql("CREATE TABLE finance.datalake.xx (id INT)")'
+        second_cell = parse_cell(code)
+        graph.register_cell(CellId_t("1"), second_cell)
+    
+&gt;       assert graph.get_multiply_defined() == ["xx"]
+E       AssertionError: assert [('xx', {'0', '1'})] == ['xx']
+E         
+E         At index 0 diff: ('xx', {'1', '0'}) != 'xx'
+E         
+E         Full diff:
+E           [
+E         +     (
+E         -     'xx',...
+E         
+E         ...Full output truncated (8 lines hidden), use '-vv' to show
+
+tests/_runtime/test_dataflow.py:635: AssertionError</failure></testcase><testcase classname="tests._runtime.test_dataflow.TestSQL" name="test_redefine_sql_table_unqualified_same_name" time="0.003"><failure message="AssertionError: assert [('xx', {'0', '1'})] == ['xx']&#10;  &#10;  At index 0 diff: ('xx', {'1', '0'}) != 'xx'&#10;  &#10;  Full diff:&#10;    [&#10;  +     (&#10;  -     'xx',...&#10;  &#10;  ...Full output truncated (8 lines hidden), use '-vv' to show">self = &lt;test_dataflow.TestSQL object at 0x2b0eae878410&gt;
+
+    def test_redefine_sql_table_unqualified_same_name(self):
+        graph = dataflow.DirectedGraph()
+        code = 'mo.sql("CREATE TABLE xx (id INT)")'
+        first_cell = parse_cell(code)
+        graph.register_cell(CellId_t("0"), first_cell)
+    
+        code = 'mo.sql("CREATE TABLE xx (id INT)")'
+        second_cell = parse_cell(code)
+        graph.register_cell(CellId_t("1"), second_cell)
+    
+&gt;       assert graph.get_multiply_defined() == ["xx"]
+E       AssertionError: assert [('xx', {'0', '1'})] == ['xx']
+E         
+E         At index 0 diff: ('xx', {'1', '0'}) != 'xx'
+E         
+E         Full diff:
+E           [
+E         +     (
+E         -     'xx',...
+E         
+E         ...Full output truncated (8 lines hidden), use '-vv' to show
+
+tests/_runtime/test_dataflow.py:647: AssertionError</failure></testcase><testcase classname="tests._runtime.test_dataflow.TestSQL" name="test_delete_redefined_sql_table_clears_conflict" time="0.002"><failure message="AssertionError: assert [('xx', {'0', '1'})] == ['xx']&#10;  &#10;  At index 0 diff: ('xx', {'1', '0'}) != 'xx'&#10;  &#10;  Full diff:&#10;    [&#10;  +     (&#10;  -     'xx',...&#10;  &#10;  ...Full output truncated (8 lines hidden), use '-vv' to show">self = &lt;test_dataflow.TestSQL object at 0x2b0eadfddfd0&gt;
+
+    def test_delete_redefined_sql_table_clears_conflict(self):
+        graph = dataflow.DirectedGraph()
+        code = 'mo.sql("CREATE TABLE finance.datalake.xx (id INT)")'
+        first_cell = parse_cell(code)
+        graph.register_cell(CellId_t("0"), first_cell)
+    
+        code = 'mo.sql("CREATE TABLE finance.datalake.xx (id INT)")'
+        second_cell = parse_cell(code)
+        graph.register_cell(CellId_t("1"), second_cell)
+    
+&gt;       assert graph.get_multiply_defined() == ["xx"]
+E       AssertionError: assert [('xx', {'0', '1'})] == ['xx']
+E         
+E         At index 0 diff: ('xx', {'1', '0'}) != 'xx'
+E         
+E         Full diff:
+E           [
+E         +     (
+E         -     'xx',...
+E         
+E         ...Full output truncated (8 lines hidden), use '-vv' to show
+
+tests/_runtime/test_dataflow.py:659: AssertionError</failure></testcase><testcase classname="tests._runtime.test_dataflow.TestSQL" name="test_sql_table_schema_to_python_ref" time="0.002"><failure message="AssertionError: assert [('t1', {'0', '1'})] == ['t1']&#10;  &#10;  At index 0 diff: ('t1', {'1', '0'}) != 't1'&#10;  &#10;  Full diff:&#10;    [&#10;  +     (&#10;  -     't1',...&#10;  &#10;  ...Full output truncated (8 lines hidden), use '-vv' to show">self = &lt;test_dataflow.TestSQL object at 0x2b0eadfdda90&gt;
+
+    def test_sql_table_schema_to_python_ref(self):
+        graph = dataflow.DirectedGraph()
+        code = 'df = mo.sql("CREATE TABLE t1 (i INTEGER, j INTEGER)")'
+        first_cell = parse_cell(code)
+        graph.register_cell("0", first_cell)
+    
+        code = "t1 = 123"
+        second_cell = parse_cell(code)
+        graph.register_cell("1", second_cell)
+    
+        assert graph.cells == {
+            "0": first_cell,
+            "1": second_cell,
+        }
+    
+        multiply_defined = graph.get_multiply_defined()
+        # Without the qualification, t1 is considered multiply defined
+&gt;       assert multiply_defined == ["t1"]
+E       AssertionError: assert [('t1', {'0', '1'})] == ['t1']
+E         
+E         At index 0 diff: ('t1', {'1', '0'}) != 't1'
+E         
+E         Full diff:
+E           [
+E         +     (
+E         -     't1',...
+E         
+E         ...Full output truncated (8 lines hidden), use '-vv' to show
+
+tests/_runtime/test_dataflow.py:682: AssertionError</failure></testcase><testcase classname="tests._runtime.test_dataflow.TestSQL" name="test_sql_table_schema_to_python_ref_rev" time="0.002"><failure message="AssertionError: assert [('t1', {'0', '1'})] == ['t1']&#10;  &#10;  At index 0 diff: ('t1', {'1', '0'}) != 't1'&#10;  &#10;  Full diff:&#10;    [&#10;  +     (&#10;  -     't1',...&#10;  &#10;  ...Full output truncated (8 lines hidden), use '-vv' to show">self = &lt;test_dataflow.TestSQL object at 0x2b0eae74b110&gt;
+
+    def test_sql_table_schema_to_python_ref_rev(self):
+        graph = dataflow.DirectedGraph()
+        code = "t1 = 123"
+        first_cell = parse_cell(code)
+        graph.register_cell("0", first_cell)
+    
+        code = 'df = mo.sql("CREATE TABLE t1 (i INTEGER, j INTEGER)")'
+        second_cell = parse_cell(code)
+        graph.register_cell("1", second_cell)
+    
+        assert graph.cells == {
+            "0": first_cell,
+            "1": second_cell,
+        }
+    
+        multiply_defined = graph.get_multiply_defined()
+        # Without the qualification, t1 is considered multiply defined
+&gt;       assert multiply_defined == ["t1"]
+E       AssertionError: assert [('t1', {'0', '1'})] == ['t1']
+E         
+E         At index 0 diff: ('t1', {'1', '0'}) != 't1'
+E         
+E         Full diff:
+E           [
+E         +     (
+E         -     't1',...
+E         
+E         ...Full output truncated (8 lines hidden), use '-vv' to show
+
+tests/_runtime/test_dataflow.py:701: AssertionError</failure></testcase><testcase classname="tests._runtime.test_dataflow.TestSQL" name="test_no_sql_table_to_python_ref" time="0.001" /><testcase classname="tests._runtime.test_dataflow.TestSQL" name="test_python_to_sql_ref" time="0.001" /><testcase classname="tests._runtime.test_dataflow.TestSQL" name="test_sql_creation_and_select_from_same_cell" time="0.002" /><testcase classname="tests._runtime.test_dataflow.TestSQL" name="test_get_referring_cells_sql_and_python" time="0.003" /><testcase classname="tests._runtime.test_dataflow.TestSQL" name="test_referring_cells_sql_and_python" time="0.001" /><testcase classname="tests._runtime.test_dataflow.TestSQL" name="test_attached_db" time="0.002" /><testcase classname="tests._runtime.test_dataflow" name="test_disable_enable_cell" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_is_disabled" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_runner_sync" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_runner_ancestors" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_cycles" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_del_del_cycle" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_del_ref_cycle" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_del_child_of_ref" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_get_path" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_import_block_relatives" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_get_transitive_references" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_class_method_references" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_private_variables" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_directed_graph_copy" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_directed_graph_copy_no_filename" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_prune_cells_for_overrides_empty" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_prune_cells_for_overrides_single_cell" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_prune_cells_for_overrides_multiple_defs" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_prune_cells_for_overrides_incomplete_refs_error" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_prune_cells_for_overrides_multiple_cells" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_prune_cells_for_overrides_partial_override" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_prune_cells_for_overrides_nonexistent_variable" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_prune_cells_for_overrides_preserves_order" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_is_any_ancestor_errored" time="0.001" /><testcase classname="tests._runtime.test_dataflow" name="test_is_any_ancestor_errored_marimo_error" time="0.001" /></testsuite></testsuites>Updated 2 paths from 9afcef581
+SWE-rebench parser: parse_log_pytest
+SWE-rebench results:
+FAILED

@@ -1,0 +1,15 @@
+{"Time":"2026-11-19T07:34:17.043323694Z","Action":"start","Package":"github.com/docker/docker-agent/pkg/runtime"}
+{"Time":"2026-11-19T07:34:17.066088574Z","Action":"run","Package":"github.com/docker/docker-agent/pkg/runtime","Test":"TestHandleStream_ToolCallAndStopInSameChunk"}
+{"Time":"2026-11-19T07:34:17.066114614Z","Action":"output","Package":"github.com/docker/docker-agent/pkg/runtime","Test":"TestHandleStream_ToolCallAndStopInSameChunk","Output":"=== RUN   TestHandleStream_ToolCallAndStopInSameChunk\n"}
+{"Time":"2026-11-19T07:34:17.066367312Z","Action":"output","Package":"github.com/docker/docker-agent/pkg/runtime","Test":"TestHandleStream_ToolCallAndStopInSameChunk","Output":"--- PASS: TestHandleStream_ToolCallAndStopInSameChunk (0.00s)\n"}
+{"Time":"2026-11-19T07:34:17.066523761Z","Action":"pass","Package":"github.com/docker/docker-agent/pkg/runtime","Test":"TestHandleStream_ToolCallAndStopInSameChunk","Elapsed":0}
+{"Time":"2026-11-19T07:34:17.066534041Z","Action":"run","Package":"github.com/docker/docker-agent/pkg/runtime","Test":"TestHandleStream_ToolCallThenSeparateStop"}
+{"Time":"2026-11-19T07:34:17.066538951Z","Action":"output","Package":"github.com/docker/docker-agent/pkg/runtime","Test":"TestHandleStream_ToolCallThenSeparateStop","Output":"=== RUN   TestHandleStream_ToolCallThenSeparateStop\n"}
+{"Time":"2026-11-19T07:34:17.066550391Z","Action":"output","Package":"github.com/docker/docker-agent/pkg/runtime","Test":"TestHandleStream_ToolCallThenSeparateStop","Output":"--- PASS: TestHandleStream_ToolCallThenSeparateStop (0.00s)\n"}
+{"Time":"2026-11-19T07:34:17.066950568Z","Action":"pass","Package":"github.com/docker/docker-agent/pkg/runtime","Test":"TestHandleStream_ToolCallThenSeparateStop","Elapsed":0}
+{"Time":"2026-11-19T07:34:17.066959828Z","Action":"output","Package":"github.com/docker/docker-agent/pkg/runtime","Output":"PASS\n"}
+{"Time":"2026-11-19T07:34:17.068502716Z","Action":"output","Package":"github.com/docker/docker-agent/pkg/runtime","Output":"ok  \tgithub.com/docker/docker-agent/pkg/runtime\t0.025s\n"}
+{"Time":"2026-11-19T07:34:17.068520626Z","Action":"pass","Package":"github.com/docker/docker-agent/pkg/runtime","Elapsed":0.025}
+SWE-rebench parser: parse_log_gotest
+SWE-rebench results:
+PASSED

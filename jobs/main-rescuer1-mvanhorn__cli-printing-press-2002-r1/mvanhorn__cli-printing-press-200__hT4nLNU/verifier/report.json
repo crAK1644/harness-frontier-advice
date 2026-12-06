@@ -1,0 +1,24 @@
+{
+  "log_parser": "parse_log_gotest",
+  "parsed_counts": {
+    "PASSED": 9,
+    "FAILED": 0,
+    "SKIPPED": 0,
+    "ERROR": 0
+  },
+  "fail_to_pass": {
+    "github.com/mvanhorn/cli-printing-press/v4/internal/generator::TestGenerateInfersEndpointTemplateVarsFromBaseURL": "PASSED",
+    "github.com/mvanhorn/cli-printing-press/v4/internal/spec::TestInferEndpointTemplateVarsFromBaseURLs": "PASSED",
+    "github.com/mvanhorn/cli-printing-press/v4/internal/spec::TestInferEndpointTemplateVarsFromBaseURLsFastPathSources": "PASSED",
+    "github.com/mvanhorn/cli-printing-press/v4/internal/spec::TestInferEndpointTemplateVarsFromBaseURLsFastPathSources/base_path": "PASSED",
+    "github.com/mvanhorn/cli-printing-press/v4/internal/spec::TestInferEndpointTemplateVarsFromBaseURLsFastPathSources/endpoint_base_url": "PASSED",
+    "github.com/mvanhorn/cli-printing-press/v4/internal/spec::TestInferEndpointTemplateVarsFromBaseURLsFastPathSources/graphql_endpoint_path": "PASSED",
+    "github.com/mvanhorn/cli-printing-press/v4/internal/spec::TestInferEndpointTemplateVarsFromBaseURLsFastPathSources/resource_base_url": "PASSED",
+    "github.com/mvanhorn/cli-printing-press/v4/internal/spec::TestInferEndpointTemplateVarsFromBaseURLsFastPathSources/subresource_base_url": "PASSED",
+    "github.com/mvanhorn/cli-printing-press/v4/internal/spec::TestInferEndpointTemplateVarsFromBaseURLsFastPathSources/tier_base_url": "PASSED"
+  },
+  "pass_to_pass": {},
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": true,
+  "resolved": true
+}

@@ -1,0 +1,61 @@
+============================= test session starts ==============================
+collecting ... collected 10 items
+
+tests/fields/test_button.py::test_button_field FAILED                    [ 10%]
+tests/fields/test_button.py::test_button_field_default_value FAILED      [ 20%]
+tests/fields/test_button.py::test_button_field_render_kw PASSED          [ 30%]
+tests/fields/test_button.py::test_button_field_label_override FAILED     [ 40%]
+tests/fields/test_button.py::test_button_field_with_postdata PASSED      [ 50%]
+tests/fields/test_button.py::test_button_field_with_empty_value PASSED   [ 60%]
+tests/fields/test_button.py::test_button_field_not_pressed PASSED        [ 70%]
+tests/fields/test_button.py::test_button_field_label_markup_at_render FAILED [ 80%]
+tests/fields/test_button.py::test_button_field_label_markup_at_declaration FAILED [ 90%]
+tests/fields/test_button.py::test_button_field_label_str_is_escaped FAILED [100%]
+
+=================================== FAILURES ===================================
+E   assert Markup('<butt...bel</button>') == '<button id="...abel</button>'
+      
+      - <button id="a" name="a" type="submit" value="">Label</button>
+      ?                                     ---------
+      + <button id="a" name="a" type="submit">Label</button>
+/testbed/tests/fields/test_button.py:16: assert Markup('<butt...bel</button>') == '<button id="...abel</button>'
+E   AssertionError: assert 'save' is None
+     +  where 'save' = <wtforms.fields.simple.ButtonField object at 0x2b2c7a61e8b0>.data
+     +    where <wtforms.fields.simple.ButtonField object at 0x2b2c7a61e8b0> = <tests.fields.test_button.F object at 0x2b2c7a67ccd0>.b
+/testbed/tests/fields/test_button.py:22: AssertionError: assert 'save' is None
+E   assert Markup('<butt...bel</button>') == '<button id="...ride</button>'
+      
+      - <button id="a" name="a" type="submit" value="">Override</button>
+      + <button id="a" label="Override" name="a" type="submit">Label</button>
+/testbed/tests/fields/test_button.py:38: assert Markup('<butt...bel</button>') == '<button id="...ride</button>'
+E   assert Markup('<butt...bel</button>') == '<button id="...Save</button>'
+      
+      - <button id="a" name="a" type="submit" value=""><i class="icon"></i> Save</button>
+      + <button id="a" label="<i class=&quot;icon&quot;></i> Save" name="a" type="submit">Label</button>
+/testbed/tests/fields/test_button.py:66: assert Markup('<butt...bel</button>') == '<button id="...Save</button>'
+E   assert Markup('<butt...ave</button>') == '<button id="...Save</button>'
+      
+      - <button id="a" name="a" type="submit" value=""><i></i> Save</button>
+      ?                                      ---------
+      + <button id="a" name="a" type="submit"><i></i> Save</button>
+/testbed/tests/fields/test_button.py:78: assert Markup('<butt...ave</button>') == '<button id="...Save</button>'
+E   assert Markup('<butt...bel</button>') == '<button id="...&gt;</button>'
+      
+      - <button id="a" name="a" type="submit" value="">&lt;script&gt;x&lt;/script&gt;</button>
+      + <button id="a" label="&lt;script&gt;x&lt;/script&gt;" name="a" type="submit">Label</button>
+/testbed/tests/fields/test_button.py:85: assert Markup('<butt...bel</button>') == '<button id="...&gt;</button>'
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/fields/test_button.py::test_button_field_render_kw
+PASSED tests/fields/test_button.py::test_button_field_with_postdata
+PASSED tests/fields/test_button.py::test_button_field_with_empty_value
+PASSED tests/fields/test_button.py::test_button_field_not_pressed
+FAILED tests/fields/test_button.py::test_button_field - assert Markup('<butt....
+FAILED tests/fields/test_button.py::test_button_field_default_value - Asserti...
+FAILED tests/fields/test_button.py::test_button_field_label_override - assert...
+FAILED tests/fields/test_button.py::test_button_field_label_markup_at_render
+FAILED tests/fields/test_button.py::test_button_field_label_markup_at_declaration
+FAILED tests/fields/test_button.py::test_button_field_label_str_is_escaped - ...
+========================= 6 failed, 4 passed in 0.03s ==========================
+SWE-rebench results:
+FAILED

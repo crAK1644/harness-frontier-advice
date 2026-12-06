@@ -1,0 +1,29 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/mvanhorn__cli-printing-press-2002",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "mvanhorn__cli-printing-press-200__hT4nLNU",
+    "trials_dir": "jobs/main-rescuer1-mvanhorn__cli-printing-press-2002-r1",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "arm": "rescuer",
+            "resume_from": "jobs/main-harness-mvanhorn__cli-printing-press-2002"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "731589f4-7b51-4a57-b3ff-bb421f2c3692"
+}

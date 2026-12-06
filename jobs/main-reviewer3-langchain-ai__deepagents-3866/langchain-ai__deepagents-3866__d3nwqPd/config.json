@@ -1,0 +1,29 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/langchain-ai__deepagents-3866",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "langchain-ai__deepagents-3866__d3nwqPd",
+    "trials_dir": "jobs/main-reviewer3-langchain-ai__deepagents-3866",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "arm": "reviewer",
+            "resume_from": "jobs/main-harness-langchain-ai__deepagents-3866"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "45903367-5416-479e-abc5-8b004a98c296"
+}

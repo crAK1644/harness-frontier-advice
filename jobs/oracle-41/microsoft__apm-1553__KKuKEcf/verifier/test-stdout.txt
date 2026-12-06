@@ -1,0 +1,47 @@
+Updated 1 path from 7d13c4d1
+   Building apm-cli @ file:///apm
+      Built apm-cli @ file:///apm
+Uninstalled 1 package in 0.69ms
+Installed 1 package in 1ms
+============================= test session starts ==============================
+platform linux -- Python 3.13.14, pytest-9.0.3, pluggy-1.6.0 -- /apm/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /apm
+configfile: pyproject.toml
+plugins: anyio-4.10.0, cov-7.0.0, split-0.11.0, xdist-3.8.0
+collecting ... collected 27 items
+
+tests/integration/test_install_content_hash_roundtrip.py::test_no_resolved_commit_content_hash_reuses_on_disk_package PASSED [  3%]
+tests/integration/test_install_content_hash_roundtrip.py::test_tampered_on_disk_content_triggers_redownload PASSED [  7%]
+tests/integration/test_install_content_hash_roundtrip.py::test_virtual_file_dependency_no_second_download PASSED [ 11%]
+tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_already_exists_skip_download PASSED [ 14%]
+tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_update_refs_with_lockfile_sha_triggers_resolution PASSED [ 18%]
+tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_content_hash_mismatch_forces_redownload PASSED [ 22%]
+tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_registry_enforce_only_skips_cached PASSED [ 25%]
+tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_no_lockfile_no_reference_no_resolve PASSED [ 29%]
+tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_unpinned_git_dep_skips_when_on_disk_hash_matches PASSED [ 33%]
+tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_unpinned_git_dep_no_skip_when_update_refs PASSED [ 37%]
+tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_unpinned_git_dep_no_skip_when_ref_changed PASSED [ 40%]
+tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_unpinned_git_dep_redownloads_when_on_disk_hash_differs PASSED [ 44%]
+tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_unpinned_git_dep_no_skip_when_lockfile_lacks_content_hash PASSED [ 48%]
+tests/unit/install/test_integrate_phase3w5.py::TestIntegrateRootProject::test_no_targets_returns_none PASSED [ 51%]
+tests/unit/install/test_integrate_phase3w5.py::TestIntegrateRootProject::test_no_local_primitives_returns_none PASSED [ 55%]
+tests/unit/install/test_integrate_phase3w5.py::TestIntegrateRootProject::test_exception_in_integrate_returns_none PASSED [ 59%]
+tests/unit/install/test_integrate_phase3w5.py::TestIntegrateRootProject::test_exception_no_logger_still_returns_none PASSED [ 62%]
+tests/unit/install/test_integrate_phase3w5.py::TestCheckCoworkCaps::test_no_targets_skips PASSED [ 66%]
+tests/unit/install/test_integrate_phase3w5.py::TestCheckCoworkCaps::test_no_cowork_target_skips PASSED [ 70%]
+tests/unit/install/test_integrate_phase3w5.py::TestCheckCoworkCaps::test_count_cap_warning PASSED [ 74%]
+tests/unit/install/test_integrate_phase3w5.py::TestCheckCoworkCaps::test_size_cap_warning PASSED [ 77%]
+tests/unit/install/test_integrate_phase3w5.py::TestCheckCoworkCaps::test_cowork_root_not_dir_skips PASSED [ 81%]
+tests/unit/install/test_integrate_phase3w5.py::TestRunIntegrationLoop::test_callback_failure_skips_dep PASSED [ 85%]
+tests/unit/install/test_integrate_phase3w5.py::TestRunIntegrationLoop::test_alias_install_path_used PASSED [ 88%]
+tests/unit/install/test_integrate_phase3w5.py::TestRunIntegrationLoop::test_direct_dep_failure_with_diagnostics PASSED [ 92%]
+tests/unit/install/test_integrate_phase3w5.py::TestRunIntegrationLoop::test_direct_dep_failure_no_diagnostics_uses_logger PASSED [ 96%]
+tests/unit/install/test_integrate_phase3w5.py::TestRunIntegrationLoop::test_root_deltas_accumulated PASSED [100%]
+
+-------------- generated xml file: /tmp/rebench-test-results.xml ---------------
+============================== 27 passed in 1.11s ==============================
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="27" time="1.104" timestamp="2026-10-26T13:26:53.289582+00:00" hostname="modal"><testcase classname="tests.integration.test_install_content_hash_roundtrip" name="test_no_resolved_commit_content_hash_reuses_on_disk_package" time="0.077" /><testcase classname="tests.integration.test_install_content_hash_roundtrip" name="test_tampered_on_disk_content_triggers_redownload" time="0.028" /><testcase classname="tests.integration.test_install_content_hash_roundtrip" name="test_virtual_file_dependency_no_second_download" time="0.026" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestResolveDownloadStrategy" name="test_already_exists_skip_download" time="0.004" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestResolveDownloadStrategy" name="test_update_refs_with_lockfile_sha_triggers_resolution" time="0.002" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestResolveDownloadStrategy" name="test_content_hash_mismatch_forces_redownload" time="0.002" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestResolveDownloadStrategy" name="test_registry_enforce_only_skips_cached" time="0.002" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestResolveDownloadStrategy" name="test_no_lockfile_no_reference_no_resolve" time="0.001" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestResolveDownloadStrategy" name="test_unpinned_git_dep_skips_when_on_disk_hash_matches" time="0.002" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestResolveDownloadStrategy" name="test_unpinned_git_dep_no_skip_when_update_refs" time="0.002" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestResolveDownloadStrategy" name="test_unpinned_git_dep_no_skip_when_ref_changed" time="0.002" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestResolveDownloadStrategy" name="test_unpinned_git_dep_redownloads_when_on_disk_hash_differs" time="0.002" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestResolveDownloadStrategy" name="test_unpinned_git_dep_no_skip_when_lockfile_lacks_content_hash" time="0.002" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestIntegrateRootProject" name="test_no_targets_returns_none" time="0.001" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestIntegrateRootProject" name="test_no_local_primitives_returns_none" time="0.001" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestIntegrateRootProject" name="test_exception_in_integrate_returns_none" time="0.004" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestIntegrateRootProject" name="test_exception_no_logger_still_returns_none" time="0.003" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestCheckCoworkCaps" name="test_no_targets_skips" time="0.001" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestCheckCoworkCaps" name="test_no_cowork_target_skips" time="0.001" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestCheckCoworkCaps" name="test_count_cap_warning" time="0.009" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestCheckCoworkCaps" name="test_size_cap_warning" time="0.005" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestCheckCoworkCaps" name="test_cowork_root_not_dir_skips" time="0.001" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestRunIntegrationLoop" name="test_callback_failure_skips_dep" time="0.001" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestRunIntegrationLoop" name="test_alias_install_path_used" time="0.001" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestRunIntegrationLoop" name="test_direct_dep_failure_with_diagnostics" time="0.001" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestRunIntegrationLoop" name="test_direct_dep_failure_no_diagnostics_uses_logger" time="0.002" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestRunIntegrationLoop" name="test_root_deltas_accumulated" time="0.001" /></testsuite></testsuites>Updated 1 path from 7d13c4d1
+SWE-rebench parser: parse_log_pytest
+SWE-rebench results:
+PASSED

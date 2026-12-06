@@ -1,0 +1,70 @@
+{
+  "mode": "harness",
+  "backend": "evren",
+  "model": "qwen3.8-flash-next",
+  "model_kwargs": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 0.0,
+    "chat_template_kwargs": {
+      "preserve_thinking": true
+    }
+  },
+  "provider": null,
+  "command_timeout": 300,
+  "uname": {
+    "system": "Linux",
+    "release": "4.19.0-gvisor",
+    "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+    "machine": "x86_64"
+  },
+  "versions": {
+    "mini-swe-agent": "2.4.6",
+    "harbor": "0.25.0",
+    "harness": "0.1.0"
+  },
+  "instruction_sha": "d3fb4f12b8c455fef200c565f65347ab78ceb52609775f2e98a752ebd1a69e1e",
+  "arm": "none",
+  "config": {
+    "step_limit": 150,
+    "cost_limit": 1.0,
+    "wall_time_limit_seconds": 14400,
+    "max_consecutive_format_errors": 3,
+    "workflow": true,
+    "elision": true,
+    "detectors": true,
+    "gate": true,
+    "budget": true,
+    "budget_time": false,
+    "arm": "none",
+    "elide_every": 10,
+    "elide_reasoning": true,
+    "context_window": 262144,
+    "max_nudges": 3,
+    "max_gate_rejections": 2,
+    "max_consults": 2,
+    "gate_timeout": 300,
+    "max_untracked_files": 1000,
+    "max_untracked_mb": 50
+  },
+  "code_sha256": {
+    "texts.py": "077d83e6dad29c9905e19a5a96360d65e341976e9ab6ceb77b0e6a073ccf6e2b",
+    "rules.py": "3de771fe74e577023aa196187b689f8131c28aed8781ecbad738de0d832a6952",
+    "loop.py": "1971ecb8a4ab9624a7790dc1cc943516ce6348e097ed79e45d075c9e4f5818c3"
+  },
+  "base": "8078525295edb6717ccbfa9343c06834eb675a3b",
+  "repo": "/kueue",
+  "n_tracked": 10970,
+  "baseline_diff_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+  "baseline_untracked": {},
+  "exit_status": "EvrenUnavailableError",
+  "n_calls": 2,
+  "cost": 0.00017690000000000002,
+  "tokens": {
+    "prompt": 1319,
+    "cached": 0,
+    "completion": 225
+  },
+  "advisor_cost": 0.0
+}

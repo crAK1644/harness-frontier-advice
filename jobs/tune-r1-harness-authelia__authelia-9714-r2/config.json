@@ -1,0 +1,28 @@
+{
+    "job_name": "tune-r1-harness-authelia__authelia-9714-r2",
+    "agent_timeout_multiplier": 5.5,
+    "n_concurrent_trials": 1,
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit"
+    },
+    "agents": [
+        {
+            "name": "harness.agent:HarnessAgent",
+            "model_name": "qwen3.8-flash-next",
+            "kwargs": {
+                "backend": "evren",
+                "mode": "harness"
+            }
+        }
+    ],
+    "datasets": [
+        {
+            "path": "tasks/tuning",
+            "task_names": [
+                "*authelia__authelia-9714"
+            ]
+        }
+    ]
+}

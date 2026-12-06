@@ -1,0 +1,29 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/agno-agi__agno-8148",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "agno-agi__agno-8148__ihmS53C",
+    "trials_dir": "jobs/main-reviewer1-agno-agi__agno-8148",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "arm": "reviewer",
+            "resume_from": "jobs/main-harness-agno-agi__agno-8148"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "aaf34e87-f644-4220-a977-0a03d49bdd38"
+}

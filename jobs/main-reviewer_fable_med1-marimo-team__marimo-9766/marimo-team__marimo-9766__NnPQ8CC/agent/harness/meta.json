@@ -1,0 +1,86 @@
+{
+  "mode": "harness",
+  "backend": "evren",
+  "model": "qwen3.8-flash-next",
+  "model_kwargs": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 0.0,
+    "chat_template_kwargs": {
+      "preserve_thinking": true
+    }
+  },
+  "provider": null,
+  "command_timeout": 300,
+  "uname": {
+    "system": "Linux",
+    "release": "4.19.0-gvisor",
+    "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+    "machine": "x86_64"
+  },
+  "go": {},
+  "cmd_env": "PAGER=cat MANPAGER=cat LESS=-R PIP_PROGRESS_BAR=off TQDM_DISABLE=1",
+  "versions": {
+    "mini-swe-agent": "2.4.6",
+    "harbor": "0.25.0",
+    "harness": "0.1.0"
+  },
+  "advisor": {
+    "backend": "claude",
+    "model": "claude-fable-5-2",
+    "effort": "medium"
+  },
+  "instruction_sha": "de5ff47f0ba5e81f52e424121650fda762d89f8af62b58aa1610c97a3a262738",
+  "arm": "reviewer",
+  "config": {
+    "step_limit": 150,
+    "cost_limit": 1.0,
+    "wall_time_limit_seconds": 14400,
+    "max_consecutive_format_errors": 3,
+    "workflow": true,
+    "elision": true,
+    "detectors": true,
+    "gate": true,
+    "budget": true,
+    "budget_time": false,
+    "arm": "reviewer",
+    "elide_every": 10,
+    "elide_keep": 0,
+    "elide_reasoning": true,
+    "context_window": 262144,
+    "max_nudges": 3,
+    "nudge_thresholds": {},
+    "max_gate_rejections": 2,
+    "max_consults": 2,
+    "gate_timeout": 300,
+    "max_untracked_files": 1000,
+    "max_untracked_mb": 50
+  },
+  "code_sha256": {
+    "texts.py": "077d83e6dad29c9905e19a5a96360d65e341976e9ab6ceb77b0e6a073ccf6e2b",
+    "rules.py": "e888a80c3089d2459beead1d676b06d043b20d6114c616901b3e6001b1db3165",
+    "loop.py": "96bb58e879448fc5a9e1a7b6acb032d7ca7c9d8af724d9ad516477f051003c15"
+  },
+  "base": "4d47f09aea6588159979b60893dc2e7fe2a1a457",
+  "repo": "/marimo",
+  "n_tracked": 4575,
+  "baseline_diff_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+  "baseline_untracked": {},
+  "resumed_from": "jobs/main-harness-marimo-team__marimo-9766/marimo-team__marimo-9766__kxirHvF/agent/harness",
+  "trigger": {
+    "event": "submit_pass",
+    "step": 137,
+    "elapsed": 6685.68,
+    "diff_sha": "45587cbbcd561282a67adb636c08d9521c8eb839"
+  },
+  "exit_status": "Submitted",
+  "n_calls": 146,
+  "cost": 0.12164949999999998,
+  "tokens": {
+    "prompt": 4532061,
+    "cached": 3510400,
+    "completion": 97417
+  },
+  "advisor_cost": 0.104633
+}

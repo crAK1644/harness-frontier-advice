@@ -1,0 +1,92 @@
+diff --git a/pkg/controller/jobs/statefulset/statefulset_webhook.go b/pkg/controller/jobs/statefulset/statefulset_webhook.go
+index b4cea359353..5649d60fead 100644
+--- a/pkg/controller/jobs/statefulset/statefulset_webhook.go
++++ b/pkg/controller/jobs/statefulset/statefulset_webhook.go
+@@ -22,6 +22,7 @@ import (
+ 
+ 	appsv1 "k8s.io/api/apps/v1"
+ 	apivalidation "k8s.io/apimachinery/pkg/api/validation"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/labels"
+ 	"k8s.io/apimachinery/pkg/runtime"
+ 	"k8s.io/apimachinery/pkg/util/validation/field"
+@@ -142,21 +143,23 @@ func (wh *Webhook) ValidateUpdate(ctx context.Context, oldObj, newObj runtime.Ob
+ 		groupNameLabelPath,
+ 	)...)
+ 
+-	oldReplicas := ptr.Deref(oldStatefulSet.Spec.Replicas, 1)
+-	newReplicas := ptr.Deref(newStatefulSet.Spec.Replicas, 1)
+-
+-	// Allow only scale down to zero and scale up from zero.
+-	// TODO(#3279): Support custom resizes later
+-	if newReplicas != 0 && oldReplicas != 0 {
+-		allErrs = append(allErrs, apivalidation.ValidateImmutableField(
+-			newStatefulSet.Spec.Replicas,
+-			oldStatefulSet.Spec.Replicas,
+-			replicasPath,
+-		)...)
+-	}
++	if isManagedByKueue(newStatefulSet.Object()) {
++		oldReplicas := ptr.Deref(oldStatefulSet.Spec.Replicas, 1)
++		newReplicas := ptr.Deref(newStatefulSet.Spec.Replicas, 1)
++
++		// Allow only scale down to zero and scale up from zero.
++		// TODO(#3279): Support custom resizes later
++		if newReplicas != 0 && oldReplicas != 0 {
++			allErrs = append(allErrs, apivalidation.ValidateImmutableField(
++				newStatefulSet.Spec.Replicas,
++				oldStatefulSet.Spec.Replicas,
++				replicasPath,
++			)...)
++		}
+ 
+-	if oldReplicas == 0 && newReplicas > 0 && newStatefulSet.Status.Replicas > 0 {
+-		allErrs = append(allErrs, field.Forbidden(replicasPath, "scaling down is still in progress"))
++		if oldReplicas == 0 && newReplicas > 0 && newStatefulSet.Status.Replicas > 0 {
++			allErrs = append(allErrs, field.Forbidden(replicasPath, "scaling down is still in progress"))
++		}
+ 	}
+ 
+ 	return warnings, allErrs.ToAggregate()
+@@ -170,3 +173,13 @@ func GetWorkloadName(statefulSetName string) string {
+ 	// Passing empty UID as it is not available before object creation
+ 	return jobframework.GetWorkloadNameForOwnerWithGVK(statefulSetName, "", gvk)
+ }
++
++func isManagedByKueue(obj client.Object) bool {
++	objectOwner := metav1.GetControllerOf(obj)
++	if objectOwner != nil && jobframework.IsOwnerManagedByKueue(objectOwner) {
++		return false
++	} else if jobframework.QueueNameForObject(obj) != "" {
++		return true
++	}
++	return false
++}
+diff --git a/pkg/util/testingjobs/statefulset/wrappers.go b/pkg/util/testingjobs/statefulset/wrappers.go
+index fe0c4214fd9..bb0ebdca246 100644
+--- a/pkg/util/testingjobs/statefulset/wrappers.go
++++ b/pkg/util/testingjobs/statefulset/wrappers.go
+@@ -97,6 +97,11 @@ func (ss *StatefulSetWrapper) Name(n string) *StatefulSetWrapper {
+ 	return ss
+ }
+ 
++func (ss *StatefulSetWrapper) WithOwnerReference(ownerReference metav1.OwnerReference) *StatefulSetWrapper {
++	ss.OwnerReferences = append(ss.OwnerReferences, ownerReference)
++	return ss
++}
++
+ // PodTemplateSpecLabel sets the label of the pod template spec of the StatefulSet
+ func (ss *StatefulSetWrapper) PodTemplateSpecLabel(k, v string) *StatefulSetWrapper {
+ 	if ss.Spec.Template.Labels == nil {
+@@ -134,6 +139,11 @@ func (ss *StatefulSetWrapper) Replicas(r int32) *StatefulSetWrapper {
+ 	return ss
+ }
+ 
++func (ss *StatefulSetWrapper) StatusReplicas(r int32) *StatefulSetWrapper {
++	ss.Status.Replicas = r
++	return ss
++}
++
+ func (ss *StatefulSetWrapper) PodTemplateSpecPodGroupNameLabel(
+ 	ownerName string, ownerUID types.UID, ownerGVK schema.GroupVersionKind,
+ ) *StatefulSetWrapper {

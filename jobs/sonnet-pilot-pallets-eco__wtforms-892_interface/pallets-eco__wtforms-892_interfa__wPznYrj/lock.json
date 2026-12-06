@@ -1,0 +1,54 @@
+{
+    "schema_version": 2,
+    "task": {
+        "name": "pallets-eco__wtforms-892_interface",
+        "type": "local",
+        "digest": "sha256:88833b2a71460194c07f5f6004227eb8154f34c8a0f9bd2976dd24dfb081232b",
+        "source": "tuning",
+        "path": "tasks/tuning/pallets-eco__wtforms-892_interface"
+    },
+    "install_only": false,
+    "timeout_multiplier": 1.0,
+    "agent_timeout_multiplier": 3.0,
+    "agent": {
+        "name": "claude-code",
+        "model_name": "anthropic/claude-sonnet-5-5",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [
+            "api.anthropic.com"
+        ],
+        "kwargs": {
+            "max_turns": 150,
+            "disable_web_search": true,
+            "version": "2.1.308",
+            "reasoning_effort": "xhigh"
+        },
+        "env": {
+            "CLAUDE_CODE_SUBAGENT_MODEL": "claude-sonnet-5-5",
+            "DISABLE_AUTOUPDATER": "1"
+        },
+        "mcp_servers": []
+    },
+    "bridge_inputs": {},
+    "skills": [],
+    "environment": {
+        "type": "modal",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "extra_docker_compose": [],
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        },
+        "extra_allowed_hosts": []
+    },
+    "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+    }
+}

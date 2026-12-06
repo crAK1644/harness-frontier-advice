@@ -1,0 +1,417 @@
+Updated 0 paths from 7d13c4d1
+   Building apm-cli @ file:///apm
+      Built apm-cli @ file:///apm
+Uninstalled 1 package in 0.99ms
+Installed 1 package in 1ms
+============================= test session starts ==============================
+platform linux -- Python 3.13.14, pytest-9.0.3, pluggy-1.6.0 -- /apm/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /apm
+configfile: pyproject.toml
+plugins: anyio-4.10.0, cov-7.0.0, split-0.11.0, xdist-3.8.0
+collecting ... collected 27 items
+
+tests/integration/test_install_content_hash_roundtrip.py::test_no_resolved_commit_content_hash_reuses_on_disk_package FAILED [  3%]
+tests/integration/test_install_content_hash_roundtrip.py::test_tampered_on_disk_content_triggers_redownload PASSED [  7%]
+tests/integration/test_install_content_hash_roundtrip.py::test_virtual_file_dependency_no_second_download FAILED [ 11%]
+tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_already_exists_skip_download PASSED [ 14%]
+tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_update_refs_with_lockfile_sha_triggers_resolution PASSED [ 18%]
+tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_content_hash_mismatch_forces_redownload PASSED [ 22%]
+tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_registry_enforce_only_skips_cached PASSED [ 25%]
+tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_no_lockfile_no_reference_no_resolve PASSED [ 29%]
+tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_unpinned_git_dep_skips_when_on_disk_hash_matches FAILED [ 33%]
+tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_unpinned_git_dep_no_skip_when_update_refs PASSED [ 37%]
+tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_unpinned_git_dep_no_skip_when_ref_changed PASSED [ 40%]
+tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_unpinned_git_dep_redownloads_when_on_disk_hash_differs PASSED [ 44%]
+tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_unpinned_git_dep_no_skip_when_lockfile_lacks_content_hash PASSED [ 48%]
+tests/unit/install/test_integrate_phase3w5.py::TestIntegrateRootProject::test_no_targets_returns_none PASSED [ 51%]
+tests/unit/install/test_integrate_phase3w5.py::TestIntegrateRootProject::test_no_local_primitives_returns_none PASSED [ 55%]
+tests/unit/install/test_integrate_phase3w5.py::TestIntegrateRootProject::test_exception_in_integrate_returns_none PASSED [ 59%]
+tests/unit/install/test_integrate_phase3w5.py::TestIntegrateRootProject::test_exception_no_logger_still_returns_none PASSED [ 62%]
+tests/unit/install/test_integrate_phase3w5.py::TestCheckCoworkCaps::test_no_targets_skips PASSED [ 66%]
+tests/unit/install/test_integrate_phase3w5.py::TestCheckCoworkCaps::test_no_cowork_target_skips PASSED [ 70%]
+tests/unit/install/test_integrate_phase3w5.py::TestCheckCoworkCaps::test_count_cap_warning PASSED [ 74%]
+tests/unit/install/test_integrate_phase3w5.py::TestCheckCoworkCaps::test_size_cap_warning PASSED [ 77%]
+tests/unit/install/test_integrate_phase3w5.py::TestCheckCoworkCaps::test_cowork_root_not_dir_skips PASSED [ 81%]
+tests/unit/install/test_integrate_phase3w5.py::TestRunIntegrationLoop::test_callback_failure_skips_dep PASSED [ 85%]
+tests/unit/install/test_integrate_phase3w5.py::TestRunIntegrationLoop::test_alias_install_path_used PASSED [ 88%]
+tests/unit/install/test_integrate_phase3w5.py::TestRunIntegrationLoop::test_direct_dep_failure_with_diagnostics PASSED [ 92%]
+tests/unit/install/test_integrate_phase3w5.py::TestRunIntegrationLoop::test_direct_dep_failure_no_diagnostics_uses_logger PASSED [ 96%]
+tests/unit/install/test_integrate_phase3w5.py::TestRunIntegrationLoop::test_root_deltas_accumulated PASSED [100%]
+
+=================================== FAILURES ===================================
+_________ test_no_resolved_commit_content_hash_reuses_on_disk_package __________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_no_resolved_commit_conten0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x2acb244b5220>
+
+    def test_no_resolved_commit_content_hash_reuses_on_disk_package(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """Second install reuses content-hash-verified bytes without re-downloading.
+    
+        The downloader deliberately mutates fixture content on every call. If the
+        second install re-downloads instead of reusing the content-hash-verified
+        install path, the fresh-download supply-chain check sees a different hash
+        from the lockfile and the install fails.
+        """
+        project = tmp_path / "project"
+        _write_project(project)
+        downloader = _ContentHashOnlyDownloader()
+    
+        from apm_cli.deps import github_downloader as _ghd
+    
+        monkeypatch.setattr(
+            _ghd.GitHubPackageDownloader, "download_package", downloader.download_package
+        )
+        runner = CliRunner()
+    
+        first = _run_install(runner, project, monkeypatch)
+        assert first.exit_code == 0, first.output
+    
+        locked = _locked_dep(project)
+        assert locked.get("content_hash"), locked
+        assert not locked.get("resolved_commit"), locked
+        assert downloader.calls == 1
+    
+        second = _run_install(runner, project, monkeypatch)
+>       assert second.exit_code == 0, second.output
+E       AssertionError: [>] Installing dependencies from apm.yml...
+E         [i] Targets: copilot  (source: apm.yml)
+E           [+] acme/fixture-pkg #default
+E         Content hash mismatch for acme/fixture-pkg: expected 
+E         sha256:9df69d5ff72433150e0f6fe5a0df6296214e27125fc6b9d75f35b35d282ff7e5, got 
+E         sha256:8261e87944294c1ce2cd79cf14f063a962f7751756fdb3bbc92badf4f829ae8f. The 
+E         downloaded content differs from the lockfile record. This may indicate a 
+E         supply-chain attack. Use 'apm install --update' to accept new content and update
+E         the lockfile.
+E         [!] Install interrupted after 0.0s.
+E         
+E       assert 1 == 0
+E        +  where 1 = <Result SystemExit(1)>.exit_code
+
+/apm/tests/integration/test_install_content_hash_roundtrip.py:138: AssertionError
+_______________ test_virtual_file_dependency_no_second_download ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_virtual_file_dependency_n0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x2acb2443e7b0>
+
+    def test_virtual_file_dependency_no_second_download(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """A virtual-file dependency (e.g. .apm/instructions/example.instructions.md)
+        produces resolved_commit=None. The second install must succeed without
+        re-downloading, using the content_hash as the sole integrity anchor.
+        """
+        project = tmp_path / "project"
+        project.mkdir(parents=True, exist_ok=True)
+        (project / ".github").mkdir()
+        (project / ".github" / "copilot-instructions.md").write_text("# Project\n", encoding="utf-8")
+        (project / "apm.yml").write_text(
+            yaml.safe_dump(
+                {
+                    "name": "virtual-file-roundtrip",
+                    "version": "1.0.0",
+                    "target": "copilot",
+                    "dependencies": {
+                        "apm": [
+                            "acme/fixture-pkg/.apm/instructions/fixture.instructions.md"
+                        ],
+                        "mcp": [],
+                    },
+                }
+            ),
+            encoding="utf-8",
+        )
+        downloader = _ContentHashOnlyDownloader()
+    
+        from apm_cli.deps import github_downloader as _ghd
+    
+        monkeypatch.setattr(
+            _ghd.GitHubPackageDownloader, "download_package", downloader.download_package
+        )
+        runner = CliRunner()
+    
+        first = _run_install(runner, project, monkeypatch)
+        assert first.exit_code == 0, first.output
+        assert downloader.calls == 1
+    
+        # The lockfile should record a content_hash but no resolved_commit
+        # for the virtual-file dependency.
+        lockfile = yaml.safe_load((project / "apm.lock.yaml").read_text(encoding="utf-8"))
+        deps = lockfile.get("dependencies") or []
+        virtual_dep = next(
+            (
+                dep
+                for dep in deps
+                if "fixture.instructions.md" in dep.get("repo_url", "")
+            ),
+            None,
+        )
+        if virtual_dep is not None:
+            assert virtual_dep.get("content_hash"), (
+                f"virtual-file dep should have content_hash: {virtual_dep}"
+            )
+            assert not virtual_dep.get("resolved_commit"), (
+                f"virtual-file dep should not have resolved_commit: {virtual_dep}"
+            )
+    
+        second = _run_install(runner, project, monkeypatch)
+>       assert second.exit_code == 0, second.output
+E       AssertionError: [>] Installing dependencies from apm.yml...
+E         [i] Targets: copilot  (source: apm.yml)
+E           [+] github.com/acme/fixture-pkg/.apm/instructions/fixture.instructions.md 
+E         #default
+E         Content hash mismatch for 
+E         acme/fixture-pkg/.apm/instructions/fixture.instructions.md: expected 
+E         sha256:9df69d5ff72433150e0f6fe5a0df6296214e27125fc6b9d75f35b35d282ff7e5, got 
+E         sha256:8261e87944294c1ce2cd79cf14f063a962f7751756fdb3bbc92badf4f829ae8f. The 
+E         downloaded content differs from the lockfile record. This may indicate a 
+E         supply-chain attack. Use 'apm install --update' to accept new content and update
+E         the lockfile.
+E         [!] Install interrupted after 0.0s.
+E         
+E       assert 1 == 0
+E        +  where 1 = <Result SystemExit(1)>.exit_code
+
+/apm/tests/integration/test_install_content_hash_roundtrip.py:250: AssertionError
+_ TestResolveDownloadStrategy.test_unpinned_git_dep_skips_when_on_disk_hash_matches _
+
+self = <tests.unit.install.test_integrate_phase3w5.TestResolveDownloadStrategy object at 0x2acb2433dbf0>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_unpinned_git_dep_skips_wh0')
+
+    def test_unpinned_git_dep_skips_when_on_disk_hash_matches(self, tmp_path: Path) -> None:
+        """Issue #1548: when a git dep has no resolved_commit (e.g. ADO partial-clone
+        fallback couldn't pin a SHA) but the lockfile recorded a content_hash, the
+        second install must NOT re-download if the on-disk content still hashes to
+        the recorded value.  Previously the cache-skip was bypassed and the fresh
+        download could trip the supply-chain mismatch check with a false positive.
+        """
+        from apm_cli.install.phases.integrate import _resolve_download_strategy
+    
+        ctx = _make_ctx(tmp_path)
+    
+        locked_dep = MagicMock()
+        # No pinned commit -- mirrors the partial-clone-fallback path.
+        locked_dep.resolved_commit = None
+        locked_dep.content_hash = "deadbeef"
+        # Not a registry dep.
+        locked_dep.source = "git"
+        locked_dep.registry_prefix = None
+    
+        lf = MagicMock()
+        lf.get_dependency.return_value = locked_dep
+        ctx.existing_lockfile = lf
+    
+        dep_ref = _make_dep_ref(reference=None)
+        install_path = tmp_path / "pkg"
+        install_path.mkdir()
+    
+        with (
+            patch("apm_cli.drift.detect_ref_change", return_value=False),
+            patch("apm_cli.install.phases.heal.run_heal_chain", return_value=(False, False)),
+            patch(
+                "apm_cli.utils.content_hash.verify_package_hash",
+                return_value=True,
+            ),
+        ):
+            _resolved_ref, skip_download, _locked, _changed = _resolve_download_strategy(
+                ctx, dep_ref, install_path
+            )
+    
+>       assert skip_download, (
+            "unpinned git dep with on-disk content matching lockfile content_hash "
+            "must skip re-download (issue #1548)"
+        )
+E       AssertionError: unpinned git dep with on-disk content matching lockfile content_hash must skip re-download (issue #1548)
+E       assert False
+
+tests/unit/install/test_integrate_phase3w5.py:255: AssertionError
+-------------- generated xml file: /tmp/rebench-test-results.xml ---------------
+=========================== short test summary info ============================
+FAILED tests/integration/test_install_content_hash_roundtrip.py::test_no_resolved_commit_content_hash_reuses_on_disk_package
+FAILED tests/integration/test_install_content_hash_roundtrip.py::test_virtual_file_dependency_no_second_download
+FAILED tests/unit/install/test_integrate_phase3w5.py::TestResolveDownloadStrategy::test_unpinned_git_dep_skips_when_on_disk_hash_matches
+========================= 3 failed, 24 passed in 1.23s =========================
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="27" time="1.229" timestamp="2026-11-17T15:02:39.150236+00:00" hostname="modal"><testcase classname="tests.integration.test_install_content_hash_roundtrip" name="test_no_resolved_commit_content_hash_reuses_on_disk_package" time="0.085"><failure message="AssertionError: [&gt;] Installing dependencies from apm.yml...&#10;  [i] Targets: copilot  (source: apm.yml)&#10;    [+] acme/fixture-pkg #default&#10;  Content hash mismatch for acme/fixture-pkg: expected &#10;  sha256:9df69d5ff72433150e0f6fe5a0df6296214e27125fc6b9d75f35b35d282ff7e5, got &#10;  sha256:8261e87944294c1ce2cd79cf14f063a962f7751756fdb3bbc92badf4f829ae8f. The &#10;  downloaded content differs from the lockfile record. This may indicate a &#10;  supply-chain attack. Use 'apm install --update' to accept new content and update&#10;  the lockfile.&#10;  [!] Install interrupted after 0.0s.&#10;  &#10;assert 1 == 0&#10; +  where 1 = &lt;Result SystemExit(1)&gt;.exit_code">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_no_resolved_commit_conten0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2acb244b5220&gt;
+
+    def test_no_resolved_commit_content_hash_reuses_on_disk_package(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -&gt; None:
+        """Second install reuses content-hash-verified bytes without re-downloading.
+    
+        The downloader deliberately mutates fixture content on every call. If the
+        second install re-downloads instead of reusing the content-hash-verified
+        install path, the fresh-download supply-chain check sees a different hash
+        from the lockfile and the install fails.
+        """
+        project = tmp_path / "project"
+        _write_project(project)
+        downloader = _ContentHashOnlyDownloader()
+    
+        from apm_cli.deps import github_downloader as _ghd
+    
+        monkeypatch.setattr(
+            _ghd.GitHubPackageDownloader, "download_package", downloader.download_package
+        )
+        runner = CliRunner()
+    
+        first = _run_install(runner, project, monkeypatch)
+        assert first.exit_code == 0, first.output
+    
+        locked = _locked_dep(project)
+        assert locked.get("content_hash"), locked
+        assert not locked.get("resolved_commit"), locked
+        assert downloader.calls == 1
+    
+        second = _run_install(runner, project, monkeypatch)
+&gt;       assert second.exit_code == 0, second.output
+E       AssertionError: [&gt;] Installing dependencies from apm.yml...
+E         [i] Targets: copilot  (source: apm.yml)
+E           [+] acme/fixture-pkg #default
+E         Content hash mismatch for acme/fixture-pkg: expected 
+E         sha256:9df69d5ff72433150e0f6fe5a0df6296214e27125fc6b9d75f35b35d282ff7e5, got 
+E         sha256:8261e87944294c1ce2cd79cf14f063a962f7751756fdb3bbc92badf4f829ae8f. The 
+E         downloaded content differs from the lockfile record. This may indicate a 
+E         supply-chain attack. Use 'apm install --update' to accept new content and update
+E         the lockfile.
+E         [!] Install interrupted after 0.0s.
+E         
+E       assert 1 == 0
+E        +  where 1 = &lt;Result SystemExit(1)&gt;.exit_code
+
+/apm/tests/integration/test_install_content_hash_roundtrip.py:138: AssertionError</failure></testcase><testcase classname="tests.integration.test_install_content_hash_roundtrip" name="test_tampered_on_disk_content_triggers_redownload" time="0.027" /><testcase classname="tests.integration.test_install_content_hash_roundtrip" name="test_virtual_file_dependency_no_second_download" time="0.031"><failure message="AssertionError: [&gt;] Installing dependencies from apm.yml...&#10;  [i] Targets: copilot  (source: apm.yml)&#10;    [+] github.com/acme/fixture-pkg/.apm/instructions/fixture.instructions.md &#10;  #default&#10;  Content hash mismatch for &#10;  acme/fixture-pkg/.apm/instructions/fixture.instructions.md: expected &#10;  sha256:9df69d5ff72433150e0f6fe5a0df6296214e27125fc6b9d75f35b35d282ff7e5, got &#10;  sha256:8261e87944294c1ce2cd79cf14f063a962f7751756fdb3bbc92badf4f829ae8f. The &#10;  downloaded content differs from the lockfile record. This may indicate a &#10;  supply-chain attack. Use 'apm install --update' to accept new content and update&#10;  the lockfile.&#10;  [!] Install interrupted after 0.0s.&#10;  &#10;assert 1 == 0&#10; +  where 1 = &lt;Result SystemExit(1)&gt;.exit_code">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_virtual_file_dependency_n0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2acb2443e7b0&gt;
+
+    def test_virtual_file_dependency_no_second_download(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -&gt; None:
+        """A virtual-file dependency (e.g. .apm/instructions/example.instructions.md)
+        produces resolved_commit=None. The second install must succeed without
+        re-downloading, using the content_hash as the sole integrity anchor.
+        """
+        project = tmp_path / "project"
+        project.mkdir(parents=True, exist_ok=True)
+        (project / ".github").mkdir()
+        (project / ".github" / "copilot-instructions.md").write_text("# Project\n", encoding="utf-8")
+        (project / "apm.yml").write_text(
+            yaml.safe_dump(
+                {
+                    "name": "virtual-file-roundtrip",
+                    "version": "1.0.0",
+                    "target": "copilot",
+                    "dependencies": {
+                        "apm": [
+                            "acme/fixture-pkg/.apm/instructions/fixture.instructions.md"
+                        ],
+                        "mcp": [],
+                    },
+                }
+            ),
+            encoding="utf-8",
+        )
+        downloader = _ContentHashOnlyDownloader()
+    
+        from apm_cli.deps import github_downloader as _ghd
+    
+        monkeypatch.setattr(
+            _ghd.GitHubPackageDownloader, "download_package", downloader.download_package
+        )
+        runner = CliRunner()
+    
+        first = _run_install(runner, project, monkeypatch)
+        assert first.exit_code == 0, first.output
+        assert downloader.calls == 1
+    
+        # The lockfile should record a content_hash but no resolved_commit
+        # for the virtual-file dependency.
+        lockfile = yaml.safe_load((project / "apm.lock.yaml").read_text(encoding="utf-8"))
+        deps = lockfile.get("dependencies") or []
+        virtual_dep = next(
+            (
+                dep
+                for dep in deps
+                if "fixture.instructions.md" in dep.get("repo_url", "")
+            ),
+            None,
+        )
+        if virtual_dep is not None:
+            assert virtual_dep.get("content_hash"), (
+                f"virtual-file dep should have content_hash: {virtual_dep}"
+            )
+            assert not virtual_dep.get("resolved_commit"), (
+                f"virtual-file dep should not have resolved_commit: {virtual_dep}"
+            )
+    
+        second = _run_install(runner, project, monkeypatch)
+&gt;       assert second.exit_code == 0, second.output
+E       AssertionError: [&gt;] Installing dependencies from apm.yml...
+E         [i] Targets: copilot  (source: apm.yml)
+E           [+] github.com/acme/fixture-pkg/.apm/instructions/fixture.instructions.md 
+E         #default
+E         Content hash mismatch for 
+E         acme/fixture-pkg/.apm/instructions/fixture.instructions.md: expected 
+E         sha256:9df69d5ff72433150e0f6fe5a0df6296214e27125fc6b9d75f35b35d282ff7e5, got 
+E         sha256:8261e87944294c1ce2cd79cf14f063a962f7751756fdb3bbc92badf4f829ae8f. The 
+E         downloaded content differs from the lockfile record. This may indicate a 
+E         supply-chain attack. Use 'apm install --update' to accept new content and update
+E         the lockfile.
+E         [!] Install interrupted after 0.0s.
+E         
+E       assert 1 == 0
+E        +  where 1 = &lt;Result SystemExit(1)&gt;.exit_code
+
+/apm/tests/integration/test_install_content_hash_roundtrip.py:250: AssertionError</failure></testcase><testcase classname="tests.unit.install.test_integrate_phase3w5.TestResolveDownloadStrategy" name="test_already_exists_skip_download" time="0.002" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestResolveDownloadStrategy" name="test_update_refs_with_lockfile_sha_triggers_resolution" time="0.002" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestResolveDownloadStrategy" name="test_content_hash_mismatch_forces_redownload" time="0.002" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestResolveDownloadStrategy" name="test_registry_enforce_only_skips_cached" time="0.002" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestResolveDownloadStrategy" name="test_no_lockfile_no_reference_no_resolve" time="0.001" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestResolveDownloadStrategy" name="test_unpinned_git_dep_skips_when_on_disk_hash_matches" time="0.002"><failure message="AssertionError: unpinned git dep with on-disk content matching lockfile content_hash must skip re-download (issue #1548)&#10;assert False">self = &lt;tests.unit.install.test_integrate_phase3w5.TestResolveDownloadStrategy object at 0x2acb2433dbf0&gt;
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_unpinned_git_dep_skips_wh0')
+
+    def test_unpinned_git_dep_skips_when_on_disk_hash_matches(self, tmp_path: Path) -&gt; None:
+        """Issue #1548: when a git dep has no resolved_commit (e.g. ADO partial-clone
+        fallback couldn't pin a SHA) but the lockfile recorded a content_hash, the
+        second install must NOT re-download if the on-disk content still hashes to
+        the recorded value.  Previously the cache-skip was bypassed and the fresh
+        download could trip the supply-chain mismatch check with a false positive.
+        """
+        from apm_cli.install.phases.integrate import _resolve_download_strategy
+    
+        ctx = _make_ctx(tmp_path)
+    
+        locked_dep = MagicMock()
+        # No pinned commit -- mirrors the partial-clone-fallback path.
+        locked_dep.resolved_commit = None
+        locked_dep.content_hash = "deadbeef"
+        # Not a registry dep.
+        locked_dep.source = "git"
+        locked_dep.registry_prefix = None
+    
+        lf = MagicMock()
+        lf.get_dependency.return_value = locked_dep
+        ctx.existing_lockfile = lf
+    
+        dep_ref = _make_dep_ref(reference=None)
+        install_path = tmp_path / "pkg"
+        install_path.mkdir()
+    
+        with (
+            patch("apm_cli.drift.detect_ref_change", return_value=False),
+            patch("apm_cli.install.phases.heal.run_heal_chain", return_value=(False, False)),
+            patch(
+                "apm_cli.utils.content_hash.verify_package_hash",
+                return_value=True,
+            ),
+        ):
+            _resolved_ref, skip_download, _locked, _changed = _resolve_download_strategy(
+                ctx, dep_ref, install_path
+            )
+    
+&gt;       assert skip_download, (
+            "unpinned git dep with on-disk content matching lockfile content_hash "
+            "must skip re-download (issue #1548)"
+        )
+E       AssertionError: unpinned git dep with on-disk content matching lockfile content_hash must skip re-download (issue #1548)
+E       assert False
+
+tests/unit/install/test_integrate_phase3w5.py:255: AssertionError</failure></testcase><testcase classname="tests.unit.install.test_integrate_phase3w5.TestResolveDownloadStrategy" name="test_unpinned_git_dep_no_skip_when_update_refs" time="0.002" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestResolveDownloadStrategy" name="test_unpinned_git_dep_no_skip_when_ref_changed" time="0.002" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestResolveDownloadStrategy" name="test_unpinned_git_dep_redownloads_when_on_disk_hash_differs" time="0.002" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestResolveDownloadStrategy" name="test_unpinned_git_dep_no_skip_when_lockfile_lacks_content_hash" time="0.001" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestIntegrateRootProject" name="test_no_targets_returns_none" time="0.001" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestIntegrateRootProject" name="test_no_local_primitives_returns_none" time="0.001" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestIntegrateRootProject" name="test_exception_in_integrate_returns_none" time="0.003" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestIntegrateRootProject" name="test_exception_no_logger_still_returns_none" time="0.004" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestCheckCoworkCaps" name="test_no_targets_skips" time="0.001" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestCheckCoworkCaps" name="test_no_cowork_target_skips" time="0.001" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestCheckCoworkCaps" name="test_count_cap_warning" time="0.005" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestCheckCoworkCaps" name="test_size_cap_warning" time="0.002" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestCheckCoworkCaps" name="test_cowork_root_not_dir_skips" time="0.001" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestRunIntegrationLoop" name="test_callback_failure_skips_dep" time="0.002" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestRunIntegrationLoop" name="test_alias_install_path_used" time="0.001" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestRunIntegrationLoop" name="test_direct_dep_failure_with_diagnostics" time="0.002" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestRunIntegrationLoop" name="test_direct_dep_failure_no_diagnostics_uses_logger" time="0.002" /><testcase classname="tests.unit.install.test_integrate_phase3w5.TestRunIntegrationLoop" name="test_root_deltas_accumulated" time="0.001" /></testsuite></testsuites>Updated 1 path from 7d13c4d1
+SWE-rebench parser: parse_log_pytest
+SWE-rebench results:
+FAILED

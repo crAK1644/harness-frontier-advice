@@ -1,0 +1,27 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+.claude/settings.local.json
+
+# Pinned Claude Code CLI binary (Anthropic's, not ours to redistribute)
+vendor/
+
+# Downloaded SWE-rebench task copies; harness/scripts/prepare_tasks.py and make_tuning_tasks.py rebuild them
+tasks/
+
+# Style zips (the .sty files are kept)
+*.zip
+
+# LaTeX build files
+*.aux
+CMPE586*.log
+CMPE586*.out
+
+# Run logs: keep results, steps, usage, events and verifier output.
+# trajectory.json repeats steps.jsonl (1.7 GB); snapshots are sandbox archives;
+# Sonnet-alone agent/ folders hold Claude Code session and account files.
+jobs/**/trajectory.json
+jobs/**/snapshots/
+jobs/sonnet-*/**/agent/
+jobs/.evren-slots/

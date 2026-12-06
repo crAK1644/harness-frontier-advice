@@ -1,0 +1,98 @@
+{"variant": "none", "calls": 10, "ok": 10, "repeat_misses": "0/9", "cached_frac": [0.0, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92], "latency_s": [2.62, 0.85, 1.44, 1.18, 0.87, 0.9, 1.03, 6.05, 4.29, 2.51], "quota": 54962, "errors": []}
+{"variant": "user", "calls": 10, "ok": 10, "repeat_misses": "0/9", "cached_frac": [0.0, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92], "latency_s": [1.8, 1.13, 0.75, 0.54, 1.75, 2.56, 0.54, 8.74, 3.41, 0.62], "quota": 54742, "errors": []}
+{"variant": "portal", "calls": 10, "ok": 10, "repeat_misses": "0/9", "cached_frac": [0.0, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92], "latency_s": [4.44, 0.87, 1.36, 0.6, 0.58, 1.38, 4.24, 0.88, 1.37, 1.37], "quota": 54672, "errors": []}
+{"variant": "cookies", "calls": 10, "ok": 10, "repeat_misses": "0/9", "cached_frac": [0.0, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92], "latency_s": [2.41, 1.16, 1.07, 0.62, 1.54, 1.15, 0.55, 0.62, 1.74, 1.22], "quota": 54822, "errors": []}
+{"variant": "conc8", "calls": 32, "ok": 32, "repeat_misses": "0/24", "cached_frac": [0.0, 0.92, 0.92, 0.92, 0.0, 0.92, 0.92, 0.92, 0.0, 0.92, 0.92, 0.92, 0.0, 0.92, 0.92, 0.92, 0.0, 0.92, 0.92, 0.92, 0.0, 0.92, 0.92, 0.92, 0.0, 0.92, 0.92, 0.92, 0.0, 0.92, 0.92, 0.92], "latency_s": [15.45, 2.97, 0.78, 0.76, 16.31, 2.24, 0.97, 1.17, 14.8, 3.58, 0.77, 0.76, 10.64, 5.12, 0.81, 0.74, 12.02, 4.68, 0.7, 0.8, 12.83, 3.85, 0.72, 0.79, 11.44, 4.79, 0.57, 0.83, 13.62, 4.49, 0.92, 0.84], "quota": 294428, "errors": []}
+{
+ "header_names": [
+  "access-control-expose-headers",
+  "cache-control",
+  "content-length",
+  "content-security-policy",
+  "content-type",
+  "date",
+  "permissions-policy",
+  "pragma",
+  "referrer-policy",
+  "strict-transport-security",
+  "vary",
+  "x-content-type-options",
+  "x-evren-credits-held",
+  "x-evren-credits-remaining",
+  "x-evren-daily-limit-tokens",
+  "x-evren-daily-remaining-tokens",
+  "x-evren-daily-reset",
+  "x-evren-quota-weight",
+  "x-evren-routed-model",
+  "x-frame-options",
+  "x-ratelimit-limit-requests",
+  "x-ratelimit-limit-tokens",
+  "x-ratelimit-remaining-requests",
+  "x-ratelimit-remaining-tokens",
+  "x-ratelimit-reset",
+  "x-request-id",
+  "x-xss-protection"
+ ],
+ "varying": {
+  "x-ratelimit-remaining-requests": [
+   "1177",
+   "1178",
+   "1179",
+   "1180",
+   "1181",
+   "1182",
+   "1183",
+   "1184",
+   "1185",
+   "1186",
+   "1187",
+   "1188"
+  ],
+  "x-ratelimit-remaining-tokens": [
+   "1863146",
+   "1891001",
+   "1909349",
+   "1943149",
+   "1955553",
+   "1976884",
+   "1984168",
+   "1987709",
+   "1991249",
+   "1994790",
+   "1995284",
+   "1996704"
+  ],
+  "x-ratelimit-reset": [
+   "1793720520",
+   "1793720580",
+   "1793720640",
+   "1793720700"
+  ],
+  "x-evren-daily-remaining-tokens": [
+   "6814877",
+   "6822923",
+   "6842745",
+   "6844805",
+   "6846663",
+   "6850778",
+   "6863692",
+   "6866688",
+   "6870607",
+   "6874525",
+   "6878605",
+   "6883491"
+  ],
+  "content-length": [
+   "732",
+   "734",
+   "735"
+  ]
+ },
+ "evren_usage_keys": [
+  "credits_held_cr",
+  "credits_remaining_cr",
+  "routed_model"
+ ],
+ "spent": 513626
+}
+exit=0

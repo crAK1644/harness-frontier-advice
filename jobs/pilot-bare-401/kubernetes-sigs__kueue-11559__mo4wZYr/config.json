@@ -1,0 +1,22 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/kubernetes-sigs__kueue-11559",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "kubernetes-sigs__kueue-11559__mo4wZYr",
+    "trials_dir": "jobs/pilot-bare",
+    "agent_timeout_multiplier": 1.2,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen/qwen3.8-27b",
+        "kwargs": {
+            "mode": "bare"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit"
+    },
+    "job_id": "0578afba-023c-4841-8402-344dcbebf2e7"
+}

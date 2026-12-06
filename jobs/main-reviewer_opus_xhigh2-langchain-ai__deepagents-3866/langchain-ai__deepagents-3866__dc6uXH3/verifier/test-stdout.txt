@@ -1,0 +1,38 @@
+Updated 1 path from a70938e6
+   Building deepagents @ file:///deepagents/libs/deepagents
+Downloading tiktoken (1.1MiB)
+Downloading pygments (1.2MiB)
+Downloading ty (11.5MiB)
+Downloading openai (1.1MiB)
+Downloading numpy (15.8MiB)
+Downloading ruff (10.8MiB)
+ Downloading tiktoken
+ Downloading pygments
+ Downloading ty
+ Downloading ruff
+ Downloading openai
+ Downloading numpy
+      Built deepagents @ file:///deepagents/libs/deepagents
+Uninstalled 1 package in 0.48ms
+Installed 48 packages in 178ms
+============================= test session starts ==============================
+platform linux -- Python 3.13.14, pytest-9.0.3, pluggy-1.6.0 -- /deepagents/libs/deepagents/.venv/bin/python3
+codspeed: 5.0.3 (disabled, mode: walltime, callgraph: enabled, timer_resolution: 1.0ns)
+cachedir: .pytest_cache
+benchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: /deepagents/libs/deepagents
+configfile: pyproject.toml
+plugins: timeout-2.4.0, socket-0.7.0, asyncio-1.4.0, cov-7.0.0, recording-0.13.4, xdist-3.8.0, benchmark-5.2.3, syrupy-5.1.0, codspeed-5.0.3, anyio-4.12.1, langsmith-0.8.11
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 264 items / 261 deselected / 3 selected
+
+tests/unit_tests/test_middleware.py::TestFilesystemMiddleware::test_glob_timeout_returns_error_message PASSED [ 33%]
+tests/unit_tests/test_middleware.py::TestFilesystemMiddleware::test_glob_timeout_does_not_stall_subsequent_calls PASSED [ 66%]
+tests/unit_tests/test_middleware_async.py::TestFilesystemMiddlewareAsync::test_glob_timeout_returns_error_message_async PASSED [100%]
+
+-------------- generated xml file: /tmp/rebench-test-results.xml ---------------
+====================== 3 passed, 261 deselected in 2.05s =======================
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="3" time="2.048" timestamp="2026-11-21T02:46:32.498340+00:00" hostname="modal"><testcase classname="tests.unit_tests.test_middleware.TestFilesystemMiddleware" name="test_glob_timeout_returns_error_message" time="0.523" /><testcase classname="tests.unit_tests.test_middleware.TestFilesystemMiddleware" name="test_glob_timeout_does_not_stall_subsequent_calls" time="0.525" /><testcase classname="tests.unit_tests.test_middleware_async.TestFilesystemMiddlewareAsync" name="test_glob_timeout_returns_error_message_async" time="0.525" /></testsuite></testsuites>Updated 1 path from a70938e6
+SWE-rebench parser: parse_log_pytest
+SWE-rebench results:
+PASSED

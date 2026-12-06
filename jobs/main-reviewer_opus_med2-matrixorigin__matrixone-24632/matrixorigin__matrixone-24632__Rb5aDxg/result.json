@@ -1,0 +1,146 @@
+{
+    "id": "073ee685-c3dd-4b57-9b32-f5bcd6a6f80b",
+    "task_name": "ibragim-badertdinov/matrixorigin__matrixone-24632",
+    "trial_name": "matrixorigin__matrixone-24632__Rb5aDxg",
+    "trial_uri": "file:///Users/ayberkkarataban/CMPE586/jobs/main-reviewer_opus_med2-matrixorigin__matrixone-24632/matrixorigin__matrixone-24632__Rb5aDxg",
+    "task_id": {
+        "path": "tasks/swe-rebench-07-2026/matrixorigin__matrixone-24632"
+    },
+    "source": "swe-rebench-07-2026",
+    "task_checksum": "e718ffe1c38f35498fc224511605dd1063058590073b3a6a16a0fb805bc3a630",
+    "config": {
+        "task": {
+            "path": "tasks/swe-rebench-07-2026/matrixorigin__matrixone-24632",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench-07-2026"
+        },
+        "trial_name": "matrixorigin__matrixone-24632__Rb5aDxg",
+        "trials_dir": "jobs/main-reviewer_opus_med2-matrixorigin__matrixone-24632",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 6.9,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.agent:HarnessAgent",
+            "import_path": null,
+            "model_name": "qwen3.8-flash-next",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "backend": "evren",
+                "mode": "harness",
+                "arm": "reviewer",
+                "advisor_model": "claude-opus-5-5",
+                "advisor_effort": "medium",
+                "resume_from": "jobs/main-harness-matrixorigin__matrixone-24632"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {
+                "sandbox_timeout_secs": 21600,
+                "sandbox_idle_timeout_secs": 3600
+            },
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "f9d55d03-2dee-4332-99c4-7b5260a72e89",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "cmpe586-harness",
+        "version": "0.1.0",
+        "model_info": {
+            "name": "qwen3.8-flash-next",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 5840287,
+        "n_cache_tokens": 4795200,
+        "n_output_tokens": 118909,
+        "cost_usd": 0.1282905,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "exit_status": "Submitted",
+            "cap": null,
+            "n_calls": 146,
+            "arm": "reviewer",
+            "consults": 2,
+            "advisor_list_cost": 0.097273,
+            "gate_rejections": 0,
+            "detectors_fired": [
+                "no_progress",
+                "thrash"
+            ],
+            "harness_dir": "jobs/main-reviewer_opus_med2-matrixorigin__matrixone-24632/matrixorigin__matrixone-24632__Rb5aDxg/agent/harness"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-17T00:00:18.060127Z",
+    "finished_at": "2026-11-17T00:21:14.840061Z",
+    "environment_setup": {
+        "started_at": "2026-11-17T00:00:18.189120Z",
+        "finished_at": "2026-11-17T00:00:20.832546Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-17T00:00:20.832648Z",
+        "finished_at": "2026-11-17T00:00:20.832741Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-17T00:00:20.832898Z",
+        "finished_at": "2026-11-17T00:20:59.426033Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-17T00:21:04.883553Z",
+        "finished_at": "2026-11-17T00:21:14.137238Z"
+    },
+    "step_results": null
+}

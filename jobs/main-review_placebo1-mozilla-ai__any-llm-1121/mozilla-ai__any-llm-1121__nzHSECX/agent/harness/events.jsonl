@@ -1,0 +1,11 @@
+{"event": "replay", "step": 79, "elapsed": 4101.88, "command": "cd /any-llm && timeout 120 .venv/bin/pip install -q ruff mypy 2>&1 | tail -3; .venv/bin/ruff --version; .venv/bin/mypy --version", "returncode": 0}
+{"event": "replay", "step": 79, "elapsed": 4106.5, "command": "cd /any-llm && which uv; timeout 180 uv pip install --python .venv/bin/python -q ruff 2>&1 | tail -3; ls .venv/bin | grep -i ruff", "returncode": 1}
+{"event": "restore", "step": 78, "elapsed": 4109.59, "diff_ok": true, "untracked_ok": true}
+{"event": "resume", "step": 79, "elapsed": 4109.6, "trigger": {"event": "submit_pass", "step": 79, "elapsed": 4104.62, "diff_sha": "612e5a8acf0e0a840107f1d0aff770ea07ab900a"}, "cut": 78, "before": true}
+{"event": "gate", "step": 79, "elapsed": 4114.48, "reason": "", "rejected": false, "text": ""}
+{"event": "submit_pass", "step": 79, "elapsed": 4114.48, "diff_sha": "612e5a8acf0e0a840107f1d0aff770ea07ab900a"}
+{"event": "consult", "step": 79, "elapsed": 4114.48, "kind": "review", "advisor": false, "detector": ""}
+{"event": "elide", "step": 80, "elapsed": 4193.86, "watermark": 70}
+{"event": "gate", "step": 89, "elapsed": 4727.44, "reason": "", "rejected": false, "text": ""}
+{"event": "submit_pass", "step": 89, "elapsed": 4727.44, "diff_sha": "612e5a8acf0e0a840107f1d0aff770ea07ab900a"}
+{"event": "exit", "step": 89, "elapsed": 4728.08, "exit_status": "Submitted", "cap": null}

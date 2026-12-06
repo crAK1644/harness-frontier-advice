@@ -1,0 +1,150 @@
+diff --git a/internal/cmd/manager/instance/run/lifecycle/run.go b/internal/cmd/manager/instance/run/lifecycle/run.go
+index 6fde183430..d5d8036d5d 100644
+--- a/internal/cmd/manager/instance/run/lifecycle/run.go
++++ b/internal/cmd/manager/instance/run/lifecycle/run.go
+@@ -22,6 +22,7 @@ import (
+ 	"fmt"
+ 	"sync"
+ 
++	"github.com/blang/semver"
+ 	"github.com/cloudnative-pg/machinery/pkg/log"
+ 	"github.com/jackc/pgx/v5"
+ 
+@@ -149,7 +150,7 @@ func configureInstancePermissions(ctx context.Context, instance *postgres.Instan
+ 		return nil
+ 	}
+ 
+-	majorVersion, err := postgresutils.GetMajorVersion(instance.PgData)
++	pgVersion, err := postgresutils.GetPgdataVersion(instance.PgData)
+ 	if err != nil {
+ 		return fmt.Errorf("while getting major version: %w", err)
+ 	}
+@@ -179,7 +180,7 @@ func configureInstancePermissions(ctx context.Context, instance *postgres.Instan
+ 		return err
+ 	}
+ 
+-	err = configurePgRewindPrivileges(majorVersion, hasSuperuser, tx)
++	err = configurePgRewindPrivileges(pgVersion, hasSuperuser, tx)
+ 	if err != nil {
+ 		_ = tx.Rollback()
+ 		return err
+@@ -227,10 +228,10 @@ func configureStreamingReplicaUser(tx *sql.Tx) (bool, error) {
+ }
+ 
+ // configurePgRewindPrivileges ensures that the StreamingReplicationUser has enough rights to execute pg_rewind
+-func configurePgRewindPrivileges(majorVersion int, hasSuperuser bool, tx *sql.Tx) error {
++func configurePgRewindPrivileges(pgVersion semver.Version, hasSuperuser bool, tx *sql.Tx) error {
+ 	// We need the superuser bit for the streaming-replication user since pg_rewind in PostgreSQL <= 10
+ 	// will require it.
+-	if majorVersion <= 10 {
++	if pgVersion.Major <= 10 {
+ 		if !hasSuperuser {
+ 			_, err := tx.Exec(fmt.Sprintf(
+ 				"ALTER USER %v SUPERUSER",
+diff --git a/pkg/management/postgres/configuration.go b/pkg/management/postgres/configuration.go
+index 1cc414ea92..3c0b29e399 100644
+--- a/pkg/management/postgres/configuration.go
++++ b/pkg/management/postgres/configuration.go
+@@ -27,10 +27,12 @@ import (
+ 
+ 	"github.com/cloudnative-pg/machinery/pkg/fileutils"
+ 	"github.com/cloudnative-pg/machinery/pkg/log"
++	"github.com/cloudnative-pg/machinery/pkg/postgres/version"
+ 
+ 	apiv1 "github.com/cloudnative-pg/cloudnative-pg/api/v1"
+ 	"github.com/cloudnative-pg/cloudnative-pg/pkg/configfile"
+ 	"github.com/cloudnative-pg/cloudnative-pg/pkg/management/postgres/constants"
++	postgresutils "github.com/cloudnative-pg/cloudnative-pg/pkg/management/postgres/utils"
+ 	"github.com/cloudnative-pg/cloudnative-pg/pkg/postgres"
+ 	"github.com/cloudnative-pg/cloudnative-pg/pkg/postgres/replication"
+ 	"github.com/cloudnative-pg/cloudnative-pg/pkg/utils"
+@@ -65,11 +67,12 @@ func (instance *Instance) RefreshConfigurationFilesFromCluster(
+ 	cluster *apiv1.Cluster,
+ 	preserveUserSettings bool,
+ ) (bool, error) {
+-	postgresConfiguration, sha256, err := createPostgresqlConfiguration(cluster, preserveUserSettings)
++	pgVersion, err := postgresutils.GetPgdataVersion(instance.PgData)
+ 	if err != nil {
+ 		return false, err
+ 	}
+ 
++	postgresConfiguration, sha256 := createPostgresqlConfiguration(cluster, preserveUserSettings, pgVersion.Major)
+ 	postgresConfigurationChanged, err := InstallPgDataFileContent(
+ 		ctx,
+ 		instance.PgData,
+@@ -376,16 +379,14 @@ func (instance *Instance) migratePostgresAutoConfFile(ctx context.Context) (bool
+ 
+ // createPostgresqlConfiguration creates the PostgreSQL configuration to be
+ // used for this cluster and return it and its sha256 checksum
+-func createPostgresqlConfiguration(cluster *apiv1.Cluster, preserveUserSettings bool) (string, string, error) {
+-	// Extract the PostgreSQL major version
+-	fromVersion, err := cluster.GetPostgresqlVersion()
+-	if err != nil {
+-		return "", "", err
+-	}
+-
++func createPostgresqlConfiguration(
++	cluster *apiv1.Cluster,
++	preserveUserSettings bool,
++	majorVersion uint64,
++) (string, string) {
+ 	info := postgres.ConfigurationInfo{
+ 		Settings:                         postgres.CnpgConfigurationSettings,
+-		Version:                          fromVersion,
++		Version:                          version.New(majorVersion, 0),
+ 		UserSettings:                     cluster.Spec.PostgresConfiguration.Parameters,
+ 		IncludingSharedPreloadLibraries:  true,
+ 		AdditionalSharedPreloadLibraries: cluster.Spec.PostgresConfiguration.AdditionalLibraries,
+@@ -417,8 +418,7 @@ func createPostgresqlConfiguration(cluster *apiv1.Cluster, preserveUserSettings
+ 		info.RecoveryMinApplyDelay = cluster.Spec.ReplicaCluster.MinApplyDelay.Duration
+ 	}
+ 
+-	conf, sha256 := postgres.CreatePostgresqlConfFile(postgres.CreatePostgresqlConfiguration(info))
+-	return conf, sha256, nil
++	return postgres.CreatePostgresqlConfFile(postgres.CreatePostgresqlConfiguration(info))
+ }
+ 
+ // configurePostgresForImport configures Postgres to be optimized for the firt import
+diff --git a/pkg/management/postgres/utils/version.go b/pkg/management/postgres/utils/version.go
+index 23f99846e0..348a132dc3 100644
+--- a/pkg/management/postgres/utils/version.go
++++ b/pkg/management/postgres/utils/version.go
+@@ -38,25 +38,30 @@ func GetPgVersion(db *sql.DB) (*semver.Version, error) {
+ }
+ 
+ func parseVersionNum(versionNum string) (*semver.Version, error) {
+-	versionInt, err := strconv.Atoi(versionNum)
++	versionInt, err := strconv.ParseUint(versionNum, 10, 64)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+ 
+ 	return &semver.Version{
+-		Major: uint64(versionInt / 10000),       //nolint:gosec
+-		Minor: uint64((versionInt / 100) % 100), //nolint:gosec
+-		Patch: uint64(versionInt % 100),         //nolint:gosec
++		Major: versionInt / 10000,
++		Minor: (versionInt / 100) % 100,
++		Patch: versionInt % 100,
+ 	}, nil
+ }
+ 
+-// GetMajorVersion read the PG_VERSION file in the data directory
++// GetPgdataVersion read the PG_VERSION file in the data directory
+ // returning the major version of the database
+-func GetMajorVersion(pgData string) (int, error) {
++func GetPgdataVersion(pgData string) (semver.Version, error) {
+ 	content, err := os.ReadFile(path.Join(pgData, "PG_VERSION")) // #nosec
+ 	if err != nil {
+-		return 0, err
++		return semver.Version{}, err
+ 	}
+ 
+-	return strconv.Atoi(strings.TrimSpace(string(content)))
++	major, err := strconv.ParseUint(strings.TrimSpace(string(content)), 10, 64)
++	if err != nil {
++		return semver.Version{}, err
++	}
++
++	return semver.Version{Major: major}, nil
+ }

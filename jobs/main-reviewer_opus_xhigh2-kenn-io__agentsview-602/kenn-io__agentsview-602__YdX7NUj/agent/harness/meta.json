@@ -1,0 +1,89 @@
+{
+  "mode": "harness",
+  "backend": "evren",
+  "model": "qwen3.8-flash-next",
+  "model_kwargs": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 0.0,
+    "chat_template_kwargs": {
+      "preserve_thinking": true
+    }
+  },
+  "provider": null,
+  "command_timeout": 300,
+  "uname": {
+    "system": "Linux",
+    "release": "4.19.0-gvisor",
+    "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+    "machine": "x86_64"
+  },
+  "go": {
+    "gomodcache_default": "/workspace/go/pkg/mod",
+    "gomodcache": "/root/go/pkg/mod"
+  },
+  "cmd_env": "PAGER=cat MANPAGER=cat LESS=-R PIP_PROGRESS_BAR=off TQDM_DISABLE=1 GOPROXY=off GOMODCACHE=/root/go/pkg/mod",
+  "versions": {
+    "mini-swe-agent": "2.4.6",
+    "harbor": "0.25.0",
+    "harness": "0.1.0"
+  },
+  "advisor": {
+    "backend": "claude",
+    "model": "claude-opus-5-5",
+    "effort": "xhigh"
+  },
+  "instruction_sha": "e036bfe794eec05c4917b5ad24de6ee6509e2a112fc22421dd72be8a9913b7f4",
+  "arm": "reviewer",
+  "config": {
+    "step_limit": 150,
+    "cost_limit": 1.0,
+    "wall_time_limit_seconds": 14400,
+    "max_consecutive_format_errors": 3,
+    "workflow": true,
+    "elision": true,
+    "detectors": true,
+    "gate": true,
+    "budget": true,
+    "budget_time": false,
+    "arm": "reviewer",
+    "elide_every": 10,
+    "elide_keep": 0,
+    "elide_reasoning": true,
+    "context_window": 262144,
+    "max_nudges": 3,
+    "nudge_thresholds": {},
+    "max_gate_rejections": 2,
+    "max_consults": 2,
+    "gate_timeout": 300,
+    "max_untracked_files": 1000,
+    "max_untracked_mb": 50
+  },
+  "code_sha256": {
+    "texts.py": "077d83e6dad29c9905e19a5a96360d65e341976e9ab6ceb77b0e6a073ccf6e2b",
+    "rules.py": "e888a80c3089d2459beead1d676b06d043b20d6114c616901b3e6001b1db3165",
+    "loop.py": "96bb58e879448fc5a9e1a7b6acb032d7ca7c9d8af724d9ad516477f051003c15"
+  },
+  "base": "61d3d11204085a2ca4553d1e5beccff86be2ba58",
+  "repo": "/agentsview",
+  "n_tracked": 915,
+  "baseline_diff_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+  "baseline_untracked": {},
+  "resumed_from": "jobs/main-harness-kenn-io__agentsview-602/kenn-io__agentsview-602__jJACyrs/agent/harness",
+  "trigger": {
+    "event": "submit_pass",
+    "step": 108,
+    "elapsed": 4400.01,
+    "diff_sha": "8193c37d9d7208e5e46b6637e3e393c8004c8f10"
+  },
+  "exit_status": "Submitted",
+  "n_calls": 121,
+  "cost": 0.07451919999999997,
+  "tokens": {
+    "prompt": 3954486,
+    "cached": 3323200,
+    "completion": 56953
+  },
+  "advisor_cost": 0.0878516
+}

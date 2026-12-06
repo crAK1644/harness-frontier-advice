@@ -1,0 +1,103 @@
+diff --git a/pkg/cache/tas_flavor_snapshot.go b/pkg/cache/tas_flavor_snapshot.go
+index 7c0c05de7a8..4edb8d4e5e0 100644
+--- a/pkg/cache/tas_flavor_snapshot.go
++++ b/pkg/cache/tas_flavor_snapshot.go
+@@ -256,7 +256,7 @@ func (s *TASFlavorSnapshot) FindTopologyAssignment(
+ 		sortedLowerDomains := s.sortedDomains(lowerFitDomains)
+ 		currFitDomain = s.updateCountsToMinimum(sortedLowerDomains, count)
+ 	}
+-	return s.buildAssignment(currFitDomain), ""
++	return s.buildAssignment(currFitDomain, requests), ""
+ }
+ 
+ func (s *TASFlavorSnapshot) HasLevel(r *kueue.PodSetTopologyRequest) bool {
+@@ -334,7 +334,7 @@ func (s *TASFlavorSnapshot) updateCountsToMinimum(domains []*domain, count int32
+ }
+ 
+ // buildTopologyAssignmentForLevels build TopologyAssignment for levels starting from levelIdx
+-func (s *TASFlavorSnapshot) buildTopologyAssignmentForLevels(domains []*domain, levelIdx int) *kueue.TopologyAssignment {
++func (s *TASFlavorSnapshot) buildTopologyAssignmentForLevels(domains []*domain, levelIdx int, singlePodRequest resources.Requests) *kueue.TopologyAssignment {
+ 	assignment := &kueue.TopologyAssignment{
+ 		Domains: make([]kueue.TopologyDomainAssignment, len(domains)),
+ 	}
+@@ -344,11 +344,16 @@ func (s *TASFlavorSnapshot) buildTopologyAssignmentForLevels(domains []*domain,
+ 			Values: domain.levelValues[levelIdx:],
+ 			Count:  domain.state,
+ 		}
++		usage := make(resources.Requests)
++		for resName, resValue := range singlePodRequest {
++			usage[resName] = resValue * int64(domain.state)
++		}
++		s.addUsage(domain.id, usage)
+ 	}
+ 	return assignment
+ }
+ 
+-func (s *TASFlavorSnapshot) buildAssignment(domains []*domain) *kueue.TopologyAssignment {
++func (s *TASFlavorSnapshot) buildAssignment(domains []*domain, singlePodRequest resources.Requests) *kueue.TopologyAssignment {
+ 	// lex sort domains by their levelValues instead of IDs, as leaves' IDs can only contain the hostname
+ 	slices.SortFunc(domains, func(a, b *domain) int {
+ 		return utilslices.OrderStringSlices(a.levelValues, b.levelValues)
+@@ -358,7 +363,7 @@ func (s *TASFlavorSnapshot) buildAssignment(domains []*domain) *kueue.TopologyAs
+ 	if s.isLowestLevelNode() {
+ 		levelIdx = len(s.levelKeys) - 1
+ 	}
+-	return s.buildTopologyAssignmentForLevels(domains, levelIdx)
++	return s.buildTopologyAssignmentForLevels(domains, levelIdx, singlePodRequest)
+ }
+ 
+ func (s *TASFlavorSnapshot) lowerLevelDomains(domains []*domain) []*domain {
+diff --git a/pkg/resources/requests.go b/pkg/resources/requests.go
+index 2bc8566dd59..2e5b7b42b7e 100644
+--- a/pkg/resources/requests.go
++++ b/pkg/resources/requests.go
+@@ -104,6 +104,7 @@ func (req Requests) CountIn(capacity Requests) int32 {
+ 		if !found {
+ 			return 0
+ 		}
++		// find the minimum count matching all the resource quota.
+ 		count := int32(capacity / rValue)
+ 		if result == nil || count < *result {
+ 			result = ptr.To(count)
+diff --git a/pkg/util/testing/wrappers.go b/pkg/util/testing/wrappers.go
+index 0cf7ef1e13a..189b6bfcee8 100644
+--- a/pkg/util/testing/wrappers.go
++++ b/pkg/util/testing/wrappers.go
+@@ -548,18 +548,33 @@ func (w *AdmissionWrapper) Obj() *kueue.Admission {
+ }
+ 
+ func (w *AdmissionWrapper) Assignment(r corev1.ResourceName, f kueue.ResourceFlavorReference, value string) *AdmissionWrapper {
+-	w.PodSetAssignments[0].Flavors[r] = f
+-	w.PodSetAssignments[0].ResourceUsage[r] = resource.MustParse(value)
++	w.AssignmentWithIndex(0, r, f, value)
+ 	return w
+ }
+ 
+ func (w *AdmissionWrapper) AssignmentPodCount(value int32) *AdmissionWrapper {
+-	w.PodSetAssignments[0].Count = ptr.To(value)
++	w.AssignmentPodCountWithIndex(0, value)
+ 	return w
+ }
+ 
+ func (w *AdmissionWrapper) TopologyAssignment(ts *kueue.TopologyAssignment) *AdmissionWrapper {
+-	w.PodSetAssignments[0].TopologyAssignment = ts
++	w.TopologyAssignmentWithIndex(0, ts)
++	return w
++}
++
++func (w *AdmissionWrapper) AssignmentWithIndex(index int32, r corev1.ResourceName, f kueue.ResourceFlavorReference, value string) *AdmissionWrapper {
++	w.PodSetAssignments[index].Flavors[r] = f
++	w.PodSetAssignments[index].ResourceUsage[r] = resource.MustParse(value)
++	return w
++}
++
++func (w *AdmissionWrapper) AssignmentPodCountWithIndex(index, value int32) *AdmissionWrapper {
++	w.PodSetAssignments[index].Count = ptr.To(value)
++	return w
++}
++
++func (w *AdmissionWrapper) TopologyAssignmentWithIndex(index int32, ts *kueue.TopologyAssignment) *AdmissionWrapper {
++	w.PodSetAssignments[index].TopologyAssignment = ts
+ 	return w
+ }
+ 

@@ -1,0 +1,31 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/ludo-technologies__pyscn-500",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "ludo-technologies__pyscn-500__Y8JpJ3p",
+    "trials_dir": "jobs/main-reviewer_fable_med2-ludo-technologies__pyscn-500",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "arm": "reviewer",
+            "advisor_model": "claude-fable-5-2",
+            "advisor_effort": "medium",
+            "resume_from": "jobs/main-harness-ludo-technologies__pyscn-500"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "e4bef810-6df7-4810-9fd2-16b37ce537e1"
+}

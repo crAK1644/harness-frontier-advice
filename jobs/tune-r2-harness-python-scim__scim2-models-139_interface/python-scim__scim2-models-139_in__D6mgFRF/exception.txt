@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 609, in run
+    await self._run()
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/single_step.py", line 40, in _run
+    await self._run_agent()
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/single_step.py", line 76, in _run_agent
+    await self._run_agent_phase(
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 743, in _run_agent_phase
+    async with self._phase_network_policy(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 217, in __aexit__
+    await anext(self.gen)
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 466, in _phase_network_policy
+    await environment.set_network_policy(baseline_policy)
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/environments/base.py", line 1054, in set_network_policy
+    await self._apply_network_policy(network_policy)
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/environments/modal.py", line 1282, in _apply_network_policy
+    await self._sandbox._experimental_set_outbound_network_policy.aio(
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/modal/sandbox/_sandbox.py", line 1375, in _experimental_set_outbound_network_policy
+    await command_router_client.set_network_access(req)
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/modal/sandbox/_task_command_router_client.py", line 1197, in set_network_access
+    with grpc_error_converter():
+         ^^^^^^^^^^^^^^^^^^^^^^
+modal.exception.NotFoundError: Modal Sandbox with container ID ta-01M6HYDY2PYRSHW3JT7Z0X5WKV not found. This means this Sandbox has already shut down. (Error code: BCPURZRF)

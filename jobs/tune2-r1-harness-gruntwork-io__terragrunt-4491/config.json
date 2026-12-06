@@ -1,0 +1,32 @@
+{
+    "job_name": "tune2-r1-harness-gruntwork-io__terragrunt-4491",
+    "agent_timeout_multiplier": 5.5,
+    "n_concurrent_trials": 1,
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "agents": [
+        {
+            "name": "harness.agent:HarnessAgent",
+            "model_name": "qwen3.8-flash-next",
+            "kwargs": {
+                "backend": "evren",
+                "mode": "harness"
+            }
+        }
+    ],
+    "datasets": [
+        {
+            "path": "tasks/tuning",
+            "task_names": [
+                "*gruntwork-io__terragrunt-4491"
+            ]
+        }
+    ]
+}

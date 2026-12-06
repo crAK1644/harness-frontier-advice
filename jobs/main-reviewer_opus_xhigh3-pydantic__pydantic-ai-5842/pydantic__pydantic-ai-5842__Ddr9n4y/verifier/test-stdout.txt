@@ -1,0 +1,552 @@
+Updated 1 path from 1b254885
+   Building pydantic-graph @ file:///pydantic-ai/pydantic_graph
+      Built pydantic-graph @ file:///pydantic-ai/pydantic_graph
+Uninstalled 4 packages in 2ms
+Installed 4 packages in 2ms
+============================= test session starts ==============================
+collecting ... collected 209 items / 202 deselected / 7 selected
+
+tests/models/test_deepseek.py::test_deepseek_deferred_capability_with_thinking PASSED [ 14%]
+tests/models/test_openai.py::test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[deepseek-True] FAILED [ 28%] [ 28%]
+tests/models/test_openai.py:4402 test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[deepseek-True]
+tests/models/test_openai.py::test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[deepseek-False] PASSED [ 42%]
+tests/models/test_openai.py::test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[openrouter-True] FAILED [ 57%] [ 57%]
+tests/models/test_openai.py:4402 test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[openrouter-True]
+tests/models/test_openai.py::test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[openrouter-False] PASSED [ 71%]
+tests/models/test_openai.py::test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[moonshotai-True] FAILED [ 85%] [ 85%]
+tests/models/test_openai.py:4402 test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[moonshotai-True]
+tests/models/test_openai.py::test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[moonshotai-False] PASSED [100%]
+
+═══════════════════════════════ inline-snapshot ════════════════════════════════
+INFO: CI run was detected because environment variable "CI" was defined. 
+inline-snapshot runs with --inline-snapshot=disable by default in CI. This means
+that tests with snapshots will continue to run, but snapshot(x) will only return
+x and inline-snapshot will not be able to fix snapshots or generate reports. You
+can change this by using --inline-snapshot=report for example.
+
+
+
+=================================== FAILURES ===================================
+_ test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[deepseek-True] _
+
+allow_model_requests = None, thinking_field = 'reasoning_content'
+thinking = True
+
+    @pytest.mark.parametrize('thinking', [True, False])
+    @pytest.mark.parametrize(
+        'thinking_field',
+        [
+            pytest.param('reasoning_content', id='deepseek'),
+            pytest.param('reasoning', id='openrouter'),
+            pytest.param('reasoning_content', id='moonshotai'),
+        ],
+    )
+    async def test_field_mode_thinking_backfill_on_synthetic_tool_search_turn(
+        allow_model_requests: None, thinking_field: str, thinking: bool
+    ):
+        """Regression test for #5829: deterministic per-CI guard for the wire mapping.
+    
+        Loading a deferred capability injects a framework-synthesized `search_tools` assistant turn
+        with tool calls but no thinking. A `'field'`-mode provider (one that round-trips thinking in a
+        custom field) 400s if such a turn omits that field while the run is thinking, so it must be sent
+        empty when thinking is active and left off otherwise. Parametrized over the three providers that
+        use this mode — DeepSeek and MoonshotAI (`reasoning_content`) and OpenRouter (`reasoning`) — to
+        pin that the backfill is field-name-agnostic (it reads `openai_chat_thinking_field`). The
+        real-API counterpart is `test_deepseek.py::test_deepseek_deferred_capability_with_thinking`.
+        """
+        load_capability_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_load',
+                    type='function',
+                    function=Function(name='load_capability', arguments=json.dumps({'id': 'DICE_ROLL'})),
+                )
+            ],
+        )
+        roll_dice_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_roll', type='function', function=Function(name='roll_dice', arguments='{}')
+                )
+            ],
+        )
+        if thinking:
+            # The provider returns its reasoning in the profile's custom field; the model parses it into a
+            # `ThinkingPart`, which makes the run thinking-active so the synthetic turn gets backfilled.
+            setattr(load_capability_message, thinking_field, 'I should load the dice capability.')
+            setattr(roll_dice_message, thinking_field, 'Now I can roll.')
+        load_capability_turn = completion_message(load_capability_message)
+        roll_dice_turn = completion_message(roll_dice_message)
+        final_turn = completion_message(ChatCompletionMessage.model_construct(content='You win!', role='assistant'))
+        mock = MockOpenAI.create_mock([load_capability_turn, roll_dice_turn, final_turn])
+        model = OpenAIChatModel(
+            'foobar',
+            provider=OpenAIProvider(openai_client=mock),
+            profile=OpenAIModelProfile(
+                openai_chat_thinking_field=thinking_field,
+                openai_chat_send_back_thinking_parts='field',
+            ),
+        )
+    
+        def roll_dice() -> str:
+            return '4'
+    
+        agent = Agent(model, capabilities=[Capability(id='DICE_ROLL', tools=[roll_dice], defer_loading=True)])
+        await agent.run('My guess is 4')
+    
+        # The second request is the one made after `load_capability` returned; it carries the
+        # synthetic `search_tools` assistant turn that the load injected into history.
+        second_request_messages = get_mock_chat_completion_kwargs(mock)[1]['messages']
+        synthetic_turn = next(
+            message
+            for message in second_request_messages
+            if message.get('role') == 'assistant'
+            and any(call['function']['name'] == 'search_tools' for call in message.get('tool_calls', ()))
+        )
+>       assert synthetic_turn.get(thinking_field) == ('' if thinking else None)
+E       assert None == ''
+E        +  where None = <built-in method get of dict object at 0x2b68381ccbc0>('reasoning_content')
+E        +    where <built-in method get of dict object at 0x2b68381ccbc0> = {'content': None, 'role': 'assistant', 'tool_calls': [{'function': {'arguments': '{"queries":["DICE_ROLL"]}', 'name': 'search_tools'}, 'id': 'auto_load_2a8a018167a344bc', 'type': 'function'}]}.get
+
+tests/models/test_openai.py:4478: AssertionError
+_ test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[openrouter-True] _
+
+allow_model_requests = None, thinking_field = 'reasoning', thinking = True
+
+    @pytest.mark.parametrize('thinking', [True, False])
+    @pytest.mark.parametrize(
+        'thinking_field',
+        [
+            pytest.param('reasoning_content', id='deepseek'),
+            pytest.param('reasoning', id='openrouter'),
+            pytest.param('reasoning_content', id='moonshotai'),
+        ],
+    )
+    async def test_field_mode_thinking_backfill_on_synthetic_tool_search_turn(
+        allow_model_requests: None, thinking_field: str, thinking: bool
+    ):
+        """Regression test for #5829: deterministic per-CI guard for the wire mapping.
+    
+        Loading a deferred capability injects a framework-synthesized `search_tools` assistant turn
+        with tool calls but no thinking. A `'field'`-mode provider (one that round-trips thinking in a
+        custom field) 400s if such a turn omits that field while the run is thinking, so it must be sent
+        empty when thinking is active and left off otherwise. Parametrized over the three providers that
+        use this mode — DeepSeek and MoonshotAI (`reasoning_content`) and OpenRouter (`reasoning`) — to
+        pin that the backfill is field-name-agnostic (it reads `openai_chat_thinking_field`). The
+        real-API counterpart is `test_deepseek.py::test_deepseek_deferred_capability_with_thinking`.
+        """
+        load_capability_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_load',
+                    type='function',
+                    function=Function(name='load_capability', arguments=json.dumps({'id': 'DICE_ROLL'})),
+                )
+            ],
+        )
+        roll_dice_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_roll', type='function', function=Function(name='roll_dice', arguments='{}')
+                )
+            ],
+        )
+        if thinking:
+            # The provider returns its reasoning in the profile's custom field; the model parses it into a
+            # `ThinkingPart`, which makes the run thinking-active so the synthetic turn gets backfilled.
+            setattr(load_capability_message, thinking_field, 'I should load the dice capability.')
+            setattr(roll_dice_message, thinking_field, 'Now I can roll.')
+        load_capability_turn = completion_message(load_capability_message)
+        roll_dice_turn = completion_message(roll_dice_message)
+        final_turn = completion_message(ChatCompletionMessage.model_construct(content='You win!', role='assistant'))
+        mock = MockOpenAI.create_mock([load_capability_turn, roll_dice_turn, final_turn])
+        model = OpenAIChatModel(
+            'foobar',
+            provider=OpenAIProvider(openai_client=mock),
+            profile=OpenAIModelProfile(
+                openai_chat_thinking_field=thinking_field,
+                openai_chat_send_back_thinking_parts='field',
+            ),
+        )
+    
+        def roll_dice() -> str:
+            return '4'
+    
+        agent = Agent(model, capabilities=[Capability(id='DICE_ROLL', tools=[roll_dice], defer_loading=True)])
+        await agent.run('My guess is 4')
+    
+        # The second request is the one made after `load_capability` returned; it carries the
+        # synthetic `search_tools` assistant turn that the load injected into history.
+        second_request_messages = get_mock_chat_completion_kwargs(mock)[1]['messages']
+        synthetic_turn = next(
+            message
+            for message in second_request_messages
+            if message.get('role') == 'assistant'
+            and any(call['function']['name'] == 'search_tools' for call in message.get('tool_calls', ()))
+        )
+>       assert synthetic_turn.get(thinking_field) == ('' if thinking else None)
+E       assert None == ''
+E        +  where None = <built-in method get of dict object at 0x2b68386d6280>('reasoning')
+E        +    where <built-in method get of dict object at 0x2b68386d6280> = {'content': None, 'role': 'assistant', 'tool_calls': [{'function': {'arguments': '{"queries":["DICE_ROLL"]}', 'name': 'search_tools'}, 'id': 'auto_load_2a8a018167a344bc', 'type': 'function'}]}.get
+
+tests/models/test_openai.py:4478: AssertionError
+_ test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[moonshotai-True] _
+
+allow_model_requests = None, thinking_field = 'reasoning_content'
+thinking = True
+
+    @pytest.mark.parametrize('thinking', [True, False])
+    @pytest.mark.parametrize(
+        'thinking_field',
+        [
+            pytest.param('reasoning_content', id='deepseek'),
+            pytest.param('reasoning', id='openrouter'),
+            pytest.param('reasoning_content', id='moonshotai'),
+        ],
+    )
+    async def test_field_mode_thinking_backfill_on_synthetic_tool_search_turn(
+        allow_model_requests: None, thinking_field: str, thinking: bool
+    ):
+        """Regression test for #5829: deterministic per-CI guard for the wire mapping.
+    
+        Loading a deferred capability injects a framework-synthesized `search_tools` assistant turn
+        with tool calls but no thinking. A `'field'`-mode provider (one that round-trips thinking in a
+        custom field) 400s if such a turn omits that field while the run is thinking, so it must be sent
+        empty when thinking is active and left off otherwise. Parametrized over the three providers that
+        use this mode — DeepSeek and MoonshotAI (`reasoning_content`) and OpenRouter (`reasoning`) — to
+        pin that the backfill is field-name-agnostic (it reads `openai_chat_thinking_field`). The
+        real-API counterpart is `test_deepseek.py::test_deepseek_deferred_capability_with_thinking`.
+        """
+        load_capability_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_load',
+                    type='function',
+                    function=Function(name='load_capability', arguments=json.dumps({'id': 'DICE_ROLL'})),
+                )
+            ],
+        )
+        roll_dice_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_roll', type='function', function=Function(name='roll_dice', arguments='{}')
+                )
+            ],
+        )
+        if thinking:
+            # The provider returns its reasoning in the profile's custom field; the model parses it into a
+            # `ThinkingPart`, which makes the run thinking-active so the synthetic turn gets backfilled.
+            setattr(load_capability_message, thinking_field, 'I should load the dice capability.')
+            setattr(roll_dice_message, thinking_field, 'Now I can roll.')
+        load_capability_turn = completion_message(load_capability_message)
+        roll_dice_turn = completion_message(roll_dice_message)
+        final_turn = completion_message(ChatCompletionMessage.model_construct(content='You win!', role='assistant'))
+        mock = MockOpenAI.create_mock([load_capability_turn, roll_dice_turn, final_turn])
+        model = OpenAIChatModel(
+            'foobar',
+            provider=OpenAIProvider(openai_client=mock),
+            profile=OpenAIModelProfile(
+                openai_chat_thinking_field=thinking_field,
+                openai_chat_send_back_thinking_parts='field',
+            ),
+        )
+    
+        def roll_dice() -> str:
+            return '4'
+    
+        agent = Agent(model, capabilities=[Capability(id='DICE_ROLL', tools=[roll_dice], defer_loading=True)])
+        await agent.run('My guess is 4')
+    
+        # The second request is the one made after `load_capability` returned; it carries the
+        # synthetic `search_tools` assistant turn that the load injected into history.
+        second_request_messages = get_mock_chat_completion_kwargs(mock)[1]['messages']
+        synthetic_turn = next(
+            message
+            for message in second_request_messages
+            if message.get('role') == 'assistant'
+            and any(call['function']['name'] == 'search_tools' for call in message.get('tool_calls', ()))
+        )
+>       assert synthetic_turn.get(thinking_field) == ('' if thinking else None)
+E       assert None == ''
+E        +  where None = <built-in method get of dict object at 0x2b6838720c40>('reasoning_content')
+E        +    where <built-in method get of dict object at 0x2b6838720c40> = {'content': None, 'role': 'assistant', 'tool_calls': [{'function': {'arguments': '{"queries":["DICE_ROLL"]}', 'name': 'search_tools'}, 'id': 'auto_load_2a8a018167a344bc', 'type': 'function'}]}.get
+
+tests/models/test_openai.py:4478: AssertionError
+-------------- generated xml file: /tmp/rebench-test-results.xml ---------------
+                              Summary of Failures                               
+┏━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃               ┃               ┃  Function     ┃              ┃               ┃
+┃  File         ┃  Function     ┃  Line         ┃  Error Line  ┃  Error        ┃
+┡━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│  tests/mode…  │  test_field…  │  4403         │  4478        │  AssertionE…  │
+│  tests/mode…  │  test_field…  │  4403         │  4478        │  AssertionE…  │
+│  tests/mode…  │  test_field…  │  4403         │  4478        │  AssertionE…  │
+└───────────────┴───────────────┴───────────────┴──────────────┴───────────────┘
+Results (1.59s):
+         3 failed
+         4 passed
+       202 deselected
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="7" time="1.583" timestamp="2026-11-22T02:17:38.060062+00:00" hostname="modal"><testcase classname="tests.models.test_deepseek" name="test_deepseek_deferred_capability_with_thinking" time="0.189" /><testcase classname="tests.models.test_openai" name="test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[deepseek-True]" time="0.013"><failure message="assert None == ''&#10; +  where None = &lt;built-in method get of dict object at 0x2b68381ccbc0&gt;('reasoning_content')&#10; +    where &lt;built-in method get of dict object at 0x2b68381ccbc0&gt; = {'content': None, 'role': 'assistant', 'tool_calls': [{'function': {'arguments': '{&quot;queries&quot;:[&quot;DICE_ROLL&quot;]}', 'name': 'search_tools'}, 'id': 'auto_load_2a8a018167a344bc', 'type': 'function'}]}.get">allow_model_requests = None, thinking_field = 'reasoning_content'
+thinking = True
+
+    @pytest.mark.parametrize('thinking', [True, False])
+    @pytest.mark.parametrize(
+        'thinking_field',
+        [
+            pytest.param('reasoning_content', id='deepseek'),
+            pytest.param('reasoning', id='openrouter'),
+            pytest.param('reasoning_content', id='moonshotai'),
+        ],
+    )
+    async def test_field_mode_thinking_backfill_on_synthetic_tool_search_turn(
+        allow_model_requests: None, thinking_field: str, thinking: bool
+    ):
+        """Regression test for #5829: deterministic per-CI guard for the wire mapping.
+    
+        Loading a deferred capability injects a framework-synthesized `search_tools` assistant turn
+        with tool calls but no thinking. A `'field'`-mode provider (one that round-trips thinking in a
+        custom field) 400s if such a turn omits that field while the run is thinking, so it must be sent
+        empty when thinking is active and left off otherwise. Parametrized over the three providers that
+        use this mode — DeepSeek and MoonshotAI (`reasoning_content`) and OpenRouter (`reasoning`) — to
+        pin that the backfill is field-name-agnostic (it reads `openai_chat_thinking_field`). The
+        real-API counterpart is `test_deepseek.py::test_deepseek_deferred_capability_with_thinking`.
+        """
+        load_capability_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_load',
+                    type='function',
+                    function=Function(name='load_capability', arguments=json.dumps({'id': 'DICE_ROLL'})),
+                )
+            ],
+        )
+        roll_dice_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_roll', type='function', function=Function(name='roll_dice', arguments='{}')
+                )
+            ],
+        )
+        if thinking:
+            # The provider returns its reasoning in the profile's custom field; the model parses it into a
+            # `ThinkingPart`, which makes the run thinking-active so the synthetic turn gets backfilled.
+            setattr(load_capability_message, thinking_field, 'I should load the dice capability.')
+            setattr(roll_dice_message, thinking_field, 'Now I can roll.')
+        load_capability_turn = completion_message(load_capability_message)
+        roll_dice_turn = completion_message(roll_dice_message)
+        final_turn = completion_message(ChatCompletionMessage.model_construct(content='You win!', role='assistant'))
+        mock = MockOpenAI.create_mock([load_capability_turn, roll_dice_turn, final_turn])
+        model = OpenAIChatModel(
+            'foobar',
+            provider=OpenAIProvider(openai_client=mock),
+            profile=OpenAIModelProfile(
+                openai_chat_thinking_field=thinking_field,
+                openai_chat_send_back_thinking_parts='field',
+            ),
+        )
+    
+        def roll_dice() -&gt; str:
+            return '4'
+    
+        agent = Agent(model, capabilities=[Capability(id='DICE_ROLL', tools=[roll_dice], defer_loading=True)])
+        await agent.run('My guess is 4')
+    
+        # The second request is the one made after `load_capability` returned; it carries the
+        # synthetic `search_tools` assistant turn that the load injected into history.
+        second_request_messages = get_mock_chat_completion_kwargs(mock)[1]['messages']
+        synthetic_turn = next(
+            message
+            for message in second_request_messages
+            if message.get('role') == 'assistant'
+            and any(call['function']['name'] == 'search_tools' for call in message.get('tool_calls', ()))
+        )
+&gt;       assert synthetic_turn.get(thinking_field) == ('' if thinking else None)
+E       assert None == ''
+E        +  where None = &lt;built-in method get of dict object at 0x2b68381ccbc0&gt;('reasoning_content')
+E        +    where &lt;built-in method get of dict object at 0x2b68381ccbc0&gt; = {'content': None, 'role': 'assistant', 'tool_calls': [{'function': {'arguments': '{"queries":["DICE_ROLL"]}', 'name': 'search_tools'}, 'id': 'auto_load_2a8a018167a344bc', 'type': 'function'}]}.get
+
+tests/models/test_openai.py:4478: AssertionError</failure></testcase><testcase classname="tests.models.test_openai" name="test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[deepseek-False]" time="0.014" /><testcase classname="tests.models.test_openai" name="test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[openrouter-True]" time="0.013"><failure message="assert None == ''&#10; +  where None = &lt;built-in method get of dict object at 0x2b68386d6280&gt;('reasoning')&#10; +    where &lt;built-in method get of dict object at 0x2b68386d6280&gt; = {'content': None, 'role': 'assistant', 'tool_calls': [{'function': {'arguments': '{&quot;queries&quot;:[&quot;DICE_ROLL&quot;]}', 'name': 'search_tools'}, 'id': 'auto_load_2a8a018167a344bc', 'type': 'function'}]}.get">allow_model_requests = None, thinking_field = 'reasoning', thinking = True
+
+    @pytest.mark.parametrize('thinking', [True, False])
+    @pytest.mark.parametrize(
+        'thinking_field',
+        [
+            pytest.param('reasoning_content', id='deepseek'),
+            pytest.param('reasoning', id='openrouter'),
+            pytest.param('reasoning_content', id='moonshotai'),
+        ],
+    )
+    async def test_field_mode_thinking_backfill_on_synthetic_tool_search_turn(
+        allow_model_requests: None, thinking_field: str, thinking: bool
+    ):
+        """Regression test for #5829: deterministic per-CI guard for the wire mapping.
+    
+        Loading a deferred capability injects a framework-synthesized `search_tools` assistant turn
+        with tool calls but no thinking. A `'field'`-mode provider (one that round-trips thinking in a
+        custom field) 400s if such a turn omits that field while the run is thinking, so it must be sent
+        empty when thinking is active and left off otherwise. Parametrized over the three providers that
+        use this mode — DeepSeek and MoonshotAI (`reasoning_content`) and OpenRouter (`reasoning`) — to
+        pin that the backfill is field-name-agnostic (it reads `openai_chat_thinking_field`). The
+        real-API counterpart is `test_deepseek.py::test_deepseek_deferred_capability_with_thinking`.
+        """
+        load_capability_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_load',
+                    type='function',
+                    function=Function(name='load_capability', arguments=json.dumps({'id': 'DICE_ROLL'})),
+                )
+            ],
+        )
+        roll_dice_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_roll', type='function', function=Function(name='roll_dice', arguments='{}')
+                )
+            ],
+        )
+        if thinking:
+            # The provider returns its reasoning in the profile's custom field; the model parses it into a
+            # `ThinkingPart`, which makes the run thinking-active so the synthetic turn gets backfilled.
+            setattr(load_capability_message, thinking_field, 'I should load the dice capability.')
+            setattr(roll_dice_message, thinking_field, 'Now I can roll.')
+        load_capability_turn = completion_message(load_capability_message)
+        roll_dice_turn = completion_message(roll_dice_message)
+        final_turn = completion_message(ChatCompletionMessage.model_construct(content='You win!', role='assistant'))
+        mock = MockOpenAI.create_mock([load_capability_turn, roll_dice_turn, final_turn])
+        model = OpenAIChatModel(
+            'foobar',
+            provider=OpenAIProvider(openai_client=mock),
+            profile=OpenAIModelProfile(
+                openai_chat_thinking_field=thinking_field,
+                openai_chat_send_back_thinking_parts='field',
+            ),
+        )
+    
+        def roll_dice() -&gt; str:
+            return '4'
+    
+        agent = Agent(model, capabilities=[Capability(id='DICE_ROLL', tools=[roll_dice], defer_loading=True)])
+        await agent.run('My guess is 4')
+    
+        # The second request is the one made after `load_capability` returned; it carries the
+        # synthetic `search_tools` assistant turn that the load injected into history.
+        second_request_messages = get_mock_chat_completion_kwargs(mock)[1]['messages']
+        synthetic_turn = next(
+            message
+            for message in second_request_messages
+            if message.get('role') == 'assistant'
+            and any(call['function']['name'] == 'search_tools' for call in message.get('tool_calls', ()))
+        )
+&gt;       assert synthetic_turn.get(thinking_field) == ('' if thinking else None)
+E       assert None == ''
+E        +  where None = &lt;built-in method get of dict object at 0x2b68386d6280&gt;('reasoning')
+E        +    where &lt;built-in method get of dict object at 0x2b68386d6280&gt; = {'content': None, 'role': 'assistant', 'tool_calls': [{'function': {'arguments': '{"queries":["DICE_ROLL"]}', 'name': 'search_tools'}, 'id': 'auto_load_2a8a018167a344bc', 'type': 'function'}]}.get
+
+tests/models/test_openai.py:4478: AssertionError</failure></testcase><testcase classname="tests.models.test_openai" name="test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[openrouter-False]" time="0.012" /><testcase classname="tests.models.test_openai" name="test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[moonshotai-True]" time="0.012"><failure message="assert None == ''&#10; +  where None = &lt;built-in method get of dict object at 0x2b6838720c40&gt;('reasoning_content')&#10; +    where &lt;built-in method get of dict object at 0x2b6838720c40&gt; = {'content': None, 'role': 'assistant', 'tool_calls': [{'function': {'arguments': '{&quot;queries&quot;:[&quot;DICE_ROLL&quot;]}', 'name': 'search_tools'}, 'id': 'auto_load_2a8a018167a344bc', 'type': 'function'}]}.get">allow_model_requests = None, thinking_field = 'reasoning_content'
+thinking = True
+
+    @pytest.mark.parametrize('thinking', [True, False])
+    @pytest.mark.parametrize(
+        'thinking_field',
+        [
+            pytest.param('reasoning_content', id='deepseek'),
+            pytest.param('reasoning', id='openrouter'),
+            pytest.param('reasoning_content', id='moonshotai'),
+        ],
+    )
+    async def test_field_mode_thinking_backfill_on_synthetic_tool_search_turn(
+        allow_model_requests: None, thinking_field: str, thinking: bool
+    ):
+        """Regression test for #5829: deterministic per-CI guard for the wire mapping.
+    
+        Loading a deferred capability injects a framework-synthesized `search_tools` assistant turn
+        with tool calls but no thinking. A `'field'`-mode provider (one that round-trips thinking in a
+        custom field) 400s if such a turn omits that field while the run is thinking, so it must be sent
+        empty when thinking is active and left off otherwise. Parametrized over the three providers that
+        use this mode — DeepSeek and MoonshotAI (`reasoning_content`) and OpenRouter (`reasoning`) — to
+        pin that the backfill is field-name-agnostic (it reads `openai_chat_thinking_field`). The
+        real-API counterpart is `test_deepseek.py::test_deepseek_deferred_capability_with_thinking`.
+        """
+        load_capability_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_load',
+                    type='function',
+                    function=Function(name='load_capability', arguments=json.dumps({'id': 'DICE_ROLL'})),
+                )
+            ],
+        )
+        roll_dice_message = ChatCompletionMessage.model_construct(
+            content=None,
+            role='assistant',
+            tool_calls=[
+                ChatCompletionMessageFunctionToolCall(
+                    id='call_roll', type='function', function=Function(name='roll_dice', arguments='{}')
+                )
+            ],
+        )
+        if thinking:
+            # The provider returns its reasoning in the profile's custom field; the model parses it into a
+            # `ThinkingPart`, which makes the run thinking-active so the synthetic turn gets backfilled.
+            setattr(load_capability_message, thinking_field, 'I should load the dice capability.')
+            setattr(roll_dice_message, thinking_field, 'Now I can roll.')
+        load_capability_turn = completion_message(load_capability_message)
+        roll_dice_turn = completion_message(roll_dice_message)
+        final_turn = completion_message(ChatCompletionMessage.model_construct(content='You win!', role='assistant'))
+        mock = MockOpenAI.create_mock([load_capability_turn, roll_dice_turn, final_turn])
+        model = OpenAIChatModel(
+            'foobar',
+            provider=OpenAIProvider(openai_client=mock),
+            profile=OpenAIModelProfile(
+                openai_chat_thinking_field=thinking_field,
+                openai_chat_send_back_thinking_parts='field',
+            ),
+        )
+    
+        def roll_dice() -&gt; str:
+            return '4'
+    
+        agent = Agent(model, capabilities=[Capability(id='DICE_ROLL', tools=[roll_dice], defer_loading=True)])
+        await agent.run('My guess is 4')
+    
+        # The second request is the one made after `load_capability` returned; it carries the
+        # synthetic `search_tools` assistant turn that the load injected into history.
+        second_request_messages = get_mock_chat_completion_kwargs(mock)[1]['messages']
+        synthetic_turn = next(
+            message
+            for message in second_request_messages
+            if message.get('role') == 'assistant'
+            and any(call['function']['name'] == 'search_tools' for call in message.get('tool_calls', ()))
+        )
+&gt;       assert synthetic_turn.get(thinking_field) == ('' if thinking else None)
+E       assert None == ''
+E        +  where None = &lt;built-in method get of dict object at 0x2b6838720c40&gt;('reasoning_content')
+E        +    where &lt;built-in method get of dict object at 0x2b6838720c40&gt; = {'content': None, 'role': 'assistant', 'tool_calls': [{'function': {'arguments': '{"queries":["DICE_ROLL"]}', 'name': 'search_tools'}, 'id': 'auto_load_2a8a018167a344bc', 'type': 'function'}]}.get
+
+tests/models/test_openai.py:4478: AssertionError</failure></testcase><testcase classname="tests.models.test_openai" name="test_field_mode_thinking_backfill_on_synthetic_tool_search_turn[moonshotai-False]" time="0.012" /></testsuite></testsuites>Updated 2 paths from 1b254885
+SWE-rebench parser: parse_log_pytest
+SWE-rebench results:
+FAILED

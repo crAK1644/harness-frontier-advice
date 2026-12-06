@@ -1,0 +1,12 @@
+Updated 0 paths from bd98b9c9f
+{"ImportPath":"github.com/matrixorigin/matrixone/pkg/lockservice [github.com/matrixorigin/matrixone/pkg/lockservice.test]","Action":"build-output","Output":"# github.com/matrixorigin/matrixone/pkg/lockservice\n"}
+{"ImportPath":"github.com/matrixorigin/matrixone/pkg/lockservice [github.com/matrixorigin/matrixone/pkg/lockservice.test]","Action":"build-output","Output":"# [github.com/matrixorigin/matrixone/pkg/lockservice]\n"}
+{"ImportPath":"github.com/matrixorigin/matrixone/pkg/lockservice [github.com/matrixorigin/matrixone/pkg/lockservice.test]","Action":"build-output","Output":"pkg/lockservice/lock_table_local_test.go:2067:28: impossible type assertion: no type can implement both github.com/matrixorigin/matrixone/pkg/lockservice.waiterQueue and interface{remove(*github.com/matrixorigin/matrixone/pkg/lockservice.waiter) (bool, bool)} (conflicting types for remove method)\n"}
+{"ImportPath":"github.com/matrixorigin/matrixone/pkg/lockservice [github.com/matrixorigin/matrixone/pkg/lockservice.test]","Action":"build-fail"}
+{"Time":"2026-11-12T05:49:39.38964077Z","Action":"start","Package":"github.com/matrixorigin/matrixone/pkg/lockservice"}
+{"Time":"2026-11-12T05:49:39.38968364Z","Action":"output","Package":"github.com/matrixorigin/matrixone/pkg/lockservice","Output":"FAIL\tgithub.com/matrixorigin/matrixone/pkg/lockservice [build failed]\n"}
+{"Time":"2026-11-12T05:49:39.38969681Z","Action":"fail","Package":"github.com/matrixorigin/matrixone/pkg/lockservice","Elapsed":0,"FailedBuild":"github.com/matrixorigin/matrixone/pkg/lockservice [github.com/matrixorigin/matrixone/pkg/lockservice.test]"}
+Updated 1 path from bd98b9c9f
+SWE-rebench parser: parse_log_gotest
+SWE-rebench results:
+FAILED

@@ -1,0 +1,18 @@
+{
+  "log_parser": "parse_log_pytest",
+  "parsed_counts": {
+    "PASSED": 2,
+    "FAILED": 0,
+    "SKIPPED": 1,
+    "ERROR": 0
+  },
+  "fail_to_pass": {
+    "tests/utils/test_megatron_bshd_preprocess.py::test_preprocess_bshd_engine_preserves_topk_dense_dim_on_cpu": "PASSED"
+  },
+  "pass_to_pass": {
+    "tests/utils/test_megatron_bshd_preprocess.py::test_preprocess_bshd_engine_preserves_1d_input_shape_on_cpu": "PASSED"
+  },
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": true,
+  "resolved": true
+}

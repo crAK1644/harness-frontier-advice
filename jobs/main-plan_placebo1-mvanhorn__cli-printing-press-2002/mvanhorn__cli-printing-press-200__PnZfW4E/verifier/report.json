@@ -1,0 +1,24 @@
+{
+  "log_parser": "parse_log_gotest",
+  "parsed_counts": {
+    "PASSED": 1,
+    "FAILED": 0,
+    "SKIPPED": 0,
+    "ERROR": 1
+  },
+  "fail_to_pass": {
+    "github.com/mvanhorn/cli-printing-press/v4/internal/generator::TestGenerateInfersEndpointTemplateVarsFromBaseURL": "PASSED",
+    "github.com/mvanhorn/cli-printing-press/v4/internal/spec::TestInferEndpointTemplateVarsFromBaseURLs": "NOT_FOUND",
+    "github.com/mvanhorn/cli-printing-press/v4/internal/spec::TestInferEndpointTemplateVarsFromBaseURLsFastPathSources": "NOT_FOUND",
+    "github.com/mvanhorn/cli-printing-press/v4/internal/spec::TestInferEndpointTemplateVarsFromBaseURLsFastPathSources/base_path": "NOT_FOUND",
+    "github.com/mvanhorn/cli-printing-press/v4/internal/spec::TestInferEndpointTemplateVarsFromBaseURLsFastPathSources/endpoint_base_url": "NOT_FOUND",
+    "github.com/mvanhorn/cli-printing-press/v4/internal/spec::TestInferEndpointTemplateVarsFromBaseURLsFastPathSources/graphql_endpoint_path": "NOT_FOUND",
+    "github.com/mvanhorn/cli-printing-press/v4/internal/spec::TestInferEndpointTemplateVarsFromBaseURLsFastPathSources/resource_base_url": "NOT_FOUND",
+    "github.com/mvanhorn/cli-printing-press/v4/internal/spec::TestInferEndpointTemplateVarsFromBaseURLsFastPathSources/subresource_base_url": "NOT_FOUND",
+    "github.com/mvanhorn/cli-printing-press/v4/internal/spec::TestInferEndpointTemplateVarsFromBaseURLsFastPathSources/tier_base_url": "NOT_FOUND"
+  },
+  "pass_to_pass": {},
+  "fail_to_pass_ok": false,
+  "pass_to_pass_ok": true,
+  "resolved": false
+}

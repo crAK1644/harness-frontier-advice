@@ -1,0 +1,42 @@
+{
+    "job_name": "sonnet-verl-project__verl-6506",
+    "jobs_dir": "/Users/ayberkkarataban/CMPE586/jobs",
+    "agent_timeout_multiplier": 3.0,
+    "n_concurrent_trials": 1,
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "agents": [
+        {
+            "name": "claude-code",
+            "model_name": "anthropic/claude-sonnet-5-5",
+            "extra_allowed_hosts": [
+                "api.anthropic.com"
+            ],
+            "kwargs": {
+                "max_turns": 150,
+                "disable_web_search": true,
+                "version": "2.1.308",
+                "reasoning_effort": "xhigh"
+            },
+            "env": {
+                "CLAUDE_CODE_SUBAGENT_MODEL": "claude-sonnet-5-5",
+                "DISABLE_AUTOUPDATER": "1"
+            }
+        }
+    ],
+    "datasets": [
+        {
+            "path": "tasks/swe-rebench-07-2026",
+            "task_names": [
+                "*verl-project__verl-6506"
+            ]
+        }
+    ]
+}

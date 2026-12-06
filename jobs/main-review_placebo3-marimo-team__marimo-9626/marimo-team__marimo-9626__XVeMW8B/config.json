@@ -1,0 +1,29 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/marimo-team__marimo-9626",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "marimo-team__marimo-9626__XVeMW8B",
+    "trials_dir": "jobs/main-review_placebo3-marimo-team__marimo-9626",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "arm": "review_placebo",
+            "resume_from": "jobs/main-harness-marimo-team__marimo-9626"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "c4f74593-3395-43be-bcfe-eda901205eed"
+}

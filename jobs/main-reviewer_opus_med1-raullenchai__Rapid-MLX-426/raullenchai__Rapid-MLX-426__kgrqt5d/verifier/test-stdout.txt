@@ -1,0 +1,204 @@
+Updated 0 paths from a83f979
+============================= test session starts ==============================
+platform linux -- Python 3.13.14, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /Rapid-MLX
+configfile: pytest.ini (WARNING: ignoring pytest config in pyproject.toml!)
+plugins: anyio-4.14.1, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 83 items
+
+tests/test_postprocessor.py::TestStreamingPostProcessorBasic::test_simple_content PASSED [  1%]
+tests/test_postprocessor.py::TestStreamingPostProcessorBasic::test_empty_text_skipped PASSED [  2%]
+tests/test_postprocessor.py::TestStreamingPostProcessorBasic::test_finish_event PASSED [  3%]
+tests/test_postprocessor.py::TestStreamingPostProcessorBasic::test_special_tokens_stripped PASSED [  4%]
+tests/test_postprocessor.py::TestStreamingPostProcessorChannelRouted::test_content_channel PASSED [  6%]
+tests/test_postprocessor.py::TestStreamingPostProcessorChannelRouted::test_reasoning_channel PASSED [  7%]
+tests/test_postprocessor.py::TestStreamingPostProcessorChannelRouted::test_channel_bypasses_legacy_reasoning_parser PASSED [  8%]
+tests/test_postprocessor.py::TestStreamingPostProcessorReasoning::test_reasoning_extraction PASSED [  9%]
+tests/test_postprocessor.py::TestStreamingPostProcessorReasoning::test_reasoning_suppressed_chunk PASSED [ 10%]
+tests/test_postprocessor.py::TestStreamingPostProcessorReasoning::test_enable_thinking_false_bypasses_reasoning_parser PASSED [ 12%]
+tests/test_postprocessor.py::TestStreamingPostProcessorReasoning::test_enable_thinking_none_uses_reasoning_parser PASSED [ 13%]
+tests/test_postprocessor.py::TestStreamingPostProcessorReasoning::test_enable_thinking_true_uses_reasoning_parser PASSED [ 14%]
+tests/test_postprocessor.py::TestStreamingPostProcessorToolCalls::test_tool_markup_suppresses_content PASSED [ 15%]
+tests/test_postprocessor.py::TestStreamingPostProcessorToolCalls::test_tool_call_detected PASSED [ 16%]
+tests/test_postprocessor.py::TestStreamingPostProcessorToolCalls::test_content_after_tool_calls_suppressed PASSED [ 18%]
+tests/test_postprocessor.py::TestStreamingPostProcessorToolCalls::test_fallback_tool_detection_on_finalize PASSED [ 19%]
+tests/test_postprocessor.py::TestStreamingPostProcessorToolCalls::test_finalize_cross_format_fallback_recovers_xml_tool_call FAILED [ 20%]
+tests/test_postprocessor.py::TestStreamingPostProcessorToolCalls::test_xml_recovery_does_not_depend_on_request_tool_shape[request_shape0] FAILED [ 21%]
+tests/test_postprocessor.py::TestStreamingPostProcessorToolCalls::test_xml_recovery_does_not_depend_on_request_tool_shape[request_shape1] FAILED [ 22%]
+tests/test_postprocessor.py::TestStreamingPostProcessorToolCalls::test_xml_recovery_preserves_multiple_calls_and_wire_shape FAILED [ 24%]
+tests/test_postprocessor.py::TestStreamingPostProcessorToolCalls::test_xml_recovery_also_runs_after_reasoning_path FAILED [ 25%]
+tests/test_postprocessor.py::TestStreamingPostProcessorToolCalls::test_finalize_cross_format_fallback_noop_on_plain_text PASSED [ 26%]
+tests/test_postprocessor.py::TestStreamingPostProcessorToolCalls::test_finalize_cross_format_fallback_both_parsers_fail PASSED [ 27%]
+tests/test_postprocessor.py::TestStreamingPostProcessorToolCalls::test_finalize_cross_format_fallback_swallows_parser_exception PASSED [ 28%]
+tests/test_postprocessor.py::test_stream_chat_completion_sse_serializes_recovered_xml_tool_call FAILED [ 30%]
+tests/test_postprocessor.py::TestStreamingPostProcessorNemotron::test_thinking_prefix_injected PASSED [ 31%]
+tests/test_postprocessor.py::TestStreamingPostProcessorNemotron::test_thinking_prefix_only_once PASSED [ 32%]
+tests/test_postprocessor.py::TestStreamingPostProcessorFinishMerging::test_final_chunk_single_event PASSED [ 33%]
+tests/test_postprocessor.py::TestStreamingPostProcessorFinishMerging::test_finish_without_content PASSED [ 34%]
+tests/test_postprocessor.py::TestStreamingPostProcessorFinishMerging::test_channel_routed_finish_merges PASSED [ 36%]
+tests/test_postprocessor.py::TestStreamingPostProcessorFinishMerging::test_reasoning_finish_merges PASSED [ 37%]
+tests/test_postprocessor.py::TestStreamingPostProcessorMiniMaxRedirect::test_tool_xml_in_reasoning_redirected PASSED [ 38%]
+tests/test_postprocessor.py::TestStreamingPostProcessorToolCallChannel::test_tool_call_channel_with_parser PASSED [ 39%]
+tests/test_postprocessor.py::TestStreamingPostProcessorToolCallChannel::test_reasoning_channel_finish PASSED [ 40%]
+tests/test_postprocessor.py::TestToolParserInit::test_init_creates_fresh_parser_not_singleton PASSED [ 42%]
+tests/test_postprocessor.py::TestToolParserInit::test_init_parser_failure_returns_none PASSED [ 43%]
+tests/test_postprocessor.py::TestToolParserInit::test_auto_infer_minimax_parser PASSED [ 44%]
+tests/test_postprocessor.py::TestChannelRoutedEdgeCases::test_tool_call_channel_suppressed PASSED [ 45%]
+tests/test_postprocessor.py::TestChannelRoutedEdgeCases::test_channel_content_passthrough_no_tool_parser PASSED [ 46%]
+tests/test_postprocessor.py::TestChannelRoutedEdgeCases::test_channel_empty_after_sanitize PASSED [ 48%]
+tests/test_postprocessor.py::TestChannelRoutedEdgeCases::test_channel_tool_calls_detected_suppresses_subsequent PASSED [ 49%]
+tests/test_postprocessor.py::TestChannelRoutedEdgeCases::test_channel_tool_calls_finish_event PASSED [ 50%]
+tests/test_postprocessor.py::TestReasoningPathEdgeCases::test_reasoning_with_tool_suppression PASSED [ 51%]
+tests/test_postprocessor.py::TestReasoningPathEdgeCases::test_reasoning_tool_calls_detected_finish PASSED [ 53%]
+tests/test_postprocessor.py::TestReasoningPathEdgeCases::test_reasoning_finish_on_suppressed_chunk PASSED [ 54%]
+tests/test_postprocessor.py::TestReasoningPathEdgeCases::test_minimax_tool_call_in_reasoning_with_content PASSED [ 55%]
+tests/test_postprocessor.py::TestStandardPathEdgeCases::test_tool_fast_path_no_markup PASSED [ 56%]
+tests/test_postprocessor.py::TestStandardPathEdgeCases::test_tool_markup_triggers_full_parsing PASSED [ 57%]
+tests/test_postprocessor.py::TestPerRequestParserIsolation::test_reasoning_parser_is_per_request PASSED [ 59%]
+tests/test_postprocessor.py::TestPerRequestParserIsolation::test_reasoning_parser_none_when_no_name PASSED [ 60%]
+tests/test_postprocessor.py::TestPerRequestParserIsolation::test_tool_parser_is_per_request PASSED [ 61%]
+tests/test_postprocessor.py::TestPerRequestParserIsolation::test_tool_parser_auto_infer_is_per_request PASSED [ 62%]
+tests/test_postprocessor.py::TestPerRequestParserIsolation::test_concurrent_reset_does_not_corrupt PASSED [ 63%]
+tests/test_postprocessor.py::TestPerRequestParserIsolation::test_reasoning_parser_state_isolated PASSED [ 65%]
+tests/test_postprocessor.py::TestPerRequestParserIsolation::test_graceful_fallback_on_bad_parser_name PASSED [ 66%]
+tests/test_postprocessor.py::TestPerRequestParserIsolation::test_graceful_fallback_on_bad_tool_parser PASSED [ 67%]
+tests/test_postprocessor.py::TestCoverageGaps::test_create_reasoning_parser_name_not_set PASSED [ 68%]
+tests/test_postprocessor.py::TestCoverageGaps::test_auto_infer_tool_parser_failure PASSED [ 69%]
+tests/test_postprocessor.py::TestCoverageGaps::test_channel_routed_tool_detected_then_finish PASSED [ 71%]
+tests/test_postprocessor.py::TestCoverageGaps::test_channel_routed_sanitize_empty PASSED [ 72%]
+tests/test_postprocessor.py::TestCoverageGaps::test_reasoning_path_tool_detected_then_finish PASSED [ 73%]
+tests/test_postprocessor.py::TestCoverageGaps::test_reasoning_path_sanitize_to_none PASSED [ 74%]
+tests/test_postprocessor.py::TestCoverageGaps::test_standard_path_sanitize_to_none PASSED [ 75%]
+tests/test_postprocessor.py::TestCoverageGaps::test_standard_path_tool_detected_then_finish PASSED [ 77%]
+tests/test_postprocessor.py::TestCoverageGaps::test_standard_path_empty_content_filtered PASSED [ 78%]
+tests/test_postprocessor.py::TestCoverageGaps::test_standard_path_content_then_empty_return PASSED [ 79%]
+tests/test_postprocessor.py::TestJsonModePreambleStripping::test_preamble_stripped_before_json PASSED [ 80%]
+tests/test_postprocessor.py::TestJsonModePreambleStripping::test_json_starts_immediately PASSED [ 81%]
+tests/test_postprocessor.py::TestJsonModePreambleStripping::test_json_array_start PASSED [ 83%]
+tests/test_postprocessor.py::TestJsonModePreambleStripping::test_preamble_with_think_tags PASSED [ 84%]
+tests/test_postprocessor.py::TestJsonModePreambleStripping::test_json_mode_false_passes_through PASSED [ 85%]
+tests/test_postprocessor.py::TestJsonModePreambleStripping::test_json_mode_with_reasoning_parser_skips_stripping PASSED [ 86%]
+tests/test_postprocessor.py::TestJsonModePreambleStripping::test_json_delimiter_mid_chunk PASSED [ 87%]
+tests/test_postprocessor.py::TestJsonModePreambleStripping::test_after_json_start_normal_streaming PASSED [ 89%]
+tests/test_postprocessor.py::TestJsonModePreambleStripping::test_response_format_text_does_not_activate PASSED [ 90%]
+tests/test_postprocessor.py::TestJsonModePreambleStripping::test_stream_ends_during_preamble PASSED [ 91%]
+tests/test_postprocessor.py::TestJsonModePreambleStripping::test_json_mode_does_not_corrupt_accumulated_text PASSED [ 92%]
+tests/test_postprocessor.py::TestJsonModePreambleStripping::test_braces_inside_think_tags_ignored PASSED [ 93%]
+tests/test_postprocessor.py::TestJsonModePreambleStripping::test_unclosed_think_tag_suppresses PASSED [ 95%]
+tests/test_postprocessor.py::TestRequestForwardedToToolParser::test_request_forwarded_to_streaming_parser PASSED [ 96%]
+tests/test_postprocessor.py::TestRequestForwardedToToolParser::test_request_forwarded_to_finalize_fallback PASSED [ 97%]
+tests/test_postprocessor.py::TestRequestForwardedToToolParser::test_request_defaults_to_none PASSED [ 98%]
+tests/test_postprocessor.py::TestRequestForwardedToToolParser::test_qwen3_coder_streaming_with_request_extracts_tool_call PASSED [100%]
+
+=================================== FAILURES ===================================
+_ TestStreamingPostProcessorToolCalls.test_finalize_cross_format_fallback_recovers_xml_tool_call _
+tests/test_postprocessor.py:407: in test_finalize_cross_format_fallback_recovers_xml_tool_call
+    assert [event.type for event in events] == ["tool_call"]
+E   AssertionError: assert [] == ['tool_call']
+E     
+E     Right contains one more item: 'tool_call'
+E     
+E     Full diff:
+E     + []
+E     - [
+E     -     'tool_call',
+E     - ]
+_ TestStreamingPostProcessorToolCalls.test_xml_recovery_does_not_depend_on_request_tool_shape[request_shape0] _
+tests/test_postprocessor.py:445: in test_xml_recovery_does_not_depend_on_request_tool_shape
+    assert len(tool_events) == 1
+E   assert 0 == 1
+E    +  where 0 = len([])
+_ TestStreamingPostProcessorToolCalls.test_xml_recovery_does_not_depend_on_request_tool_shape[request_shape1] _
+tests/test_postprocessor.py:445: in test_xml_recovery_does_not_depend_on_request_tool_shape
+    assert len(tool_events) == 1
+E   assert 0 == 1
+E    +  where 0 = len([])
+_ TestStreamingPostProcessorToolCalls.test_xml_recovery_preserves_multiple_calls_and_wire_shape _
+tests/test_postprocessor.py:477: in test_xml_recovery_preserves_multiple_calls_and_wire_shape
+    assert len(tool_events) == 1
+E   assert 0 == 1
+E    +  where 0 = len([])
+_ TestStreamingPostProcessorToolCalls.test_xml_recovery_also_runs_after_reasoning_path _
+tests/test_postprocessor.py:515: in test_xml_recovery_also_runs_after_reasoning_path
+    assert [event.type for event in events] == ["tool_call"]
+E   AssertionError: assert [] == ['tool_call']
+E     
+E     Right contains one more item: 'tool_call'
+E     
+E     Full diff:
+E     + []
+E     - [
+E     -     'tool_call',
+E     - ]
+______ test_stream_chat_completion_sse_serializes_recovered_xml_tool_call ______
+tests/test_postprocessor.py:650: in test_stream_chat_completion_sse_serializes_recovered_xml_tool_call
+    assert len(tool_payloads) == 1
+E   assert 0 == 1
+E    +  where 0 = len([])
+-------------- generated xml file: /tmp/rebench-test-results.xml ---------------
+=========================== short test summary info ============================
+FAILED tests/test_postprocessor.py::TestStreamingPostProcessorToolCalls::test_finalize_cross_format_fallback_recovers_xml_tool_call - AssertionError: assert [] == ['tool_call']
+  
+  Right contains one more item: 'tool_call'
+  
+  Full diff:
+  + []
+  - [
+  -     'tool_call',
+  - ]
+FAILED tests/test_postprocessor.py::TestStreamingPostProcessorToolCalls::test_xml_recovery_does_not_depend_on_request_tool_shape[request_shape0] - assert 0 == 1
+ +  where 0 = len([])
+FAILED tests/test_postprocessor.py::TestStreamingPostProcessorToolCalls::test_xml_recovery_does_not_depend_on_request_tool_shape[request_shape1] - assert 0 == 1
+ +  where 0 = len([])
+FAILED tests/test_postprocessor.py::TestStreamingPostProcessorToolCalls::test_xml_recovery_preserves_multiple_calls_and_wire_shape - assert 0 == 1
+ +  where 0 = len([])
+FAILED tests/test_postprocessor.py::TestStreamingPostProcessorToolCalls::test_xml_recovery_also_runs_after_reasoning_path - AssertionError: assert [] == ['tool_call']
+  
+  Right contains one more item: 'tool_call'
+  
+  Full diff:
+  + []
+  - [
+  -     'tool_call',
+  - ]
+FAILED tests/test_postprocessor.py::test_stream_chat_completion_sse_serializes_recovered_xml_tool_call - assert 0 == 1
+ +  where 0 = len([])
+========================= 6 failed, 77 passed in 3.08s =========================
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="83" time="3.076" timestamp="2026-11-15T03:12:50.285876+00:00" hostname="modal"><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorBasic" name="test_simple_content" time="2.522" /><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorBasic" name="test_empty_text_skipped" time="0.000" /><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorBasic" name="test_finish_event" time="0.000" /><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorBasic" name="test_special_tokens_stripped" time="0.000" /><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorChannelRouted" name="test_content_channel" time="0.000" /><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorChannelRouted" name="test_reasoning_channel" time="0.000" /><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorChannelRouted" name="test_channel_bypasses_legacy_reasoning_parser" time="0.001" /><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorReasoning" name="test_reasoning_extraction" time="0.001" /><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorReasoning" name="test_reasoning_suppressed_chunk" time="0.001" /><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorReasoning" name="test_enable_thinking_false_bypasses_reasoning_parser" time="0.001" /><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorReasoning" name="test_enable_thinking_none_uses_reasoning_parser" time="0.003" /><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorReasoning" name="test_enable_thinking_true_uses_reasoning_parser" time="0.001" /><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorToolCalls" name="test_tool_markup_suppresses_content" time="0.001" /><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorToolCalls" name="test_tool_call_detected" time="0.027" /><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorToolCalls" name="test_content_after_tool_calls_suppressed" time="0.001" /><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorToolCalls" name="test_fallback_tool_detection_on_finalize" time="0.001" /><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorToolCalls" name="test_finalize_cross_format_fallback_recovers_xml_tool_call" time="0.001"><failure message="AssertionError: assert [] == ['tool_call']&#10;  &#10;  Right contains one more item: 'tool_call'&#10;  &#10;  Full diff:&#10;  + []&#10;  - [&#10;  -     'tool_call',&#10;  - ]">tests/test_postprocessor.py:407: in test_finalize_cross_format_fallback_recovers_xml_tool_call
+    assert [event.type for event in events] == ["tool_call"]
+E   AssertionError: assert [] == ['tool_call']
+E     
+E     Right contains one more item: 'tool_call'
+E     
+E     Full diff:
+E     + []
+E     - [
+E     -     'tool_call',
+E     - ]</failure></testcase><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorToolCalls" name="test_xml_recovery_does_not_depend_on_request_tool_shape[request_shape0]" time="0.001"><failure message="assert 0 == 1&#10; +  where 0 = len([])">tests/test_postprocessor.py:445: in test_xml_recovery_does_not_depend_on_request_tool_shape
+    assert len(tool_events) == 1
+E   assert 0 == 1
+E    +  where 0 = len([])</failure></testcase><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorToolCalls" name="test_xml_recovery_does_not_depend_on_request_tool_shape[request_shape1]" time="0.001"><failure message="assert 0 == 1&#10; +  where 0 = len([])">tests/test_postprocessor.py:445: in test_xml_recovery_does_not_depend_on_request_tool_shape
+    assert len(tool_events) == 1
+E   assert 0 == 1
+E    +  where 0 = len([])</failure></testcase><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorToolCalls" name="test_xml_recovery_preserves_multiple_calls_and_wire_shape" time="0.001"><failure message="assert 0 == 1&#10; +  where 0 = len([])">tests/test_postprocessor.py:477: in test_xml_recovery_preserves_multiple_calls_and_wire_shape
+    assert len(tool_events) == 1
+E   assert 0 == 1
+E    +  where 0 = len([])</failure></testcase><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorToolCalls" name="test_xml_recovery_also_runs_after_reasoning_path" time="0.001"><failure message="AssertionError: assert [] == ['tool_call']&#10;  &#10;  Right contains one more item: 'tool_call'&#10;  &#10;  Full diff:&#10;  + []&#10;  - [&#10;  -     'tool_call',&#10;  - ]">tests/test_postprocessor.py:515: in test_xml_recovery_also_runs_after_reasoning_path
+    assert [event.type for event in events] == ["tool_call"]
+E   AssertionError: assert [] == ['tool_call']
+E     
+E     Right contains one more item: 'tool_call'
+E     
+E     Full diff:
+E     + []
+E     - [
+E     -     'tool_call',
+E     - ]</failure></testcase><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorToolCalls" name="test_finalize_cross_format_fallback_noop_on_plain_text" time="0.001" /><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorToolCalls" name="test_finalize_cross_format_fallback_both_parsers_fail" time="0.001" /><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorToolCalls" name="test_finalize_cross_format_fallback_swallows_parser_exception" time="0.001" /><testcase classname="tests.test_postprocessor" name="test_stream_chat_completion_sse_serializes_recovered_xml_tool_call" time="0.113"><failure message="assert 0 == 1&#10; +  where 0 = len([])">tests/test_postprocessor.py:650: in test_stream_chat_completion_sse_serializes_recovered_xml_tool_call
+    assert len(tool_payloads) == 1
+E   assert 0 == 1
+E    +  where 0 = len([])</failure></testcase><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorNemotron" name="test_thinking_prefix_injected" time="0.000" /><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorNemotron" name="test_thinking_prefix_only_once" time="0.000" /><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorFinishMerging" name="test_final_chunk_single_event" time="0.000" /><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorFinishMerging" name="test_finish_without_content" time="0.000" /><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorFinishMerging" name="test_channel_routed_finish_merges" time="0.000" /><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorFinishMerging" name="test_reasoning_finish_merges" time="0.001" /><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorMiniMaxRedirect" name="test_tool_xml_in_reasoning_redirected" time="0.001" /><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorToolCallChannel" name="test_tool_call_channel_with_parser" time="0.001" /><testcase classname="tests.test_postprocessor.TestStreamingPostProcessorToolCallChannel" name="test_reasoning_channel_finish" time="0.000" /><testcase classname="tests.test_postprocessor.TestToolParserInit" name="test_init_creates_fresh_parser_not_singleton" time="0.000" /><testcase classname="tests.test_postprocessor.TestToolParserInit" name="test_init_parser_failure_returns_none" time="0.000" /><testcase classname="tests.test_postprocessor.TestToolParserInit" name="test_auto_infer_minimax_parser" time="0.010" /><testcase classname="tests.test_postprocessor.TestChannelRoutedEdgeCases" name="test_tool_call_channel_suppressed" time="0.001" /><testcase classname="tests.test_postprocessor.TestChannelRoutedEdgeCases" name="test_channel_content_passthrough_no_tool_parser" time="0.000" /><testcase classname="tests.test_postprocessor.TestChannelRoutedEdgeCases" name="test_channel_empty_after_sanitize" time="0.000" /><testcase classname="tests.test_postprocessor.TestChannelRoutedEdgeCases" name="test_channel_tool_calls_detected_suppresses_subsequent" time="0.001" /><testcase classname="tests.test_postprocessor.TestChannelRoutedEdgeCases" name="test_channel_tool_calls_finish_event" time="0.001" /><testcase classname="tests.test_postprocessor.TestReasoningPathEdgeCases" name="test_reasoning_with_tool_suppression" time="0.003" /><testcase classname="tests.test_postprocessor.TestReasoningPathEdgeCases" name="test_reasoning_tool_calls_detected_finish" time="0.001" /><testcase classname="tests.test_postprocessor.TestReasoningPathEdgeCases" name="test_reasoning_finish_on_suppressed_chunk" time="0.001" /><testcase classname="tests.test_postprocessor.TestReasoningPathEdgeCases" name="test_minimax_tool_call_in_reasoning_with_content" time="0.001" /><testcase classname="tests.test_postprocessor.TestStandardPathEdgeCases" name="test_tool_fast_path_no_markup" time="0.001" /><testcase classname="tests.test_postprocessor.TestStandardPathEdgeCases" name="test_tool_markup_triggers_full_parsing" time="0.001" /><testcase classname="tests.test_postprocessor.TestPerRequestParserIsolation" name="test_reasoning_parser_is_per_request" time="0.000" /><testcase classname="tests.test_postprocessor.TestPerRequestParserIsolation" name="test_reasoning_parser_none_when_no_name" time="0.000" /><testcase classname="tests.test_postprocessor.TestPerRequestParserIsolation" name="test_tool_parser_is_per_request" time="0.000" /><testcase classname="tests.test_postprocessor.TestPerRequestParserIsolation" name="test_tool_parser_auto_infer_is_per_request" time="0.000" /><testcase classname="tests.test_postprocessor.TestPerRequestParserIsolation" name="test_concurrent_reset_does_not_corrupt" time="0.000" /><testcase classname="tests.test_postprocessor.TestPerRequestParserIsolation" name="test_reasoning_parser_state_isolated" time="0.000" /><testcase classname="tests.test_postprocessor.TestPerRequestParserIsolation" name="test_graceful_fallback_on_bad_parser_name" time="0.000" /><testcase classname="tests.test_postprocessor.TestPerRequestParserIsolation" name="test_graceful_fallback_on_bad_tool_parser" time="0.000" /><testcase classname="tests.test_postprocessor.TestCoverageGaps" name="test_create_reasoning_parser_name_not_set" time="0.000" /><testcase classname="tests.test_postprocessor.TestCoverageGaps" name="test_auto_infer_tool_parser_failure" time="0.001" /><testcase classname="tests.test_postprocessor.TestCoverageGaps" name="test_channel_routed_tool_detected_then_finish" time="0.001" /><testcase classname="tests.test_postprocessor.TestCoverageGaps" name="test_channel_routed_sanitize_empty" time="0.000" /><testcase classname="tests.test_postprocessor.TestCoverageGaps" name="test_reasoning_path_tool_detected_then_finish" time="0.001" /><testcase classname="tests.test_postprocessor.TestCoverageGaps" name="test_reasoning_path_sanitize_to_none" time="0.001" /><testcase classname="tests.test_postprocessor.TestCoverageGaps" name="test_standard_path_sanitize_to_none" time="0.000" /><testcase classname="tests.test_postprocessor.TestCoverageGaps" name="test_standard_path_tool_detected_then_finish" time="0.001" /><testcase classname="tests.test_postprocessor.TestCoverageGaps" name="test_standard_path_empty_content_filtered" time="0.000" /><testcase classname="tests.test_postprocessor.TestCoverageGaps" name="test_standard_path_content_then_empty_return" time="0.000" /><testcase classname="tests.test_postprocessor.TestJsonModePreambleStripping" name="test_preamble_stripped_before_json" time="0.000" /><testcase classname="tests.test_postprocessor.TestJsonModePreambleStripping" name="test_json_starts_immediately" time="0.000" /><testcase classname="tests.test_postprocessor.TestJsonModePreambleStripping" name="test_json_array_start" time="0.000" /><testcase classname="tests.test_postprocessor.TestJsonModePreambleStripping" name="test_preamble_with_think_tags" time="0.000" /><testcase classname="tests.test_postprocessor.TestJsonModePreambleStripping" name="test_json_mode_false_passes_through" time="0.000" /><testcase classname="tests.test_postprocessor.TestJsonModePreambleStripping" name="test_json_mode_with_reasoning_parser_skips_stripping" time="0.001" /><testcase classname="tests.test_postprocessor.TestJsonModePreambleStripping" name="test_json_delimiter_mid_chunk" time="0.000" /><testcase classname="tests.test_postprocessor.TestJsonModePreambleStripping" name="test_after_json_start_normal_streaming" time="0.000" /><testcase classname="tests.test_postprocessor.TestJsonModePreambleStripping" name="test_response_format_text_does_not_activate" time="0.000" /><testcase classname="tests.test_postprocessor.TestJsonModePreambleStripping" name="test_stream_ends_during_preamble" time="0.000" /><testcase classname="tests.test_postprocessor.TestJsonModePreambleStripping" name="test_json_mode_does_not_corrupt_accumulated_text" time="0.000" /><testcase classname="tests.test_postprocessor.TestJsonModePreambleStripping" name="test_braces_inside_think_tags_ignored" time="0.000" /><testcase classname="tests.test_postprocessor.TestJsonModePreambleStripping" name="test_unclosed_think_tag_suppresses" time="0.000" /><testcase classname="tests.test_postprocessor.TestRequestForwardedToToolParser" name="test_request_forwarded_to_streaming_parser" time="0.001" /><testcase classname="tests.test_postprocessor.TestRequestForwardedToToolParser" name="test_request_forwarded_to_finalize_fallback" time="0.001" /><testcase classname="tests.test_postprocessor.TestRequestForwardedToToolParser" name="test_request_defaults_to_none" time="0.001" /><testcase classname="tests.test_postprocessor.TestRequestForwardedToToolParser" name="test_qwen3_coder_streaming_with_request_extracts_tool_call" time="0.001" /></testsuite></testsuites>Updated 1 path from a83f979
+SWE-rebench parser: parse_log_pytest
+SWE-rebench results:
+FAILED

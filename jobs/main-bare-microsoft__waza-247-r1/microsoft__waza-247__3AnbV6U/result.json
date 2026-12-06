@@ -1,0 +1,141 @@
+{
+    "id": "3388749a-966e-4000-be3c-be0db5c307df",
+    "task_name": "ibragim-badertdinov/microsoft__waza-247",
+    "trial_name": "microsoft__waza-247__3AnbV6U",
+    "trial_uri": "file:///Users/ayberkkarataban/CMPE586/jobs/main-bare-microsoft__waza-247-r1/microsoft__waza-247__3AnbV6U",
+    "task_id": {
+        "path": "tasks/swe-rebench-07-2026/microsoft__waza-247"
+    },
+    "source": "swe-rebench-07-2026",
+    "task_checksum": "cfaf64e055a9a771e868fdfa089bed59102976046a079c522a71efcfc486c8ba",
+    "config": {
+        "task": {
+            "path": "tasks/swe-rebench-07-2026/microsoft__waza-247",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench-07-2026"
+        },
+        "trial_name": "microsoft__waza-247__3AnbV6U",
+        "trials_dir": "jobs/main-bare-microsoft__waza-247-r1",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 6.9,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.agent:HarnessAgent",
+            "import_path": null,
+            "model_name": "qwen3.8-flash-next",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "backend": "evren",
+                "mode": "bare"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {
+                "sandbox_timeout_secs": 21600,
+                "sandbox_idle_timeout_secs": 3600
+            },
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "2d129174-9636-4d5c-98c9-1404fa52f46a",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "cmpe586-harness",
+        "version": "0.1.0",
+        "model_info": {
+            "name": "qwen3.8-flash-next",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 11338572,
+        "n_cache_tokens": 10025600,
+        "n_output_tokens": 65868,
+        "cost_usd": 0.14447080000000004,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "exit_status": "Submitted",
+            "cap": null,
+            "n_calls": 124,
+            "arm": "none",
+            "consults": 0,
+            "advisor_list_cost": 0.0,
+            "gate_rejections": 0,
+            "detectors_fired": [
+                "thrash"
+            ],
+            "harness_dir": "jobs/main-bare-microsoft__waza-247-r1/microsoft__waza-247__3AnbV6U/agent/harness"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-07T12:12:03.897995Z",
+    "finished_at": "2026-11-07T13:51:19.114670Z",
+    "environment_setup": {
+        "started_at": "2026-11-07T12:12:03.924321Z",
+        "finished_at": "2026-11-07T12:12:06.152453Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-07T12:12:06.152570Z",
+        "finished_at": "2026-11-07T12:12:06.152685Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-07T12:12:06.152874Z",
+        "finished_at": "2026-11-07T13:51:03.400777Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-07T13:51:08.351613Z",
+        "finished_at": "2026-11-07T13:51:18.210202Z"
+    },
+    "step_results": null
+}

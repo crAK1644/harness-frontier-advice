@@ -1,0 +1,24 @@
+Failed to download logs to /Users/ayberkkarataban/CMPE586/jobs/sonnet-gotd__td-1759-r2/gotd__td-1759__EZmYRSs/agent: Failed to archive /logs/agent on the sandbox (sandbox images must provide tar and gzip): 
+Traceback (most recent call last):
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 824, in _download_role_logs
+    await self.agent_environment.download_dir(
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/environments/modal.py", line 1591, in download_dir
+    return await self._strategy.download_dir(source_dir, target_dir)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/environments/modal.py", line 212, in download_dir
+    await self._env._sdk_download_dir(source_dir, target_dir)
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/environments/modal.py", line 1512, in _sdk_download_dir
+    raise RuntimeError(
+RuntimeError: Failed to archive /logs/agent on the sandbox (sandbox images must provide tar and gzip): 
+Failed to upload agent logs back to environment: Failed to extract uploaded archive into /logs/agent (sandbox images must provide tar and gzip): 
+Traceback (most recent call last):
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/trial/trial.py", line 852, in _upload_role_logs
+    await self.agent_environment.upload_dir(
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/environments/modal.py", line 1583, in upload_dir
+    return await self._strategy.upload_dir(source_dir, target_dir)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/environments/modal.py", line 206, in upload_dir
+    await self._env._sdk_upload_dir(source_dir, target_dir)
+  File "/Users/ayberkkarataban/CMPE586/harness/.venv/lib/python3.12/site-packages/harbor/environments/modal.py", line 1451, in _sdk_upload_dir
+    raise RuntimeError(
+RuntimeError: Failed to extract uploaded archive into /logs/agent (sandbox images must provide tar and gzip): 

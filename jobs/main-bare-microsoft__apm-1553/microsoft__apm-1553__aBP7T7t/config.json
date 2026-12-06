@@ -1,0 +1,27 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/microsoft__apm-1553",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "microsoft__apm-1553__aBP7T7t",
+    "trials_dir": "jobs/main-bare-microsoft__apm-1553",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "bare"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "d534c1e1-8057-482c-98e2-6f7be289301f"
+}

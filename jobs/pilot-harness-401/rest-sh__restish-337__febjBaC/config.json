@@ -1,0 +1,22 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/rest-sh__restish-337",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "rest-sh__restish-337__febjBaC",
+    "trials_dir": "jobs/pilot-harness",
+    "agent_timeout_multiplier": 1.2,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen/qwen3.8-27b",
+        "kwargs": {
+            "mode": "harness"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit"
+    },
+    "job_id": "fcab8c8b-3e03-402f-9a5d-4f76d3d4296b"
+}

@@ -1,0 +1,143 @@
+{
+    "id": "5df41041-69c7-4b64-a123-64d10d2e936a",
+    "task_name": "swe-rebench/python-scim__scim2-models-139_interface",
+    "trial_name": "python-scim__scim2-models-139_in__7E6TnDw",
+    "trial_uri": "file:///Users/ayberkkarataban/CMPE586/jobs/tune2-r1-review_placebo1-python-scim__scim2-models-139_interface/python-scim__scim2-models-139_in__7E6TnDw",
+    "task_id": {
+        "path": "tasks/tuning/python-scim__scim2-models-139_interface"
+    },
+    "source": "tuning",
+    "task_checksum": "ee9ad48485613ba9b4b250f4e64e145aaef8e33f532f370bbadb93c1df5f3312",
+    "config": {
+        "task": {
+            "path": "tasks/tuning/python-scim__scim2-models-139_interface",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "tuning"
+        },
+        "trial_name": "python-scim__scim2-models-139_in__7E6TnDw",
+        "trials_dir": "jobs/tune2-r1-review_placebo1-python-scim__scim2-models-139_interface",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 6.9,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.agent:HarnessAgent",
+            "import_path": null,
+            "model_name": "qwen3.8-flash-next",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "backend": "evren",
+                "mode": "harness",
+                "arm": "review_placebo",
+                "resume_from": "jobs/tune2-r1-harness-python-scim__scim2-models-139_interface"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {
+                "sandbox_timeout_secs": 21600,
+                "sandbox_idle_timeout_secs": 3600
+            },
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "5c055c63-a793-40d6-959b-d6b8d369440f",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "cmpe586-harness",
+        "version": "0.1.0",
+        "model_info": {
+            "name": "qwen3.8-flash-next",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 5089999,
+        "n_cache_tokens": 3321600,
+        "n_output_tokens": 99369,
+        "cost_usd": 0.19671369999999988,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "exit_status": "Submitted",
+            "cap": null,
+            "n_calls": 139,
+            "arm": "review_placebo",
+            "consults": 1,
+            "advisor_list_cost": 0.0,
+            "gate_rejections": 2,
+            "detectors_fired": [
+                "no_progress"
+            ],
+            "harness_dir": "jobs/tune2-r1-review_placebo1-python-scim__scim2-models-139_interface/python-scim__scim2-models-139_in__7E6TnDw/agent/harness"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-04T09:55:53.483757Z",
+    "finished_at": "2026-11-04T10:19:31.189373Z",
+    "environment_setup": {
+        "started_at": "2026-11-04T09:55:53.569157Z",
+        "finished_at": "2026-11-04T09:55:55.917908Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-04T09:55:55.918055Z",
+        "finished_at": "2026-11-04T09:55:55.918174Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-04T09:55:55.918361Z",
+        "finished_at": "2026-11-04T10:19:19.441388Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-04T10:19:24.680590Z",
+        "finished_at": "2026-11-04T10:19:30.412863Z"
+    },
+    "step_results": null
+}

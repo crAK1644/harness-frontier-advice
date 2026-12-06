@@ -1,0 +1,18 @@
+{
+    "task": {
+        "path": "tasks/tuning/mailgun__mailgun-go-420",
+        "source": "tuning"
+    },
+    "trial_name": "mailgun__mailgun-go-420__buqZuEb",
+    "trials_dir": "jobs/modal-smoke-1104",
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "80d0cd6a-52d6-4d66-90ec-33784a80e0b6"
+}

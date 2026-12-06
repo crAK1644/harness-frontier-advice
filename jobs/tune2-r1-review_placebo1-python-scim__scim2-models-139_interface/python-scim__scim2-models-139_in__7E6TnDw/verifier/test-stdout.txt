@@ -1,0 +1,36 @@
+============================= test session starts ==============================
+collecting ... collected 9 items
+
+tests/test_annotated.py::test_validator_strips_read_only_fields_on_creation PASSED [ 11%]
+tests/test_annotated.py::test_validator_rejects_missing_required_field PASSED [ 22%]
+tests/test_annotated.py::test_validator_accepts_valid_creation_payload PASSED [ 33%]
+tests/test_annotated.py::test_validator_passes_through_already_validated_instance PASSED [ 44%]
+tests/test_annotated.py::test_validator_with_replacement_context PASSED  [ 55%]
+tests/test_annotated.py::test_serializer_excludes_write_only_fields FAILED [ 66%]
+tests/test_annotated.py::test_serializer_includes_id_in_response FAILED  [ 77%]
+tests/test_annotated.py::test_serializer_uses_camel_case_keys FAILED     [ 88%]
+tests/test_annotated.py::test_validator_and_serializer_combined FAILED   [100%]
+
+=================================== FAILURES ===================================
+E   AssertionError: assert 'password' not in {'id': '123', 'password': 'secret', 'schemas': ['urn:ietf:params:scim:schemas:core:2.0:User'], 'user_name': 'bjensen'}
+/testbed/tests/test_annotated.py:89: AssertionError: assert 'password' not in {'id': '123', 'password': 'secret', 'schemas': ['urn:ietf:params:scim:schemas:core:2.0:User'], 'user_name': 'bjensen'}
+E   KeyError: 'userName'
+/testbed/tests/test_annotated.py:102: KeyError: 'userName'
+E   AssertionError: assert 'userName' in {'display_name': 'Barbara', 'id': '123', 'schemas': ['urn:ietf:params:scim:schemas:core:2.0:User'], 'user_name': 'bjensen'}
+/testbed/tests/test_annotated.py:113: AssertionError: assert 'userName' in {'display_name': 'Barbara', 'id': '123', 'schemas': ['urn:ietf:params:scim:schemas:core:2.0:User'], 'user_name': 'bjensen'}
+E   AssertionError: assert 'password' not in {'id': 'server-assigned-id', 'password': 'secret', 'schemas': ['urn:ietf:params:scim:schemas:core:2.0:User'], 'user_name': 'bjensen'}
+/testbed/tests/test_annotated.py:138: AssertionError: assert 'password' not in {'id': 'server-assigned-id', 'password': 'secret', 'schemas': ['urn:ietf:params:scim:schemas:core:2.0:User'], 'user_name': 'bjensen'}
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_annotated.py::test_validator_strips_read_only_fields_on_creation
+PASSED tests/test_annotated.py::test_validator_rejects_missing_required_field
+PASSED tests/test_annotated.py::test_validator_accepts_valid_creation_payload
+PASSED tests/test_annotated.py::test_validator_passes_through_already_validated_instance
+PASSED tests/test_annotated.py::test_validator_with_replacement_context
+FAILED tests/test_annotated.py::test_serializer_excludes_write_only_fields - ...
+FAILED tests/test_annotated.py::test_serializer_includes_id_in_response - Key...
+FAILED tests/test_annotated.py::test_serializer_uses_camel_case_keys - Assert...
+FAILED tests/test_annotated.py::test_validator_and_serializer_combined - Asse...
+========================= 4 failed, 5 passed in 0.07s ==========================
+SWE-rebench results:
+FAILED

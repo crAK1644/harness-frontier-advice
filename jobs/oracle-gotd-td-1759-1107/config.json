@@ -1,0 +1,21 @@
+{
+    "job_name": "oracle-gotd-td-1759-1107",
+    "n_concurrent_trials": 1,
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "datasets": [
+        {
+            "path": "tasks/swe-rebench-07-2026",
+            "task_names": [
+                "*gotd__td-1759"
+            ]
+        }
+    ]
+}

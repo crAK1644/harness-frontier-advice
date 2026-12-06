@@ -1,0 +1,29 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/raullenchai__Rapid-MLX-426",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "raullenchai__Rapid-MLX-426__LUqLZ6h",
+    "trials_dir": "jobs/main-reviewer3-raullenchai__Rapid-MLX-426",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "arm": "reviewer",
+            "resume_from": "jobs/main-harness-raullenchai__Rapid-MLX-426"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "75184047-f73d-4b6b-95dd-d903df717d8f"
+}

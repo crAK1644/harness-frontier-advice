@@ -1,0 +1,6 @@
+{"event": "replay", "step": 136, "elapsed": 9543.44, "command": "cd /typescript-go && sed -i '/println(\"ROOTS-CHANGE\")/d;/println(\"BUILD\", configFileName)/d' internal/project/projectcollectionbuilder.go && git diff --stat && go build ./... && echo BUILD_OK && cat > internal/project/typingscommandline_test.go <<'EOF'\npackage project_test\n\nimport (\n\t\"context\"\n\t\"slices\"\n\t\"testing\"\n\n\t\"github.com/microsoft/typescript-go/internal/bundled\"\n\t\"github.com/microsoft/typescript-go/internal/lsp/lsproto\"\n\t\"github.com/microsoft/typescript-go/internal/project\"\n\t\"github.com/m", "returncode": 124}
+{"event": "restore", "step": 135, "elapsed": 9546.54, "diff_ok": true, "untracked_ok": true}
+{"event": "resume", "step": 136, "elapsed": 9546.56, "trigger": {"event": "submit_pass", "step": 136, "elapsed": 9249.95, "diff_sha": "300134cc34b0eedcdebcfd7d3d160929f8024795"}, "cut": 135, "before": true}
+{"event": "gate", "step": 136, "elapsed": 9552.11, "reason": "", "rejected": false, "text": ""}
+{"event": "submit_pass", "step": 136, "elapsed": 9552.11, "diff_sha": "300134cc34b0eedcdebcfd7d3d160929f8024795"}
+{"event": "exit", "step": 136, "elapsed": 9554.82, "exit_status": "AdvisorError", "cap": null}

@@ -1,0 +1,34 @@
+============================= test session starts ==============================
+collecting ... collected 10 items
+
+tests/fields/test_button.py::test_button_field PASSED                    [ 10%]
+tests/fields/test_button.py::test_button_field_default_value FAILED      [ 20%]
+tests/fields/test_button.py::test_button_field_render_kw PASSED          [ 30%]
+tests/fields/test_button.py::test_button_field_label_override PASSED     [ 40%]
+tests/fields/test_button.py::test_button_field_with_postdata PASSED      [ 50%]
+tests/fields/test_button.py::test_button_field_with_empty_value PASSED   [ 60%]
+tests/fields/test_button.py::test_button_field_not_pressed PASSED        [ 70%]
+tests/fields/test_button.py::test_button_field_label_markup_at_render PASSED [ 80%]
+tests/fields/test_button.py::test_button_field_label_markup_at_declaration PASSED [ 90%]
+tests/fields/test_button.py::test_button_field_label_str_is_escaped PASSED [100%]
+
+=================================== FAILURES ===================================
+E   AssertionError: assert 'save' is None
+     +  where 'save' = <wtforms.fields.simple.ButtonField object at 0x2b4c91b22780>.data
+     +    where <wtforms.fields.simple.ButtonField object at 0x2b4c91b22780> = <tests.fields.test_button.F object at 0x2b4c91b80e10>.b
+/testbed/tests/fields/test_button.py:22: AssertionError: assert 'save' is None
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/fields/test_button.py::test_button_field
+PASSED tests/fields/test_button.py::test_button_field_render_kw
+PASSED tests/fields/test_button.py::test_button_field_label_override
+PASSED tests/fields/test_button.py::test_button_field_with_postdata
+PASSED tests/fields/test_button.py::test_button_field_with_empty_value
+PASSED tests/fields/test_button.py::test_button_field_not_pressed
+PASSED tests/fields/test_button.py::test_button_field_label_markup_at_render
+PASSED tests/fields/test_button.py::test_button_field_label_markup_at_declaration
+PASSED tests/fields/test_button.py::test_button_field_label_str_is_escaped
+FAILED tests/fields/test_button.py::test_button_field_default_value - Asserti...
+========================= 1 failed, 9 passed in 0.01s ==========================
+SWE-rebench results:
+FAILED

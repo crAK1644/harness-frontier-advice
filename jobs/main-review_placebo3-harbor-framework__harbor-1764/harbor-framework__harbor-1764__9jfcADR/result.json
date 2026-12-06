@@ -1,0 +1,143 @@
+{
+    "id": "558681d1-ab30-4b15-a40b-43165604aaba",
+    "task_name": "ibragim-badertdinov/harbor-framework__harbor-1764",
+    "trial_name": "harbor-framework__harbor-1764__9jfcADR",
+    "trial_uri": "file:///Users/ayberkkarataban/CMPE586/jobs/main-review_placebo3-harbor-framework__harbor-1764/harbor-framework__harbor-1764__9jfcADR",
+    "task_id": {
+        "path": "tasks/swe-rebench-07-2026/harbor-framework__harbor-1764"
+    },
+    "source": "swe-rebench-07-2026",
+    "task_checksum": "e08d81ae172bfe99940bb64632ca77d353875351d38b56aa181667b540a1dc39",
+    "config": {
+        "task": {
+            "path": "tasks/swe-rebench-07-2026/harbor-framework__harbor-1764",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench-07-2026"
+        },
+        "trial_name": "harbor-framework__harbor-1764__9jfcADR",
+        "trials_dir": "jobs/main-review_placebo3-harbor-framework__harbor-1764",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 6.9,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.agent:HarnessAgent",
+            "import_path": null,
+            "model_name": "qwen3.8-flash-next",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "backend": "evren",
+                "mode": "harness",
+                "arm": "review_placebo",
+                "resume_from": "jobs/main-harness-harbor-framework__harbor-1764"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {
+                "sandbox_timeout_secs": 21600,
+                "sandbox_idle_timeout_secs": 3600
+            },
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "fe249b31-a301-4cc4-b616-fa03d3cd76de",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "cmpe586-harness",
+        "version": "0.1.0",
+        "model_info": {
+            "name": "qwen3.8-flash-next",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 1366152,
+        "n_cache_tokens": 956800,
+        "n_output_tokens": 33805,
+        "cost_usd": 0.04769619999999999,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "exit_status": "Submitted",
+            "cap": null,
+            "n_calls": 48,
+            "arm": "review_placebo",
+            "consults": 1,
+            "advisor_list_cost": 0.0,
+            "gate_rejections": 0,
+            "detectors_fired": [
+                "thrash"
+            ],
+            "harness_dir": "jobs/main-review_placebo3-harbor-framework__harbor-1764/harbor-framework__harbor-1764__9jfcADR/agent/harness"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-13T03:11:35.899351Z",
+    "finished_at": "2026-11-13T03:17:34.222274Z",
+    "environment_setup": {
+        "started_at": "2026-11-13T03:11:35.931297Z",
+        "finished_at": "2026-11-13T03:11:38.584510Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-13T03:11:38.584722Z",
+        "finished_at": "2026-11-13T03:11:38.584880Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-13T03:11:38.585136Z",
+        "finished_at": "2026-11-13T03:17:20.698242Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-13T03:17:26.157979Z",
+        "finished_at": "2026-11-13T03:17:33.317403Z"
+    },
+    "step_results": null
+}

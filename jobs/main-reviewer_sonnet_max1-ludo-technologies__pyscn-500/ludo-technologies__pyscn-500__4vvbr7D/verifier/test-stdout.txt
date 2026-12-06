@@ -1,0 +1,12 @@
+Updated 0 paths from 679434d
+{"ImportPath":"github.com/ludo-technologies/pyscn/internal/analyzer [github.com/ludo-technologies/pyscn/internal/analyzer.test]","Action":"build-output","Output":"# github.com/ludo-technologies/pyscn/internal/analyzer [github.com/ludo-technologies/pyscn/internal/analyzer.test]\n"}
+{"ImportPath":"github.com/ludo-technologies/pyscn/internal/analyzer [github.com/ludo-technologies/pyscn/internal/analyzer.test]","Action":"build-output","Output":"internal/analyzer/dead_code_test.go:718:6: TestDeadCodeTrailingSemicolonMixedWithRealDeadCode redeclared in this block\n"}
+{"ImportPath":"github.com/ludo-technologies/pyscn/internal/analyzer [github.com/ludo-technologies/pyscn/internal/analyzer.test]","Action":"build-output","Output":"\tinternal/analyzer/dead_code_empty_statement_test.go:129:6: other declaration of TestDeadCodeTrailingSemicolonMixedWithRealDeadCode\n"}
+{"ImportPath":"github.com/ludo-technologies/pyscn/internal/analyzer [github.com/ludo-technologies/pyscn/internal/analyzer.test]","Action":"build-fail"}
+{"Time":"2026-11-20T03:53:45.180683432Z","Action":"start","Package":"github.com/ludo-technologies/pyscn/internal/analyzer"}
+{"Time":"2026-11-20T03:53:45.180793441Z","Action":"output","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Output":"FAIL\tgithub.com/ludo-technologies/pyscn/internal/analyzer [build failed]\n"}
+{"Time":"2026-11-20T03:53:45.180816931Z","Action":"fail","Package":"github.com/ludo-technologies/pyscn/internal/analyzer","Elapsed":0,"FailedBuild":"github.com/ludo-technologies/pyscn/internal/analyzer [github.com/ludo-technologies/pyscn/internal/analyzer.test]"}
+Updated 1 path from 679434d
+SWE-rebench parser: parse_log_gotest
+SWE-rebench results:
+FAILED

@@ -1,0 +1,83 @@
+Updated 0 paths from 98ac75c4
+   Building pydantic-graph @ file:///pydantic-ai/pydantic_graph
+      Built pydantic-graph @ file:///pydantic-ai/pydantic_graph
+Uninstalled 4 packages in 2ms
+Installed 4 packages in 2ms
+============================= test session starts ==============================
+collecting ... collected 58 items
+
+tests/models/bedrock/test_strict_tool_calls.py::test_bedrock_strict_tool_definition_supported_model PASSED [  1%]
+tests/models/bedrock/test_strict_tool_calls.py::test_bedrock_strict_tool_definition_unsupported_model PASSED [  3%]
+tests/models/bedrock/test_strict_tool_calls.py::test_bedrock_strict_tool_definition_none PASSED [  5%]
+tests/models/bedrock/test_strict_tool_calls.py::test_bedrock_strict_none_not_auto_promoted_end_to_end PASSED [  6%]
+tests/models/bedrock/test_strict_tool_calls.py::test_bedrock_strict_true_preserved_end_to_end PASSED [  8%]
+tests/models/bedrock/test_strict_tool_calls.py::test_bedrock_mixed_strict_none_and_true_large_toolset PASSED [ 10%]
+tests/models/bedrock/test_strict_tool_calls.py::test_bedrock_strict_tool_supported_model PASSED [ 12%]
+tests/models/bedrock/test_strict_tool_calls.py::test_bedrock_mixed_strict_tool_run PASSED [ 13%]
+tests/models/bedrock/test_strict_tool_calls.py::test_bedrock_strict_false_tool_with_nested_objects PASSED [ 15%]
+tests/models/bedrock/test_strict_tool_calls.py::test_bedrock_strict_tool_with_native_output PASSED [ 17%]
+tests/providers/test_bedrock.py::test_bedrock_provider PASSED            [ 18%]
+tests/providers/test_bedrock.py::test_bedrock_provider_client_setter PASSED [ 20%]
+tests/providers/test_bedrock.py::test_bedrock_provider_bearer_token_env_var PASSED [ 22%]
+tests/providers/test_bedrock.py::test_bedrock_provider_timeout PASSED    [ 24%]
+tests/providers/test_bedrock.py::test_bedrock_provider_model_profile PASSED [ 25%]
+tests/providers/test_bedrock.py::test_remove_inference_geo_prefix[us.anthropic.claude-sonnet-4-20250514-v1:0-anthropic.claude-sonnet-4-20250514-v1:0] PASSED [ 27%]
+tests/providers/test_bedrock.py::test_remove_inference_geo_prefix[eu.amazon.nova-micro-v1:0-amazon.nova-micro-v1:0] PASSED [ 29%]
+tests/providers/test_bedrock.py::test_remove_inference_geo_prefix[apac.meta.llama3-8b-instruct-v1:0-meta.llama3-8b-instruct-v1:0] PASSED [ 31%]
+tests/providers/test_bedrock.py::test_remove_inference_geo_prefix[anthropic.claude-3-7-sonnet-20250219-v1:0-anthropic.claude-3-7-sonnet-20250219-v1:0] PASSED [ 32%]
+tests/providers/test_bedrock.py::test_split_bedrock_model_id[us.anthropic.claude-haiku-4-5-20251001-v1:0-expected0] PASSED [ 34%]
+tests/providers/test_bedrock.py::test_split_bedrock_model_id[anthropic.claude-haiku-4-5-20251001-v1:0-expected1] PASSED [ 36%]
+tests/providers/test_bedrock.py::test_split_bedrock_model_id[anthropic.claude-haiku-4-5-expected2] PASSED [ 37%]
+tests/providers/test_bedrock.py::test_split_bedrock_model_id[eu.amazon.nova-micro-v1:0-expected3] PASSED [ 39%]
+tests/providers/test_bedrock.py::test_split_bedrock_model_id[cohere.command-r-v1:0-expected4] PASSED [ 41%]
+tests/providers/test_bedrock.py::test_split_bedrock_model_id[meta.llama3-8b-instruct-v14-expected5] PASSED [ 43%]
+tests/providers/test_bedrock.py::test_split_bedrock_model_id[claude-haiku-4-5-expected6] PASSED [ 44%]
+tests/providers/test_bedrock.py::test_split_bedrock_model_id[claude-haiku-4-5@20251001-expected7] PASSED [ 46%]
+tests/providers/test_bedrock.py::test_bedrock_provider_model_profile_all_geo_prefixes[us] PASSED [ 48%]
+tests/providers/test_bedrock.py::test_bedrock_provider_model_profile_all_geo_prefixes[eu] PASSED [ 50%]
+tests/providers/test_bedrock.py::test_bedrock_provider_model_profile_all_geo_prefixes[apac] PASSED [ 51%]
+tests/providers/test_bedrock.py::test_bedrock_provider_model_profile_all_geo_prefixes[jp] PASSED [ 53%]
+tests/providers/test_bedrock.py::test_bedrock_provider_model_profile_all_geo_prefixes[au] PASSED [ 55%]
+tests/providers/test_bedrock.py::test_bedrock_provider_model_profile_all_geo_prefixes[ca] PASSED [ 56%]
+tests/providers/test_bedrock.py::test_bedrock_provider_model_profile_all_geo_prefixes[global] PASSED [ 58%]
+tests/providers/test_bedrock.py::test_bedrock_provider_model_profile_all_geo_prefixes[us-gov] PASSED [ 60%]
+tests/providers/test_bedrock.py::test_bedrock_provider_model_profile_with_unknown_geo_prefix PASSED [ 62%]
+tests/providers/test_bedrock.py::test_latest_bedrock_model_names_geo_prefixes_are_supported PASSED [ 63%]
+tests/providers/test_bedrock.py::test_strict_true_simple_schema PASSED   [ 65%]
+tests/providers/test_bedrock.py::test_strict_true_schema_with_constraints PASSED [ 67%]
+tests/providers/test_bedrock.py::test_strict_true_nested_model PASSED    [ 68%]
+tests/providers/test_bedrock.py::test_strict_false_preserves_schema PASSED [ 70%]
+tests/providers/test_bedrock.py::test_strict_none_preserves_schema PASSED [ 72%]
+tests/providers/test_bedrock.py::test_strict_none_simple_schema PASSED   [ 74%]
+tests/providers/test_bedrock.py::test_strict_none_never_strict_compatible PASSED [ 75%]
+tests/providers/test_bedrock.py::test_strict_none_with_additional_properties_true PASSED [ 77%]
+tests/providers/test_bedrock.py::test_strict_true_strips_numeric_constraints PASSED [ 79%]
+tests/providers/test_bedrock.py::test_strict_true_strips_exclusive_bounds PASSED [ 81%]
+tests/providers/test_bedrock.py::test_strict_true_strips_array_max_items PASSED [ 82%]
+tests/providers/test_bedrock.py::test_strict_true_strips_array_min_items_gt1 PASSED [ 84%]
+tests/providers/test_bedrock.py::test_strict_true_preserves_array_min_items_0_and_1 PASSED [ 86%]
+tests/providers/test_bedrock.py::test_strict_true_preserves_string_constraints PASSED [ 87%]
+tests/providers/test_bedrock.py::test_strict_true_mixed_constraints PASSED [ 89%]
+tests/providers/test_bedrock.py::test_strict_true_description_appended PASSED [ 91%]
+tests/providers/test_bedrock.py::test_strict_true_preserves_default_values PASSED [ 93%]
+tests/providers/test_bedrock.py::test_strict_true_preserves_any_of_with_null PASSED [ 94%]
+tests/providers/test_bedrock.py::test_strict_true_preserves_literal_unions PASSED [ 96%]
+tests/providers/test_bedrock.py::test_strict_false_preserves_numeric_constraints PASSED [ 98%]
+tests/providers/test_bedrock.py::test_strict_none_preserves_numeric_constraints PASSED [100%]
+
+═══════════════════════════════ inline-snapshot ════════════════════════════════
+INFO: CI run was detected because environment variable "CI" was defined. 
+inline-snapshot runs with --inline-snapshot=disable by default in CI. This means
+that tests with snapshots will continue to run, but snapshot(x) will only return
+x and inline-snapshot will not be able to fix snapshots or generate reports. You
+can change this by using --inline-snapshot=report for example.
+
+
+
+-------------- generated xml file: /tmp/rebench-test-results.xml ---------------
+Results (29.96s):
+        58 passed
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="58" time="29.957" timestamp="2026-11-23T05:50:18.283978+00:00" hostname="modal"><testcase classname="tests.models.bedrock.test_strict_tool_calls" name="test_bedrock_strict_tool_definition_supported_model" time="0.650" /><testcase classname="tests.models.bedrock.test_strict_tool_calls" name="test_bedrock_strict_tool_definition_unsupported_model" time="0.003" /><testcase classname="tests.models.bedrock.test_strict_tool_calls" name="test_bedrock_strict_tool_definition_none" time="0.003" /><testcase classname="tests.models.bedrock.test_strict_tool_calls" name="test_bedrock_strict_none_not_auto_promoted_end_to_end" time="0.003" /><testcase classname="tests.models.bedrock.test_strict_tool_calls" name="test_bedrock_strict_true_preserved_end_to_end" time="0.003" /><testcase classname="tests.models.bedrock.test_strict_tool_calls" name="test_bedrock_mixed_strict_none_and_true_large_toolset" time="0.003" /><testcase classname="tests.models.bedrock.test_strict_tool_calls" name="test_bedrock_strict_tool_supported_model" time="0.018" /><testcase classname="tests.models.bedrock.test_strict_tool_calls" name="test_bedrock_mixed_strict_tool_run" time="0.042" /><testcase classname="tests.models.bedrock.test_strict_tool_calls" name="test_bedrock_strict_false_tool_with_nested_objects" time="0.013" /><testcase classname="tests.models.bedrock.test_strict_tool_calls" name="test_bedrock_strict_tool_with_native_output" time="0.012" /><testcase classname="tests.providers.test_bedrock" name="test_bedrock_provider" time="2.075" /><testcase classname="tests.providers.test_bedrock" name="test_bedrock_provider_client_setter" time="4.124" /><testcase classname="tests.providers.test_bedrock" name="test_bedrock_provider_bearer_token_env_var" time="0.004" /><testcase classname="tests.providers.test_bedrock" name="test_bedrock_provider_timeout" time="2.096" /><testcase classname="tests.providers.test_bedrock" name="test_bedrock_provider_model_profile" time="2.056" /><testcase classname="tests.providers.test_bedrock" name="test_remove_inference_geo_prefix[us.anthropic.claude-sonnet-4-20250514-v1:0-anthropic.claude-sonnet-4-20250514-v1:0]" time="0.003" /><testcase classname="tests.providers.test_bedrock" name="test_remove_inference_geo_prefix[eu.amazon.nova-micro-v1:0-amazon.nova-micro-v1:0]" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_remove_inference_geo_prefix[apac.meta.llama3-8b-instruct-v1:0-meta.llama3-8b-instruct-v1:0]" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_remove_inference_geo_prefix[anthropic.claude-3-7-sonnet-20250219-v1:0-anthropic.claude-3-7-sonnet-20250219-v1:0]" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_split_bedrock_model_id[us.anthropic.claude-haiku-4-5-20251001-v1:0-expected0]" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_split_bedrock_model_id[anthropic.claude-haiku-4-5-20251001-v1:0-expected1]" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_split_bedrock_model_id[anthropic.claude-haiku-4-5-expected2]" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_split_bedrock_model_id[eu.amazon.nova-micro-v1:0-expected3]" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_split_bedrock_model_id[cohere.command-r-v1:0-expected4]" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_split_bedrock_model_id[meta.llama3-8b-instruct-v14-expected5]" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_split_bedrock_model_id[claude-haiku-4-5-expected6]" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_split_bedrock_model_id[claude-haiku-4-5@20251001-expected7]" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_bedrock_provider_model_profile_all_geo_prefixes[us]" time="2.056" /><testcase classname="tests.providers.test_bedrock" name="test_bedrock_provider_model_profile_all_geo_prefixes[eu]" time="2.060" /><testcase classname="tests.providers.test_bedrock" name="test_bedrock_provider_model_profile_all_geo_prefixes[apac]" time="2.084" /><testcase classname="tests.providers.test_bedrock" name="test_bedrock_provider_model_profile_all_geo_prefixes[jp]" time="2.059" /><testcase classname="tests.providers.test_bedrock" name="test_bedrock_provider_model_profile_all_geo_prefixes[au]" time="2.057" /><testcase classname="tests.providers.test_bedrock" name="test_bedrock_provider_model_profile_all_geo_prefixes[ca]" time="2.057" /><testcase classname="tests.providers.test_bedrock" name="test_bedrock_provider_model_profile_all_geo_prefixes[global]" time="2.061" /><testcase classname="tests.providers.test_bedrock" name="test_bedrock_provider_model_profile_all_geo_prefixes[us-gov]" time="2.064" /><testcase classname="tests.providers.test_bedrock" name="test_bedrock_provider_model_profile_with_unknown_geo_prefix" time="2.120" /><testcase classname="tests.providers.test_bedrock" name="test_latest_bedrock_model_names_geo_prefixes_are_supported" time="0.003" /><testcase classname="tests.providers.test_bedrock" name="test_strict_true_simple_schema" time="0.003" /><testcase classname="tests.providers.test_bedrock" name="test_strict_true_schema_with_constraints" time="0.003" /><testcase classname="tests.providers.test_bedrock" name="test_strict_true_nested_model" time="0.003" /><testcase classname="tests.providers.test_bedrock" name="test_strict_false_preserves_schema" time="0.003" /><testcase classname="tests.providers.test_bedrock" name="test_strict_none_preserves_schema" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_strict_none_simple_schema" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_strict_none_never_strict_compatible" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_strict_none_with_additional_properties_true" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_strict_true_strips_numeric_constraints" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_strict_true_strips_exclusive_bounds" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_strict_true_strips_array_max_items" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_strict_true_strips_array_min_items_gt1" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_strict_true_preserves_array_min_items_0_and_1" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_strict_true_preserves_string_constraints" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_strict_true_mixed_constraints" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_strict_true_description_appended" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_strict_true_preserves_default_values" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_strict_true_preserves_any_of_with_null" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_strict_true_preserves_literal_unions" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_strict_false_preserves_numeric_constraints" time="0.002" /><testcase classname="tests.providers.test_bedrock" name="test_strict_none_preserves_numeric_constraints" time="0.004" /></testsuite></testsuites>Updated 2 paths from 98ac75c4
+SWE-rebench parser: parse_log_pytest
+SWE-rebench results:
+PASSED

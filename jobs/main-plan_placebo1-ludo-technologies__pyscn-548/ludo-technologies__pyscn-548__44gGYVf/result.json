@@ -1,0 +1,143 @@
+{
+    "id": "355c23af-66cf-429c-908f-032035138e9b",
+    "task_name": "ibragim-badertdinov/ludo-technologies__pyscn-548",
+    "trial_name": "ludo-technologies__pyscn-548__44gGYVf",
+    "trial_uri": "file:///Users/ayberkkarataban/CMPE586/jobs/main-plan_placebo1-ludo-technologies__pyscn-548/ludo-technologies__pyscn-548__44gGYVf",
+    "task_id": {
+        "path": "tasks/swe-rebench-07-2026/ludo-technologies__pyscn-548"
+    },
+    "source": "swe-rebench-07-2026",
+    "task_checksum": "3f87a1d4610141b04eb635418478b3f19507869f10515260837b73a7efbe27a5",
+    "config": {
+        "task": {
+            "path": "tasks/swe-rebench-07-2026/ludo-technologies__pyscn-548",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench-07-2026"
+        },
+        "trial_name": "ludo-technologies__pyscn-548__44gGYVf",
+        "trials_dir": "jobs/main-plan_placebo1-ludo-technologies__pyscn-548",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 6.9,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.agent:HarnessAgent",
+            "import_path": null,
+            "model_name": "qwen3.8-flash-next",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "backend": "evren",
+                "mode": "harness",
+                "arm": "plan_placebo",
+                "resume_from": "jobs/main-harness-ludo-technologies__pyscn-548"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {
+                "sandbox_timeout_secs": 21600,
+                "sandbox_idle_timeout_secs": 3600
+            },
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "5a216e64-5912-42f8-9d77-09255ffdcbcc",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "cmpe586-harness",
+        "version": "0.1.0",
+        "model_info": {
+            "name": "qwen3.8-flash-next",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 2667932,
+        "n_cache_tokens": 2086400,
+        "n_output_tokens": 54817,
+        "cost_usd": 0.06911659999999997,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "exit_status": "Submitted",
+            "cap": null,
+            "n_calls": 88,
+            "arm": "plan_placebo",
+            "consults": 1,
+            "advisor_list_cost": 0.0,
+            "gate_rejections": 0,
+            "detectors_fired": [
+                "no_progress"
+            ],
+            "harness_dir": "jobs/main-plan_placebo1-ludo-technologies__pyscn-548/ludo-technologies__pyscn-548__44gGYVf/agent/harness"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-24T01:22:01.732638Z",
+    "finished_at": "2026-11-24T02:08:27.650431Z",
+    "environment_setup": {
+        "started_at": "2026-11-24T01:22:01.768963Z",
+        "finished_at": "2026-11-24T01:22:04.083360Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-24T01:22:04.083524Z",
+        "finished_at": "2026-11-24T01:22:04.083667Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-24T01:22:04.083891Z",
+        "finished_at": "2026-11-24T02:05:20.542575Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-24T02:08:15.734100Z",
+        "finished_at": "2026-11-24T02:08:26.667274Z"
+    },
+    "step_results": null
+}

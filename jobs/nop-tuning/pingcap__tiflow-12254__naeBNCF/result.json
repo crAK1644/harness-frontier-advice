@@ -1,0 +1,120 @@
+{
+    "id": "95d6abd5-6953-4095-bd34-b8099643bda0",
+    "task_name": "cmpe586-tuning/pingcap__tiflow-12254",
+    "trial_name": "pingcap__tiflow-12254__naeBNCF",
+    "trial_uri": "file:///Users/ayberkkarataban/CMPE586/jobs/nop-tuning/pingcap__tiflow-12254__naeBNCF",
+    "task_id": {
+        "path": "tasks/tuning/pingcap__tiflow-12254"
+    },
+    "source": "tuning",
+    "task_checksum": "dd8232520667b6ba8589520ecf62798fdebfa89d8c368b2120daf9acfd396827",
+    "config": {
+        "task": {
+            "path": "tasks/tuning/pingcap__tiflow-12254",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "tuning"
+        },
+        "trial_name": "pingcap__tiflow-12254__naeBNCF",
+        "trials_dir": "jobs/nop-tuning",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "nop",
+            "import_path": null,
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "fe57e208-5ab5-40e2-9b36-3d7499ca9c8d",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "nop",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-03T15:02:06.095906Z",
+    "finished_at": "2026-11-03T15:12:02.640292Z",
+    "environment_setup": {
+        "started_at": "2026-11-03T15:02:06.541389Z",
+        "finished_at": "2026-11-03T15:02:09.580409Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-03T15:02:09.580600Z",
+        "finished_at": "2026-11-03T15:02:09.580784Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-03T15:02:09.581106Z",
+        "finished_at": "2026-11-03T15:02:09.847499Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-03T15:02:14.644789Z",
+        "finished_at": "2026-11-03T15:12:01.776468Z"
+    },
+    "step_results": null
+}

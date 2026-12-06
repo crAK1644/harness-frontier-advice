@@ -1,0 +1,12 @@
+{"event": "elide", "step": 20, "elapsed": 1041.99, "watermark": 10}
+{"event": "elide", "step": 30, "elapsed": 1756.07, "watermark": 20}
+{"event": "plan_trigger", "step": 37, "elapsed": 2233.85, "fallback": true}
+{"event": "elide", "step": 40, "elapsed": 2399.13, "watermark": 30}
+{"event": "elide", "step": 50, "elapsed": 3049.52, "watermark": 40}
+{"event": "nudge", "step": 59, "elapsed": 3485.92, "detector": "no_progress", "delivered": true}
+{"event": "elide", "step": 60, "elapsed": 3511.14, "watermark": 50}
+{"event": "elide", "step": 70, "elapsed": 3851.98, "watermark": 60}
+{"event": "nudge", "step": 71, "elapsed": 3874.77, "detector": "thrash", "delivered": true}
+{"event": "gate", "step": 79, "elapsed": 4104.61, "reason": "", "rejected": false, "text": ""}
+{"event": "submit_pass", "step": 79, "elapsed": 4104.62, "diff_sha": "612e5a8acf0e0a840107f1d0aff770ea07ab900a"}
+{"event": "exit", "step": 79, "elapsed": 4105.18, "exit_status": "Submitted", "cap": null}

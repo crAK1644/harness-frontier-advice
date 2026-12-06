@@ -1,0 +1,75 @@
+{
+  "mode": "bare",
+  "model": "qwen/qwen3.8-27b",
+  "model_kwargs": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 0.0
+  },
+  "provider": {
+    "order": [
+      "reka"
+    ],
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "data_collection": "deny",
+    "quantizations": [
+      "fp8"
+    ]
+  },
+  "command_timeout": 300,
+  "uname": {
+    "system": "Linux",
+    "release": "4.19.0-gvisor",
+    "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+    "machine": "x86_64"
+  },
+  "versions": {
+    "mini-swe-agent": "2.4.6",
+    "harbor": "0.25.0",
+    "harness": "0.1.0"
+  },
+  "instruction_sha": "4690ac84b740bc1d4c1f04331a588c00bfffb2184211590d5f8709b7572a1aae",
+  "arm": "none",
+  "config": {
+    "step_limit": 150,
+    "cost_limit": 1.0,
+    "wall_time_limit_seconds": 2700,
+    "max_consecutive_format_errors": 3,
+    "workflow": false,
+    "elision": false,
+    "detectors": false,
+    "gate": false,
+    "budget": false,
+    "arm": "none",
+    "elide_every": 10,
+    "elide_reasoning": true,
+    "context_window": 262144,
+    "max_nudges": 3,
+    "max_gate_rejections": 2,
+    "max_consults": 2,
+    "gate_timeout": 300,
+    "max_untracked_files": 1000,
+    "max_untracked_mb": 50
+  },
+  "code_sha256": {
+    "texts.py": "b9eea46c3ecf5f5de778c2dcb336cd0c7089ae3ff8a866c2278ff132a8770e9b",
+    "rules.py": "ee4b5cde009cd2d338dafc777cb717723e8e035393876a4e4d4cd1cb903dfb56",
+    "loop.py": "f98ddfe970c169d2ff6c84365740868dd96144faffa0313c46712371d14c2872"
+  },
+  "base": "e89675652d41f56024e8b3b624ed704163e47286",
+  "repo": "/restish",
+  "n_tracked": 477,
+  "baseline_diff_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+  "baseline_untracked": {},
+  "exit_status": "OpenRouterAuthenticationError",
+  "n_calls": 1,
+  "cost": 0.0,
+  "tokens": {
+    "prompt": 0,
+    "cached": 0,
+    "completion": 0
+  },
+  "advisor_cost": 0.0
+}

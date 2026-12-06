@@ -1,0 +1,119 @@
+diff --git a/pkg/evaluation/eval.go b/pkg/evaluation/eval.go
+index 1dd822def5..277ef0746d 100644
+--- a/pkg/evaluation/eval.go
++++ b/pkg/evaluation/eval.go
+@@ -84,6 +84,7 @@ func Evaluate(ctx context.Context, ttyOut, out io.Writer, isTTY bool, runName st
+ 	duration := time.Since(startTime)
+ 
+ 	summary := computeSummary(results)
++	summary.RepeatMetrics = computeRepeatMetrics(results, cfg.Repeat)
+ 	printSummary(out, summary, duration)
+ 
+ 	run := &EvalRun{
+diff --git a/pkg/evaluation/scoring.go b/pkg/evaluation/scoring.go
+index 4d686533f9..f5fd2952fe 100644
+--- a/pkg/evaluation/scoring.go
++++ b/pkg/evaluation/scoring.go
+@@ -105,6 +105,13 @@ func printSummary(out io.Writer, summary Summary, duration time.Duration) {
+ 	printF1Score(out, "Tool Calls", summary.ToolsF1Sum, summary.ToolsCount)
+ 	printMetric(out, "Relevance", int(summary.RelevancePassed), int(summary.RelevanceTotal))
+ 
++	if summary.RepeatMetrics != nil {
++		rm := summary.RepeatMetrics
++		fmt.Fprintf(out, "\n  Repeat metrics (k=%d, %d unique evals):\n", rm.K, rm.Total)
++		fmt.Fprintf(out, "   pass@%d: %.1f%% (passed at least once)\n", rm.K, rm.PassK*100)
++		fmt.Fprintf(out, "   pass^%d: %.1f%% (passed every time)\n", rm.K, rm.HatK*100)
++	}
++
+ 	fmt.Fprintf(out, "\nTotal Cost: $%.6f\n", summary.TotalCost)
+ 	fmt.Fprintf(out, "Total Time: %s\n", duration.Round(time.Second))
+ }
+@@ -135,3 +142,53 @@ func statusIcon(ratio float64) string {
+ 		return "❌"
+ 	}
+ }
++
++// computeRepeatMetrics derives pass@k and pass^k from repeated evaluation
++// results. Results are grouped by InputPath (the source eval file); k is
++// the configured repetition count.
++func computeRepeatMetrics(results []Result, k int) *RepeatMetrics {
++	if k <= 1 {
++		return nil
++	}
++
++	type evalStats struct {
++		passed int
++		total  int
++	}
++	byEval := map[string]*evalStats{}
++	for _, r := range results {
++		key := r.InputPath
++		s, ok := byEval[key]
++		if !ok {
++			s = &evalStats{}
++			byEval[key] = s
++		}
++		s.total++
++		_, failures := r.checkResults()
++		if len(failures) == 0 {
++			s.passed++
++		}
++	}
++
++	if len(byEval) == 0 {
++		return nil
++	}
++
++	var anyPass, allPass int
++	for _, s := range byEval {
++		if s.passed > 0 {
++			anyPass++
++		}
++		if s.passed == s.total {
++			allPass++
++		}
++	}
++
++	total := len(byEval)
++	return &RepeatMetrics{
++		K:     k,
++		PassK: float64(anyPass) / float64(total),
++		HatK:  float64(allPass) / float64(total),
++		Total: total,
++	}
++}
+diff --git a/pkg/evaluation/types.go b/pkg/evaluation/types.go
+index 06172144a3..bf04353c45 100644
+--- a/pkg/evaluation/types.go
++++ b/pkg/evaluation/types.go
+@@ -108,6 +108,9 @@ type Summary struct {
+ 	ToolsCount      int     `json:"tools_count"`
+ 	RelevancePassed float64 `json:"relevance_passed"`
+ 	RelevanceTotal  float64 `json:"relevance_total"`
++
++	// RepeatMetrics is populated only when --repeat > 1.
++	RepeatMetrics *RepeatMetrics `json:"repeat_metrics,omitempty"`
+ }
+ 
+ // EvalRun contains the results and metadata for an evaluation run.
+@@ -159,6 +162,20 @@ type Config struct {
+ // Config.ContainerRuntime is empty, keeping the historical Docker behavior.
+ const DefaultContainerRuntime = "docker"
+ 
++// RepeatMetrics captures pass@k and pass^k statistics when --repeat > 1.
++//
++//   - pass@k: fraction of unique evaluations that passed at least once across
++//     k repetitions ("any pass"). Measures whether the agent can produce the
++//     correct answer at all.
++//   - pass^k: fraction of unique evaluations that passed every repetition
++//     ("all pass"). Measures determinism / reliability.
++type RepeatMetrics struct {
++	K     int     `json:"k"`
++	PassK float64 `json:"pass_at_k"`  // any-pass rate
++	HatK  float64 `json:"pass_hat_k"` // all-pass rate
++	Total int     `json:"total"`      // number of unique evaluations
++}
++
+ // containerRuntimeOrDefault returns the container runtime executable to
+ // invoke, falling back to DefaultContainerRuntime when none is configured.
+ func (c *Config) containerRuntimeOrDefault() string {

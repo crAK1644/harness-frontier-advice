@@ -1,0 +1,39 @@
+{
+    "id": "09c5b656-c6cf-4e19-acb6-0c81a3a67dfd",
+    "started_at": "2026-11-07T18:46:49.595477",
+    "updated_at": "2026-11-07T18:50:11.155155",
+    "finished_at": "2026-11-07T18:50:11.155155",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "claude-code__claude-sonnet-5-5__tuning": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "pallets-eco__wtforms-892_interfa__wPznYrj"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 499798,
+        "n_cache_tokens": 464378,
+        "n_output_tokens": 9609,
+        "cost_usd": 0.28415579999999996
+    }
+}

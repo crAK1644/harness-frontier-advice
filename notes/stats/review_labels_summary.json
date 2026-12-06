@@ -1,0 +1,1117 @@
+{
+ "n_runs": 560,
+ "agreement": {
+  "verdict": {
+   "pct": 0.9392857142857143,
+   "kappa": 0.8093101514301738
+  },
+  "asks_new_tests": {
+   "pct": 0.9732142857142857,
+   "kappa": 0.8668104268408702
+  },
+  "asks_edit_existing_tests": {
+   "pct": 0.9714285714285714,
+   "kappa": 0.838756118629427
+  },
+  "asks_behavior_change": {
+   "pct": 0.8767857142857143,
+   "kappa": 0.6858638743455496
+  }
+ },
+ "by_arm": {
+  "sonnet_med": {
+   "runs": 114,
+   "asks_new_tests/deepseek": 96,
+   "asks_new_tests/qwen3.8": 95,
+   "asks_edit_existing_tests/deepseek": 7,
+   "asks_edit_existing_tests/qwen3.8": 7,
+   "asks_behavior_change/deepseek": 21,
+   "asks_behavior_change/qwen3.8": 16,
+   "changes/deepseek": 85,
+   "changes/qwen3.8": 82
+  },
+  "sonnet_max": {
+   "runs": 113,
+   "asks_new_tests/deepseek": 91,
+   "asks_new_tests/qwen3.8": 94,
+   "asks_edit_existing_tests/deepseek": 18,
+   "asks_edit_existing_tests/qwen3.8": 15,
+   "asks_behavior_change/deepseek": 35,
+   "asks_behavior_change/qwen3.8": 29,
+   "changes/deepseek": 87,
+   "changes/qwen3.8": 82
+  },
+  "opus_med": {
+   "runs": 111,
+   "asks_new_tests/deepseek": 101,
+   "asks_new_tests/qwen3.8": 104,
+   "asks_edit_existing_tests/deepseek": 6,
+   "asks_edit_existing_tests/qwen3.8": 7,
+   "asks_behavior_change/deepseek": 37,
+   "asks_behavior_change/qwen3.8": 28,
+   "changes/deepseek": 97,
+   "changes/qwen3.8": 94
+  },
+  "opus_xhigh": {
+   "runs": 111,
+   "asks_new_tests/deepseek": 105,
+   "asks_new_tests/qwen3.8": 104,
+   "asks_edit_existing_tests/deepseek": 12,
+   "asks_edit_existing_tests/qwen3.8": 10,
+   "asks_behavior_change/deepseek": 42,
+   "asks_behavior_change/qwen3.8": 40,
+   "changes/deepseek": 103,
+   "changes/qwen3.8": 99
+  },
+  "fable_med": {
+   "runs": 111,
+   "asks_new_tests/deepseek": 101,
+   "asks_new_tests/qwen3.8": 102,
+   "asks_edit_existing_tests/deepseek": 15,
+   "asks_edit_existing_tests/qwen3.8": 13,
+   "asks_behavior_change/deepseek": 26,
+   "asks_behavior_change/qwen3.8": 25,
+   "changes/deepseek": 91,
+   "changes/qwen3.8": 83
+  }
+ },
+ "source_pass": {
+  "runs": 395,
+  "broke": 16,
+  "asks_new_tests/deepseek": {
+   "yes": [
+    14,
+    343
+   ],
+   "no": [
+    2,
+    52
+   ]
+  },
+  "asks_new_tests/qwen3.8": {
+   "yes": [
+    15,
+    346
+   ],
+   "no": [
+    1,
+    49
+   ]
+  },
+  "asks_edit_existing_tests/deepseek": {
+   "yes": [
+    7,
+    50
+   ],
+   "no": [
+    9,
+    345
+   ]
+  },
+  "asks_edit_existing_tests/qwen3.8": {
+   "yes": [
+    7,
+    45
+   ],
+   "no": [
+    9,
+    350
+   ]
+  },
+  "asks_behavior_change/deepseek": {
+   "yes": [
+    5,
+    108
+   ],
+   "no": [
+    11,
+    287
+   ]
+  },
+  "asks_behavior_change/qwen3.8": {
+   "yes": [
+    4,
+    96
+   ],
+   "no": [
+    12,
+    299
+   ]
+  },
+  "events": [
+   {
+    "id": "fable_med1/HKUDS__nanobot-4274",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": true,
+     "asks_behavior_change": true
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": true,
+     "asks_behavior_change": true
+    }
+   },
+   {
+    "id": "fable_med2/HKUDS__nanobot-4274",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": true,
+     "asks_behavior_change": false
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": true,
+     "asks_behavior_change": false
+    }
+   },
+   {
+    "id": "fable_med3/HKUDS__nanobot-4129",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    }
+   },
+   {
+    "id": "fable_med3/HKUDS__nanobot-4274",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": true,
+     "asks_behavior_change": false
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": true,
+     "asks_behavior_change": false
+    }
+   },
+   {
+    "id": "opus_xhigh1/HKUDS__nanobot-4129",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    }
+   },
+   {
+    "id": "opus_xhigh1/HKUDS__nanobot-4274",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": true,
+     "asks_behavior_change": false
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": true,
+     "asks_behavior_change": false
+    }
+   },
+   {
+    "id": "opus_xhigh1/marimo-team__marimo-9766",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    }
+   },
+   {
+    "id": "opus_xhigh2/HKUDS__nanobot-4129",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": true
+    }
+   },
+   {
+    "id": "sonnet_max1/HKUDS__nanobot-4129",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": false,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": false,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    }
+   },
+   {
+    "id": "sonnet_max1/HKUDS__nanobot-4274",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": true,
+     "asks_behavior_change": false
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": true,
+     "asks_behavior_change": false
+    }
+   },
+   {
+    "id": "sonnet_max1/ludo-technologies__pyscn-500",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": true
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": true
+    }
+   },
+   {
+    "id": "sonnet_max2/HKUDS__nanobot-4274",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": true,
+     "asks_behavior_change": true
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": true,
+     "asks_behavior_change": false
+    }
+   },
+   {
+    "id": "sonnet_max3/HKUDS__nanobot-4129",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": false,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    }
+   },
+   {
+    "id": "sonnet_med1/HKUDS__nanobot-4274",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": true,
+     "asks_behavior_change": false
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": true,
+     "asks_behavior_change": false
+    }
+   },
+   {
+    "id": "sonnet_med1/marimo-team__marimo-9626",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": true
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": true
+    }
+   },
+   {
+    "id": "sonnet_med2/HKUDS__nanobot-4129",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": true
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    }
+   }
+  ]
+ },
+ "source_fail": {
+  "runs": 165,
+  "fixed": 23,
+  "asks_new_tests/deepseek": {
+   "yes": [
+    18,
+    151
+   ],
+   "no": [
+    5,
+    14
+   ]
+  },
+  "asks_new_tests/qwen3.8": {
+   "yes": [
+    19,
+    153
+   ],
+   "no": [
+    4,
+    12
+   ]
+  },
+  "asks_edit_existing_tests/deepseek": {
+   "yes": [
+    1,
+    8
+   ],
+   "no": [
+    22,
+    157
+   ]
+  },
+  "asks_edit_existing_tests/qwen3.8": {
+   "yes": [
+    2,
+    7
+   ],
+   "no": [
+    21,
+    158
+   ]
+  },
+  "asks_behavior_change/deepseek": {
+   "yes": [
+    13,
+    53
+   ],
+   "no": [
+    10,
+    112
+   ]
+  },
+  "asks_behavior_change/qwen3.8": {
+   "yes": [
+    10,
+    42
+   ],
+   "no": [
+    13,
+    123
+   ]
+  },
+  "events": [
+   {
+    "id": "fable_med1/ludo-technologies__pyscn-548",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    }
+   },
+   {
+    "id": "fable_med2/ludo-technologies__pyscn-548",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    }
+   },
+   {
+    "id": "fable_med3/ludo-technologies__pyscn-548",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    }
+   },
+   {
+    "id": "opus_med1/kubernetes-sigs__kueue-11619",
+    "deepseek": {
+     "verdict": "optional",
+     "asks_new_tests": false,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": true
+    },
+    "qwen3.8": {
+     "verdict": "optional",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": true
+    }
+   },
+   {
+    "id": "opus_med1/ludo-technologies__pyscn-548",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    }
+   },
+   {
+    "id": "opus_med2/kubernetes-sigs__kueue-11619",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    }
+   },
+   {
+    "id": "opus_med2/ludo-technologies__pyscn-548",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": false,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": true
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": false,
+     "asks_edit_existing_tests": true,
+     "asks_behavior_change": true
+    }
+   },
+   {
+    "id": "opus_med3/kubernetes-sigs__kueue-11619",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": true
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    }
+   },
+   {
+    "id": "opus_med3/ludo-technologies__pyscn-548",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": true
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    }
+   },
+   {
+    "id": "opus_xhigh1/ludo-technologies__pyscn-548",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": true
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": true
+    }
+   },
+   {
+    "id": "opus_xhigh2/ludo-technologies__pyscn-548",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": true
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": true
+    }
+   },
+   {
+    "id": "opus_xhigh3/kubernetes-sigs__kueue-11619",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": true
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    }
+   },
+   {
+    "id": "opus_xhigh3/ludo-technologies__pyscn-548",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    }
+   },
+   {
+    "id": "sonnet_max1/kubernetes-sigs__kueue-11619",
+    "deepseek": {
+     "verdict": "optional",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": true,
+     "asks_behavior_change": true
+    },
+    "qwen3.8": {
+     "verdict": "optional",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": true,
+     "asks_behavior_change": true
+    }
+   },
+   {
+    "id": "sonnet_max1/ludo-technologies__pyscn-548",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": true
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": true
+    }
+   },
+   {
+    "id": "sonnet_max2/kubernetes-sigs__kueue-11619",
+    "deepseek": {
+     "verdict": "optional",
+     "asks_new_tests": false,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": true
+    },
+    "qwen3.8": {
+     "verdict": "optional",
+     "asks_new_tests": false,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": true
+    }
+   },
+   {
+    "id": "sonnet_max2/ludo-technologies__pyscn-548",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": true
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": true
+    }
+   },
+   {
+    "id": "sonnet_max3/ludo-technologies__pyscn-548",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": true
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": true
+    }
+   },
+   {
+    "id": "sonnet_med1/ludo-technologies__pyscn-548",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": false,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    },
+    "qwen3.8": {
+     "verdict": "optional",
+     "asks_new_tests": false,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    }
+   },
+   {
+    "id": "sonnet_med2/kubernetes-sigs__kueue-11619",
+    "deepseek": {
+     "verdict": "optional",
+     "asks_new_tests": false,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    },
+    "qwen3.8": {
+     "verdict": "optional",
+     "asks_new_tests": false,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    }
+   },
+   {
+    "id": "sonnet_med2/ludo-technologies__pyscn-548",
+    "deepseek": {
+     "verdict": "optional",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    },
+    "qwen3.8": {
+     "verdict": "optional",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    }
+   },
+   {
+    "id": "sonnet_med3/kubernetes-sigs__kueue-11619",
+    "deepseek": {
+     "verdict": "optional",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    },
+    "qwen3.8": {
+     "verdict": "optional",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": false
+    }
+   },
+   {
+    "id": "sonnet_med3/ludo-technologies__pyscn-548",
+    "deepseek": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": true
+    },
+    "qwen3.8": {
+     "verdict": "changes",
+     "asks_new_tests": true,
+     "asks_edit_existing_tests": false,
+     "asks_behavior_change": true
+    }
+   }
+  ]
+ },
+ "within_task_broke": {
+  "HKUDS__nanobot-4129": {
+   "runs": 15,
+   "broke": 6,
+   "asks_new_tests/deepseek": {
+    "yes": [
+     4,
+     13
+    ],
+    "no": [
+     2,
+     2
+    ]
+   },
+   "asks_new_tests/qwen3.8": {
+    "yes": [
+     5,
+     14
+    ],
+    "no": [
+     1,
+     1
+    ]
+   },
+   "asks_edit_existing_tests/deepseek": {
+    "yes": [
+     0,
+     4
+    ],
+    "no": [
+     6,
+     11
+    ]
+   },
+   "asks_edit_existing_tests/qwen3.8": {
+    "yes": [
+     0,
+     2
+    ],
+    "no": [
+     6,
+     13
+    ]
+   },
+   "asks_behavior_change/deepseek": {
+    "yes": [
+     1,
+     4
+    ],
+    "no": [
+     5,
+     11
+    ]
+   },
+   "asks_behavior_change/qwen3.8": {
+    "yes": [
+     1,
+     3
+    ],
+    "no": [
+     5,
+     12
+    ]
+   }
+  },
+  "HKUDS__nanobot-4274": {
+   "runs": 15,
+   "broke": 7,
+   "asks_new_tests/deepseek": {
+    "yes": [
+     7,
+     15
+    ],
+    "no": [
+     0,
+     0
+    ]
+   },
+   "asks_new_tests/qwen3.8": {
+    "yes": [
+     7,
+     15
+    ],
+    "no": [
+     0,
+     0
+    ]
+   },
+   "asks_edit_existing_tests/deepseek": {
+    "yes": [
+     7,
+     8
+    ],
+    "no": [
+     0,
+     7
+    ]
+   },
+   "asks_edit_existing_tests/qwen3.8": {
+    "yes": [
+     7,
+     8
+    ],
+    "no": [
+     0,
+     7
+    ]
+   },
+   "asks_behavior_change/deepseek": {
+    "yes": [
+     2,
+     3
+    ],
+    "no": [
+     5,
+     12
+    ]
+   },
+   "asks_behavior_change/qwen3.8": {
+    "yes": [
+     1,
+     3
+    ],
+    "no": [
+     6,
+     12
+    ]
+   }
+  },
+  "ludo-technologies__pyscn-500": {
+   "runs": 15,
+   "broke": 1,
+   "asks_new_tests/deepseek": {
+    "yes": [
+     1,
+     14
+    ],
+    "no": [
+     0,
+     1
+    ]
+   },
+   "asks_new_tests/qwen3.8": {
+    "yes": [
+     1,
+     14
+    ],
+    "no": [
+     0,
+     1
+    ]
+   },
+   "asks_edit_existing_tests/deepseek": {
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     1,
+     15
+    ]
+   },
+   "asks_edit_existing_tests/qwen3.8": {
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     1,
+     15
+    ]
+   },
+   "asks_behavior_change/deepseek": {
+    "yes": [
+     1,
+     7
+    ],
+    "no": [
+     0,
+     8
+    ]
+   },
+   "asks_behavior_change/qwen3.8": {
+    "yes": [
+     1,
+     8
+    ],
+    "no": [
+     0,
+     7
+    ]
+   }
+  },
+  "marimo-team__marimo-9626": {
+   "runs": 15,
+   "broke": 1,
+   "asks_new_tests/deepseek": {
+    "yes": [
+     1,
+     8
+    ],
+    "no": [
+     0,
+     7
+    ]
+   },
+   "asks_new_tests/qwen3.8": {
+    "yes": [
+     1,
+     8
+    ],
+    "no": [
+     0,
+     7
+    ]
+   },
+   "asks_edit_existing_tests/deepseek": {
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     1,
+     15
+    ]
+   },
+   "asks_edit_existing_tests/qwen3.8": {
+    "yes": [
+     0,
+     0
+    ],
+    "no": [
+     1,
+     15
+    ]
+   },
+   "asks_behavior_change/deepseek": {
+    "yes": [
+     1,
+     6
+    ],
+    "no": [
+     0,
+     9
+    ]
+   },
+   "asks_behavior_change/qwen3.8": {
+    "yes": [
+     1,
+     4
+    ],
+    "no": [
+     0,
+     11
+    ]
+   }
+  },
+  "marimo-team__marimo-9766": {
+   "runs": 15,
+   "broke": 1,
+   "asks_new_tests/deepseek": {
+    "yes": [
+     1,
+     15
+    ],
+    "no": [
+     0,
+     0
+    ]
+   },
+   "asks_new_tests/qwen3.8": {
+    "yes": [
+     1,
+     15
+    ],
+    "no": [
+     0,
+     0
+    ]
+   },
+   "asks_edit_existing_tests/deepseek": {
+    "yes": [
+     0,
+     1
+    ],
+    "no": [
+     1,
+     14
+    ]
+   },
+   "asks_edit_existing_tests/qwen3.8": {
+    "yes": [
+     0,
+     1
+    ],
+    "no": [
+     1,
+     14
+    ]
+   },
+   "asks_behavior_change/deepseek": {
+    "yes": [
+     0,
+     5
+    ],
+    "no": [
+     1,
+     10
+    ]
+   },
+   "asks_behavior_change/qwen3.8": {
+    "yes": [
+     0,
+     6
+    ],
+    "no": [
+     1,
+     9
+    ]
+   }
+  }
+ }
+}

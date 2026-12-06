@@ -1,0 +1,68 @@
+Updated 1 path from 99d13502
+============================= test session starts ==============================
+collecting ... collected 0 items / 1 error
+
+==================================== ERRORS ====================================
+_____________ ERROR collecting tests/retrievers/test_embeddings.py _____________
+ImportError while importing test module '/testbed/tests/retrievers/test_embeddings.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/conda/envs/testbed/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/retrievers/test_embeddings.py:8: in <module>
+    from dspy.retrievers.embeddings import Embeddings, EmbeddingsWithScores
+E   ImportError: cannot import name 'EmbeddingsWithScores' from 'dspy.retrievers.embeddings' (/testbed/dspy/retrievers/embeddings.py)
+=============================== warnings summary ===============================
+dspy/predict/avatar/signatures.py:12
+  /testbed/dspy/predict/avatar/signatures.py:12: DeprecationWarning: The 'prefix' argument in InputField/OutputField is deprecated and has no effect in DSPy. It will be removed in a future version.
+    goal: str = dspy.InputField(
+
+dspy/predict/avatar/signatures.py:16
+  /testbed/dspy/predict/avatar/signatures.py:16: DeprecationWarning: The 'prefix' argument in InputField/OutputField is deprecated and has no effect in DSPy. It will be removed in a future version.
+    tools: list[str] = dspy.InputField(
+
+dspy/predict/avatar/signatures.py:20
+  /testbed/dspy/predict/avatar/signatures.py:20: DeprecationWarning: The 'prefix' argument in InputField/OutputField is deprecated and has no effect in DSPy. It will be removed in a future version.
+    action_1: Action = dspy.OutputField(
+
+dspy/teleprompt/avatar_optimizer.py:30
+  /testbed/dspy/teleprompt/avatar_optimizer.py:30: DeprecationWarning: The 'prefix' argument in InputField/OutputField is deprecated and has no effect in DSPy. It will be removed in a future version.
+    instruction: str = dspy.InputField(
+
+dspy/teleprompt/avatar_optimizer.py:34
+  /testbed/dspy/teleprompt/avatar_optimizer.py:34: DeprecationWarning: The 'prefix' argument in InputField/OutputField is deprecated and has no effect in DSPy. It will be removed in a future version.
+    actions: list[str] = dspy.InputField(
+
+dspy/teleprompt/avatar_optimizer.py:38
+  /testbed/dspy/teleprompt/avatar_optimizer.py:38: DeprecationWarning: The 'prefix' argument in InputField/OutputField is deprecated and has no effect in DSPy. It will be removed in a future version.
+    pos_input_with_metrics: list[EvalResult] = dspy.InputField(
+
+dspy/teleprompt/avatar_optimizer.py:42
+  /testbed/dspy/teleprompt/avatar_optimizer.py:42: DeprecationWarning: The 'prefix' argument in InputField/OutputField is deprecated and has no effect in DSPy. It will be removed in a future version.
+    neg_input_with_metrics: list[EvalResult] = dspy.InputField(
+
+dspy/teleprompt/avatar_optimizer.py:46
+  /testbed/dspy/teleprompt/avatar_optimizer.py:46: DeprecationWarning: The 'prefix' argument in InputField/OutputField is deprecated and has no effect in DSPy. It will be removed in a future version.
+    feedback: str = dspy.OutputField(
+
+dspy/teleprompt/avatar_optimizer.py:61
+  /testbed/dspy/teleprompt/avatar_optimizer.py:61: DeprecationWarning: The 'prefix' argument in InputField/OutputField is deprecated and has no effect in DSPy. It will be removed in a future version.
+    previous_instruction: str = dspy.InputField(
+
+dspy/teleprompt/avatar_optimizer.py:65
+  /testbed/dspy/teleprompt/avatar_optimizer.py:65: DeprecationWarning: The 'prefix' argument in InputField/OutputField is deprecated and has no effect in DSPy. It will be removed in a future version.
+    feedback: str = dspy.InputField(
+
+dspy/teleprompt/avatar_optimizer.py:69
+  /testbed/dspy/teleprompt/avatar_optimizer.py:69: DeprecationWarning: The 'prefix' argument in InputField/OutputField is deprecated and has no effect in DSPy. It will be removed in a future version.
+    new_instruction: str = dspy.OutputField(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/retrievers/test_embeddings.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+======================== 11 warnings, 1 error in 0.44s =========================
+Updated 1 path from 99d13502
+SWE-rebench results:
+FAILED

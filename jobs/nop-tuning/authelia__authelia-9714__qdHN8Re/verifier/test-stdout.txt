@@ -1,0 +1,22 @@
+Updated 4 paths from 3f591d5fd
+# github.com/authelia/authelia/v4/internal/configuration/validator [github.com/authelia/authelia/v4/internal/configuration/validator.test]
+internal/configuration/validator/identity_providers_test.go:4654:23: unknown field Name in struct literal of type schema.IdentityProvidersOpenIDConnectCustomClaim
+# github.com/authelia/authelia/v4/internal/oidc_test [github.com/authelia/authelia/v4/internal/oidc.test]
+internal/oidc/claims_test.go:239:7: unknown field Name in struct literal of type schema.IdentityProvidersOpenIDConnectCustomClaim
+internal/oidc/claims_test.go:817:9: unknown field Name in struct literal of type schema.IdentityProvidersOpenIDConnectCustomClaim
+internal/oidc/claims_test.go:868:9: unknown field Name in struct literal of type schema.IdentityProvidersOpenIDConnectCustomClaim
+internal/oidc/claims_test.go:922:9: unknown field Name in struct literal of type schema.IdentityProvidersOpenIDConnectCustomClaim
+internal/oidc/claims_test.go:976:9: unknown field Name in struct literal of type schema.IdentityProvidersOpenIDConnectCustomClaim
+internal/oidc/claims_test.go:1030:9: unknown field Name in struct literal of type schema.IdentityProvidersOpenIDConnectCustomClaim
+internal/oidc/claims_test.go:1084:9: unknown field Name in struct literal of type schema.IdentityProvidersOpenIDConnectCustomClaim
+internal/oidc/claims_test.go:1135:9: unknown field Name in struct literal of type schema.IdentityProvidersOpenIDConnectCustomClaim
+internal/oidc/claims_test.go:1186:9: unknown field Name in struct literal of type schema.IdentityProvidersOpenIDConnectCustomClaim
+internal/oidc/claims_test.go:1240:9: unknown field Name in struct literal of type schema.IdentityProvidersOpenIDConnectCustomClaim
+internal/oidc/claims_test.go:1240:9: too many errors
+FAIL	github.com/authelia/authelia/v4/internal/oidc [build failed]
+FAIL	github.com/authelia/authelia/v4/internal/configuration/validator [build failed]
+FAIL
+Updated 4 paths from 3f591d5fd
+SWE-rebench parser: parse_log_gotest
+SWE-rebench results:
+FAILED

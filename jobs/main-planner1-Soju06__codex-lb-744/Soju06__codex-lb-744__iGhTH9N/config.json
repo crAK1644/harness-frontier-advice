@@ -1,0 +1,29 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/Soju06__codex-lb-744",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "Soju06__codex-lb-744__iGhTH9N",
+    "trials_dir": "jobs/main-planner1-Soju06__codex-lb-744",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "arm": "planner",
+            "resume_from": "jobs/main-harness-Soju06__codex-lb-744"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "fc4fd5cc-fdeb-4698-b7d4-2516e7147bdf"
+}

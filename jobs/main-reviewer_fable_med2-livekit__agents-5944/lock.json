@@ -1,0 +1,79 @@
+{
+    "schema_version": 3,
+    "created_at": "2026-11-17T15:26:15.001009Z",
+    "harbor": {
+        "version": "0.25.0",
+        "is_editable": false
+    },
+    "n_concurrent_trials": 1,
+    "retry": {
+        "max_retries": 0,
+        "exclude_exceptions": [
+            "RewardFileNotFoundError",
+            "RewardFileEmptyError",
+            "ApiUsageLimitError",
+            "AgentTimeoutError",
+            "VerifierTimeoutError",
+            "UnsupportedModelParametersError",
+            "AgentAuthenticationError",
+            "AgentSafetyRefusalError",
+            "VerifierOutputParseError",
+            "ModelNotFoundError"
+        ],
+        "wait_multiplier": 1.0,
+        "min_wait_sec": 1.0,
+        "max_wait_sec": 60.0
+    },
+    "trials": [
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "livekit__agents-5944",
+                "type": "local",
+                "digest": "sha256:1b2dd358d1c1f54901b873962d0041058203079f9389600281d46e521701ea1e",
+                "source": "swe-rebench-07-2026",
+                "path": "tasks/swe-rebench-07-2026/livekit__agents-5944"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent_timeout_multiplier": 6.9,
+            "agent": {
+                "name": "harness.agent:HarnessAgent",
+                "model_name": "qwen3.8-flash-next",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {
+                    "backend": "evren",
+                    "mode": "harness",
+                    "arm": "reviewer",
+                    "advisor_model": "claude-fable-5-2",
+                    "advisor_effort": "medium",
+                    "resume_from": "jobs/main-harness-livekit__agents-5944"
+                },
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "modal",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "limit",
+                "memory_enforcement_policy": "limit",
+                "extra_docker_compose": [],
+                "kwargs": {
+                    "sandbox_timeout_secs": 21600,
+                    "sandbox_idle_timeout_secs": 3600
+                },
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": false,
+                "environment_mode": "shared"
+            }
+        }
+    ]
+}

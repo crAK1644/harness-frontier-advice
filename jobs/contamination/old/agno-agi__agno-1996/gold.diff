@@ -1,0 +1,82 @@
+diff --git a/cookbook/tools/github_tools.py b/cookbook/tools/github_tools.py
+index 6a3010d0c14..8cd39be5afe 100644
+--- a/cookbook/tools/github_tools.py
++++ b/cookbook/tools/github_tools.py
+@@ -11,13 +11,23 @@
+ )
+ agent.print_response("List open pull requests", markdown=True)
+ 
++# # Example usage: Search for python projects on github that have more than 1000 stars
++# agent.print_response("Search for python projects on github that have more than 1000 stars", markdown=True, stream=True)
++
++# # Example usage: Search for python projects on github that have more than 1000 stars, but return the 2nd page of results
++# agent.print_response("Search for python projects on github that have more than 1000 stars, but return the 2nd page of results", markdown=True, stream=True)
++
+ # # Example usage: Get pull request details
+ # agent.print_response("Get details of #1239", markdown=True)
++
+ # # Example usage: Get pull request changes
+ # agent.print_response("Show changes for #1239", markdown=True)
++
+ # # Example usage: List open issues
+ # agent.print_response("What is the latest opened issue?", markdown=True)
++
+ # # Example usage: Create an issue
+ # agent.print_response("Explain the comments for the most recent issue", markdown=True)
++
+ # # Example usage: Create a Repo
+ # agent.print_response("Create a repo called agno-test and add description hello", markdown=True)
+diff --git a/libs/agno/agno/tools/github.py b/libs/agno/agno/tools/github.py
+index 113b0725f8e..f2a2cca66b7 100644
+--- a/libs/agno/agno/tools/github.py
++++ b/libs/agno/agno/tools/github.py
+@@ -67,23 +67,32 @@ def authenticate(self):
+             logger.debug("Authenticating with public GitHub")
+             return Github(auth=auth)
+ 
+-    def search_repositories(self, query: str, sort: str = "stars", order: str = "desc", per_page: int = 5) -> str:
++    def search_repositories(
++        self, query: str, sort: str = "stars", order: str = "desc", page: int = 1, per_page: int = 30
++    ) -> str:
+         """Search for repositories on GitHub.
+ 
+         Args:
+             query (str): The search query keywords.
+             sort (str, optional): The field to sort results by. Can be 'stars', 'forks', or 'updated'. Defaults to 'stars'.
+             order (str, optional): The order of results. Can be 'asc' or 'desc'. Defaults to 'desc'.
+-            per_page (int, optional): Number of results per page. Defaults to 5.
++            page (int, optional): Page number of results to return, counting from 1. Defaults to 1.
++            per_page (int, optional): Number of results per page. Max 100. Defaults to 30.
++            Note: GitHub's Search API has a maximum limit of 1000 results per query.
+ 
+         Returns:
+             A JSON-formatted string containing a list of repositories matching the search query.
+         """
+-        logger.debug(f"Searching repositories with query: '{query}'")
++        logger.debug(f"Searching repositories with query: '{query}', page: {page}, per_page: {per_page}")
+         try:
++            # Ensure per_page doesn't exceed GitHub's max of 100
++            per_page = min(per_page, 100)
++
+             repositories = self.g.search_repositories(query=query, sort=sort, order=order)
++
++            # Get the specified page of results
+             repo_list = []
+-            for repo in repositories[:per_page]:
++            for repo in repositories.get_page(page - 1):
+                 repo_info = {
+                     "full_name": repo.full_name,
+                     "description": repo.description,
+@@ -93,7 +102,12 @@ def search_repositories(self, query: str, sort: str = "stars", order: str = "des
+                     "language": repo.language,
+                 }
+                 repo_list.append(repo_info)
++
++                if len(repo_list) >= per_page:
++                    break
++
+             return json.dumps(repo_list, indent=2)
++
+         except GithubException as e:
+             logger.error(f"Error searching repositories: {e}")
+             return json.dumps({"error": str(e)})

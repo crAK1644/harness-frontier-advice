@@ -1,0 +1,41 @@
+Updated 1 path from ec36f55
+warning: `grpcio==1.78.1` is yanked (reason: "Caused major outage with gcloud serveless environments: https://github.com/grpc/grpc/issues/41725")
+warning: The package `zeus-ml==0.11.0.post1` does not have an extra named `apple`
+   Building openjarvis @ file:///OpenJarvis
+      Built openjarvis @ file:///OpenJarvis
+Uninstalled 1 package in 1ms
+Installed 1 package in 1ms
+============================= test session starts ==============================
+platform linux -- Python 3.13.14, pytest-9.1.1, pluggy-1.6.0 -- /OpenJarvis/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /OpenJarvis
+configfile: pyproject.toml
+plugins: anyio-4.12.1, asyncio-1.4.0, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 18 items
+
+tests/cli/test_agent_cmd.py::TestAgentCmd::test_agent_list_help PASSED   [  5%]
+tests/cli/test_agent_cmd.py::TestAgentCmd::test_agent_list_error_with_markup_chars_does_not_crash PASSED [ 11%]
+tests/cli/test_agent_cmd.py::TestAgentCmd::test_agent_info_help PASSED   [ 16%]
+tests/cli/test_agent_cmd.py::TestAgentCmd::test_agent_group_help PASSED  [ 22%]
+tests/cli/test_agent_cmd.py::TestNewAgentCommands::test_launch_help PASSED [ 27%]
+tests/cli/test_agent_cmd.py::TestNewAgentCommands::test_start_help PASSED [ 33%]
+tests/cli/test_agent_cmd.py::TestNewAgentCommands::test_stop_help PASSED [ 38%]
+tests/cli/test_agent_cmd.py::TestNewAgentCommands::test_run_help PASSED  [ 44%]
+tests/cli/test_agent_cmd.py::TestNewAgentCommands::test_status_help PASSED [ 50%]
+tests/cli/test_agent_cmd.py::TestNewAgentCommands::test_logs_help PASSED [ 55%]
+tests/cli/test_agent_cmd.py::TestNewAgentCommands::test_daemon_help PASSED [ 61%]
+tests/cli/test_agent_cmd.py::TestNewAgentCommands::test_watch_help PASSED [ 66%]
+tests/cli/test_agent_cmd.py::TestNewAgentCommands::test_recover_help PASSED [ 72%]
+tests/cli/test_agent_cmd.py::TestNewAgentCommands::test_errors_help PASSED [ 77%]
+tests/cli/test_agent_cmd.py::TestNewAgentCommands::test_ask_help PASSED  [ 83%]
+tests/cli/test_agent_cmd.py::TestNewAgentCommands::test_instruct_help PASSED [ 88%]
+tests/cli/test_agent_cmd.py::TestNewAgentCommands::test_messages_help PASSED [ 94%]
+tests/cli/test_agent_cmd.py::TestNewAgentCommands::test_agents_group_has_new_commands PASSED [100%]
+
+-------------- generated xml file: /tmp/rebench-test-results.xml ---------------
+============================== 18 passed in 0.76s ==============================
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="18" time="0.757" timestamp="2026-11-18T02:09:57.511865+00:00" hostname="modal"><testcase classname="tests.cli.test_agent_cmd.TestAgentCmd" name="test_agent_list_help" time="0.059" /><testcase classname="tests.cli.test_agent_cmd.TestAgentCmd" name="test_agent_list_error_with_markup_chars_does_not_crash" time="0.003" /><testcase classname="tests.cli.test_agent_cmd.TestAgentCmd" name="test_agent_info_help" time="0.001" /><testcase classname="tests.cli.test_agent_cmd.TestAgentCmd" name="test_agent_group_help" time="0.002" /><testcase classname="tests.cli.test_agent_cmd.TestNewAgentCommands" name="test_launch_help" time="0.001" /><testcase classname="tests.cli.test_agent_cmd.TestNewAgentCommands" name="test_start_help" time="0.001" /><testcase classname="tests.cli.test_agent_cmd.TestNewAgentCommands" name="test_stop_help" time="0.001" /><testcase classname="tests.cli.test_agent_cmd.TestNewAgentCommands" name="test_run_help" time="0.001" /><testcase classname="tests.cli.test_agent_cmd.TestNewAgentCommands" name="test_status_help" time="0.001" /><testcase classname="tests.cli.test_agent_cmd.TestNewAgentCommands" name="test_logs_help" time="0.002" /><testcase classname="tests.cli.test_agent_cmd.TestNewAgentCommands" name="test_daemon_help" time="0.001" /><testcase classname="tests.cli.test_agent_cmd.TestNewAgentCommands" name="test_watch_help" time="0.001" /><testcase classname="tests.cli.test_agent_cmd.TestNewAgentCommands" name="test_recover_help" time="0.001" /><testcase classname="tests.cli.test_agent_cmd.TestNewAgentCommands" name="test_errors_help" time="0.001" /><testcase classname="tests.cli.test_agent_cmd.TestNewAgentCommands" name="test_ask_help" time="0.001" /><testcase classname="tests.cli.test_agent_cmd.TestNewAgentCommands" name="test_instruct_help" time="0.001" /><testcase classname="tests.cli.test_agent_cmd.TestNewAgentCommands" name="test_messages_help" time="0.001" /><testcase classname="tests.cli.test_agent_cmd.TestNewAgentCommands" name="test_agents_group_has_new_commands" time="0.002" /></testsuite></testsuites>Updated 1 path from ec36f55
+SWE-rebench parser: parse_log_pytest
+SWE-rebench results:
+PASSED

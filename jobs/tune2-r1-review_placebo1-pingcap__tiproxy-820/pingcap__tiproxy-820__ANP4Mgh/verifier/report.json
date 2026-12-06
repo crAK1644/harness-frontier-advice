@@ -1,0 +1,53 @@
+{
+  "log_parser": "parse_log_gotest",
+  "parsed_counts": {
+    "PASSED": 37,
+    "FAILED": 0,
+    "SKIPPED": 0,
+    "ERROR": 0
+  },
+  "fail_to_pass": {
+    "TestFactorLabelOneBackend": "PASSED"
+  },
+  "pass_to_pass": {
+    "TestAddScore": "PASSED",
+    "TestRouteWithOneFactor": "PASSED",
+    "TestRouteWith2Factors": "PASSED",
+    "TestBalanceWithOneFactor": "PASSED",
+    "TestBalanceWith2Factors": "PASSED",
+    "TestBalanceWith3Factors": "PASSED",
+    "TestScoreAlwaysUpdated": "PASSED",
+    "TestSetFactors": "PASSED",
+    "TestCanBeRouted": "PASSED",
+    "TestSetFactorConcurrently": "PASSED",
+    "TestFactorConnCount": "PASSED",
+    "TestFactorConnSpeed": "PASSED",
+    "TestCPUBalanceOnce": "PASSED",
+    "TestCPUBalanceContinuously": "PASSED",
+    "TestNoCPUMetric": "PASSED",
+    "TestCPUResultNotUpdated": "PASSED",
+    "TestCPUQueryRule": "PASSED",
+    "TestCPUScore": "PASSED",
+    "TestHealthScore": "PASSED",
+    "TestHealthBalance": "PASSED",
+    "TestNoHealthMetrics": "PASSED",
+    "TestHealthBalanceCount": "PASSED",
+    "TestHealthQueryRule": "PASSED",
+    "TestMissBackendInHealth": "PASSED",
+    "TestFactorLabelMultiBackends": "PASSED",
+    "TestFactorLocationScore": "PASSED",
+    "TestMemoryScore": "PASSED",
+    "TestMemoryUsage": "PASSED",
+    "TestMemoryBalance": "PASSED",
+    "TestNoMemMetrics": "PASSED",
+    "TestMemoryBalanceCount": "PASSED",
+    "TestMemoryQueryRule": "PASSED",
+    "TestMissBackendInMemory": "PASSED",
+    "TestFactorStatus": "PASSED",
+    "TestStatusBalanceCount": "PASSED",
+    "TestMissBackendInStatus": "PASSED"
+  },
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": true,
+  "resolved": true
+}

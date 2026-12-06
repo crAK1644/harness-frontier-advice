@@ -1,0 +1,39 @@
+{
+    "id": "ba654156-2e56-4f3f-ba67-7ee22e866615",
+    "started_at": "2026-11-16T09:03:56.639716",
+    "updated_at": "2026-11-16T09:24:40.132400",
+    "finished_at": "2026-11-16T09:24:40.132400",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "cmpe586-harness__qwen3.8-flash-next__swe-rebench-07-2026": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 1.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "cloudnative-pg__cloudnative-pg-1__rFkKKoA"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 1221578,
+        "n_cache_tokens": 891200,
+        "n_output_tokens": 33289,
+        "cost_usd": 0.03969560000000002
+    }
+}

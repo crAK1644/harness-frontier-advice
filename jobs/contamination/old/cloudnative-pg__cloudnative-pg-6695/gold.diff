@@ -1,0 +1,176 @@
+diff --git a/api/v1/backup_funcs.go b/api/v1/backup_funcs.go
+index c41e09ee12..e7ec0411ba 100644
+--- a/api/v1/backup_funcs.go
++++ b/api/v1/backup_funcs.go
+@@ -236,8 +236,8 @@ func (backup *Backup) GetVolumeSnapshotConfiguration(
+ // By setting the GVK, we ensure that components such as the plugins have enough metadata to typecheck the object.
+ func (backup *Backup) EnsureGVKIsPresent() {
+ 	backup.SetGroupVersionKind(schema.GroupVersionKind{
+-		Group:   GroupVersion.Group,
+-		Version: GroupVersion.Version,
++		Group:   SchemeGroupVersion.Group,
++		Version: SchemeGroupVersion.Version,
+ 		Kind:    BackupKind,
+ 	})
+ }
+diff --git a/api/v1/cluster_funcs.go b/api/v1/cluster_funcs.go
+index 6fa6eba800..432e46ee89 100644
+--- a/api/v1/cluster_funcs.go
++++ b/api/v1/cluster_funcs.go
+@@ -1397,8 +1397,8 @@ func (cluster *Cluster) GetRecoverySourcePlugin() *PluginConfiguration {
+ // By setting the GVK, we ensure that components such as the plugins have enough metadata to typecheck the object.
+ func (cluster *Cluster) EnsureGVKIsPresent() {
+ 	cluster.SetGroupVersionKind(schema.GroupVersionKind{
+-		Group:   GroupVersion.Group,
+-		Version: GroupVersion.Version,
++		Group:   SchemeGroupVersion.Group,
++		Version: SchemeGroupVersion.Version,
+ 		Kind:    ClusterKind,
+ 	})
+ }
+diff --git a/api/v1/clusterimagecatalog_types.go b/api/v1/clusterimagecatalog_types.go
+index 850822fbec..7f0a7dc970 100644
+--- a/api/v1/clusterimagecatalog_types.go
++++ b/api/v1/clusterimagecatalog_types.go
+@@ -19,6 +19,7 @@ package v1
+ import metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 
+ // +genclient
++// +genclient:nonNamespaced
+ // +kubebuilder:object:root=true
+ // +kubebuilder:resource:scope=Cluster
+ // +kubebuilder:storageversion
+diff --git a/api/v1/groupversion_info.go b/api/v1/groupversion_info.go
+index bb665cb83b..ded686668d 100644
+--- a/api/v1/groupversion_info.go
++++ b/api/v1/groupversion_info.go
+@@ -14,9 +14,6 @@ See the License for the specific language governing permissions and
+ limitations under the License.
+ */
+ 
+-// Package v1 contains API Schema definitions for the postgresql v1 API group
+-// +kubebuilder:object:generate=true
+-// +groupName=postgresql.cnpg.io
+ package v1
+ 
+ import (
+@@ -51,11 +48,11 @@ const (
+ )
+ 
+ var (
+-	// GroupVersion is group version used to register these objects
+-	GroupVersion = schema.GroupVersion{Group: "postgresql.cnpg.io", Version: "v1"}
++	// SchemeGroupVersion is group version used to register these objects
++	SchemeGroupVersion = schema.GroupVersion{Group: "postgresql.cnpg.io", Version: "v1"}
+ 
+ 	// SchemeBuilder is used to add go types to the GroupVersionKind scheme
+-	SchemeBuilder = &scheme.Builder{GroupVersion: GroupVersion}
++	SchemeBuilder = &scheme.Builder{GroupVersion: SchemeGroupVersion}
+ 
+ 	// AddToScheme adds the types in this group-version to the given scheme.
+ 	AddToScheme = SchemeBuilder.AddToScheme
+diff --git a/internal/cmd/plugin/report/operator_utils.go b/internal/cmd/plugin/report/operator_utils.go
+index e51aea6491..a0876ed4f1 100644
+--- a/internal/cmd/plugin/report/operator_utils.go
++++ b/internal/cmd/plugin/report/operator_utils.go
+@@ -44,7 +44,7 @@ func getWebhooks(ctx context.Context, stopRedact bool) (
+ 
+ 	for _, item := range mutatingWebhookConfigList.Items {
+ 		for _, webhook := range item.Webhooks {
+-			if len(webhook.Rules) > 0 && webhook.Rules[0].APIGroups[0] == apiv1.GroupVersion.Group {
++			if len(webhook.Rules) > 0 && webhook.Rules[0].APIGroups[0] == apiv1.SchemeGroupVersion.Group {
+ 				mWebhookConfig.Items = append(mWebhookConfig.Items, item)
+ 			}
+ 		}
+@@ -63,7 +63,7 @@ func getWebhooks(ctx context.Context, stopRedact bool) (
+ 
+ 	for _, item := range validatingWebhookConfigList.Items {
+ 		for _, webhook := range item.Webhooks {
+-			if len(webhook.Rules) > 0 && webhook.Rules[0].APIGroups[0] == apiv1.GroupVersion.Group {
++			if len(webhook.Rules) > 0 && webhook.Rules[0].APIGroups[0] == apiv1.SchemeGroupVersion.Group {
+ 				vWebhookConfig.Items = append(vWebhookConfig.Items, item)
+ 			}
+ 		}
+@@ -79,7 +79,7 @@ func getWebhooks(ctx context.Context, stopRedact bool) (
+ 	if len(mWebhookConfig.Items) == 0 || len(vWebhookConfig.Items) == 0 {
+ 		return nil, nil, fmt.Errorf(
+ 			"can't find the webhooks that targeting resources within the group %s",
+-			apiv1.GroupVersion.Group,
++			apiv1.SchemeGroupVersion.Group,
+ 		)
+ 	}
+ 
+diff --git a/internal/controller/cluster_controller.go b/internal/controller/cluster_controller.go
+index bc46d91bae..1c3f0c4d68 100644
+--- a/internal/controller/cluster_controller.go
++++ b/internal/controller/cluster_controller.go
+@@ -69,7 +69,7 @@ const (
+ 	imageCatalogKey               = ".spec.imageCatalog.name"
+ )
+ 
+-var apiGVString = apiv1.GroupVersion.String()
++var apiSGVString = apiv1.SchemeGroupVersion.String()
+ 
+ // errOldPrimaryDetected occurs when a primary Pod loses connectivity with the
+ // API server and, upon reconnection, attempts to retain its previous primary
+@@ -1205,7 +1205,7 @@ func IsOwnedByCluster(obj client.Object) (string, bool) {
+ 		return "", false
+ 	}
+ 
+-	if owner.APIVersion != apiGVString {
++	if owner.APIVersion != apiSGVString {
+ 		return "", false
+ 	}
+ 
+diff --git a/internal/controller/cluster_image.go b/internal/controller/cluster_image.go
+index 547b610cc9..46f106bd53 100644
+--- a/internal/controller/cluster_image.go
++++ b/internal/controller/cluster_image.go
+@@ -76,7 +76,7 @@ func (r *ClusterReconciler) reconcileImage(ctx context.Context, cluster *apiv1.C
+ 	}
+ 
+ 	apiGroup := cluster.Spec.ImageCatalogRef.APIGroup
+-	if apiGroup == nil || *apiGroup != apiv1.GroupVersion.Group {
++	if apiGroup == nil || *apiGroup != apiv1.SchemeGroupVersion.Group {
+ 		contextLogger.Info("Unknown catalog group")
+ 		return &ctrl.Result{}, r.RegisterPhase(ctx, cluster, apiv1.PhaseImageCatalogError,
+ 			"Invalid image catalog group")
+diff --git a/internal/controller/pooler_controller.go b/internal/controller/pooler_controller.go
+index e1d343f35b..63a1651175 100644
+--- a/internal/controller/pooler_controller.go
++++ b/internal/controller/pooler_controller.go
+@@ -157,7 +157,7 @@ func isOwnedByPoolerKind(obj client.Object) (string, bool) {
+ 		return "", false
+ 	}
+ 
+-	if owner.APIVersion != apiGVString {
++	if owner.APIVersion != apiSGVString {
+ 		return "", false
+ 	}
+ 
+diff --git a/internal/controller/scheduledbackup_controller.go b/internal/controller/scheduledbackup_controller.go
+index 8d4d3fa248..4fd0138e64 100644
+--- a/internal/controller/scheduledbackup_controller.go
++++ b/internal/controller/scheduledbackup_controller.go
+@@ -348,7 +348,7 @@ func (r *ScheduledBackupReconciler) SetupWithManager(
+ 				return nil
+ 			}
+ 
+-			if owner.APIVersion != apiGVString {
++			if owner.APIVersion != apiSGVString {
+ 				return nil
+ 			}
+ 
+diff --git a/pkg/management/client.go b/pkg/management/client.go
+index 95105530f6..51f1fc02a7 100644
+--- a/pkg/management/client.go
++++ b/pkg/management/client.go
+@@ -73,7 +73,7 @@ func NewControllerRuntimeClient() (client.WithWatch, error) {
+ 		return nil, err
+ 	}
+ 
+-	mapper := meta.NewDefaultRESTMapper([]schema.GroupVersion{apiv1.GroupVersion})
++	mapper := meta.NewDefaultRESTMapper([]schema.GroupVersion{apiv1.SchemeGroupVersion})
+ 	// add here any resource that need to be registered.
+ 	objectsToRegister := []runtime.Object{
+ 		// custom resources

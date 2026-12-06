@@ -1,0 +1,48 @@
+{
+  "log_parser": "parse_log_pytest",
+  "parsed_counts": {
+    "PASSED": 32,
+    "FAILED": 0,
+    "SKIPPED": 0,
+    "ERROR": 0
+  },
+  "fail_to_pass": {
+    "tests/_session/test_file_change_handler.py::test_file_change_coordinator_recovers_after_conflict_resolved": "PASSED",
+    "tests/_session/test_file_change_handler.py::test_file_change_coordinator_skips_conflict_markers": "PASSED",
+    "tests/_session/test_file_change_handler.py::test_file_change_coordinator_skips_various_conflict_markers[<<<<<<< HEAD]": "PASSED",
+    "tests/_session/test_file_change_handler.py::test_file_change_coordinator_skips_various_conflict_markers[<<<<<<< branch/name]": "PASSED",
+    "tests/_session/test_file_change_handler.py::test_file_change_coordinator_skips_various_conflict_markers[<<<<<<< some-branch-with-dashes]": "PASSED",
+    "tests/_session/test_file_change_handler.py::test_file_change_coordinator_skips_various_conflict_markers[<<<<<<<]": "PASSED"
+  },
+  "pass_to_pass": {
+    "tests/_session/test_file_change_handler.py::test_edit_mode_reload_multiple_cells_mixed_configs": "PASSED",
+    "tests/_session/test_file_change_handler.py::test_edit_mode_reload_no_deletions_lazy_no_control_request": "PASSED",
+    "tests/_session/test_file_change_handler.py::test_edit_mode_reload_sends_code_changes": "PASSED",
+    "tests/_session/test_file_change_handler.py::test_edit_mode_reload_sends_config_changes": "PASSED",
+    "tests/_session/test_file_change_handler.py::test_edit_mode_reload_sends_name_changes": "PASSED",
+    "tests/_session/test_file_change_handler.py::test_edit_mode_reload_strategy_autorun": "PASSED",
+    "tests/_session/test_file_change_handler.py::test_edit_mode_reload_strategy_lazy": "PASSED",
+    "tests/_session/test_file_change_handler.py::test_edit_mode_reload_with_deleted_cells[autorun]": "PASSED",
+    "tests/_session/test_file_change_handler.py::test_edit_mode_reload_with_deleted_cells[lazy]": "PASSED",
+    "tests/_session/test_file_change_handler.py::test_file_change_coordinator_allows_non_conflict_content[import marimo\\napp = marimo.App()\\n\\n@app.cell\\ndef cell1():\\n    #    <<<<<<< HEAD\\n    x = 1\\n    return x\\n]": "PASSED",
+    "tests/_session/test_file_change_handler.py::test_file_change_coordinator_allows_non_conflict_content[import marimo\\napp = marimo.App()\\n\\n@app.cell\\ndef cell1():\\n    marker = \"<<<<<<< HEAD\"\\n    x = 1\\n    return x\\n]": "PASSED",
+    "tests/_session/test_file_change_handler.py::test_file_change_coordinator_allows_non_conflict_content[import marimo\\napp = marimo.App()\\n\\n@app.cell\\ndef cell1():\\n    x = 1\\n    return x\\n]": "PASSED",
+    "tests/_session/test_file_change_handler.py::test_file_change_coordinator_config_only_change": "PASSED",
+    "tests/_session/test_file_change_handler.py::test_file_change_coordinator_handles_change": "PASSED",
+    "tests/_session/test_file_change_handler.py::test_file_change_coordinator_handles_syntax_errors": "PASSED",
+    "tests/_session/test_file_change_handler.py::test_file_change_coordinator_path_mismatch": "PASSED",
+    "tests/_session/test_file_change_handler.py::test_file_change_coordinator_preserves_document_identity": "PASSED",
+    "tests/_session/test_file_change_handler.py::test_file_change_coordinator_skips_own_writes": "PASSED",
+    "tests/_session/test_file_change_handler.py::test_reload_advances_version_monotonically": "PASSED",
+    "tests/_session/test_file_change_handler.py::test_reload_detects_config_only_changes": "PASSED",
+    "tests/_session/test_file_change_handler.py::test_reload_detects_disabled_config_change": "PASSED",
+    "tests/_session/test_file_change_handler.py::test_reload_detects_name_only_changes": "PASSED",
+    "tests/_session/test_file_change_handler.py::test_reload_detects_only_changed_cell_in_multi_cell": "PASSED",
+    "tests/_session/test_file_change_handler.py::test_reload_no_changes_returns_empty": "PASSED",
+    "tests/_session/test_file_change_handler.py::test_reload_preserves_cell_manager_and_document_identity": "PASSED",
+    "tests/_session/test_file_change_handler.py::test_run_mode_reload_strategy": "PASSED"
+  },
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": true,
+  "resolved": true
+}

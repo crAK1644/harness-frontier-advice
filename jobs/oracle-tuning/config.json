@@ -1,0 +1,26 @@
+{
+    "job_name": "oracle-tuning",
+    "n_concurrent_trials": 10,
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit"
+    },
+    "datasets": [
+        {
+            "path": "tasks/tuning",
+            "task_names": [
+                "*vprusso__toqito-1484_interface",
+                "*stanfordnlp__dspy-9478_interface",
+                "*aallan__vera-662_interface",
+                "*pallets-eco__wtforms-892_interface",
+                "*python-scim__scim2-models-139_interface",
+                "*authelia__authelia-9714",
+                "*gruntwork-io__terragrunt-4491",
+                "*pingcap__tiflow-12254",
+                "*pingcap__tiproxy-820",
+                "*mailgun__mailgun-go-420"
+            ]
+        }
+    ]
+}

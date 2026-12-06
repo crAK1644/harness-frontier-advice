@@ -1,0 +1,31 @@
+{
+    "task": {
+        "path": "tasks/tuning/authelia__authelia-9714",
+        "source": "tuning"
+    },
+    "trial_name": "authelia__authelia-9714__rLyUPMv",
+    "trials_dir": "jobs/tune2-r3-harness-authelia__authelia-9714",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "overrides": {
+                "elide_every": 20,
+                "elide_keep": 10
+            }
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "2c09737e-3bd4-4ea9-b3a0-ca7eaa5aace5"
+}

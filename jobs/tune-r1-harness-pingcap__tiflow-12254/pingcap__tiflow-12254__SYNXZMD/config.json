@@ -1,0 +1,23 @@
+{
+    "task": {
+        "path": "tasks/tuning/pingcap__tiflow-12254",
+        "source": "tuning"
+    },
+    "trial_name": "pingcap__tiflow-12254__SYNXZMD",
+    "trials_dir": "jobs/tune-r1-harness-pingcap__tiflow-12254",
+    "agent_timeout_multiplier": 5.5,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit"
+    },
+    "job_id": "ab700799-78fb-47c1-ba51-4d781cc1fb3a"
+}

@@ -1,0 +1,25 @@
+{
+  "log_parser": "parse_log_gotest",
+  "parsed_counts": {
+    "PASSED": 0,
+    "FAILED": 0,
+    "SKIPPED": 0,
+    "ERROR": 1
+  },
+  "fail_to_pass": {
+    "github.com/mvanhorn/cli-printing-press/v4/internal/generator::TestBuildSchema_WideResponseFallsBackToJSONOnlyTable": "NOT_FOUND",
+    "github.com/mvanhorn/cli-printing-press/v4/internal/generator::TestGenerateStoreUpsertBatchDispatchesToTypedTable": "NOT_FOUND",
+    "github.com/mvanhorn/cli-printing-press/v4/internal/generator::TestGenerateStoreWideResourceFallsBackToJSONOnlyTable": "NOT_FOUND",
+    "github.com/mvanhorn/cli-printing-press/v4/internal/generator::TestSchemaWithDependentParentsFallsBackWhenParentColumnExceedsWideCap": "NOT_FOUND",
+    "github.com/mvanhorn/cli-printing-press/v4/internal/generator::TestStoreSkipsDeadTablesForResourcesWithoutTypedUpsert": "NOT_FOUND"
+  },
+  "pass_to_pass": {
+    "github.com/mvanhorn/cli-printing-press/v4/internal/generator::TestBuildSchema_ColumnsFromResponseSchema": "NOT_FOUND",
+    "github.com/mvanhorn/cli-printing-press/v4/internal/generator::TestBuildSchema_NoResponseTypeFallback": "NOT_FOUND",
+    "github.com/mvanhorn/cli-printing-press/v4/internal/generator::TestBuildSchema_NoResponseTypeFallback/Response.Item_is_empty_(no_response_declared)": "NOT_FOUND",
+    "github.com/mvanhorn/cli-printing-press/v4/internal/generator::TestBuildSchema_NoResponseTypeFallback/Response.Item_names_an_unregistered_type": "NOT_FOUND"
+  },
+  "fail_to_pass_ok": false,
+  "pass_to_pass_ok": false,
+  "resolved": false
+}

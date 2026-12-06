@@ -1,0 +1,28 @@
+{
+    "task": {
+        "path": "tasks/tuning/mailgun__mailgun-go-420",
+        "source": "tuning"
+    },
+    "trial_name": "mailgun__mailgun-go-420__g2DMktk",
+    "trials_dir": "jobs/tune2-r2-harness-mailgun__mailgun-go-420",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "effort": "off"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "3c10057c-5fc8-470e-84fc-9bcf96c29287"
+}

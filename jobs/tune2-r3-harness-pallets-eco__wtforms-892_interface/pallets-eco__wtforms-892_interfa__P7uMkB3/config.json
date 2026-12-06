@@ -1,0 +1,31 @@
+{
+    "task": {
+        "path": "tasks/tuning/pallets-eco__wtforms-892_interface",
+        "source": "tuning"
+    },
+    "trial_name": "pallets-eco__wtforms-892_interfa__P7uMkB3",
+    "trials_dir": "jobs/tune2-r3-harness-pallets-eco__wtforms-892_interface",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "overrides": {
+                "elide_every": 20,
+                "elide_keep": 10
+            }
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "38969f9f-f5de-450e-a9e4-d2dd44f0fa38"
+}

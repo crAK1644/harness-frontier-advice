@@ -1,0 +1,93 @@
+Updated 0 paths from bba5f72
+warning: Failed to parse `pyproject.toml` during settings discovery:
+  TOML parse error at line 148, column 17
+      |
+  148 | exclude-newer = "7 days"
+      |                 ^^^^^^^^
+  failed to parse year in date "7 days": failed to parse "7 da" as year (a four digit integer): invalid digit, expected 0-9 but got  
+
+Ignoring existing lockfile due to removal of timestamp cutoff: `0001-01-01T00:00:00Z`
+   Building any-llm-sdk @ file:///any-llm
+Downloading uv (16.8MiB)
+Downloading pygments (1.2MiB)
+Downloading openai (2.3MiB)
+Downloading anthropic (2.4MiB)
+Downloading ast-serialize (1.3MiB)
+Downloading virtualenv (5.2MiB)
+Downloading mypy (14.8MiB)
+Downloading debugpy (3.8MiB)
+Downloading pydantic-core (2.2MiB)
+ Downloading ast-serialize
+ Downloading pydantic-core
+ Downloading pygments
+ Downloading virtualenv
+ Downloading debugpy
+ Downloading uv
+ Downloading openai
+ Downloading mypy
+ Downloading anthropic
+      Built any-llm-sdk @ file:///any-llm
+Uninstalled 38 packages in 275ms
+Installed 41 packages in 555ms
+/any-llm/.venv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform linux -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- /any-llm/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /any-llm
+configfile: pyproject.toml
+plugins: asyncio-1.5.0, rerunfailures-16.7, platformdirs-4.14.7, anyio-4.16.0, langsmith-0.9.1, cov-7.1.0, timeout-2.4.0, xdist-3.8.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+timeout: 120.0s
+timeout method: signal
+timeout func_only: False
+collecting ... collected 33 items
+
+tests/unit/providers/test_otari_provider.py::test_as_plain_dict_normalizes_models_and_passes_through PASSED [  3%]
+tests/unit/providers/test_otari_provider.py::test_extract_model_from_requests_none_when_missing PASSED [  6%]
+tests/unit/providers/test_otari_provider.py::test_parse_jsonl_to_requests_skips_blank_lines PASSED [  9%]
+tests/unit/providers/test_otari_provider.py::test_otari_auto_mode_prefers_explicit_api_key_over_platform_token PASSED [ 12%]
+tests/unit/providers/test_otari_provider.py::test_otari_auto_mode_uses_resolved_api_key_when_no_platform_token PASSED [ 15%]
+tests/unit/providers/test_otari_provider.py::test_otari_embedding_uses_converter PASSED [ 18%]
+tests/unit/providers/test_otari_provider.py::test_otari_does_not_advertise_image_or_audio_support PASSED [ 21%]
+tests/unit/providers/test_otari_provider.py::test_otari_image_generation_raises_not_implemented PASSED [ 24%]
+tests/unit/providers/test_otari_provider.py::test_otari_transcription_raises_not_implemented PASSED [ 27%]
+tests/unit/providers/test_otari_provider.py::test_otari_speech_raises_not_implemented PASSED [ 30%]
+tests/unit/providers/test_otari_provider.py::test_otari_moderation_uses_default_model_and_converter_include_raw PASSED [ 33%]
+tests/unit/providers/test_otari_provider.py::test_otari_rerank_uses_native_method_and_validates PASSED [ 36%]
+tests/unit/providers/test_otari_provider.py::test_otari_list_models_handles_non_model_items PASSED [ 39%]
+tests/unit/providers/test_otari_provider.py::test_otari_retrieve_and_cancel_batch_success PASSED [ 42%]
+tests/unit/providers/test_otari_provider.py::test_otari_list_batches_passes_options_when_after_and_limit_set PASSED [ 45%]
+tests/unit/providers/test_otari_provider.py::test_otari_retrieve_batch_results_handles_object_payload_and_error_object PASSED [ 48%]
+tests/unit/providers/test_otari_provider.py::test_otari_retrieve_batch_results_maps_otari_batch_not_complete_error PASSED [ 51%]
+tests/unit/providers/test_otari_provider.py::test_otari_retrieve_batch_results_parses_error_from_dict_item PASSED [ 54%]
+tests/unit/providers/test_otari_provider.py::test_otari_completion_uses_converted_params_with_max_tokens_remap PASSED [ 57%]
+tests/unit/providers/test_otari_provider.py::test_otari_completion_streams_and_converts_chunks PASSED [ 60%]
+tests/unit/providers/test_otari_provider.py::test_otari_aresponses_basemodel_requests_schema_and_is_parsed PASSED [ 63%]
+tests/unit/providers/test_otari_provider.py::test_otari_aresponses_dict_response_format_sets_text_format PASSED [ 66%]
+tests/unit/providers/test_otari_provider.py::test_otari_aresponses_without_response_format PASSED [ 69%]
+tests/unit/providers/test_otari_provider.py::test_otari_amessages_delegates_to_native_endpoint_preserving_anthropic_fields PASSED [ 72%]
+tests/unit/providers/test_otari_provider.py::test_otari_amessages_excludes_none_valued_optional_params PASSED [ 75%]
+tests/unit/providers/test_otari_provider.py::test_otari_amessages_streaming_yields_typed_events_and_skips_unknown PASSED [ 78%]
+tests/unit/providers/test_otari_provider.py::test_message_stream_event_from_dict_returns_none_for_unknown_type SKIPPED [ 81%]
+tests/unit/providers/test_otari_provider.py::test_otari_amessages_streaming_preserves_anthropic_fields PASSED [ 84%]
+tests/unit/providers/test_otari_provider.py::test_otari_amessages_streaming_full_event_sequence_and_payloads PASSED [ 87%]
+tests/unit/providers/test_otari_provider.py::test_otari_amessages_does_not_call_completion PASSED [ 90%]
+tests/unit/providers/test_otari_provider.py::test_otari_amessages_excludes_none_but_keeps_false_zero PASSED [ 93%]
+tests/unit/providers/test_otari_provider.py::test_otari_amessages_public_api_routes_to_native_endpoint PASSED [ 96%]
+tests/unit/providers/test_otari_provider.py::test_gateway_provider_inherits_native_amessages PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/unit/providers/test_otari_provider.py::test_gateway_provider_inherits_native_amessages
+  /any-llm/tests/unit/providers/test_otari_provider.py:798: DeprecationWarning: The 'gateway' provider is deprecated and will be removed in a future release. Use 'otari' instead.
+    provider = GatewayProvider(api_base="https://gateway.example.com")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+-------------- generated xml file: /tmp/rebench-test-results.xml ---------------
+=================== 32 passed, 1 skipped, 1 warning in 0.83s ===================
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="1" tests="33" time="0.841" timestamp="2026-11-18T00:32:36.377388+00:00" hostname="modal"><testcase classname="tests.unit.providers.test_otari_provider" name="test_as_plain_dict_normalizes_models_and_passes_through" time="0.002" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_extract_model_from_requests_none_when_missing" time="0.000" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_parse_jsonl_to_requests_skips_blank_lines" time="0.001" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_otari_auto_mode_prefers_explicit_api_key_over_platform_token" time="0.002" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_otari_auto_mode_uses_resolved_api_key_when_no_platform_token" time="0.004" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_otari_embedding_uses_converter" time="0.003" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_otari_does_not_advertise_image_or_audio_support" time="0.000" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_otari_image_generation_raises_not_implemented" time="0.002" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_otari_transcription_raises_not_implemented" time="0.002" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_otari_speech_raises_not_implemented" time="0.003" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_otari_moderation_uses_default_model_and_converter_include_raw" time="0.003" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_otari_rerank_uses_native_method_and_validates" time="0.002" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_otari_list_models_handles_non_model_items" time="0.004" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_otari_retrieve_and_cancel_batch_success" time="0.003" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_otari_list_batches_passes_options_when_after_and_limit_set" time="0.002" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_otari_retrieve_batch_results_handles_object_payload_and_error_object" time="0.002" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_otari_retrieve_batch_results_maps_otari_batch_not_complete_error" time="0.003" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_otari_retrieve_batch_results_parses_error_from_dict_item" time="0.002" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_otari_completion_uses_converted_params_with_max_tokens_remap" time="0.005" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_otari_completion_streams_and_converts_chunks" time="0.006" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_otari_aresponses_basemodel_requests_schema_and_is_parsed" time="0.030" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_otari_aresponses_dict_response_format_sets_text_format" time="0.003" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_otari_aresponses_without_response_format" time="0.002" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_otari_amessages_delegates_to_native_endpoint_preserving_anthropic_fields" time="0.011" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_otari_amessages_excludes_none_valued_optional_params" time="0.002" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_otari_amessages_streaming_yields_typed_events_and_skips_unknown" time="0.015" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_message_stream_event_from_dict_returns_none_for_unknown_type" time="0.000"><skipped type="pytest.skip" message="private helper not available in this implementation">/any-llm/tests/unit/providers/test_otari_provider.py:591: private helper not available in this implementation</skipped></testcase><testcase classname="tests.unit.providers.test_otari_provider" name="test_otari_amessages_streaming_preserves_anthropic_fields" time="0.003" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_otari_amessages_streaming_full_event_sequence_and_payloads" time="0.003" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_otari_amessages_does_not_call_completion" time="0.002" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_otari_amessages_excludes_none_but_keeps_false_zero" time="0.005" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_otari_amessages_public_api_routes_to_native_endpoint" time="0.002" /><testcase classname="tests.unit.providers.test_otari_provider" name="test_gateway_provider_inherits_native_amessages" time="0.003" /></testsuite></testsuites>Updated 1 path from bba5f72
+SWE-rebench parser: parse_log_pytest
+SWE-rebench results:
+PASSED

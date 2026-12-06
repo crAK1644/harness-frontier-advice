@@ -1,0 +1,39 @@
+{
+    "id": "194cb874-a6d8-46a8-bafd-b832034a7bb7",
+    "started_at": "2026-11-07T19:38:00.577940",
+    "updated_at": "2026-11-07T19:46:45.071584",
+    "finished_at": "2026-11-07T19:46:45.071584",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "claude-code__claude-sonnet-5-5__swe-rebench-07-2026": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 1.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "marimo-team__marimo-9766__fwMrU4t"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 1343348,
+        "n_cache_tokens": 1275467,
+        "n_output_tokens": 23954,
+        "cost_usd": 0.6385187000000001
+    }
+}

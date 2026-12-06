@@ -1,0 +1,421 @@
+diff --git a/app/cli.py b/app/cli.py
+index 93dae15a68..30fba78303 100644
+--- a/app/cli.py
++++ b/app/cli.py
+@@ -61,11 +61,14 @@ def _parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
+     parser.add_argument("--ssl-keyfile", default=os.getenv("SSL_KEYFILE"))
+     parser.add_argument(
+         "--timeout-keep-alive",
+-        default=os.getenv("UVICORN_TIMEOUT_KEEP_ALIVE", "7200"),
++        default=os.getenv("UVICORN_TIMEOUT_KEEP_ALIVE", "300"),
+         help=(
+-            "Seconds to keep idle HTTP connections open. Codex CLI reuses local "
+-            "connections for large compact POSTs; short keepalive windows can leave the "
+-            "client writing to a stale socket before the request reaches the app."
++            "Seconds an idle keep-alive HTTP connection stays open between requests "
++            "(env: UVICORN_TIMEOUT_KEEP_ALIVE). Keep it above any client's connection-pool "
++            "idle timeout (reqwest default 90s; Codex CLI opens a fresh connection per "
++            "/responses request, so this mainly matters for other SDKs and reverse proxies) "
++            "and well under an hour, because every idle connection is held for the full "
++            "window. uvicorn's stock 5s default is too short for pooled clients."
+         ),
+     )
+     parser.add_argument(
+diff --git a/app/core/http_protocol.py b/app/core/http_protocol.py
+index 93fcfa1d3b..ffcac70ee3 100644
+--- a/app/core/http_protocol.py
++++ b/app/core/http_protocol.py
+@@ -14,6 +14,13 @@
+ tolerant httptools subclass when httptools is importable (matching uvicorn's
+ ``auto`` preference) and an h11 subclass with the same header hygiene
+ otherwise.
++
++Both subclasses also release the keep-alive timer on every connection loss.
++Stock uvicorn cancels it only on a clean close (``exc is None``), so after an
++RST/``ECONNRESET`` the armed ``TimerHandle`` keeps the protocol graph alive for
++``--timeout-keep-alive`` seconds — a per-request leak behind reverse proxies
++that purge idle connections with RST. See
++``tests/integration/test_http_keepalive_timer.py``.
+ """
+ 
+ from __future__ import annotations
+@@ -89,6 +96,15 @@ class UpgradeTolerantH11Protocol(H11Protocol):
+     ``scope["headers"]``) is populated, so sanitizing in place here is enough.
+     """
+ 
++    def connection_lost(self, exc: Exception | None) -> None:
++        # Same defect as httptools_impl: stock h11_impl cancels the keep-alive
++        # timer only when exc is None, so an RST-closed idle connection stays
++        # pinned by the armed TimerHandle for timeout_keep_alive seconds.
++        # super() first: the base sends h11.ConnectionClosed before the exc
++        # check; the cancel touches only ``timeout_keep_alive_task``.
++        super().connection_lost(exc)
++        self._unset_keepalive_if_required()
++
+     def _should_upgrade(self) -> bool:
+         # Reimplements the stock decision on top of combined Connection fields
+         # (RFC 9110 section 5.3): the stock ``_get_upgrade`` keeps only the
+diff --git a/app/core/http_protocol_httptools.py b/app/core/http_protocol_httptools.py
+index 7c1bfc82c3..7881eafeb5 100644
+--- a/app/core/http_protocol_httptools.py
++++ b/app/core/http_protocol_httptools.py
+@@ -23,6 +23,16 @@
+ served as plain HTTP/1.1. Legitimate WebSocket upgrades keep the stock path.
+ 
+ See https://github.com/Soju06/codex-lb/issues/1757.
++
++The subclass has a second, independent job: releasing the keep-alive timer on
++*every* connection loss. Stock uvicorn cancels it only when the peer closed
++cleanly (``exc is None``); after an RST/``ECONNRESET`` the armed
++``TimerHandle`` keeps the protocol — and with it the transport, request cycle
++and ASGI scope — reachable from the event loop for ``--timeout-keep-alive``
++seconds. Reverse proxies purge idle server-side connections with RST, so
++behind one every request leaked its protocol for the whole window. Fixing the
++upgrade handling upstream therefore does not by itself make this module
++retirable; see ``tests/integration/test_http_keepalive_timer.py``.
+ """
+ 
+ from __future__ import annotations
+@@ -36,6 +46,18 @@
+ class UpgradeTolerantHttpToolsProtocol(HttpToolsProtocol):
+     """httptools protocol that serves non-WebSocket upgrade offers as HTTP/1.1."""
+ 
++    def connection_lost(self, exc: Exception | None) -> None:
++        # uvicorn (<= 0.52.4 and master) cancels the keep-alive timer only when
++        # the peer closed cleanly (exc is None). On RST/ECONNRESET the armed
++        # TimerHandle holds a bound method of this protocol, pinning it and its
++        # transport/cycle/scope for timeout_keep_alive seconds. Cancel it on
++        # every loss. super() first: the base clears ``self.parser`` last and
++        # the cancel touches only ``timeout_keep_alive_task``. The transport is
++        # not closed here on the exc path (stock semantics: the loop already
++        # force-closed it).
++        super().connection_lost(exc)
++        self._unset_keepalive_if_required()
++
+     def _active_parser(self) -> httptools.HttpRequestParser:
+         # The base class only clears ``self.parser`` in connection_lost, after
+         # which no parser callback or data_received can run.
+diff --git a/docs/deployment/remote.md b/docs/deployment/remote.md
+index 51d0902578..8978b5da23 100644
+--- a/docs/deployment/remote.md
++++ b/docs/deployment/remote.md
+@@ -25,7 +25,8 @@ CODEX_LB_FIREWALL_TRUSTED_PROXY_CIDRS=172.18.0.0/16
+ Only sources inside the trusted CIDRs may set forwarded headers; everything else is treated as the direct peer address.
+ 
+ - **Optionally delegate dashboard auth** to the proxy with `trusted_header` mode — see [Authentication](../authentication.md).
++- **Leave the idle keep-alive window alone unless a client needs more.** codex-lb closes idle client connections after 300 s (`--timeout-keep-alive` / `UVICORN_TIMEOUT_KEEP_ALIVE`, process environment only). The value must exceed the largest connection-pool idle timeout of your proxy and clients by a safety margin that absorbs the network round-trip and timer scheduling (practically `S >= 2C`; reqwest default: 90 s, so 300 s leaves 3.3x; Codex CLI itself opens a fresh connection per `/responses` request) so a pooled connection is never reused as the server closes it; raising it into hours only holds idle sockets longer. If a reverse proxy fronts codex-lb, keep the proxy's *upstream* idle/pool timeout below `--timeout-keep-alive`, or raise `UVICORN_TIMEOUT_KEEP_ALIVE` above it. The race window is one RTT wide at the server's timeout and does not depend on request body size, so large compaction POSTs need no extra allowance.
+ 
+ ---
+ 
+-*Specs: [deployment-networking](https://github.com/Soju06/codex-lb/tree/main/openspec/specs/deployment-networking) · [api-firewall](https://github.com/Soju06/codex-lb/tree/main/openspec/specs/api-firewall)*
++*Specs: [deployment-networking](https://github.com/Soju06/codex-lb/tree/main/openspec/specs/deployment-networking) · [api-firewall](https://github.com/Soju06/codex-lb/tree/main/openspec/specs/api-firewall) · [http-ingress-limits](https://github.com/Soju06/codex-lb/tree/main/openspec/specs/http-ingress-limits)*
+diff --git a/openspec/changes/release-keepalive-timer-on-connection-loss/context.md b/openspec/changes/release-keepalive-timer-on-connection-loss/context.md
+new file mode 100644
+index 0000000000..03086103fb
+--- /dev/null
++++ b/openspec/changes/release-keepalive-timer-on-connection-loss/context.md
+@@ -0,0 +1,115 @@
++# Context: release-keepalive-timer-on-connection-loss
++
++## Incident (2026-09-03)
++
++Single-worker deployment behind HAProxy, 2 GiB memcg. Memory climbed
++monotonically over ~2 h until the container was OOM-killed at 07:03 UTC. A heap
++probe showed ~18k retained `HttpToolsProtocol` / `RequestResponseCycle` /
++`TCPTransport` graphs per two hours of uptime while uvicorn's
++`server_state.connections` was empty. Raising nothing else, setting
++`UVICORN_TIMEOUT_KEEP_ALIVE=300` stopped the climb — the retention was bounded
++by the keep-alive window, not by traffic.
++
++## Mechanism
++
++1. `on_response_complete` arms
++   `loop.call_later(timeout_keep_alive, self.timeout_keep_alive_handler)`.
++   The handle holds a bound method, i.e. a strong reference to the protocol.
++2. Both stdlib asyncio and uvloop keep every pending `TimerHandle` in the loop
++   (uvloop: `loop._timers`) until it fires or is cancelled.
++3. `connection_lost(exc)` in uvicorn's `httptools_impl` and `h11_impl` runs
++   `self._unset_keepalive_if_required()` inside `if exc is None:`. A peer FIN
++   arrives as `exc is None`; an RST, `ECONNRESET`, `ETIMEDOUT`, or any read
++   error arrives with `exc` set and skips the cancel.
++4. The transport drops its protocol reference, but the protocol still owns the
++   transport wrapper, flow control, cycle, and scope (all request headers
++   including `Authorization`, a copy of `app_state`). Retention chain:
++   `loop timers -> TimerHandle -> bound timeout_keep_alive_handler -> protocol
++   -> {transport, cycle, scope}`.
++
++HAProxy tears down idle server-side connections with RST (verified 50/50 with
++HAProxy 3.0), so behind it every front-door request produced one leaked graph.
++Clean FIN closes are unaffected, which is why direct-connect testing never
++showed it and why the leak scaled with proxy traffic, client aborts, and surges.
++
++## Why cancel in a subclass override, after `super()`
++
++`_unset_keepalive_if_required` touches only `timeout_keep_alive_task`; calling
++it after the stock `connection_lost` leaves the parser reset, the
++`h11.ConnectionClosed` send, `cycle.disconnected`, and flow-control resume
++exactly as upstream has them. On a clean close the base already cancelled the
++timer, so the extra call is a no-op. Cancelling an already-fired handle is a
++no-op too. The error path deliberately does not call `transport.close()`: the
++loop has already force-closed the transport and the stock semantics are kept.
++Once the timer reference is gone the only remaining path to the protocol is a
++still-running ASGI task, which `run_asgi` releases in its `finally`, and
++`on_response_complete` returns early on a closing transport so no new timer can
++be armed after the loss.
++
++The override lives in the same subclasses that decline h2c upgrade offers.
++Their canary tests were written so that an upstream fix for the upgrade defect
++would signal "retire the subclass"; that note now says the subclass can only go
++once the keep-alive canary (stock protocol still pins the protocol after an
++error close) fails as well. Upstream status: uvicorn `master` still has the
++same `connection_lost` body at the time of writing.
++
++## Why the default returns to 300 s
++
++`#698` introduced `--timeout-keep-alive` at 300 s, stating that uvicorn's 5 s
++default could let Codex CLI write a compaction POST into a socket the server
++was closing. `#729` raised it to 7200 s with the text "Codex CLI reuses local
++connections for large compact POSTs"; neither PR recorded a measurement or a
++rationale for its number (see "Provenance and audit" below). The race is prevented by `server idle window > client pool idle
++timeout (+ margin)` and is independent of request size:
++
++| Client | Pool idle timeout |
++|--------|-------------------|
++| reqwest/hyper default (Codex CLI's HTTP stack) | 90 s |
++| This repo's Rust egress client | 120 s |
++| Go `net/http` default | 90 s |
++| aiohttp / httpx / undici defaults | 15 s / 5 s / 4 s |
++
++300 s clears every known client by more than 2x; 7200 s buys nothing for the
++race but holds every idle socket (and, before this change, every leaked
++protocol) 24x longer. Production has run 300 s since the incident without
++stale-socket reports. Operators with a direct-connect client whose pool idle
++exceeds 300 s raise `UVICORN_TIMEOUT_KEEP_ALIVE` explicitly; the knob is an
++internal tunable and stays out of `.env.example` (simplicity gate P2).
++
++## Provenance and audit (2026-09-04)
++
++The #698/#729 premise — "Codex CLI reuses local connections for large compact
++POSTs" — is contradicted by codex-rs at `rust-v0.131.0` and `rust-v0.133.0`
++(the tags bracketing those PRs) and at HEAD: `core/src/client.rs`
++(`build_api_transport` -> `create_client_for_route`) builds a fresh
++`reqwest::Client` via `login/src/auth/default_client.rs` for every `/responses`
++and `/responses/compact` call, so Codex CLI holds no idle pooled connection to
++codex-lb and FINs the socket as soon as the SSE body completes (probed twice
++against a plain-HTTP server). reqwest 0.12.28's default `pool_idle_timeout` is
++90 s and codex-rs never overrides pool settings (`http-client/src/client_builder.rs`
++sets only TLS, headers, redirects, connect timeout, cookies). Codex also retries
++transport errors itself: `request_max_retries` (default 4) replays the in-memory
++body at the request layer (`codex-client/src/retry.rs`,
++`codex-api/src/endpoint/session.rs`) and `stream_max_retries` (default 5) covers
++the stream layer, so a keep-alive race costs one retry rather than a
++user-visible failure. The safety invariant is therefore `server idle window >
++every client's pool idle timeout + margin` (practically S >= 2C): uvicorn's
++stock 5 s violates it, 300 s gives 3.3x over reqwest's 90 s, and 7200 s adds
++nothing because the client side has closed every idle connection by 180 s.
++uvicorn's timer never bounds an in-flight request and does not apply to
++WebSocket connections. The retention leak fixed by this change is the
++`connection_lost` `exc is None` gate described above; it is independent of the
++default value, which only bounded how long each leaked graph survived.
++
++## Verification evidence
++
++- Fake-transport tests (stdlib loop): the weakref-after-`gc.collect()`
++  assertion fails on the stock protocols and passes with the override; both
++  loops behave alike because the reference is held by the handle object.
++- Real-socket reproduction, 300 connections each completing one GET and then
++  closing with `SO_LINGER(0)` (RST): before the change 300/300 protocols
++  survive `gc.collect()` on asyncio 3.14 and uvloop 0.22 with the timer state
++  `ARMED` and `connections` empty; after the change 0/300 on both loops. FIN
++  close is 0/300 before and after.
++- CPU impact is nil (memory-only; no profiler samples in
++  `timeout_keep_alive_handler` / `connection_lost`).
+diff --git a/openspec/changes/release-keepalive-timer-on-connection-loss/proposal.md b/openspec/changes/release-keepalive-timer-on-connection-loss/proposal.md
+new file mode 100644
+index 0000000000..78334f7cb3
+--- /dev/null
++++ b/openspec/changes/release-keepalive-timer-on-connection-loss/proposal.md
+@@ -0,0 +1,67 @@
++# Release the Keep-Alive Timer on Connection Loss
++
++## Why
++
++After every completed HTTP/1.1 response the server arms a keep-alive timer
++that closes the connection once it has been idle for `--timeout-keep-alive`
++seconds. Stock uvicorn (0.52.4 and current `master`) cancels that timer in
++`connection_lost` only when the peer closed cleanly (`exc is None`). Any
++abnormal close — RST / `ECONNRESET`, `ETIMEDOUT`, any socket read error —
++leaves the timer armed. The timer wraps a bound method of the protocol, so the
++event loop's timer table keeps the whole per-connection graph reachable
++(transport wrapper, request/response cycle, the ASGI scope with every request
++header) for the full keep-alive window, while uvicorn's connection accounting
++already reports the connection gone.
++
++Reverse proxies purge idle server-side connections with RST (HAProxy verified
++50/50), so behind one *every* request leaked its protocol for the whole window.
++With the default of 7200 s that was ~18k retained protocol graphs per two hours
++in production and a 2 GiB memcg OOM on 2026-09-03. A real-socket reproduction
++retains 300/300 protocols after an RST close on both asyncio and uvloop, and
++0/300 with the fix.
++
++The 7200 s default itself dates from #729, which raised it from 300 s without a
++recorded measurement. The race the flag guards against — a client reusing a
++pooled idle connection at the moment the server closes it — is prevented by
++`server idle window > client pool idle timeout`; it does not scale with request
++size. Codex CLI (reqwest) drops pooled connections after 90 s, so 300 s already
++leaves a 3.3x margin, while 7200 s multiplies the blast radius of any retention
++defect by 24x and holds real idle sockets for two hours.
++
++## What Changes
++
++- The application's HTTP protocol classes (`UpgradeTolerantHttpToolsProtocol`,
++  `UpgradeTolerantH11Protocol`) release the keep-alive timer on every
++  connection loss, not only on a clean close. Clean-close teardown and the
++  timer's idle-close behavior are unchanged; no forwarded bytes change.
++- The default idle keep-alive window returns to 300 s (the pre-#729 value and
++  what production has run since the incident). `--timeout-keep-alive` /
++  `UVICORN_TIMEOUT_KEEP_ALIVE` keep overriding it; the help text now states the
++  invariant the value must satisfy.
++- Regression coverage at the protocol layer (fake transport, both subclasses),
++  over real sockets with the production wiring (RST close), and canaries
++  pinning the stock uvicorn behavior so the override can be retired when
++  upstream fixes it.
++
++## Capabilities
++
++### New Capabilities
++
++(none)
++
++### Modified Capabilities
++
++- `http-ingress-limits`: adds a requirement that no per-connection keep-alive
++  state outlives a lost connection, and a requirement for the bounded,
++  configurable idle keep-alive window and its default.
++
++## Impact
++
++`app/core/http_protocol_httptools.py`, `app/core/http_protocol.py`
++(`connection_lost` overrides), `app/cli.py` (default and help text),
++`tests/integration/test_http_keepalive_timer.py` (new),
++`tests/integration/test_http_upgrade_tolerance.py` (helper kwargs, retirement
++notes), `tests/unit/test_cli.py` (pinned default), `docs/deployment/remote.md`
++(operator note). No API, schema, or dashboard change. Operators who rely on an
++idle window above 300 s for a direct-connect client with an unusually long pool
++idle timeout set `UVICORN_TIMEOUT_KEEP_ALIVE` explicitly.
+diff --git a/openspec/changes/release-keepalive-timer-on-connection-loss/specs/http-ingress-limits/spec.md b/openspec/changes/release-keepalive-timer-on-connection-loss/specs/http-ingress-limits/spec.md
+new file mode 100644
+index 0000000000..67b7b2ce35
+--- /dev/null
++++ b/openspec/changes/release-keepalive-timer-on-connection-loss/specs/http-ingress-limits/spec.md
+@@ -0,0 +1,68 @@
++# http-ingress-limits Delta
++
++## ADDED Requirements
++
++### Requirement: Keep-alive timers do not outlive lost connections
++
++The server MUST release the per-connection keep-alive timer whenever an HTTP
++connection is lost, regardless of whether the peer closed it cleanly or the
++loss was reported with an error (connection reset, timeout, or any other
++transport error). No per-connection server state (protocol, transport wrapper,
++request cycle, or request scope) MAY remain reachable from the event loop
++solely because a keep-alive timer is still armed for a connection that no
++longer exists. Clean-close teardown and the timer's idle-close behavior on
++intact connections MUST be unchanged, and the server MUST NOT close the
++transport again on the error path.
++
++#### Scenario: Peer resets an idle keep-alive connection after a response
++
++- **WHEN** a client completes an HTTP/1.1 request on a keep-alive connection
++  and then closes the connection abnormally so the server observes a
++  connection-reset error rather than end-of-stream
++- **THEN** the server cancels the connection's keep-alive timer immediately
++- **AND** the connection's protocol state becomes garbage-collectable without
++  waiting for the keep-alive window to elapse
++
++#### Scenario: Clean close is unchanged
++
++- **WHEN** a client completes a request and closes the connection cleanly
++- **THEN** the server closes the transport and cancels the keep-alive timer as
++  before
++- **AND** the connection's protocol state becomes garbage-collectable
++
++#### Scenario: Idle intact connection is still closed by the timer
++
++- **WHEN** a keep-alive connection stays open and idle for the configured
++  keep-alive window
++- **THEN** the server closes the connection when the timer fires
++
++### Requirement: Idle keep-alive window is bounded and configurable
++
++The server MUST close an idle HTTP/1.1 keep-alive connection after a
++configurable window. The default window MUST be 300 seconds. The window MUST
++be configurable via the `--timeout-keep-alive` CLI flag and the
++`UVICORN_TIMEOUT_KEEP_ALIVE` environment variable, with the CLI flag taking
++precedence, and an invalid (non-integer) value MUST fail startup with a clear
++error. The documented contract for the value is that it exceeds the largest
++connection pool idle timeout of the clients and proxies the deployment serves
++by a safety margin covering the network round-trip and timer scheduling
++(practically `S >= 2C`; reqwest default: 90 seconds, so the 300-second default
++leaves a 3.3x margin).
++
++#### Scenario: Default keep-alive window
++
++- **WHEN** the server starts without `--timeout-keep-alive` or
++  `UVICORN_TIMEOUT_KEEP_ALIVE`
++- **THEN** idle keep-alive connections are closed after 300 seconds
++
++#### Scenario: Operator overrides the keep-alive window
++
++- **WHEN** the operator starts the server with `--timeout-keep-alive <seconds>`
++  or sets `UVICORN_TIMEOUT_KEEP_ALIVE=<seconds>`
++- **THEN** idle keep-alive connections are closed after the configured window
++
++#### Scenario: Invalid keep-alive window fails startup
++
++- **WHEN** `UVICORN_TIMEOUT_KEEP_ALIVE` or `--timeout-keep-alive` is not an
++  integer
++- **THEN** startup fails with an error naming the flag and variable
+diff --git a/openspec/changes/release-keepalive-timer-on-connection-loss/tasks.md b/openspec/changes/release-keepalive-timer-on-connection-loss/tasks.md
+new file mode 100644
+index 0000000000..d2bd20dcd5
+--- /dev/null
++++ b/openspec/changes/release-keepalive-timer-on-connection-loss/tasks.md
+@@ -0,0 +1,36 @@
++## 1. Implementation
++
++- [x] 1.1 Override `connection_lost` in `UpgradeTolerantHttpToolsProtocol` to
++      call the stock teardown and then cancel the keep-alive timer
++      unconditionally (no transport close on the error path; the loop already
++      force-closed it).
++- [x] 1.2 Add the identical override to `UpgradeTolerantH11Protocol` for the
++      httptools-less fallback.
++- [x] 1.3 Record the second reason the subclasses exist in both module
++      docstrings and in the h2c canary's retirement note, so an upstream fix
++      for the upgrade-offer defect does not retire the keep-alive fix with it.
++- [x] 1.4 Lower the `--timeout-keep-alive` / `UVICORN_TIMEOUT_KEEP_ALIVE`
++      default from 7200 s to 300 s and rewrite the help text to state the
++      invariant (server idle window above the client pool idle timeout).
++- [x] 1.5 Document the knob and its invariant on the reverse-proxy docs page.
++
++## 2. Validation
++
++- [x] 2.1 Fake-transport regressions over both subclasses: after a completed
++      request and `connection_lost(ConnectionResetError)`, the timer is
++      cancelled and the protocol is garbage-collectable; clean close still
++      closes the transport and clears the timer; the timer still closes an
++      idle connection; an error close mid-request leaves the cycle
++      disconnected and arms no timer.
++- [x] 2.2 Live-server regression over real sockets with the production
++      protocol wiring: clients complete a request and close with an RST; every
++      protocol observes `ConnectionResetError` and is released.
++- [x] 2.3 Canaries on stock `HttpToolsProtocol` and `H11Protocol` pinning the
++      upstream defect (timer still armed, protocol still pinned after an error
++      close).
++- [x] 2.4 Update the pinned CLI default; keep the custom-value and invalid-env
++      CLI tests.
++- [x] 2.5 Re-run the real-socket reproduction (300 connections, asyncio and
++      uvloop): RST close goes from 300/300 retained to 0/300.
++- [x] 2.6 Run focused tests, lint, type checks, architecture check, and strict
++      OpenSpec validation.

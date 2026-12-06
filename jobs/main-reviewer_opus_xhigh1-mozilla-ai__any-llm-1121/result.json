@@ -1,0 +1,39 @@
+{
+    "id": "452f3bd8-25d8-4136-98f4-0a4a7537299a",
+    "started_at": "2026-11-15T04:07:44.431952",
+    "updated_at": "2026-11-15T04:41:30.621814",
+    "finished_at": "2026-11-15T04:41:30.621814",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "cmpe586-harness__qwen3.8-flash-next__swe-rebench-07-2026": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 1.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "mozilla-ai__any-llm-1121__PWkVpn8"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 4659069,
+        "n_cache_tokens": 3766400,
+        "n_output_tokens": 78802,
+        "cost_usd": 0.10502729999999999
+    }
+}

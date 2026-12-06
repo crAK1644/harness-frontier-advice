@@ -1,0 +1,29 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/nesquena__hermes-webui-3069",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "nesquena__hermes-webui-3069__TBqsKko",
+    "trials_dir": "jobs/main-reviewer2-nesquena__hermes-webui-3069",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "arm": "reviewer",
+            "resume_from": "jobs/main-harness-nesquena__hermes-webui-3069-r1"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "9b7f1d8d-c0a9-45a8-827a-17b8ec934b30"
+}

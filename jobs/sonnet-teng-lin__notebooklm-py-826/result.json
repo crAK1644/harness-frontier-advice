@@ -1,0 +1,39 @@
+{
+    "id": "8352cc2d-4954-4867-91f4-6b5b5a915f11",
+    "started_at": "2026-11-07T21:17:25.979963",
+    "updated_at": "2026-11-07T21:20:26.907259",
+    "finished_at": "2026-11-07T21:20:26.907259",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "claude-code__claude-sonnet-5-5__swe-rebench-07-2026": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 1.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "teng-lin__notebooklm-py-826__7gmXHwX"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 825784,
+        "n_cache_tokens": 784858,
+        "n_output_tokens": 9740,
+        "cost_usd": 0.33950980000000003
+    }
+}

@@ -1,0 +1,349 @@
+diff --git a/cmd/tsgo/main.go b/cmd/tsgo/main.go
+index 7780e866e6e..40de87ff535 100644
+--- a/cmd/tsgo/main.go
++++ b/cmd/tsgo/main.go
+@@ -154,15 +154,14 @@ func main() {
+ 
+ 	currentDirectory = tspath.GetDirectoryPath(configFilePath)
+ 	// !!! is the working directory actually the config path?
+-	host := ts.NewCompilerHost(compilerOptions, currentDirectory, fs)
++	host := ts.NewCompilerHost(compilerOptions, currentDirectory, fs, defaultLibraryPath)
+ 
+ 	parseStart := time.Now()
+ 	program := ts.NewProgram(ts.ProgramOptions{
+-		ConfigFilePath:     configFilePath,
+-		Options:            compilerOptions,
+-		SingleThreaded:     opts.devel.singleThreaded,
+-		Host:               host,
+-		DefaultLibraryPath: defaultLibraryPath,
++		ConfigFilePath: configFilePath,
++		Options:        compilerOptions,
++		SingleThreaded: opts.devel.singleThreaded,
++		Host:           host,
+ 	})
+ 	parseTime := time.Since(parseStart)
+ 
+diff --git a/cmd/tsgo/sys.go b/cmd/tsgo/sys.go
+index af6926cd401..ef56b5c5ee7 100644
+--- a/cmd/tsgo/sys.go
++++ b/cmd/tsgo/sys.go
+@@ -6,6 +6,7 @@ import (
+ 	"os"
+ 	"runtime"
+ 
++	"github.com/microsoft/typescript-go/internal/bundled"
+ 	"github.com/microsoft/typescript-go/internal/core"
+ 	"github.com/microsoft/typescript-go/internal/execute"
+ 	"github.com/microsoft/typescript-go/internal/tspath"
+@@ -13,16 +14,21 @@ import (
+ )
+ 
+ type osSys struct {
+-	writer  io.Writer
+-	fs      vfs.FS
+-	newLine string
+-	cwd     string
++	writer             io.Writer
++	fs                 vfs.FS
++	defaultLibraryPath string
++	newLine            string
++	cwd                string
+ }
+ 
+ func (s *osSys) FS() vfs.FS {
+ 	return s.fs
+ }
+ 
++func (s *osSys) DefaultLibraryPath() string {
++	return s.defaultLibraryPath
++}
++
+ func (s *osSys) GetCurrentDirectory() string {
+ 	return s.cwd
+ }
+@@ -48,9 +54,10 @@ func newSystem() *osSys {
+ 	}
+ 
+ 	return &osSys{
+-		cwd:     tspath.NormalizePath(cwd),
+-		fs:      vfs.FromOS(),
+-		writer:  os.Stdout,
+-		newLine: core.IfElse(runtime.GOOS == "windows", "\r\n", "\n"),
++		cwd:                tspath.NormalizePath(cwd),
++		fs:                 bundled.WrapFS(vfs.FromOS()),
++		defaultLibraryPath: bundled.LibPath(),
++		writer:             os.Stdout,
++		newLine:            core.IfElse(runtime.GOOS == "windows", "\r\n", "\n"),
+ 	}
+ }
+diff --git a/internal/compiler/fileloader.go b/internal/compiler/fileloader.go
+index ed09b6c2e2d..3c5d75608de 100644
+--- a/internal/compiler/fileloader.go
++++ b/internal/compiler/fileloader.go
+@@ -46,7 +46,7 @@ func processAllProgramFiles(
+ 		compilerOptions:    compilerOptions,
+ 		resolver:           resolver,
+ 		tasksByFileName:    make(map[string]*parseTask),
+-		defaultLibraryPath: programOptions.DefaultLibraryPath,
++		defaultLibraryPath: host.DefaultLibraryPath(),
+ 		comparePathsOptions: tspath.ComparePathsOptions{
+ 			UseCaseSensitiveFileNames: host.FS().UseCaseSensitiveFileNames(),
+ 			CurrentDirectory:          host.GetCurrentDirectory(),
+diff --git a/internal/compiler/host.go b/internal/compiler/host.go
+index 9c724912147..ce50d9d104e 100644
+--- a/internal/compiler/host.go
++++ b/internal/compiler/host.go
+@@ -11,6 +11,7 @@ import (
+ 
+ type CompilerHost interface {
+ 	FS() vfs.FS
++	DefaultLibraryPath() string
+ 	GetCurrentDirectory() string
+ 	NewLine() string
+ 	Trace(msg string)
+@@ -25,16 +26,18 @@ type FileInfo struct {
+ var _ CompilerHost = (*compilerHost)(nil)
+ 
+ type compilerHost struct {
+-	options          *core.CompilerOptions
+-	currentDirectory string
+-	fs               vfs.FS
++	options            *core.CompilerOptions
++	currentDirectory   string
++	fs                 vfs.FS
++	defaultLibraryPath string
+ }
+ 
+-func NewCompilerHost(options *core.CompilerOptions, currentDirectory string, fs vfs.FS) CompilerHost {
++func NewCompilerHost(options *core.CompilerOptions, currentDirectory string, fs vfs.FS, defaultLibraryPath string) CompilerHost {
+ 	h := &compilerHost{}
+ 	h.options = options
+ 	h.currentDirectory = currentDirectory
+ 	h.fs = fs
++	h.defaultLibraryPath = defaultLibraryPath
+ 	return h
+ }
+ 
+@@ -42,6 +45,10 @@ func (h *compilerHost) FS() vfs.FS {
+ 	return h.fs
+ }
+ 
++func (h *compilerHost) DefaultLibraryPath() string {
++	return h.defaultLibraryPath
++}
++
+ func (h *compilerHost) SetOptions(options *core.CompilerOptions) {
+ 	h.options = options
+ }
+diff --git a/internal/compiler/program.go b/internal/compiler/program.go
+index 610245469cf..b4cbd2308e0 100644
+--- a/internal/compiler/program.go
++++ b/internal/compiler/program.go
+@@ -7,7 +7,6 @@ import (
+ 
+ 	"github.com/microsoft/typescript-go/internal/ast"
+ 	"github.com/microsoft/typescript-go/internal/binder"
+-	"github.com/microsoft/typescript-go/internal/bundled"
+ 	"github.com/microsoft/typescript-go/internal/checker"
+ 	"github.com/microsoft/typescript-go/internal/compiler/diagnostics"
+ 	"github.com/microsoft/typescript-go/internal/compiler/module"
+@@ -27,7 +26,6 @@ type ProgramOptions struct {
+ 	Options            *core.CompilerOptions
+ 	SingleThreaded     bool
+ 	ProjectReference   []core.ProjectReference
+-	DefaultLibraryPath string
+ 	OptionsDiagnostics []*ast.Diagnostic
+ }
+ 
+@@ -46,7 +44,6 @@ type Program struct {
+ 	resolvedModules map[tspath.Path]module.ModeAwareCache[*module.ResolvedModule]
+ 
+ 	comparePathsOptions tspath.ComparePathsOptions
+-	defaultLibraryPath  string
+ 
+ 	files       []*ast.SourceFile
+ 	filesByPath map[tspath.Path]*ast.SourceFile
+@@ -89,11 +86,6 @@ func NewProgram(options ProgramOptions) *Program {
+ 		panic("host required")
+ 	}
+ 
+-	p.defaultLibraryPath = options.DefaultLibraryPath
+-	if p.defaultLibraryPath == "" {
+-		panic("default library path required")
+-	}
+-
+ 	rootFiles := options.RootFiles
+ 
+ 	p.configFilePath = options.ConfigFilePath
+@@ -143,12 +135,12 @@ func NewProgram(options ProgramOptions) *Program {
+ 	if p.compilerOptions.NoLib != core.TSTrue {
+ 		if p.compilerOptions.Lib == nil {
+ 			name := tsoptions.GetDefaultLibFileName(p.compilerOptions)
+-			libs = append(libs, tspath.CombinePaths(p.defaultLibraryPath, name))
++			libs = append(libs, tspath.CombinePaths(p.host.DefaultLibraryPath(), name))
+ 		} else {
+ 			for _, lib := range p.compilerOptions.Lib {
+ 				name, ok := tsoptions.GetLibFileName(lib)
+ 				if ok {
+-					libs = append(libs, tspath.CombinePaths(p.defaultLibraryPath, name))
++					libs = append(libs, tspath.CombinePaths(p.host.DefaultLibraryPath(), name))
+ 				}
+ 				// !!! error on unknown name
+ 			}
+@@ -171,7 +163,6 @@ func NewProgramFromParsedCommandLine(config *tsoptions.ParsedCommandLine, host C
+ 		Host:      host,
+ 		// todo: ProjectReferences
+ 		OptionsDiagnostics: config.GetConfigFileParsingDiagnostics(),
+-		DefaultLibraryPath: bundled.LibPath(),
+ 	}
+ 	return NewProgram(programOptions)
+ }
+diff --git a/internal/execute/system.go b/internal/execute/system.go
+index cad2ff06d3b..1bd4f1bc4cf 100644
+--- a/internal/execute/system.go
++++ b/internal/execute/system.go
+@@ -10,6 +10,7 @@ type System interface {
+ 	Writer() io.Writer
+ 	EndWrite() // needed for testing
+ 	FS() vfs.FS
++	DefaultLibraryPath() string
+ 	GetCurrentDirectory() string
+ 	NewLine() string // #241 eventually we want to use "\n"
+ }
+diff --git a/internal/execute/tsc.go b/internal/execute/tsc.go
+index aaed7415061..1a8f5540d0a 100644
+--- a/internal/execute/tsc.go
++++ b/internal/execute/tsc.go
+@@ -168,7 +168,7 @@ func getParsedCommandLineOfConfigFile(configFileName string, options *core.Compi
+ }
+ 
+ func performCompilation(sys System, cb cbType, config *tsoptions.ParsedCommandLine, reportDiagnostic diagnosticReporter) ExitStatus {
+-	host := compiler.NewCompilerHost(config.CompilerOptions(), sys.GetCurrentDirectory(), sys.FS())
++	host := compiler.NewCompilerHost(config.CompilerOptions(), sys.GetCurrentDirectory(), sys.FS(), sys.DefaultLibraryPath())
+ 	// todo: cache, statistics, tracing
+ 	program := compiler.NewProgramFromParsedCommandLine(config, host)
+ 	options := program.Options()
+diff --git a/internal/ls/host.go b/internal/ls/host.go
+index 1e4722ca46a..4b6b51854a2 100644
+--- a/internal/ls/host.go
++++ b/internal/ls/host.go
+@@ -9,6 +9,7 @@ import (
+ 
+ type Host interface {
+ 	FS() vfs.FS
++	DefaultLibraryPath() string
+ 	GetCurrentDirectory() string
+ 	NewLine() string
+ 	Trace(msg string)
+diff --git a/internal/ls/languageservice.go b/internal/ls/languageservice.go
+index 3940f28ce6a..d4d6d55be63 100644
+--- a/internal/ls/languageservice.go
++++ b/internal/ls/languageservice.go
+@@ -24,6 +24,11 @@ func (l *LanguageService) FS() vfs.FS {
+ 	return l.host.FS()
+ }
+ 
++// DefaultLibraryPath implements compiler.CompilerHost.
++func (l *LanguageService) DefaultLibraryPath() string {
++	return l.host.DefaultLibraryPath()
++}
++
+ // GetCurrentDirectory implements compiler.CompilerHost.
+ func (l *LanguageService) GetCurrentDirectory() string {
+ 	return l.host.GetCurrentDirectory()
+diff --git a/internal/lsp/server.go b/internal/lsp/server.go
+index 253cc7a04c2..012f44527d9 100644
+--- a/internal/lsp/server.go
++++ b/internal/lsp/server.go
+@@ -68,6 +68,11 @@ func (s *Server) FS() vfs.FS {
+ 	return s.fs
+ }
+ 
++// DefaultLibraryPath implements project.ProjectServiceHost.
++func (s *Server) DefaultLibraryPath() string {
++	return s.defaultLibraryPath
++}
++
+ // GetCurrentDirectory implements project.ProjectServiceHost.
+ func (s *Server) GetCurrentDirectory() string {
+ 	return s.cwd
+diff --git a/internal/project/host.go b/internal/project/host.go
+index d9ea314655c..27619679e23 100644
+--- a/internal/project/host.go
++++ b/internal/project/host.go
+@@ -4,6 +4,7 @@ import "github.com/microsoft/typescript-go/internal/vfs"
+ 
+ type ProjectServiceHost interface {
+ 	FS() vfs.FS
++	DefaultLibraryPath() string
+ 	GetCurrentDirectory() string
+ 	NewLine() string
+ 	Trace(msg string)
+diff --git a/internal/project/project.go b/internal/project/project.go
+index 8e6db72a23f..dde781fdee3 100644
+--- a/internal/project/project.go
++++ b/internal/project/project.go
+@@ -90,6 +90,11 @@ func (p *Project) FS() vfs.FS {
+ 	return p.projectService.host.FS()
+ }
+ 
++// DefaultLibraryPath implements LanguageServiceHost.
++func (p *Project) DefaultLibraryPath() string {
++	return p.projectService.host.DefaultLibraryPath()
++}
++
+ // GetCompilerOptions implements LanguageServiceHost.
+ func (p *Project) GetCompilerOptions() *core.CompilerOptions {
+ 	return p.compilerOptions
+@@ -136,10 +141,9 @@ func (p *Project) GetProgram() *compiler.Program {
+ 	compilerOptions := p.GetCompilerOptions()
+ 
+ 	p.program = compiler.NewProgram(compiler.ProgramOptions{
+-		RootFiles:          rootFileNames,
+-		Host:               p,
+-		Options:            compilerOptions,
+-		DefaultLibraryPath: p.GetDefaultLibraryPath(),
++		RootFiles: rootFileNames,
++		Host:      p,
++		Options:   compilerOptions,
+ 	})
+ 
+ 	p.program.BindSourceFiles()
+diff --git a/internal/testutil/harnessutil/harnessutil.go b/internal/testutil/harnessutil/harnessutil.go
+index 0b5063a7087..83e4552151c 100644
+--- a/internal/testutil/harnessutil/harnessutil.go
++++ b/internal/testutil/harnessutil/harnessutil.go
+@@ -158,7 +158,7 @@ func CompileFiles(
+ 	fs := vfstest.FromMapFS(testfs, harnessOptions.UseCaseSensitiveFileNames)
+ 	fs = bundled.WrapFS(fs)
+ 
+-	host := createCompilerHost(fs, &compilerOptions, currentDirectory)
++	host := createCompilerHost(fs, bundled.LibPath(), &compilerOptions, currentDirectory)
+ 	result := compileFilesWithHost(host, programFileNames, &compilerOptions, &harnessOptions)
+ 
+ 	return result
+@@ -350,8 +350,8 @@ func getOptionValue(t *testing.T, option *tsoptions.CommandLineOption, value str
+ 	return nil
+ }
+ 
+-func createCompilerHost(fs vfs.FS, options *core.CompilerOptions, currentDirectory string) compiler.CompilerHost {
+-	return compiler.NewCompilerHost(options, currentDirectory, fs)
++func createCompilerHost(fs vfs.FS, defaultLibraryPath string, options *core.CompilerOptions, currentDirectory string) compiler.CompilerHost {
++	return compiler.NewCompilerHost(options, currentDirectory, fs, defaultLibraryPath)
+ }
+ 
+ func compileFilesWithHost(
+@@ -446,10 +446,9 @@ func newCompilationResult(
+ // !!! Temporary while we don't have the real `createProgram`
+ func createProgram(host compiler.CompilerHost, options *core.CompilerOptions, rootFiles []string) *compiler.Program {
+ 	programOptions := compiler.ProgramOptions{
+-		RootFiles:          rootFiles,
+-		Host:               host,
+-		Options:            options,
+-		DefaultLibraryPath: bundled.LibPath(),
++		RootFiles: rootFiles,
++		Host:      host,
++		Options:   options,
+ 	}
+ 	program := compiler.NewProgram(programOptions)
+ 	return program

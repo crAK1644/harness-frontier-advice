@@ -1,0 +1,145 @@
+{
+    "id": "4fb15427-f73b-4ebd-8145-e99f0dc4056b",
+    "task_name": "cmpe586-tuning/gruntwork-io__terragrunt-4491",
+    "trial_name": "gruntwork-io__terragrunt-4491__EuQeJ3D",
+    "trial_uri": "file:///Users/ayberkkarataban/CMPE586/jobs/tune2-r3-harness-gruntwork-io__terragrunt-4491/gruntwork-io__terragrunt-4491__EuQeJ3D",
+    "task_id": {
+        "path": "tasks/tuning/gruntwork-io__terragrunt-4491"
+    },
+    "source": "tuning",
+    "task_checksum": "cddf77375da0da9a8c1c3d6a5fc3152405267d251c664d33db9c104fd3a9eda7",
+    "config": {
+        "task": {
+            "path": "tasks/tuning/gruntwork-io__terragrunt-4491",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "tuning"
+        },
+        "trial_name": "gruntwork-io__terragrunt-4491__EuQeJ3D",
+        "trials_dir": "jobs/tune2-r3-harness-gruntwork-io__terragrunt-4491",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 6.9,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.agent:HarnessAgent",
+            "import_path": null,
+            "model_name": "qwen3.8-flash-next",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "backend": "evren",
+                "mode": "harness",
+                "overrides": {
+                    "elide_every": 20,
+                    "elide_keep": 10
+                }
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {
+                "sandbox_timeout_secs": 21600,
+                "sandbox_idle_timeout_secs": 3600
+            },
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "b9c9fa8f-cf41-4ff8-98cd-de302d5612fb",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "cmpe586-harness",
+        "version": "0.1.0",
+        "model_info": {
+            "name": "qwen3.8-flash-next",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 3473379,
+        "n_cache_tokens": 3070400,
+        "n_output_tokens": 56298,
+        "cost_usd": 0.05155749999999999,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "exit_status": "Submitted",
+            "cap": null,
+            "n_calls": 91,
+            "arm": "none",
+            "consults": 0,
+            "advisor_list_cost": 0.0,
+            "gate_rejections": 0,
+            "detectors_fired": [
+                "no_progress"
+            ],
+            "harness_dir": "jobs/tune2-r3-harness-gruntwork-io__terragrunt-4491/gruntwork-io__terragrunt-4491__EuQeJ3D/agent/harness"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-05T00:17:30.896346Z",
+    "finished_at": "2026-11-05T01:06:47.167382Z",
+    "environment_setup": {
+        "started_at": "2026-11-05T00:17:31.232187Z",
+        "finished_at": "2026-11-05T00:17:34.122262Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-05T00:17:34.122365Z",
+        "finished_at": "2026-11-05T00:17:34.122448Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-05T00:17:34.122586Z",
+        "finished_at": "2026-11-05T01:06:29.888527Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-05T01:06:35.535041Z",
+        "finished_at": "2026-11-05T01:06:45.683816Z"
+    },
+    "step_results": null
+}

@@ -1,0 +1,29 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/mozilla-ai__any-llm-1121",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "mozilla-ai__any-llm-1121__evjMm9M",
+    "trials_dir": "jobs/main-planner1-mozilla-ai__any-llm-1121",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "arm": "planner",
+            "resume_from": "jobs/main-harness-mozilla-ai__any-llm-1121"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "5bb8885c-955b-4d37-a5ae-a91744d88aae"
+}

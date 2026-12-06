@@ -1,0 +1,248 @@
+Updated 0 paths from 292ff79d
+/tmp/test_patch.diff:141: trailing whitespace.
+			
+/tmp/test_patch.diff:144: trailing whitespace.
+  constraints = "<= 2.1.0" 
+/tmp/test_patch.diff:150: trailing whitespace.
+}			
+/tmp/test_patch.diff:36: new blank line at EOF.
++
+warning: 4 lines add whitespace errors.
+=== RUN   TestDiscoveryWithCustomConfigFilenames
+=== PAUSE TestDiscoveryWithCustomConfigFilenames
+=== RUN   TestDiscoveryStackConfigsAreNotParsedAsUnits
+=== PAUSE TestDiscoveryStackConfigsAreNotParsedAsUnits
+=== RUN   TestDiscovery
+=== PAUSE TestDiscovery
+=== RUN   TestDiscoveredConfigsSort
+=== PAUSE TestDiscoveredConfigsSort
+=== RUN   TestDiscoveredConfigsFilter
+=== PAUSE TestDiscoveredConfigsFilter
+=== RUN   TestDiscoveryWithDependencies
+=== PAUSE TestDiscoveryWithDependencies
+=== RUN   TestDiscoveredConfigsCycleCheck
+=== PAUSE TestDiscoveredConfigsCycleCheck
+=== RUN   TestDiscoveryWithExclude
+=== PAUSE TestDiscoveryWithExclude
+=== RUN   TestDiscoveryWithSingleCustomConfigFilename
+=== PAUSE TestDiscoveryWithSingleCustomConfigFilename
+=== CONT  TestDiscoveryWithCustomConfigFilenames
+=== CONT  TestDiscoveryWithDependencies
+=== RUN   TestDiscoveryWithDependencies/discovery_without_dependencies
+=== PAUSE TestDiscoveryWithDependencies/discovery_without_dependencies
+=== RUN   TestDiscoveryWithDependencies/discovery_with_dependencies
+=== PAUSE TestDiscoveryWithDependencies/discovery_with_dependencies
+=== RUN   TestDiscoveryWithDependencies/discovery_with_external_dependencies
+=== PAUSE TestDiscoveryWithDependencies/discovery_with_external_dependencies
+=== CONT  TestDiscoveryWithSingleCustomConfigFilename
+--- PASS: TestDiscoveryWithCustomConfigFilenames (0.00s)
+=== CONT  TestDiscoveryWithExclude
+--- PASS: TestDiscoveryWithSingleCustomConfigFilename (0.00s)
+=== CONT  TestDiscoveredConfigsCycleCheck
+=== RUN   TestDiscoveredConfigsCycleCheck/no_cycles
+=== PAUSE TestDiscoveredConfigsCycleCheck/no_cycles
+=== RUN   TestDiscoveredConfigsCycleCheck/direct_cycle
+=== PAUSE TestDiscoveredConfigsCycleCheck/direct_cycle
+=== RUN   TestDiscoveredConfigsCycleCheck/indirect_cycle
+=== PAUSE TestDiscoveredConfigsCycleCheck/indirect_cycle
+=== RUN   TestDiscoveredConfigsCycleCheck/diamond_dependency_-_no_cycle
+=== PAUSE TestDiscoveredConfigsCycleCheck/diamond_dependency_-_no_cycle
+=== CONT  TestDiscoveredConfigsSort
+--- PASS: TestDiscoveredConfigsSort (0.00s)
+=== CONT  TestDiscoveredConfigsFilter
+=== RUN   TestDiscoveredConfigsFilter/filter_units
+=== PAUSE TestDiscoveredConfigsFilter/filter_units
+=== RUN   TestDiscoveredConfigsFilter/filter_stacks
+=== PAUSE TestDiscoveredConfigsFilter/filter_stacks
+=== CONT  TestDiscovery
+=== RUN   TestDiscovery/basic_discovery_without_hidden
+=== PAUSE TestDiscovery/basic_discovery_without_hidden
+=== RUN   TestDiscovery/discovery_with_hidden
+=== PAUSE TestDiscovery/discovery_with_hidden
+=== CONT  TestDiscoveryStackConfigsAreNotParsedAsUnits
+time=2026-11-05UTC01:06:43Z level=debug msg=Did not find any locals block: skipping evaluation.
+time=2026-11-05UTC01:06:43Z level=debug msg=Did not find any locals block: skipping evaluation.
+time=2026-11-05UTC01:06:43Z level=debug msg=Did not find any locals block: skipping evaluation.
+time=2026-11-05UTC01:06:43Z level=debug msg=Did not find any locals block: skipping evaluation.
+time=2026-11-05UTC01:06:43Z level=debug msg=Did not find any locals block: skipping evaluation.
+time=2026-11-05UTC01:06:43Z level=debug msg=Did not find any locals block: skipping evaluation.
+--- PASS: TestDiscoveryStackConfigsAreNotParsedAsUnits (0.00s)
+=== CONT  TestDiscoveryWithDependencies/discovery_without_dependencies
+time=2026-11-05UTC01:06:43Z level=debug msg=Did not find any locals block: skipping evaluation.
+--- PASS: TestDiscoveryWithExclude (0.00s)
+=== CONT  TestDiscoveredConfigsCycleCheck/no_cycles
+=== CONT  TestDiscoveryWithDependencies/discovery_with_external_dependencies
+=== CONT  TestDiscoveryWithDependencies/discovery_with_dependencies
+time=2026-11-05UTC01:06:43Z level=debug msg=Did not find any locals block: skipping evaluation.
+time=2026-11-05UTC01:06:43Z level=debug msg=Did not find any locals block: skipping evaluation.
+time=2026-11-05UTC01:06:43Z level=debug prefix=/tmp/TestDiscoveryWithDependencies1832711492/001/internal/db msg=Did not find any locals block: skipping evaluation.
+time=2026-11-05UTC01:06:43Z level=debug prefix=/tmp/TestDiscoveryWithDependencies1832711492/001/internal/vpc msg=Did not find any locals block: skipping evaluation.
+time=2026-11-05UTC01:06:43Z level=debug prefix=/tmp/TestDiscoveryWithDependencies1832711492/001/external/app msg=Did not find any locals block: skipping evaluation.
+time=2026-11-05UTC01:06:43Z level=debug prefix=/tmp/TestDiscoveryWithDependencies1832711492/001/internal/db msg=Did not find any locals block: skipping evaluation.
+time=2026-11-05UTC01:06:43Z level=debug msg=Did not find any locals block: skipping evaluation.
+time=2026-11-05UTC01:06:43Z level=debug prefix=/tmp/TestDiscoveryWithDependencies1832711492/001/internal/vpc msg=Did not find any locals block: skipping evaluation.
+time=2026-11-05UTC01:06:43Z level=debug prefix=/tmp/TestDiscoveryWithDependencies1832711492/001/internal/db msg=Did not find any locals block: skipping evaluation.
+time=2026-11-05UTC01:06:43Z level=debug prefix=/tmp/TestDiscoveryWithDependencies1832711492/001/internal/vpc msg=Did not find any locals block: skipping evaluation.
+time=2026-11-05UTC01:06:43Z level=debug prefix=/tmp/TestDiscoveryWithDependencies1832711492/001/internal/vpc msg=Did not find any locals block: skipping evaluation.
+time=2026-11-05UTC01:06:43Z level=debug prefix=/tmp/TestDiscoveryWithDependencies1832711492/001/external/app msg=Did not find any locals block: skipping evaluation.
+time=2026-11-05UTC01:06:43Z level=debug prefix=/tmp/TestDiscoveryWithDependencies1832711492/001/external/app msg=Did not find any locals block: skipping evaluation.
+time=2026-11-05UTC01:06:43Z level=debug prefix=/tmp/TestDiscoveryWithDependencies1832711492/001/internal/db msg=Did not find any locals block: skipping evaluation.
+time=2026-11-05UTC01:06:43Z level=debug msg=Did not find any locals block: skipping evaluation.
+time=2026-11-05UTC01:06:43Z level=debug msg=Did not find any locals block: skipping evaluation.
+time=2026-11-05UTC01:06:43Z level=debug prefix=/tmp/TestDiscoveryWithDependencies1832711492/001/internal/vpc msg=Did not find any locals block: skipping evaluation.
+time=2026-11-05UTC01:06:43Z level=debug prefix=/tmp/TestDiscoveryWithDependencies1832711492/001/internal/vpc msg=Did not find any locals block: skipping evaluation.
+time=2026-11-05UTC01:06:43Z level=debug prefix=/tmp/TestDiscoveryWithDependencies1832711492/001/internal/vpc msg=Did not find any locals block: skipping evaluation.
+time=2026-11-05UTC01:06:43Z level=debug prefix=/tmp/TestDiscoveryWithDependencies1832711492/001/internal/vpc msg=Did not find any locals block: skipping evaluation.
+time=2026-11-05UTC01:06:43Z level=debug prefix=/tmp/TestDiscoveryWithDependencies1832711492/001/external/app msg=Did not find any locals block: skipping evaluation.
+time=2026-11-05UTC01:06:43Z level=debug msg=Did not find any locals block: skipping evaluation.
+time=2026-11-05UTC01:06:43Z level=debug msg=Did not find any locals block: skipping evaluation.
+time=2026-11-05UTC01:06:43Z level=debug msg=Did not find any locals block: skipping evaluation.
+=== CONT  TestDiscoveredConfigsFilter/filter_units
+time=2026-11-05UTC01:06:43Z level=debug prefix=/tmp/TestDiscoveryWithDependencies1832711492/001/internal/vpc msg=Did not find any locals block: skipping evaluation.
+=== CONT  TestDiscoveredConfigsCycleCheck/diamond_dependency_-_no_cycle
+=== CONT  TestDiscoveredConfigsCycleCheck/indirect_cycle
+=== CONT  TestDiscoveredConfigsCycleCheck/direct_cycle
+--- PASS: TestDiscoveredConfigsCycleCheck (0.00s)
+    --- PASS: TestDiscoveredConfigsCycleCheck/no_cycles (0.00s)
+    --- PASS: TestDiscoveredConfigsCycleCheck/diamond_dependency_-_no_cycle (0.00s)
+    --- PASS: TestDiscoveredConfigsCycleCheck/indirect_cycle (0.00s)
+    --- PASS: TestDiscoveredConfigsCycleCheck/direct_cycle (0.00s)
+=== CONT  TestDiscovery/basic_discovery_without_hidden
+time=2026-11-05UTC01:06:43Z level=debug prefix=/tmp/TestDiscoveryWithDependencies1832711492/001/internal/vpc msg=Did not find any locals block: skipping evaluation.
+time=2026-11-05UTC01:06:43Z level=debug msg=Did not find any locals block: skipping evaluation.
+--- PASS: TestDiscoveryWithDependencies (0.00s)
+    --- PASS: TestDiscoveryWithDependencies/discovery_without_dependencies (0.00s)
+    --- PASS: TestDiscoveryWithDependencies/discovery_with_external_dependencies (0.01s)
+    --- PASS: TestDiscoveryWithDependencies/discovery_with_dependencies (0.01s)
+=== CONT  TestDiscoveredConfigsFilter/filter_stacks
+--- PASS: TestDiscoveredConfigsFilter (0.00s)
+    --- PASS: TestDiscoveredConfigsFilter/filter_units (0.00s)
+    --- PASS: TestDiscoveredConfigsFilter/filter_stacks (0.00s)
+=== CONT  TestDiscovery/discovery_with_hidden
+--- PASS: TestDiscovery (0.00s)
+    --- PASS: TestDiscovery/basic_discovery_without_hidden (0.00s)
+    --- PASS: TestDiscovery/discovery_with_hidden (0.00s)
+PASS
+ok  	github.com/gruntwork-io/terragrunt/internal/discovery	0.057s
+=== RUN   TestPackageHashLegacyZipSHA
+=== PAUSE TestPackageHashLegacyZipSHA
+=== RUN   TestPackageAuthenticationResult
+=== PAUSE TestPackageAuthenticationResult
+=== RUN   TestArchiveChecksumAuthentication
+=== PAUSE TestArchiveChecksumAuthentication
+=== RUN   TestNewMatchingChecksumAuthentication
+=== PAUSE TestNewMatchingChecksumAuthentication
+=== RUN   TestSignatureAuthentication
+=== PAUSE TestSignatureAuthentication
+=== RUN   TestSignatureAuthenticate
+=== PAUSE TestSignatureAuthenticate
+=== CONT  TestPackageHashLegacyZipSHA
+=== RUN   TestPackageHashLegacyZipSHA/testCase-0
+=== PAUSE TestPackageHashLegacyZipSHA/testCase-0
+=== RUN   TestPackageHashLegacyZipSHA/testCase-1
+=== PAUSE TestPackageHashLegacyZipSHA/testCase-1
+=== CONT  TestPackageHashLegacyZipSHA/testCase-0
+=== CONT  TestSignatureAuthenticate
+=== RUN   TestSignatureAuthenticate/testCase-0
+=== PAUSE TestSignatureAuthenticate/testCase-0
+=== RUN   TestSignatureAuthenticate/testCase-1
+=== PAUSE TestSignatureAuthenticate/testCase-1
+=== RUN   TestSignatureAuthenticate/testCase-2
+=== PAUSE TestSignatureAuthenticate/testCase-2
+=== RUN   TestSignatureAuthenticate/testCase-3
+=== PAUSE TestSignatureAuthenticate/testCase-3
+=== RUN   TestSignatureAuthenticate/testCase-4
+=== PAUSE TestSignatureAuthenticate/testCase-4
+=== RUN   TestSignatureAuthenticate/testCase-5
+=== PAUSE TestSignatureAuthenticate/testCase-5
+=== CONT  TestSignatureAuthenticate/testCase-0
+=== CONT  TestSignatureAuthentication
+=== RUN   TestSignatureAuthentication/testCase-0
+=== PAUSE TestSignatureAuthentication/testCase-0
+=== CONT  TestSignatureAuthentication/testCase-0
+--- PASS: TestSignatureAuthentication (0.00s)
+    --- PASS: TestSignatureAuthentication/testCase-0 (0.00s)
+=== CONT  TestNewMatchingChecksumAuthentication
+=== RUN   TestNewMatchingChecksumAuthentication/testCase-0
+=== PAUSE TestNewMatchingChecksumAuthentication/testCase-0
+=== RUN   TestNewMatchingChecksumAuthentication/testCase-1
+=== PAUSE TestNewMatchingChecksumAuthentication/testCase-1
+=== RUN   TestNewMatchingChecksumAuthentication/testCase-2
+=== PAUSE TestNewMatchingChecksumAuthentication/testCase-2
+=== RUN   TestNewMatchingChecksumAuthentication/testCase-3
+=== PAUSE TestNewMatchingChecksumAuthentication/testCase-3
+=== CONT  TestNewMatchingChecksumAuthentication/testCase-0
+=== CONT  TestArchiveChecksumAuthentication
+=== RUN   TestArchiveChecksumAuthentication/testCase-0
+=== PAUSE TestArchiveChecksumAuthentication/testCase-0
+=== RUN   TestArchiveChecksumAuthentication/testCase-1
+=== PAUSE TestArchiveChecksumAuthentication/testCase-1
+=== RUN   TestArchiveChecksumAuthentication/testCase-2
+=== PAUSE TestArchiveChecksumAuthentication/testCase-2
+=== RUN   TestArchiveChecksumAuthentication/testCase-3
+=== PAUSE TestArchiveChecksumAuthentication/testCase-3
+=== RUN   TestArchiveChecksumAuthentication/testCase-4
+=== PAUSE TestArchiveChecksumAuthentication/testCase-4
+=== CONT  TestArchiveChecksumAuthentication/testCase-0
+=== CONT  TestPackageAuthenticationResult
+=== RUN   TestPackageAuthenticationResult/testCase-0
+=== PAUSE TestPackageAuthenticationResult/testCase-0
+=== RUN   TestPackageAuthenticationResult/testCase-1
+=== PAUSE TestPackageAuthenticationResult/testCase-1
+=== RUN   TestPackageAuthenticationResult/testCase-2
+=== PAUSE TestPackageAuthenticationResult/testCase-2
+=== RUN   TestPackageAuthenticationResult/testCase-3
+=== PAUSE TestPackageAuthenticationResult/testCase-3
+=== RUN   TestPackageAuthenticationResult/testCase-4
+=== PAUSE TestPackageAuthenticationResult/testCase-4
+=== CONT  TestPackageAuthenticationResult/testCase-0
+=== CONT  TestPackageHashLegacyZipSHA/testCase-1
+--- PASS: TestPackageHashLegacyZipSHA (0.00s)
+    --- PASS: TestPackageHashLegacyZipSHA/testCase-0 (0.00s)
+    --- PASS: TestPackageHashLegacyZipSHA/testCase-1 (0.00s)
+=== CONT  TestSignatureAuthenticate/testCase-5
+=== CONT  TestSignatureAuthenticate/testCase-4
+=== CONT  TestArchiveChecksumAuthentication/testCase-4
+=== CONT  TestSignatureAuthenticate/testCase-3
+=== CONT  TestSignatureAuthenticate/testCase-2
+=== CONT  TestSignatureAuthenticate/testCase-1
+=== CONT  TestNewMatchingChecksumAuthentication/testCase-3
+=== CONT  TestNewMatchingChecksumAuthentication/testCase-2
+=== CONT  TestArchiveChecksumAuthentication/testCase-3
+=== CONT  TestNewMatchingChecksumAuthentication/testCase-1
+=== CONT  TestArchiveChecksumAuthentication/testCase-2
+=== CONT  TestArchiveChecksumAuthentication/testCase-1
+=== CONT  TestPackageAuthenticationResult/testCase-4
+=== CONT  TestPackageAuthenticationResult/testCase-3
+=== CONT  TestPackageAuthenticationResult/testCase-2
+=== CONT  TestPackageAuthenticationResult/testCase-1
+--- PASS: TestSignatureAuthenticate (0.00s)
+    --- PASS: TestSignatureAuthenticate/testCase-0 (0.00s)
+    --- PASS: TestSignatureAuthenticate/testCase-5 (0.00s)
+    --- PASS: TestSignatureAuthenticate/testCase-4 (0.00s)
+    --- PASS: TestSignatureAuthenticate/testCase-2 (0.00s)
+    --- PASS: TestSignatureAuthenticate/testCase-1 (0.00s)
+    --- PASS: TestSignatureAuthenticate/testCase-3 (0.00s)
+--- PASS: TestNewMatchingChecksumAuthentication (0.00s)
+    --- PASS: TestNewMatchingChecksumAuthentication/testCase-0 (0.00s)
+    --- PASS: TestNewMatchingChecksumAuthentication/testCase-3 (0.00s)
+    --- PASS: TestNewMatchingChecksumAuthentication/testCase-2 (0.00s)
+    --- PASS: TestNewMatchingChecksumAuthentication/testCase-1 (0.00s)
+--- PASS: TestPackageAuthenticationResult (0.00s)
+    --- PASS: TestPackageAuthenticationResult/testCase-0 (0.00s)
+    --- PASS: TestPackageAuthenticationResult/testCase-4 (0.00s)
+    --- PASS: TestPackageAuthenticationResult/testCase-3 (0.00s)
+    --- PASS: TestPackageAuthenticationResult/testCase-2 (0.00s)
+    --- PASS: TestPackageAuthenticationResult/testCase-1 (0.00s)
+--- PASS: TestArchiveChecksumAuthentication (0.00s)
+    --- PASS: TestArchiveChecksumAuthentication/testCase-0 (0.00s)
+    --- PASS: TestArchiveChecksumAuthentication/testCase-4 (0.00s)
+    --- PASS: TestArchiveChecksumAuthentication/testCase-3 (0.00s)
+    --- PASS: TestArchiveChecksumAuthentication/testCase-2 (0.00s)
+    --- PASS: TestArchiveChecksumAuthentication/testCase-1 (0.00s)
+PASS
+ok  	github.com/gruntwork-io/terragrunt/tf/getproviders	0.031s
+Updated 4 paths from 292ff79d
+SWE-rebench parser: parse_log_gotest
+SWE-rebench results:
+PASSED

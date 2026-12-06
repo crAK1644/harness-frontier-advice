@@ -1,0 +1,687 @@
+diff --git a/.github/workflows/e2e_gpu.yml b/.github/workflows/e2e_gpu.yml
+index d8760a83234..5311a41b3c1 100644
+--- a/.github/workflows/e2e_gpu.yml
++++ b/.github/workflows/e2e_gpu.yml
+@@ -23,6 +23,7 @@ jobs:
+       HTTP_PROXY: ${{ secrets.PROXY_HTTP }}
+       HTTPS_PROXY: ${{ secrets.PROXY_HTTPS }}
+       NO_PROXY: "localhost,127.0.0.1"
++      HF_HUB_ENABLE_HF_TRANSFER: 1
+     container:
+       image: verlai/verl:vemlp-th2.4.0-cu124-vllm0.6.3-ray2.10-te1.7-v0.0.3
+       options: --gpus all --shm-size=10g
+@@ -32,7 +33,12 @@ jobs:
+             fetch-depth: 0
+       - name: Install the current repository
+         run: |
++          pip3 install hf_transfer
+           pip3 install -e .[test]
+       - name: Running digit completon e2e training tests on 8 L20 GPUs
+         run: |
+           bash tests/e2e/run_ray_trainer.sh
++      - name: Running digit completon e2e training tests on 8 L20 GPUs (with rmpad)
++        run: |
++          pip3 install --upgrade transformers
++          bash tests/e2e/run_ray_trainer_rmpad.sh
+diff --git a/.github/workflows/model.yml b/.github/workflows/model.yml
+new file mode 100644
+index 00000000000..85a73f3324b
+--- /dev/null
++++ b/.github/workflows/model.yml
+@@ -0,0 +1,39 @@
++name: model_rmpad
++
++on:
++  # Trigger the workflow on push or pull request,
++  # but only for the main branch
++  push:
++    branches:
++      - main
++    paths:
++      - "**/*.py"
++      - .github/workflows/model.yml
++  pull_request:
++    branches:
++      - main
++    paths:
++      - "**/*.py"
++      - .github/workflows/model.yml
++
++jobs:
++  e2e_gpu:
++    runs-on: [self-hosted, l20-1]
++    env:
++      HTTP_PROXY: ${{ secrets.PROXY_HTTP }}
++      HTTPS_PROXY: ${{ secrets.PROXY_HTTPS }}
++      NO_PROXY: "localhost,127.0.0.1"
++    container:
++      image: verlai/verl:vemlp-th2.4.0-cu124-vllm0.6.3-ray2.10-te1.7-v0.0.3
++      options: --gpus all --shm-size=10g
++    steps:
++      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
++        with:
++            fetch-depth: 0
++      - name: Install the current repository and upgrade to latest transformers
++        run: |
++          pip3 install -e .[test]
++          pip3 install --upgrade transformers
++      - name: Running digit completon e2e training tests on 8 L20 GPUs
++        run: |
++          pytest -s tests/model/test_transformer.py
+diff --git a/examples/ppo_trainer/run_deepseek7b_llm.sh b/examples/ppo_trainer/run_deepseek7b_llm.sh
+index 108fba14d27..d4ebdd8ae79 100644
+--- a/examples/ppo_trainer/run_deepseek7b_llm.sh
++++ b/examples/ppo_trainer/run_deepseek7b_llm.sh
+@@ -9,6 +9,7 @@ python3 -m verl.trainer.main_ppo \
+     data.max_response_length=512 \
+     actor_rollout_ref.model.path=deepseek-ai/deepseek-llm-7b-chat \
+     actor_rollout_ref.actor.optim.lr=1e-6 \
++    actor_rollout_ref.model.use_remove_padding=True \
+     actor_rollout_ref.actor.ppo_mini_batch_size=256 \
+     actor_rollout_ref.actor.ppo_micro_batch_size=32 \
+     actor_rollout_ref.actor.fsdp_config.param_offload=False \
+@@ -21,6 +22,7 @@ python3 -m verl.trainer.main_ppo \
+     actor_rollout_ref.ref.log_prob_micro_batch_size=128 \
+     actor_rollout_ref.ref.fsdp_config.param_offload=True \
+     critic.optim.lr=1e-5 \
++    critic.model.use_remove_padding=True \
+     critic.model.path=deepseek-ai/deepseek-llm-7b-chat \
+     critic.model.enable_gradient_checkpointing=False \
+     critic.ppo_micro_batch_size=32 \
+diff --git a/examples/ppo_trainer/run_gemma.sh b/examples/ppo_trainer/run_gemma.sh
+index 200ebdb1433..9fb455a64dd 100644
+--- a/examples/ppo_trainer/run_gemma.sh
++++ b/examples/ppo_trainer/run_gemma.sh
+@@ -9,6 +9,7 @@ python3 -m verl.trainer.main_ppo \
+     data.max_response_length=512 \
+     actor_rollout_ref.model.path=google/gemma-2-2b-it \
+     actor_rollout_ref.actor.optim.lr=1e-6 \
++    actor_rollout_ref.model.use_remove_padding=True \
+     actor_rollout_ref.actor.ppo_mini_batch_size=128 \
+     actor_rollout_ref.actor.ppo_micro_batch_size=4 \
+     actor_rollout_ref.actor.fsdp_config.param_offload=False \
+@@ -21,6 +22,7 @@ python3 -m verl.trainer.main_ppo \
+     actor_rollout_ref.ref.log_prob_micro_batch_size=4 \
+     actor_rollout_ref.ref.fsdp_config.param_offload=True \
+     critic.optim.lr=1e-5 \
++    critic.model.use_remove_padding=True \
+     critic.model.path=google/gemma-2-2b-it \
+     critic.model.enable_gradient_checkpointing=False \
+     critic.ppo_micro_batch_size=4 \
+diff --git a/examples/ppo_trainer/run_qwen2-7b.sh b/examples/ppo_trainer/run_qwen2-7b.sh
+index c6ffc1b4bf1..8e6bb16c2bc 100644
+--- a/examples/ppo_trainer/run_qwen2-7b.sh
++++ b/examples/ppo_trainer/run_qwen2-7b.sh
+@@ -17,6 +17,7 @@ python3 -m verl.trainer.main_ppo \
+     data.max_response_length=512 \
+     actor_rollout_ref.model.path=Qwen/Qwen2-7B-Instruct \
+     actor_rollout_ref.actor.optim.lr=1e-6 \
++    actor_rollout_ref.model.use_remove_padding=True \
+     actor_rollout_ref.actor.ppo_mini_batch_size=256 \
+     actor_rollout_ref.actor.ppo_micro_batch_size=16 \
+     actor_rollout_ref.actor.fsdp_config.param_offload=False \
+@@ -29,6 +30,7 @@ python3 -m verl.trainer.main_ppo \
+     actor_rollout_ref.ref.log_prob_micro_batch_size=16 \
+     actor_rollout_ref.ref.fsdp_config.param_offload=True \
+     critic.optim.lr=1e-5 \
++    critic.model.use_remove_padding=True \
+     critic.model.path=Qwen/Qwen2-7B-Instruct \
+     critic.model.enable_gradient_checkpointing=False \
+     critic.ppo_micro_batch_size=16 \
+diff --git a/examples/ppo_trainer/run_qwen2-7b_rm.sh b/examples/ppo_trainer/run_qwen2-7b_rm.sh
+index 3755b38064b..7e0076b5c63 100644
+--- a/examples/ppo_trainer/run_qwen2-7b_rm.sh
++++ b/examples/ppo_trainer/run_qwen2-7b_rm.sh
+@@ -18,6 +18,7 @@ python3 -m verl.trainer.main_ppo \
+     data.return_raw_chat=True \
+     actor_rollout_ref.model.path=Qwen/Qwen2-7B-Instruct \
+     actor_rollout_ref.actor.optim.lr=1e-6 \
++    actor_rollout_ref.model.use_remove_padding=True \
+     actor_rollout_ref.actor.optim.lr_warmup_steps_ratio=0.1 \
+     actor_rollout_ref.actor.ppo_mini_batch_size=256 \
+     actor_rollout_ref.actor.ppo_micro_batch_size=16 \
+@@ -31,6 +32,7 @@ python3 -m verl.trainer.main_ppo \
+     actor_rollout_ref.ref.log_prob_micro_batch_size=16 \
+     actor_rollout_ref.ref.fsdp_config.param_offload=True \
+     critic.optim.lr=1e-5 \
++    critic.model.use_remove_padding=True \
+     critic.optim.lr_warmup_steps_ratio=0.05 \
+     critic.model.path=Qwen/Qwen2-7B-Instruct \
+     critic.model.enable_gradient_checkpointing=False \
+@@ -40,6 +42,7 @@ python3 -m verl.trainer.main_ppo \
+     critic.model.fsdp_config.optimizer_offload=False \
+     reward_model.enable=True \
+     reward_model.model.path=sfairXC/FsfairX-Gemma2-RM-v0.1\
++    reward_model.model.use_remove_padding=True \
+     reward_model.model.fsdp_config.param_offload=True \
+     reward_model.micro_batch_size=16 \
+     algorithm.kl_ctrl.kl_coef=0.001 \
+diff --git a/examples/ppo_trainer/run_qwen2.5-32b.sh b/examples/ppo_trainer/run_qwen2.5-32b.sh
+index 1192f1eba9c..1f3bdc3a449 100644
+--- a/examples/ppo_trainer/run_qwen2.5-32b.sh
++++ b/examples/ppo_trainer/run_qwen2.5-32b.sh
+@@ -18,6 +18,7 @@ python3 -m verl.trainer.main_ppo \
+     actor_rollout_ref.model.path=Qwen/Qwen2.5-32B-Instruct \
+     actor_rollout_ref.model.enable_gradient_checkpointing=False \
+     actor_rollout_ref.actor.optim.lr=1e-6 \
++    actor_rollout_ref.model.use_remove_padding=True \
+     actor_rollout_ref.actor.ppo_mini_batch_size=256 \
+     actor_rollout_ref.actor.ppo_micro_batch_size=16 \
+     actor_rollout_ref.actor.fsdp_config.param_offload=False \
+@@ -30,6 +31,7 @@ python3 -m verl.trainer.main_ppo \
+     actor_rollout_ref.ref.log_prob_micro_batch_size=128 \
+     actor_rollout_ref.ref.fsdp_config.param_offload=True \
+     critic.optim.lr=1e-5 \
++    critic.model.use_remove_padding=True \
+     critic.model.path=Qwen/Qwen2.5-32B-Instruct \
+     critic.model.enable_gradient_checkpointing=False \
+     critic.ppo_micro_batch_size=32 \
+diff --git a/pyproject.toml b/pyproject.toml
+index 9eaabad5908..3d361848f54 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -39,7 +39,7 @@ dependencies = [
+     "pybind11",
+     "ray",
+     "tensordict",
+-    "transformers",
++    "transformers<4.48",
+     "vllm<=0.6.3",
+ ]
+ 
+diff --git a/requirements.txt b/requirements.txt
+index 1d123385352..b72720c3c40 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -8,6 +8,6 @@ pandas
+ pybind11
+ ray
+ tensordict<0.6
+-transformers
++transformers<4.48
+ vllm<=0.6.3
+-wandb
+\ No newline at end of file
++wandb
+diff --git a/verl/models/registry.py b/verl/models/registry.py
+index f08f473a53e..393783ceb53 100644
+--- a/verl/models/registry.py
++++ b/verl/models/registry.py
+@@ -17,6 +17,21 @@
+ 
+ import torch.nn as nn
+ 
++# Supported models using HF Rmpad
++# TODO(sgm): HF may supported more than listed here, we should add more after testing
++from transformers import LlamaConfig, MistralConfig, GemmaConfig, Qwen2Config
++
++_REOVEPAD_MODELS = {'llama': LlamaConfig, 'mistral': MistralConfig, 'gemma': GemmaConfig, 'qwen2': Qwen2Config}
++
++
++def check_model_support_rmpad(model_type: str):
++    assert isinstance(model_type, str)
++    if not model_type in _REOVEPAD_MODELS.keys():
++        raise ValueError(f"Model architecture {model_type} is not supported for now. "
++                         f"RMPad supported architectures: {_REOVEPAD_MODELS.keys()}")
++
++
++# Supported models in Megatron-LM
+ # Architecture -> (module, class).
+ _MODELS = {
+     "LlamaForCausalLM":
+diff --git a/verl/trainer/config/ppo_trainer.yaml b/verl/trainer/config/ppo_trainer.yaml
+index 774125de696..94d4e4a8c72 100644
+--- a/verl/trainer/config/ppo_trainer.yaml
++++ b/verl/trainer/config/ppo_trainer.yaml
+@@ -17,6 +17,7 @@ actor_rollout_ref:
+     external_lib: null
+     override_config: { }
+     enable_gradient_checkpointing: False
++    use_remove_padding: False
+   actor:
+     strategy: fsdp  # This is for backward-compatibility
+     ppo_mini_batch_size: 256
+@@ -83,6 +84,7 @@ critic:
+     override_config: { }
+     external_lib: ${actor_rollout_ref.model.external_lib}
+     enable_gradient_checkpointing: False
++    use_remove_padding: False
+     fsdp_config:
+       param_offload: False
+       grad_offload: False
+@@ -105,6 +107,7 @@ reward_model:
+     input_tokenizer: ${actor_rollout_ref.model.path}  # set this to null if the chat template is identical
+     path: ~/models/FsfairX-LLaMA3-RM-v0.1
+     external_lib: ${actor_rollout_ref.model.external_lib}
++    use_remove_padding: False
+     fsdp_config:
+       min_num_params: 0
+       param_offload: False
+diff --git a/verl/utils/torch_functional.py b/verl/utils/torch_functional.py
+index b6c12976184..24e04a69cce 100644
+--- a/verl/utils/torch_functional.py
++++ b/verl/utils/torch_functional.py
+@@ -298,7 +298,7 @@ def log_probs_from_logits_response(input_ids, logits, response_length):
+ 
+ 
+ def log_probs_from_logits_response_rmpad(input_ids, attention_mask, logits_rmpad, response_length):
+-    """Compute the log_probs from logits with rmpad input_ids and logits. Note that
++    """Compute the log_probs from logits with rmpad logits and pad input. Note that
+     logits_rmpad = model(input_ids_rmpad). For each sentences, there is a shift between
+     logits and input_ids.
+     The reason for this function to is to compute logprobs_from_logits in rmpad mode because it is memory-intensive
+@@ -326,6 +326,34 @@ def log_probs_from_logits_response_rmpad(input_ids, attention_mask, logits_rmpad
+     return output
+ 
+ 
++def log_probs_from_logits_all_rmpad(input_ids_rmpad, logits_rmpad, indices, batch_size, seqlen, response_length):
++    """Compute the log_probs from logits with rmpad input_ids and logits. Note that
++    logits_rmpad = model(input_ids_rmpad). For each sentences, there is a shift between
++    logits and input_ids.
++    The reason for this function to is to compute logprobs_from_logits in rmpad mode because it is memory-intensive
++    for large vocab_size
++    
++    Args:
++        input_ids_rmpad: [1, total_nnz]
++        logits_rmpad: [total_nnz, vocab_size]
++        indices: [total_nnz]
++        batch_size: int
++        seqlen: int
++        response_length: int
++    """
++    from flash_attn.bert_padding import pad_input
++    input_ids_rmpad = input_ids_rmpad.transpose(0, 1)  # transpose back to [total_nnz, 1]
++    input_ids_rmpad = input_ids_rmpad.squeeze(-1)
++    input_ids_rmpad_rolled = torch.roll(input_ids_rmpad, shifts=-1, dims=0)
++    full_log_probs_rmpad = logprobs_from_logits(logits=logits_rmpad, labels=input_ids_rmpad_rolled)  # (total_nnz,)
++    full_output = pad_input(hidden_states=full_log_probs_rmpad.unsqueeze(-1),
++                            indices=indices,
++                            batch=batch_size,
++                            seqlen=seqlen)
++    output = full_output.squeeze(-1)[:, -response_length - 1:-1]  # [batch_size, response_length]
++    return output
++
++
+ from transformers.generation.logits_process import (TemperatureLogitsWarper, TopKLogitsWarper, TopPLogitsWarper)
+ 
+ 
+diff --git a/verl/workers/actor/dp_actor.py b/verl/workers/actor/dp_actor.py
+index e0001c95253..c19e65982e4 100644
+--- a/verl/workers/actor/dp_actor.py
++++ b/verl/workers/actor/dp_actor.py
+@@ -14,7 +14,7 @@
+ """
+ Single Process Actor
+ """
+-from typing import Iterable
++from typing import Iterable, Tuple
+ 
+ import torch
+ from torch import nn
+@@ -24,7 +24,9 @@
+ from verl.trainer.ppo import core_algos
+ from verl.workers.actor import BasePPOActor
+ from verl.utils.py_functional import append_to_dict
+-from verl.utils.torch_functional import logprobs_from_logits
++from verl.utils.torch_functional import logprobs_from_logits, log_probs_from_logits_all_rmpad
++
++from flash_attn.bert_padding import pad_input, unpad_input, rearrange, index_first_axis
+ 
+ __all__ = ['DataParallelPPOActor']
+ 
+@@ -41,17 +43,47 @@ def __init__(
+         super().__init__(config)
+         self.actor_module = actor_module
+         self.actor_optimizer = actor_optimizer
++        self.use_remove_padding = self.config.get('use_remove_padding', False)
++        print(f'Actor use_remove_padding={self.use_remove_padding}')
+ 
+-    def _forward_micro_batch(self, micro_batch, temperature):
++    def _forward_micro_batch(self, micro_batch, temperature) -> Tuple[torch.Tensor, torch.Tensor]:
+         response_length = micro_batch['responses'].size(-1)
+         with torch.autocast(device_type='cuda', dtype=torch.bfloat16):
+-            output = self.actor_module(input_ids=micro_batch['input_ids'],
+-                                       attention_mask=micro_batch['attention_mask'],
+-                                       position_ids=micro_batch['position_ids'],
+-                                       use_cache=False)  # prevent model thinks we are generating
+-            logits = output.logits / temperature
+-            logits = logits[:, -response_length - 1:-1]
+-            log_probs = logprobs_from_logits(logits, micro_batch['responses'])
++            input_ids = micro_batch['input_ids']
++            batch_size, seqlen = input_ids.shape
++            attention_mask = micro_batch['attention_mask']
++            position_ids = micro_batch['position_ids']
++
++            if self.use_remove_padding:
++                input_ids_rmpad, indices, cu_seqlens, max_seqlen_in_batch = unpad_input(
++                    input_ids.unsqueeze(-1), attention_mask)  # input_ids_rmpad (total_nnz, ...)
++                input_ids_rmpad = input_ids_rmpad.transpose(0, 1)  # (1, total_nnz)
++
++                # unpad the position_ids to align the rotary
++                position_ids_rmpad = index_first_axis(rearrange(position_ids.unsqueeze(-1), "b s ... -> (b s) ..."),
++                                                      indices).transpose(0, 1)
++                # only pass input_ids and position_ids to enable flash_attn_varlen
++                output = self.actor_module(input_ids=input_ids_rmpad,
++                                           attention_mask=None,
++                                           position_ids=position_ids_rmpad,
++                                           use_cache=False)  # prevent model thinks we are generating
++                logits_rmpad = output.logits.squeeze(0)  # (total_nnz, vocab_size)
++                logits_rmpad /= temperature
++                log_probs = log_probs_from_logits_all_rmpad(input_ids_rmpad=input_ids_rmpad,
++                                                            logits_rmpad=logits_rmpad,
++                                                            indices=indices,
++                                                            batch_size=batch_size,
++                                                            seqlen=seqlen,
++                                                            response_length=response_length)  # (batch, seqlen)
++                logits = logits_rmpad
++            else:
++                output = self.actor_module(input_ids=input_ids,
++                                           attention_mask=attention_mask,
++                                           position_ids=position_ids,
++                                           use_cache=False)  # prevent model thinks we are generating
++                logits = output.logits / temperature
++                logits = logits[:, -response_length - 1:-1]
++                log_probs = logprobs_from_logits(logits, micro_batch['responses'])
+             return logits, log_probs
+ 
+     def _make_minibatch_iterator(self, data: DataProto) -> Iterable[DataProto]:
+@@ -145,8 +177,17 @@ def update_policy(self, data: DataProto):
+                                                                               advantages=advantages,
+                                                                               eos_mask=response_mask,
+                                                                               cliprange=clip_ratio)
+-
+-                entropy_loss = core_algos.compute_entropy_loss(logits, response_mask)
++                # compute entropy loss
++                if self.use_remove_padding:
++                    full_response_mask = attention_mask.clone()
++                    full_response_mask[:, :-response_length] = 0  # set the prompt part to zero
++                    full_response_mask_rmpad, indices, cu_seqlens, max_seqlen_in_batch = unpad_input(
++                        full_response_mask.unsqueeze(-1), attention_mask=attention_mask)
++                    full_response_mask_rmpad = full_response_mask_rmpad.squeeze(-1)  # (total_nnz)
++                    entropy_loss = core_algos.compute_entropy_loss(logits, full_response_mask_rmpad)  # (total_nnz,)
++                else:
++                    entropy_loss = core_algos.compute_entropy_loss(logits, response_mask)
++                # compute policy loss
+                 policy_loss = pg_loss - entropy_loss * entropy_coeff
+ 
+                 loss = policy_loss / self.gradient_accumulation
+diff --git a/verl/workers/critic/dp_critic.py b/verl/workers/critic/dp_critic.py
+index 8e845f008d2..b45cadd5151 100644
+--- a/verl/workers/critic/dp_critic.py
++++ b/verl/workers/critic/dp_critic.py
+@@ -29,6 +29,8 @@
+ from verl.utils.py_functional import append_to_dict
+ from verl.utils.torch_functional import masked_mean
+ 
++from flash_attn.bert_padding import pad_input, unpad_input, rearrange, index_first_axis
++
+ __all__ = ['DataParallelPPOCritic']
+ 
+ 
+@@ -38,6 +40,8 @@ def __init__(self, config, critic_module: nn.Module, critic_optimizer: optim.Opt
+         super().__init__(config=config)
+         self.critic_module = critic_module
+         self.critic_optimizer = critic_optimizer
++        self.use_remove_padding = self.config.model.get('use_remove_padding', False)
++        print(f'Critic use_remove_padding={self.use_remove_padding}')
+ 
+         assert self.config.ppo_mini_batch_size % self.config.ppo_micro_batch_size == 0
+         self.gradient_accumulation = self.config.ppo_mini_batch_size // self.config.ppo_micro_batch_size
+@@ -45,12 +49,37 @@ def __init__(self, config, critic_module: nn.Module, critic_optimizer: optim.Opt
+     def _forward_micro_batch(self, micro_batch):
+         response_length = micro_batch['responses'].size(-1)
+         with torch.autocast(device_type='cuda', dtype=torch.bfloat16):
+-            output = self.critic_module(input_ids=micro_batch['input_ids'],
+-                                        attention_mask=micro_batch['attention_mask'],
+-                                        position_ids=micro_batch['position_ids'],
+-                                        use_cache=False)  # prevent model thinks we are generating
+-            values = output.logits
+-            values = values[:, -response_length - 1:-1]
++            input_ids = micro_batch['input_ids']
++            batch, seqlen = input_ids.shape
++            attention_mask = micro_batch['attention_mask']
++            position_ids = micro_batch['position_ids']
++
++            if self.use_remove_padding:
++                input_ids_rmpad, indices, cu_seqlens, max_seqlen_in_batch = unpad_input(
++                    input_ids.unsqueeze(-1), attention_mask)  # input_ids_rmpad (total_nnz, ...)
++                input_ids_rmpad = input_ids_rmpad.transpose(0, 1)  # (1, total_nnz)
++
++                # unpad the position_ids to align the rotary
++                position_ids_rmpad = index_first_axis(rearrange(position_ids.unsqueeze(-1), "b s ... -> (b s) ..."),
++                                                      indices).transpose(0, 1)
++                # only pass input_ids and position_ids to enable flash_attn_varlen
++                output = self.critic_module(input_ids=input_ids_rmpad,
++                                            attention_mask=None,
++                                            position_ids=position_ids_rmpad,
++                                            use_cache=False)  # prevent model thinks we are generating
++                values_rmpad = output.logits
++                values_rmpad = values_rmpad.squeeze(0)  # (total_nnz)
++
++                # pad it back
++                values = pad_input(values_rmpad, indices=indices, batch=batch, seqlen=seqlen).squeeze(-1)
++                values = values[:, -response_length - 1:-1]
++            else:
++                output = self.critic_module(input_ids=input_ids,
++                                            attention_mask=attention_mask,
++                                            position_ids=position_ids,
++                                            use_cache=False)  # prevent model thinks we are generating
++                values = output.logits
++                values = values[:, -response_length - 1:-1].squeeze(-1)
+             return values
+ 
+     def _make_minibatch_iterator(self, data: DataProto) -> Iterable[DataProto]:
+diff --git a/verl/workers/fsdp_workers.py b/verl/workers/fsdp_workers.py
+index 36ab6e6ec8e..b35e6fe638d 100644
+--- a/verl/workers/fsdp_workers.py
++++ b/verl/workers/fsdp_workers.py
+@@ -23,7 +23,7 @@
+ import torch.distributed
+ import verl.utils.hdfs_io as hdfs_io
+ import verl.utils.torch_functional as verl_F
+-from omegaconf import DictConfig
++from omegaconf import DictConfig, open_dict
+ from verl import DataProto
+ from verl.single_controller.base import Worker
+ from verl.single_controller.base.decorator import register, Dispatch
+@@ -95,6 +95,7 @@ def _build_model_optimizer(self,
+                                fsdp_config,
+                                optim_config,
+                                override_model_config,
++                               use_remove_padding=False,
+                                enable_gradient_checkpointing=False,
+                                trust_remote_code=False):
+         from verl.utils.model import print_model_size, update_model_config
+@@ -119,6 +120,10 @@ def _build_model_optimizer(self,
+         # override model kwargs
+         actor_model_config = AutoConfig.from_pretrained(local_path, trust_remote_code=trust_remote_code)
+ 
++        if use_remove_padding:
++            from verl.models.registry import check_model_support_rmpad
++            check_model_support_rmpad(actor_model_config.model_type)
++
+         override_config_kwargs = {
+             'bos_token_id': self.tokenizer.bos_token_id,
+             'eos_token_id': self.tokenizer.eos_token_id,
+@@ -254,6 +259,8 @@ def init_model(self):
+         from omegaconf import OmegaConf
+         override_model_config = OmegaConf.to_container(self.config.model.get('override_config', OmegaConf.create()))
+ 
++        use_remove_padding = self.config.model.get('use_remove_padding', False)
++
+         if self._is_actor or self._is_rollout:
+             # we need the model for actor and rollout
+             if self._is_actor:
+@@ -267,6 +274,7 @@ def init_model(self):
+                 fsdp_config=fsdp_config,
+                 optim_config=optim_config,
+                 override_model_config=override_model_config,
++                use_remove_padding=use_remove_padding,
+                 enable_gradient_checkpointing=self.config.model.get('enable_gradient_checkpointing', False),
+                 trust_remote_code=self.config.model.get('trust_remote_code', False))
+ 
+@@ -283,6 +291,8 @@ def init_model(self):
+         # load from checkpoint
+         if self._is_actor:
+             OmegaConf.set_struct(self.config.actor, True)
++            with open_dict(self.config.actor):
++                self.config.actor.use_remove_padding = use_remove_padding
+             self.actor = DataParallelPPOActor(config=self.config.actor,
+                                               actor_module=self.actor_module_fsdp,
+                                               actor_optimizer=self.actor_optimizer)
+@@ -295,12 +305,15 @@ def init_model(self):
+                                                                fsdp_config=self.config.ref.fsdp_config,
+                                                                optim_config=None,
+                                                                override_model_config=override_model_config,
++                                                               use_remove_padding=use_remove_padding,
+                                                                trust_remote_code=self.config.model.get(
+                                                                    'trust_remote_code', False))[0]
+             if self._is_offload_param:
+                 offload_fsdp_param_and_grad(module=self.ref_module_fsdp, offload_grad=self._is_offload_grad)
+ 
+             OmegaConf.set_struct(self.config.ref, True)
++            with open_dict(self.config.ref):
++                self.config.ref.use_remove_padding = use_remove_padding
+             self.ref_policy = DataParallelPPOActor(config=self.config.ref, actor_module=self.ref_module_fsdp)
+ 
+         torch.cuda.empty_cache()
+@@ -463,7 +476,6 @@ def _build_critic_model_optimizer(self, config):
+         local_path = copy_local_path_from_hdfs(config.model.path)
+         # note that the tokenizer between actor and critic may be different. So override tokenizer info with actor info
+         # using random initialized model from any architecture. May not be the same as Actor.
+-        # TODO: support loading critic weights from RM. Support using AutoModelForTokenClassification
+ 
+         tokenizer_path = copy_local_path_from_hdfs(config.model.tokenizer_path)
+         self.tokenizer = hf_tokenizer(tokenizer_path, trust_remote_code=config.model.get('trust_remote_code', False))
+@@ -482,22 +494,28 @@ def _build_critic_model_optimizer(self, config):
+         torch_dtype = self.config.model.fsdp_config.get('model_dtype', 'fp32')
+         torch_dtype = PrecisionType.to_dtype(torch_dtype)
+ 
+-        from transformers import AutoConfig, AutoModelForCausalLM
++        from transformers import AutoConfig, AutoModelForTokenClassification
+         from torch import nn
+ 
+         trust_remote_code = False
+         critic_model_config = AutoConfig.from_pretrained(local_path, trust_remote_code=trust_remote_code)
++        critic_model_config.num_labels = 1
++
++        use_remove_padding = config.model.get('use_remove_padding', False)
++        if use_remove_padding:
++            from verl.models.registry import check_model_support_rmpad
++            check_model_support_rmpad(critic_model_config.model_type)
+ 
+         init_context = get_init_weight_context_manager()
+         with init_context(), warnings.catch_warnings():
+             warnings.simplefilter("ignore")
+-            critic_module = AutoModelForCausalLM.from_pretrained(pretrained_model_name_or_path=local_path,
+-                                                                 torch_dtype=torch_dtype,
+-                                                                 config=critic_model_config,
+-                                                                 attn_implementation='flash_attention_2',
+-                                                                 trust_remote_code=trust_remote_code)
+-            critic_module.lm_head = nn.Sequential(nn.Linear(critic_model_config.hidden_size, 1, dtype=torch_dtype),
+-                                                  LambdaLayer(fn=squeeze))
++            setattr(critic_model_config, 'classifier_dropout', 0.)
++            setattr(critic_model_config, 'hidden_dropout', '0')
++            critic_module = AutoModelForTokenClassification.from_pretrained(pretrained_model_name_or_path=local_path,
++                                                                            torch_dtype=torch_dtype,
++                                                                            config=critic_model_config,
++                                                                            attn_implementation='flash_attention_2',
++                                                                            trust_remote_code=trust_remote_code)
+ 
+             # some parameters may not in torch_dtype
+             critic_module.to(torch_dtype)
+@@ -642,9 +660,10 @@ def save_checkpoint(self, local_path, hdfs_path=None):
+             offload_fsdp_param_and_grad(module=self.critic_module, offload_grad=self._is_offload_grad)
+ 
+ 
++# TODO(sgm): we may need to extract it to dp_reward_model.py
+ class RewardModelWorker(Worker):
+     """
+-    Note that we only implement the reward model that is subclass of AutoModelForSequenceClassification.
++    Note that we only implement the reward model that is subclass of AutoModelForTokenClassification.
+     """
+ 
+     def __init__(self, config):
+@@ -653,12 +672,12 @@ def __init__(self, config):
+         if not torch.distributed.is_initialized():
+             torch.distributed.init_process_group(backend="nccl")
+         self.config = config
+-
++        self.use_remove_padding = self.config.model.get('use_remove_padding', False)
+         self.config.micro_batch_size //= torch.distributed.get_world_size()
+ 
+     def _build_model(self, config):
+         # the following line is necessary
+-        from transformers import AutoModelForSequenceClassification, AutoConfig
++        from transformers import AutoModelForTokenClassification, AutoConfig
+         from torch.distributed.fsdp import FullyShardedDataParallel as FSDP, ShardingStrategy, CPUOffload
+ 
+         # download the checkpoint from hdfs
+@@ -675,15 +694,18 @@ def _build_model(self, config):
+ 
+         trust_remote_code = config.model.get('trust_remote_code', False)
+         model_config = AutoConfig.from_pretrained(local_path, trust_remote_code=trust_remote_code)
++        model_config.num_labels = 1
+         # note that we have to create model in fp32. Otherwise, the optimizer is in bf16, which is incorrect
+         init_context = get_init_weight_context_manager(use_meta_tensor=not model_config.tie_word_embeddings)
+ 
+         with init_context(), warnings.catch_warnings():
+             warnings.simplefilter("ignore")
+-            reward_module = AutoModelForSequenceClassification.from_pretrained(pretrained_model_name_or_path=local_path,
+-                                                                               torch_dtype=torch.bfloat16,
+-                                                                               attn_implementation='flash_attention_2',
+-                                                                               trust_remote_code=trust_remote_code)
++            setattr(model_config, 'classifier_dropout', 0.)
++            reward_module = AutoModelForTokenClassification.from_pretrained(pretrained_model_name_or_path=local_path,
++                                                                            config=model_config,
++                                                                            torch_dtype=torch.bfloat16,
++                                                                            attn_implementation='flash_attention_2',
++                                                                            trust_remote_code=trust_remote_code)
+             reward_module.to(torch.bfloat16)
+         auto_wrap_policy = get_fsdp_wrap_policy(module=reward_module, config=self.config.model.fsdp_config)
+ 
+@@ -707,12 +729,39 @@ def init_model(self):
+         torch.cuda.empty_cache()
+ 
+     def _forward_micro_batch(self, micro_batch):
++        from verl.utils.torch_functional import prepare_input_for_rmpad
++        from flash_attn.bert_padding import pad_input, unpad_input, index_first_axis, rearrange
++
+         with torch.no_grad(), torch.autocast(device_type='cuda', dtype=torch.bfloat16):
+-            output = self.reward_module(input_ids=micro_batch['input_ids'],
+-                                        attention_mask=micro_batch['attention_mask'],
+-                                        position_ids=micro_batch['position_ids'])
+-            rm_score = output.logits  # (batch_size,)
+-            rm_score = rm_score.squeeze(-1)
++            input_ids = micro_batch['input_ids']
++            batch, seqlen = input_ids.shape
++            attention_mask = micro_batch['attention_mask']
++            position_ids = micro_batch['position_ids']
++
++            if self.use_remove_padding:
++                input_ids_rmpad, indices, cu_seqlens, max_seqlen_in_batch = unpad_input(
++                    input_ids.unsqueeze(-1), attention_mask)  # input_ids_rmpad (total_nnz, ...)
++                input_ids_rmpad = input_ids_rmpad.transpose(0, 1)  # (1, total_nnz)
++
++                # unpad the position_ids to align the rotary
++                position_ids_rmpad = index_first_axis(rearrange(position_ids.unsqueeze(-1), "b s ... -> (b s) ..."),
++                                                      indices).transpose(0, 1)
++                # only pass input_ids and position_ids to enable flash_attn_varlen
++                output = self.reward_module(input_ids=input_ids_rmpad,
++                                            attention_mask=None,
++                                            position_ids=position_ids_rmpad,
++                                            use_cache=False)  # prevent model thinks we are generating
++                reward_rmpad = output.logits
++                reward_rmpad = reward_rmpad.squeeze(0)  # (total_nnz)
++
++                # pad it back
++                rm_score = pad_input(reward_rmpad, indices=indices, batch=batch, seqlen=seqlen).squeeze(-1)
++            else:
++                output = self.reward_module(input_ids=input_ids,
++                                            attention_mask=attention_mask,
++                                            position_ids=position_ids)
++                rm_score = output.logits  # (batch_size, seq_len, 1)
++                rm_score = rm_score.squeeze(-1)
+             return rm_score
+ 
+     def _expand_to_token_level(self, data: DataProto, scores: torch.Tensor):

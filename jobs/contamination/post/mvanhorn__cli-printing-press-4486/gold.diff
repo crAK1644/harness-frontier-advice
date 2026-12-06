@@ -1,0 +1,276 @@
+diff --git a/cmd/manifest-gen/main.go b/cmd/manifest-gen/main.go
+index d156159c91..22e577913d 100644
+--- a/cmd/manifest-gen/main.go
++++ b/cmd/manifest-gen/main.go
+@@ -152,25 +152,20 @@ func detectFormat(data []byte, path string) string {
+ 	s := string(data)
+ 	lowerPath := strings.ToLower(path)
+ 
+-	// GraphQL SDL detection.
+ 	if strings.HasSuffix(lowerPath, ".graphql") || strings.HasSuffix(lowerPath, ".gql") {
+ 		return "graphql"
+ 	}
+-	if strings.Contains(s, "type Query") || strings.Contains(s, "type Mutation") {
+-		return "graphql"
+-	}
+-
+-	// OpenAPI detection.
+-	if strings.Contains(s, "openapi:") || strings.Contains(s, "\"openapi\"") ||
+-		strings.Contains(s, "swagger:") || strings.Contains(s, "\"swagger\"") {
++	if openapi.IsOpenAPI(data) {
+ 		return "openapi"
+ 	}
+-
+-	// Internal spec detection.
++	if spec.LooksLikeInternalYAML(data) {
++		return "internal"
++	}
++	if graphql.IsGraphQLSDL(data) {
++		return "graphql"
++	}
+ 	if strings.Contains(s, "base_url:") || strings.Contains(s, "resources:") {
+ 		return "internal"
+ 	}
+-
+-	// Default to OpenAPI.
+ 	return "openapi"
+ }
+diff --git a/internal/cli/public_param_audit.go b/internal/cli/public_param_audit.go
+index 2ef4f6e1c4..eabc71a68f 100644
+--- a/internal/cli/public_param_audit.go
++++ b/internal/cli/public_param_audit.go
+@@ -6,7 +6,6 @@ import (
+ 	"os"
+ 	"strings"
+ 
+-	"github.com/mvanhorn/cli-printing-press/v4/internal/graphql"
+ 	"github.com/mvanhorn/cli-printing-press/v4/internal/openapi"
+ 	"github.com/mvanhorn/cli-printing-press/v4/internal/pipeline"
+ 	"github.com/mvanhorn/cli-printing-press/v4/internal/spec"
+@@ -96,14 +95,7 @@ func parsePublicParamAuditSpec(specFiles []string, cliName string, opts openapi.
+ 			return nil, &ExitError{Code: ExitSpecError, Err: fmt.Errorf("reading spec %s: %w", specFile, err)}
+ 		}
+ 
+-		var apiSpec *spec.APISpec
+-		if openapi.IsOpenAPI(data) {
+-			apiSpec, err = parseOpenAPISpec(specFile, data, opts)
+-		} else if graphql.IsGraphQLSDL(data) {
+-			apiSpec, err = graphql.ParseSDLBytes(specFile, data)
+-		} else {
+-			apiSpec, err = spec.ParseBytes(data)
+-		}
++		apiSpec, err := parseSpecBytes(specFile, data, opts)
+ 		if err != nil {
+ 			return nil, &ExitError{Code: ExitSpecError, Err: fmt.Errorf("parsing spec %s: %w", specFile, err)}
+ 		}
+diff --git a/internal/cli/root.go b/internal/cli/root.go
+index 3674cc09ac..2bee8ca992 100644
+--- a/internal/cli/root.go
++++ b/internal/cli/root.go
+@@ -24,8 +24,6 @@ import (
+ 	"github.com/mvanhorn/cli-printing-press/v4/internal/devicespec"
+ 	"github.com/mvanhorn/cli-printing-press/v4/internal/docspec"
+ 	"github.com/mvanhorn/cli-printing-press/v4/internal/generator"
+-	"github.com/mvanhorn/cli-printing-press/v4/internal/googlediscovery"
+-	"github.com/mvanhorn/cli-printing-press/v4/internal/graphql"
+ 	"github.com/mvanhorn/cli-printing-press/v4/internal/llm"
+ 	"github.com/mvanhorn/cli-printing-press/v4/internal/llmpolish"
+ 	"github.com/mvanhorn/cli-printing-press/v4/internal/naming"
+@@ -420,19 +418,11 @@ func newGenerateCmd() *cobra.Command {
+ 				specRawBytes = append(specRawBytes, data)
+ 
+ 				var apiSpec *spec.APISpec
+-				if openapi.IsOpenAPI(data) {
+-					apiSpec, err = parseOpenAPISpec(specFile, data, openapi.ParseOptions{
+-						Lenient:        lenient,
+-						StrictRefs:     strictRefs,
+-						AuthPreference: openAPIParseAuthPref,
+-					})
+-				} else if graphql.IsGraphQLSDL(data) {
+-					apiSpec, err = graphql.ParseSDLBytes(specFile, data)
+-				} else if googlediscovery.IsDiscovery(data) {
+-					apiSpec, err = googlediscovery.Parse(specFile, data)
+-				} else {
+-					apiSpec, err = spec.ParseBytes(data)
+-				}
++				apiSpec, err = parseSpecBytes(specFile, data, openapi.ParseOptions{
++					Lenient:        lenient,
++					StrictRefs:     strictRefs,
++					AuthPreference: openAPIParseAuthPref,
++				})
+ 				if err != nil {
+ 					return &ExitError{Code: ExitSpecError, Err: fmt.Errorf("parsing spec %s: %w", specFile, err)}
+ 				}
+diff --git a/internal/cli/spec_parse.go b/internal/cli/spec_parse.go
+new file mode 100644
+index 0000000000..dc5ce6d264
+--- /dev/null
++++ b/internal/cli/spec_parse.go
+@@ -0,0 +1,28 @@
++package cli
++
++import (
++	"github.com/mvanhorn/cli-printing-press/v4/internal/googlediscovery"
++	"github.com/mvanhorn/cli-printing-press/v4/internal/graphql"
++	"github.com/mvanhorn/cli-printing-press/v4/internal/openapi"
++	"github.com/mvanhorn/cli-printing-press/v4/internal/spec"
++)
++
++// parseSpecBytes routes spec bytes to the parser for the format the author
++// supplied. Internal YAML and OpenAPI win over GraphQL SDL detection so a
++// failed structured-spec parse is reported as that failure, not as a
++// GraphQL root-type miss triggered by description prose.
++func parseSpecBytes(specFile string, data []byte, opts openapi.ParseOptions) (*spec.APISpec, error) {
++	if openapi.IsOpenAPI(data) {
++		return parseOpenAPISpec(specFile, data, opts)
++	}
++	if spec.LooksLikeInternalYAML(data) {
++		return spec.ParseBytes(data)
++	}
++	if graphql.IsGraphQLSDL(data) {
++		return graphql.ParseSDLBytes(specFile, data)
++	}
++	if googlediscovery.IsDiscovery(data) {
++		return googlediscovery.Parse(specFile, data)
++	}
++	return spec.ParseBytes(data)
++}
+diff --git a/internal/graphql/parser.go b/internal/graphql/parser.go
+index d1582e9dbf..6e9722f577 100644
+--- a/internal/graphql/parser.go
++++ b/internal/graphql/parser.go
+@@ -1,6 +1,7 @@
+ package graphql
+ 
+ import (
++	"bytes"
+ 	"fmt"
+ 	"os"
+ 	"path/filepath"
+@@ -27,6 +28,13 @@ var (
+ 	// mistaken for the schema definition.
+ 	schemaBlockRE = regexp.MustCompile(`(?s)\bschema\b[^{:}]*\{(.*?)\}`)
+ 	schemaOpRE    = regexp.MustCompile(`(?m)^\s*(query|mutation|subscription)\s*:\s*([A-Za-z_][A-Za-z0-9_]*)`)
++	// Line-anchored SDL constructs. Substring matches like `type Query` or
++	// `type ` inside YAML/OpenAPI description prose must not count.
++	sdlQueryTypeRE    = regexp.MustCompile(`(?m)^\s*(?:extend\s+)?type\s+Query\b`)
++	sdlMutationTypeRE = regexp.MustCompile(`(?m)^\s*(?:extend\s+)?type\s+Mutation\b`)
++	sdlTypeDeclRE     = regexp.MustCompile(`(?m)^\s*(?:extend\s+)?type\s+[A-Za-z_]`)
++	sdlScalarDeclRE   = regexp.MustCompile(`(?m)^\s*scalar\s+[A-Za-z_]`)
++	sdlSchemaBlockRE  = regexp.MustCompile(`(?ms)^\s*schema\b[^{:}]*\{(.*?)\}`)
+ )
+ 
+ type gqlType struct {
+@@ -63,19 +71,30 @@ func ParseSDLBytes(source string, data []byte) (*spec.APISpec, error) {
+ 
+ // IsGraphQLSDL checks if the data looks like a GraphQL schema.
+ func IsGraphQLSDL(data []byte) bool {
++	// Authored structured specs win even when description prose mentions
++	// `type Query`, `type <word>`, or `scalar`. Falling through would hide
++	// the real OpenAPI/internal-YAML parse error behind a GraphQL message.
++	if spec.LooksLikeInternalYAML(data) || looksLikeOpenAPIDocument(data) {
++		return false
++	}
+ 	s := string(data)
+-	if strings.Contains(s, "type Query") || strings.Contains(s, "type Mutation") {
++	if sdlQueryTypeRE.MatchString(s) || sdlMutationTypeRE.MatchString(s) {
+ 		return true
+ 	}
+-	// A `schema { query: ... }` block that maps a root operation is an
+-	// unambiguous GraphQL schema definition even when the schema aliases its
+-	// roots and defines no scalars. Requiring the operation mapping (not just
+-	// the keyword) keeps a literal "schema {" inside an OpenAPI description
+-	// from being misclassified.
+-	if m := schemaBlockRE.FindStringSubmatch(s); m != nil && schemaOpRE.MatchString(m[1]) {
++	// A line-anchored `schema { query: ... }` block that maps a root
++	// operation is an unambiguous GraphQL schema definition even when the
++	// schema aliases its roots and defines no scalars.
++	if m := sdlSchemaBlockRE.FindStringSubmatch(s); m != nil && schemaOpRE.MatchString(m[1]) {
+ 		return true
+ 	}
+-	return strings.Contains(s, "type ") && strings.Contains(s, "scalar ")
++	return sdlTypeDeclRE.MatchString(s) && sdlScalarDeclRE.MatchString(s)
++}
++
++func looksLikeOpenAPIDocument(data []byte) bool {
++	return bytes.Contains(data, []byte(`"openapi"`)) ||
++		bytes.Contains(data, []byte(`"swagger"`)) ||
++		bytes.Contains(data, []byte("openapi:")) ||
++		bytes.Contains(data, []byte("swagger:"))
+ }
+ 
+ func parseSDLContent(source, raw string) (*spec.APISpec, error) {
+diff --git a/internal/pipeline/climanifest.go b/internal/pipeline/climanifest.go
+index 34d98d8018..7e901b1635 100644
+--- a/internal/pipeline/climanifest.go
++++ b/internal/pipeline/climanifest.go
+@@ -1452,6 +1452,9 @@ func detectSpecFormat(data []byte) string {
+ 	if openapi.IsOpenAPI(data) {
+ 		return "openapi3"
+ 	}
++	if spec.LooksLikeInternalYAML(data) {
++		return "internal"
++	}
+ 	if openapi.IsGraphQLSDL(data) {
+ 		return "graphql"
+ 	}
+diff --git a/internal/pipeline/mcpsync/sync.go b/internal/pipeline/mcpsync/sync.go
+index 77be697122..5c278c4a13 100644
+--- a/internal/pipeline/mcpsync/sync.go
++++ b/internal/pipeline/mcpsync/sync.go
+@@ -566,6 +566,9 @@ func loadArchivedSpec(cliDir string) (*spec.APISpec, error) {
+ 		if openapi.IsOpenAPI(data) {
+ 			return openapi.ParseWithPathLenient(data, path)
+ 		}
++		if spec.LooksLikeInternalYAML(data) {
++			return spec.ParseBytes(data)
++		}
+ 		if graphql.IsGraphQLSDL(data) {
+ 			return graphql.ParseSDLBytes(path, data)
+ 		}
+diff --git a/internal/spec/detect.go b/internal/spec/detect.go
+new file mode 100644
+index 0000000000..198dfaf12b
+--- /dev/null
++++ b/internal/spec/detect.go
+@@ -0,0 +1,40 @@
++package spec
++
++import (
++	"regexp"
++)
++
++var (
++	topLevelYAMLKeyRE = regexp.MustCompile(`(?m)^([A-Za-z_][A-Za-z0-9_-]*)\s*:`)
++	// GraphQL fields may be written unindented (`name: String`), so a bare
++	// key scan is not enough. An internal spec names the API with a scalar
++	// and nests resources as a YAML mapping (block key or nonempty flow
++	// `{payments:`). An indented `}` after `resources: [Type]!` is SDL.
++	yamlNameScalarRE   = regexp.MustCompile(`(?m)^name:\s+(?:"[^"]+"|'[^']+'|[A-Za-z][A-Za-z0-9._-]*)\s*$`)
++	yamlResourcesMapRE = regexp.MustCompile(`(?m)^resources:\s*(?:\{[ \t]*[A-Za-z_]|(?:#.*)?\n[ \t]+[A-Za-z_][A-Za-z0-9_-]*\s*:)`)
++)
++
++// LooksLikeInternalYAML reports whether data is an authored internal YAML spec
++// rather than OpenAPI or GraphQL SDL. Description prose is ignored because
++// only top-level YAML structure is scanned.
++func LooksLikeInternalYAML(data []byte) bool {
++	if len(data) == 0 {
++		return false
++	}
++	keys := topLevelYAMLKeys(data)
++	if keys["openapi"] || keys["swagger"] {
++		return false
++	}
++	if !keys["name"] || !keys["resources"] {
++		return false
++	}
++	return yamlNameScalarRE.Match(data) && yamlResourcesMapRE.Match(data)
++}
++
++func topLevelYAMLKeys(data []byte) map[string]bool {
++	found := make(map[string]bool)
++	for _, m := range topLevelYAMLKeyRE.FindAllSubmatch(data, -1) {
++		found[string(m[1])] = true
++	}
++	return found
++}

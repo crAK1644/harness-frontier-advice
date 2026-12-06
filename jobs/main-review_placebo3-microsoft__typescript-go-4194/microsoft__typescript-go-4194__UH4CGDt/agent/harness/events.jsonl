@@ -1,0 +1,14 @@
+{"event": "replay", "step": 136, "elapsed": 9522.72, "command": "cd /typescript-go && sed -i '/println(\"ROOTS-CHANGE\")/d;/println(\"BUILD\", configFileName)/d' internal/project/projectcollectionbuilder.go && git diff --stat && go build ./... && echo BUILD_OK && cat > internal/project/typingscommandline_test.go <<'EOF'\npackage project_test\n\nimport (\n\t\"context\"\n\t\"slices\"\n\t\"testing\"\n\n\t\"github.com/microsoft/typescript-go/internal/bundled\"\n\t\"github.com/microsoft/typescript-go/internal/lsp/lsproto\"\n\t\"github.com/microsoft/typescript-go/internal/project\"\n\t\"github.com/m", "returncode": 0}
+{"event": "restore", "step": 135, "elapsed": 9526.53, "diff_ok": true, "untracked_ok": false}
+{"event": "resume", "step": 136, "elapsed": 9526.55, "trigger": {"event": "submit_pass", "step": 136, "elapsed": 9249.95, "diff_sha": "300134cc34b0eedcdebcfd7d3d160929f8024795"}, "cut": 135, "before": true}
+{"event": "gate", "step": 136, "elapsed": 9531.43, "reason": "", "rejected": false, "text": ""}
+{"event": "submit_pass", "step": 136, "elapsed": 9531.43, "diff_sha": "300134cc34b0eedcdebcfd7d3d160929f8024795"}
+{"event": "consult", "step": 136, "elapsed": 9531.43, "kind": "review", "advisor": false, "detector": ""}
+{"event": "nudge", "step": 139, "elapsed": 9705.47, "detector": "thrash", "delivered": true}
+{"event": "elide", "step": 140, "elapsed": 9768.43, "watermark": 130}
+{"event": "gate", "step": 145, "elapsed": 9975.77, "reason": "", "rejected": false, "text": ""}
+{"event": "submit_pass", "step": 145, "elapsed": 9975.77, "diff_sha": "b783610d467a7cc894cb7de73a6bf08685894548"}
+{"event": "consult", "step": 145, "elapsed": 9975.77, "kind": "review", "advisor": false, "detector": ""}
+{"event": "gate", "step": 147, "elapsed": 10081.28, "reason": "", "rejected": false, "text": ""}
+{"event": "submit_pass", "step": 147, "elapsed": 10081.28, "diff_sha": "b783610d467a7cc894cb7de73a6bf08685894548"}
+{"event": "exit", "step": 147, "elapsed": 10082.15, "exit_status": "Submitted", "cap": null}

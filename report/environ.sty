@@ -1,0 +1,6 @@
+% Local stand-in for the CTAN `environ' package, missing from BasicTeX here.
+% neurips_2024.sty only uses \NewEnviron for its `ack' and `hide' environments.
+% Delete this file after `sudo tlmgr install environ trimspaces'; Overleaf needs neither.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{environ}[2026/10/10 local stand-in]
+\newcommand\NewEnviron[2]{\NewDocumentEnvironment{#1}{+b}{\def\BODY{##1}#2}{}}

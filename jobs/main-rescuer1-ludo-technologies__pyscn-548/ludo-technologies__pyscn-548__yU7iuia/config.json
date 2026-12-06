@@ -1,0 +1,29 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/ludo-technologies__pyscn-548",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "ludo-technologies__pyscn-548__yU7iuia",
+    "trials_dir": "jobs/main-rescuer1-ludo-technologies__pyscn-548",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "arm": "rescuer",
+            "resume_from": "jobs/main-harness-ludo-technologies__pyscn-548"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "a1ba80f3-1d84-4e78-8681-dc505b494dda"
+}

@@ -1,0 +1,24 @@
+{
+    "task": {
+        "path": "tasks/tuning/vprusso__toqito-1484_interface",
+        "source": "tuning"
+    },
+    "trial_name": "vprusso__toqito-1484_interface__2DP8hJG",
+    "trials_dir": "jobs/tune-r2-harness-vprusso__toqito-1484_interface-r2",
+    "agent_timeout_multiplier": 5.5,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "effort": "off"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit"
+    },
+    "job_id": "005785b0-2c28-4143-9a0d-71d77d52050e"
+}

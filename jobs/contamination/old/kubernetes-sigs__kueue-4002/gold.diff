@@ -1,0 +1,328 @@
+diff --git a/pkg/controller/jobframework/interface.go b/pkg/controller/jobframework/interface.go
+index 67e2b70bd85..f2c261175aa 100644
+--- a/pkg/controller/jobframework/interface.go
++++ b/pkg/controller/jobframework/interface.go
+@@ -53,7 +53,7 @@ type GenericJob interface {
+ 	// Observed generation of the workload is set by the jobframework.
+ 	Finished() (message string, success, finished bool)
+ 	// PodSets will build workload podSets corresponding to the job.
+-	PodSets() []kueue.PodSet
++	PodSets() ([]kueue.PodSet, error)
+ 	// IsActive returns true if there are any running pods.
+ 	IsActive() bool
+ 	// PodsReady instructs whether job derived pods are all ready now.
+diff --git a/pkg/controller/jobframework/reconciler.go b/pkg/controller/jobframework/reconciler.go
+index 79a5ef19448..d189f2e1f08 100644
+--- a/pkg/controller/jobframework/reconciler.go
++++ b/pkg/controller/jobframework/reconciler.go
+@@ -717,7 +717,11 @@ func FindMatchingWorkloads(ctx context.Context, c client.Client, job GenericJob)
+ 
+ 	for i := range workloads.Items {
+ 		w := &workloads.Items[i]
+-		if match == nil && equivalentToWorkload(ctx, c, job, w) {
++		isEquivalent, err := equivalentToWorkload(ctx, c, job, w)
++		if err != nil {
++			return nil, nil, err
++		}
++		if match == nil && isEquivalent {
+ 			match = w
+ 		} else {
+ 			toDelete = append(toDelete, w)
+@@ -749,7 +753,10 @@ func (r *JobReconciler) ensurePrebuiltWorkloadOwnership(ctx context.Context, wl
+ }
+ 
+ func (r *JobReconciler) ensurePrebuiltWorkloadInSync(ctx context.Context, wl *kueue.Workload, job GenericJob) (bool, error) {
+-	if !equivalentToWorkload(ctx, r.client, job, wl) {
++	if equivalent, err := equivalentToWorkload(ctx, r.client, job, wl); !equivalent || err != nil {
++		if err != nil {
++			return false, err
++		}
+ 		// mark the workload as finished
+ 		err := workload.UpdateStatus(ctx, r.client, wl,
+ 			kueue.WorkloadFinished,
+@@ -794,33 +801,37 @@ func expectedRunningPodSets(ctx context.Context, c client.Client, wl *kueue.Work
+ }
+ 
+ // equivalentToWorkload checks if the job corresponds to the workload
+-func equivalentToWorkload(ctx context.Context, c client.Client, job GenericJob, wl *kueue.Workload) bool {
++func equivalentToWorkload(ctx context.Context, c client.Client, job GenericJob, wl *kueue.Workload) (bool, error) {
+ 	owner := metav1.GetControllerOf(wl)
+ 	// Indexes don't work in unit tests, so we explicitly check for the
+ 	// owner here.
+ 	if owner.Name != job.Object().GetName() {
+-		return false
++		return false, nil
+ 	}
+ 
+ 	defaultDuration := int32(-1)
+ 	if ptr.Deref(wl.Spec.MaximumExecutionTimeSeconds, defaultDuration) != ptr.Deref(MaximumExecutionTimeSeconds(job), defaultDuration) {
+-		return false
++		return false, nil
+ 	}
+ 
+-	jobPodSets := clearMinCountsIfFeatureDisabled(job.PodSets())
++	getPodSets, err := job.PodSets()
++	if err != nil {
++		return false, err
++	}
++	jobPodSets := clearMinCountsIfFeatureDisabled(getPodSets)
+ 
+ 	if runningPodSets := expectedRunningPodSets(ctx, c, wl); runningPodSets != nil {
+ 		if equality.ComparePodSetSlices(jobPodSets, runningPodSets, workload.IsAdmitted(wl)) {
+-			return true
++			return true, nil
+ 		}
+ 		// If the workload is admitted but the job is suspended, do the check
+ 		// against the non-running info.
+ 		// This might allow some violating jobs to pass equivalency checks, but their
+ 		// workloads would be invalidated in the next sync after unsuspending.
+-		return job.IsSuspended() && equality.ComparePodSetSlices(jobPodSets, wl.Spec.PodSets, workload.IsAdmitted(wl))
++		return job.IsSuspended() && equality.ComparePodSetSlices(jobPodSets, wl.Spec.PodSets, workload.IsAdmitted(wl)), nil
+ 	}
+ 
+-	return equality.ComparePodSetSlices(jobPodSets, wl.Spec.PodSets, workload.IsAdmitted(wl))
++	return equality.ComparePodSetSlices(jobPodSets, wl.Spec.PodSets, workload.IsAdmitted(wl)), nil
+ }
+ 
+ func (r *JobReconciler) updateWorkloadToMatchJob(ctx context.Context, job GenericJob, object client.Object, wl *kueue.Workload) (*kueue.Workload, error) {
+@@ -935,7 +946,10 @@ func (r *JobReconciler) constructWorkload(ctx context.Context, job GenericJob, o
+ 		return wl, nil
+ 	}
+ 
+-	podSets := job.PodSets()
++	podSets, err := job.PodSets()
++	if err != nil {
++		return nil, err
++	}
+ 
+ 	wl := &kueue.Workload{
+ 		ObjectMeta: metav1.ObjectMeta{
+diff --git a/pkg/controller/jobs/appwrapper/appwrapper_controller.go b/pkg/controller/jobs/appwrapper/appwrapper_controller.go
+index 8a7c941a33d..bb9580e693c 100644
+--- a/pkg/controller/jobs/appwrapper/appwrapper_controller.go
++++ b/pkg/controller/jobs/appwrapper/appwrapper_controller.go
+@@ -114,15 +114,13 @@ func (aw *AppWrapper) GVK() schema.GroupVersionKind {
+ 	return gvk
+ }
+ 
+-func (aw *AppWrapper) PodSets() []kueue.PodSet {
++func (aw *AppWrapper) PodSets() ([]kueue.PodSet, error) {
+ 	podSets, err := awutils.GetPodSets((*awv1beta2.AppWrapper)(aw))
+ 	if err != nil {
+-		// TODO: https://github.com/kubernetes-sigs/kueue/issues/3969
+-		// Kueue will raise an error on zero length PodSet; the Kueue GenericJob API prevents propagating the actual error.
+ 		ctrl.Log.Error(err, "Error returned from awutils.GetPodSets", "appwrapper", aw)
+-		return []kueue.PodSet{}
++		return nil, err
+ 	}
+-	return podSets
++	return podSets, nil
+ }
+ 
+ func (aw *AppWrapper) RunWithPodSetsInfo(podSetsInfo []podset.PodSetInfo) error {
+diff --git a/pkg/controller/jobs/job/job_controller.go b/pkg/controller/jobs/job/job_controller.go
+index 4bf84f91f46..886dea84a3e 100644
+--- a/pkg/controller/jobs/job/job_controller.go
++++ b/pkg/controller/jobs/job/job_controller.go
+@@ -246,7 +246,7 @@ func cleanManagedLabels(pt *corev1.PodTemplateSpec) *corev1.PodTemplateSpec {
+ 	return pt
+ }
+ 
+-func (j *Job) PodSets() []kueue.PodSet {
++func (j *Job) PodSets() ([]kueue.PodSet, error) {
+ 	return []kueue.PodSet{
+ 		{
+ 			Name:     kueue.DefaultPodSetName,
+@@ -256,7 +256,7 @@ func (j *Job) PodSets() []kueue.PodSet {
+ 			TopologyRequest: jobframework.PodSetTopologyRequest(&j.Spec.Template.ObjectMeta,
+ 				ptr.To(batchv1.JobCompletionIndexAnnotation), nil, nil),
+ 		},
+-	}
++	}, nil
+ }
+ 
+ func (j *Job) RunWithPodSetsInfo(podSetsInfo []podset.PodSetInfo) error {
+diff --git a/pkg/controller/jobs/jobset/jobset_controller.go b/pkg/controller/jobs/jobset/jobset_controller.go
+index 021de3d3b7c..65cee40a332 100644
+--- a/pkg/controller/jobs/jobset/jobset_controller.go
++++ b/pkg/controller/jobs/jobset/jobset_controller.go
+@@ -115,7 +115,7 @@ func (j *JobSet) PodLabelSelector() string {
+ 	return fmt.Sprintf("%s=%s", jobsetapi.JobSetNameKey, j.Name)
+ }
+ 
+-func (j *JobSet) PodSets() []kueue.PodSet {
++func (j *JobSet) PodSets() ([]kueue.PodSet, error) {
+ 	podSets := make([]kueue.PodSet, len(j.Spec.ReplicatedJobs))
+ 	for index, replicatedJob := range j.Spec.ReplicatedJobs {
+ 		podSets[index] = kueue.PodSet{
+@@ -127,7 +127,7 @@ func (j *JobSet) PodSets() []kueue.PodSet {
+ 				ptr.To(replicatedJob.Replicas)),
+ 		}
+ 	}
+-	return podSets
++	return podSets, nil
+ }
+ 
+ func (j *JobSet) RunWithPodSetsInfo(podSetsInfo []podset.PodSetInfo) error {
+diff --git a/pkg/controller/jobs/kubeflow/kubeflowjob/kubeflowjob_controller.go b/pkg/controller/jobs/kubeflow/kubeflowjob/kubeflowjob_controller.go
+index ae9760ae35c..e804d4f6737 100644
+--- a/pkg/controller/jobs/kubeflow/kubeflowjob/kubeflowjob_controller.go
++++ b/pkg/controller/jobs/kubeflow/kubeflowjob/kubeflowjob_controller.go
+@@ -97,7 +97,7 @@ func (j *KubeflowJob) Finished() (message string, success, finished bool) {
+ 	return "", true, false
+ }
+ 
+-func (j *KubeflowJob) PodSets() []kueue.PodSet {
++func (j *KubeflowJob) PodSets() ([]kueue.PodSet, error) {
+ 	replicaTypes := j.OrderedReplicaTypes()
+ 	podSets := make([]kueue.PodSet, len(replicaTypes))
+ 	for index, replicaType := range replicaTypes {
+@@ -109,7 +109,7 @@ func (j *KubeflowJob) PodSets() []kueue.PodSet {
+ 				ptr.To(kftraining.ReplicaIndexLabel), nil, nil),
+ 		}
+ 	}
+-	return podSets
++	return podSets, nil
+ }
+ 
+ func (j *KubeflowJob) IsActive() bool {
+diff --git a/pkg/controller/jobs/mpijob/mpijob_controller.go b/pkg/controller/jobs/mpijob/mpijob_controller.go
+index ace21c8793e..ff3ce31f11f 100644
+--- a/pkg/controller/jobs/mpijob/mpijob_controller.go
++++ b/pkg/controller/jobs/mpijob/mpijob_controller.go
+@@ -114,7 +114,7 @@ func (j *MPIJob) PodLabelSelector() string {
+ 	return fmt.Sprintf("%s=%s,%s=%s", kfmpi.JobNameLabel, j.Name, kfmpi.OperatorNameLabel, kfmpi.OperatorName)
+ }
+ 
+-func (j *MPIJob) PodSets() []kueue.PodSet {
++func (j *MPIJob) PodSets() ([]kueue.PodSet, error) {
+ 	replicaTypes := orderedReplicaTypes(&j.Spec)
+ 	podSets := make([]kueue.PodSet, len(replicaTypes))
+ 	for index, mpiReplicaType := range replicaTypes {
+@@ -125,7 +125,7 @@ func (j *MPIJob) PodSets() []kueue.PodSet {
+ 			TopologyRequest: jobframework.PodSetTopologyRequest(&j.Spec.MPIReplicaSpecs[mpiReplicaType].Template.ObjectMeta, ptr.To(kfmpi.ReplicaIndexLabel), nil, nil),
+ 		}
+ 	}
+-	return podSets
++	return podSets, nil
+ }
+ 
+ func (j *MPIJob) RunWithPodSetsInfo(podSetsInfo []podset.PodSetInfo) error {
+diff --git a/pkg/controller/jobs/pod/pod_controller.go b/pkg/controller/jobs/pod/pod_controller.go
+index d5203b845f8..bcab6258cba 100644
+--- a/pkg/controller/jobs/pod/pod_controller.go
++++ b/pkg/controller/jobs/pod/pod_controller.go
+@@ -356,7 +356,7 @@ func (p *Pod) Finished() (message string, success, finished bool) {
+ }
+ 
+ // PodSets will build workload podSets corresponding to the job.
+-func (p *Pod) PodSets() []kueue.PodSet {
++func (p *Pod) PodSets() ([]kueue.PodSet, error) {
+ 	return []kueue.PodSet{
+ 		{
+ 			Name:  kueue.DefaultPodSetName,
+@@ -366,7 +366,7 @@ func (p *Pod) PodSets() []kueue.PodSet {
+ 			},
+ 			TopologyRequest: jobframework.PodSetTopologyRequest(&p.pod.ObjectMeta, ptr.To(kueuealpha.PodGroupPodIndexLabel), nil, nil),
+ 		},
+-	}
++	}, nil
+ }
+ 
+ // IsActive returns true if there are any running pods.
+@@ -629,7 +629,10 @@ func constructGroupPodSetsFast(p *Pod, groupTotalCount int) ([]kueue.PodSet, err
+ 		if err != nil {
+ 			return nil, fmt.Errorf("failed to calculate pod role hash: %w", err)
+ 		}
+-		podSets := FromObject(&podInGroup).PodSets()
++		podSets, err := FromObject(&podInGroup).PodSets()
++		if err != nil {
++			return nil, err
++		}
+ 		podSets[0].Name = roleHash
+ 		podSets[0].Count = int32(groupTotalCount)
+ 		return podSets, nil
+@@ -660,7 +663,10 @@ func constructGroupPodSets(pods []corev1.Pod) ([]kueue.PodSet, error) {
+ 		}
+ 
+ 		if !podRoleFound {
+-			podSet := FromObject(&podInGroup).PodSets()
++			podSet, err := FromObject(&podInGroup).PodSets()
++			if err != nil {
++				return nil, err
++			}
+ 			podSet[0].Name = roleHash
+ 
+ 			resultPodSets = append(resultPodSets, podSet[0])
+@@ -950,7 +956,11 @@ func (p *Pod) ConstructComposableWorkload(ctx context.Context, c client.Client,
+ 
+ 	// Construct workload for a single pod
+ 	if !p.isGroup {
+-		wl.Spec.PodSets = p.PodSets()
++		var err error
++		wl.Spec.PodSets, err = p.PodSets()
++		if err != nil {
++			return nil, err
++		}
+ 
+ 		wl.Name = jobframework.GetWorkloadNameForOwnerWithGVK(p.pod.GetName(), p.pod.GetUID(), p.GVK())
+ 		jobUID := string(object.GetUID())
+diff --git a/pkg/controller/jobs/raycluster/raycluster_controller.go b/pkg/controller/jobs/raycluster/raycluster_controller.go
+index abf036b3b60..c17edeb7391 100644
+--- a/pkg/controller/jobs/raycluster/raycluster_controller.go
++++ b/pkg/controller/jobs/raycluster/raycluster_controller.go
+@@ -98,7 +98,7 @@ func (j *RayCluster) PodLabelSelector() string {
+ 	return fmt.Sprintf("%s=%s", rayutils.RayClusterLabelKey, j.Name)
+ }
+ 
+-func (j *RayCluster) PodSets() []kueue.PodSet {
++func (j *RayCluster) PodSets() ([]kueue.PodSet, error) {
+ 	// len = workerGroups + head
+ 	podSets := make([]kueue.PodSet, len(j.Spec.WorkerGroupSpecs)+1)
+ 
+@@ -127,7 +127,7 @@ func (j *RayCluster) PodSets() []kueue.PodSet {
+ 			TopologyRequest: jobframework.PodSetTopologyRequest(&wgs.Template.ObjectMeta, nil, nil, nil),
+ 		}
+ 	}
+-	return podSets
++	return podSets, nil
+ }
+ 
+ func (j *RayCluster) RunWithPodSetsInfo(podSetsInfo []podset.PodSetInfo) error {
+diff --git a/pkg/controller/jobs/rayjob/rayjob_controller.go b/pkg/controller/jobs/rayjob/rayjob_controller.go
+index d0ad44da2b6..86ddaba2f50 100644
+--- a/pkg/controller/jobs/rayjob/rayjob_controller.go
++++ b/pkg/controller/jobs/rayjob/rayjob_controller.go
+@@ -112,7 +112,7 @@ func (j *RayJob) PodLabelSelector() string {
+ 	return ""
+ }
+ 
+-func (j *RayJob) PodSets() []kueue.PodSet {
++func (j *RayJob) PodSets() ([]kueue.PodSet, error) {
+ 	podSets := make([]kueue.PodSet, 0)
+ 
+ 	// head
+@@ -152,7 +152,7 @@ func (j *RayJob) PodSets() []kueue.PodSet {
+ 		podSets = append(podSets, submitterJobPodSet)
+ 	}
+ 
+-	return podSets
++	return podSets, nil
+ }
+ 
+ func (j *RayJob) RunWithPodSetsInfo(podSetsInfo []podset.PodSetInfo) error {
+diff --git a/vendor/github.com/project-codeflare/appwrapper/pkg/utils/utils.go b/vendor/github.com/project-codeflare/appwrapper/pkg/utils/utils.go
+index b138826cf90..33e853381f0 100644
+--- a/vendor/github.com/project-codeflare/appwrapper/pkg/utils/utils.go
++++ b/vendor/github.com/project-codeflare/appwrapper/pkg/utils/utils.go
+@@ -355,6 +355,10 @@ func GetPodSets(aw *workloadv1beta2.AppWrapper) ([]kueue.PodSet, error) {
+ 			}
+ 		}
+ 	}
++
++	if len(podSets) == 0 {
++		return nil, fmt.Errorf("no PodSets found for AppWrapper %s", aw.Name)
++	}
+ 	return podSets, nil
+ }
+ 

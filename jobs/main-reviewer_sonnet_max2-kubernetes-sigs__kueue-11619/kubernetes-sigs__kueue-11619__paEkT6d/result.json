@@ -1,0 +1,146 @@
+{
+    "id": "b39e14b1-df57-4609-be22-d23a2fd410fd",
+    "task_name": "ibragim-badertdinov/kubernetes-sigs__kueue-11619",
+    "trial_name": "kubernetes-sigs__kueue-11619__paEkT6d",
+    "trial_uri": "file:///Users/ayberkkarataban/CMPE586/jobs/main-reviewer_sonnet_max2-kubernetes-sigs__kueue-11619/kubernetes-sigs__kueue-11619__paEkT6d",
+    "task_id": {
+        "path": "tasks/swe-rebench-07-2026/kubernetes-sigs__kueue-11619"
+    },
+    "source": "swe-rebench-07-2026",
+    "task_checksum": "e08e95b08f5c9fac3b33a89131cd202f0f6537312bf6990a3822b5750d3b7f45",
+    "config": {
+        "task": {
+            "path": "tasks/swe-rebench-07-2026/kubernetes-sigs__kueue-11619",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench-07-2026"
+        },
+        "trial_name": "kubernetes-sigs__kueue-11619__paEkT6d",
+        "trials_dir": "jobs/main-reviewer_sonnet_max2-kubernetes-sigs__kueue-11619",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 6.9,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harness.agent:HarnessAgent",
+            "import_path": null,
+            "model_name": "qwen3.8-flash-next",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "backend": "evren",
+                "mode": "harness",
+                "arm": "reviewer",
+                "advisor_model": "claude-sonnet-5-5",
+                "advisor_effort": "max",
+                "resume_from": "jobs/main-harness-kubernetes-sigs__kueue-11619"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {
+                "sandbox_timeout_secs": 21600,
+                "sandbox_idle_timeout_secs": 3600
+            },
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "391ea52f-b246-4535-8bae-c7953db97a68",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "cmpe586-harness",
+        "version": "0.1.0",
+        "model_info": {
+            "name": "qwen3.8-flash-next",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 2435941,
+        "n_cache_tokens": 1678400,
+        "n_output_tokens": 58461,
+        "cost_usd": 0.0874463,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "exit_status": "Submitted",
+            "cap": null,
+            "n_calls": 85,
+            "arm": "reviewer",
+            "consults": 2,
+            "advisor_list_cost": 0.6717356,
+            "gate_rejections": 0,
+            "detectors_fired": [
+                "no_progress",
+                "thrash"
+            ],
+            "harness_dir": "jobs/main-reviewer_sonnet_max2-kubernetes-sigs__kueue-11619/kubernetes-sigs__kueue-11619__paEkT6d/agent/harness"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-19T06:40:13.476225Z",
+    "finished_at": "2026-11-19T07:16:29.175184Z",
+    "environment_setup": {
+        "started_at": "2026-11-19T06:40:13.506717Z",
+        "finished_at": "2026-11-19T06:40:16.084768Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-19T06:40:16.084896Z",
+        "finished_at": "2026-11-19T06:40:16.085004Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-19T06:40:16.085156Z",
+        "finished_at": "2026-11-19T07:15:33.855927Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-19T07:15:39.195280Z",
+        "finished_at": "2026-11-19T07:16:28.062090Z"
+    },
+    "step_results": null
+}

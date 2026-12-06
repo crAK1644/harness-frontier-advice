@@ -1,0 +1,313 @@
+diff --git a/pkg/sql/colexec/lock_range.go b/pkg/sql/colexec/lock_range.go
+new file mode 100644
+index 0000000000000..eaf8ac4958c12
+--- /dev/null
++++ b/pkg/sql/colexec/lock_range.go
+@@ -0,0 +1,38 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package colexec
++
++import "github.com/matrixorigin/matrixone/pkg/container/types"
++
++// SupportsTotalLockTableRange reports whether lockop can encode a range that
++// covers the type's complete physical keyspace. Keep this capability below the
++// lockop package so both physical compilation and logical-plan admission can
++// use the same predicate without creating a package cycle.
++func SupportsTotalLockTableRange(t types.Type) bool {
++	switch t.Oid {
++	case types.T_bool, types.T_bit,
++		types.T_int8, types.T_int16, types.T_int32, types.T_int64,
++		types.T_uint8, types.T_uint16, types.T_uint32, types.T_uint64,
++		types.T_date, types.T_year, types.T_time, types.T_datetime, types.T_timestamp,
++		types.T_decimal64, types.T_decimal128, types.T_decimal256,
++		types.T_uuid, types.T_char, types.T_varchar, types.T_binary, types.T_varbinary,
++		types.T_enum:
++		return true
++	default:
++		// FLOAT/DOUBLE fetchers use finite endpoints and cannot cover infinities
++		// or every NaN payload. Other types have no lock-row fetcher.
++		return false
++	}
++}
+diff --git a/pkg/sql/colexec/lockop/fetch.go b/pkg/sql/colexec/lockop/fetch.go
+index be1fc3dd4286d..b6973af6f7815 100644
+--- a/pkg/sql/colexec/lockop/fetch.go
++++ b/pkg/sql/colexec/lockop/fetch.go
+@@ -23,6 +23,7 @@ import (
+ 	"github.com/matrixorigin/matrixone/pkg/container/types"
+ 	"github.com/matrixorigin/matrixone/pkg/container/vector"
+ 	"github.com/matrixorigin/matrixone/pkg/pb/lock"
++	"github.com/matrixorigin/matrixone/pkg/sql/colexec"
+ 	"golang.org/x/exp/constraints"
+ )
+ 
+@@ -106,8 +107,7 @@ func getFetchRowsFunc(t types.Type) FetchLockRowsFunc {
+ // fetcher, but their current finite min/max endpoints do not cover infinities or
+ // every NaN payload and therefore cannot prove full-domain exclusion.
+ func SupportsTotalLockTableRange(t types.Type) bool {
+-	return t.Oid != types.T_float32 && t.Oid != types.T_float64 &&
+-		getFetchRowsFunc(t) != nil
++	return colexec.SupportsTotalLockTableRange(t)
+ }
+ 
+ // GetFetchRowsFunc get FetchLockRowsFunc based on primary key type
+diff --git a/pkg/sql/plan/bind_delete.go b/pkg/sql/plan/bind_delete.go
+index 7834f053ad65b..68480eaee42a9 100644
+--- a/pkg/sql/plan/bind_delete.go
++++ b/pkg/sql/plan/bind_delete.go
+@@ -449,7 +449,7 @@ func (builder *QueryBuilder) bindDelete(ctx CompilerContext, stmt *tree.Delete,
+ 			LockTargets: lockTargets,
+ 		}, bindCtx)
+ 
+-		applySharedLockTableFallback(builder)
++		applyLockTableFallback(builder)
+ 	}
+ 
+ 	dmlNode.Children = append(dmlNode.Children, lastNodeID)
+diff --git a/pkg/sql/plan/bind_insert.go b/pkg/sql/plan/bind_insert.go
+index a60d265c76abe..c515b3dd7d889 100644
+--- a/pkg/sql/plan/bind_insert.go
++++ b/pkg/sql/plan/bind_insert.go
+@@ -924,7 +924,7 @@ func (builder *QueryBuilder) finishIrregularIndexMaintenance(query *plan.Query,
+ 	reduceSinkSinkScanNodes(query)
+ 	builder.tempOptimizeForDML()
+ 	builder.determineShuffleForDMLSteps()
+-	applySharedLockTableFallback(builder)
++	applyLockTableFallback(builder)
+ 	return nil
+ }
+ 
+@@ -2137,7 +2137,7 @@ func (builder *QueryBuilder) appendDedupAndMultiUpdateNodesForBindInsert(
+ 			BindingTags: []int32{builder.genNewBindTag()},
+ 			LockTargets: lockTargets,
+ 		}, bindCtx)
+-		applySharedLockTableFallback(builder)
++		applyLockTableFallback(builder)
+ 	}
+ 
+ 	/*
+diff --git a/pkg/sql/plan/bind_replace.go b/pkg/sql/plan/bind_replace.go
+index 514e9acd3b11d..249a1118567a8 100644
+--- a/pkg/sql/plan/bind_replace.go
++++ b/pkg/sql/plan/bind_replace.go
+@@ -1123,7 +1123,7 @@ func (builder *QueryBuilder) appendDedupAndMultiUpdateNodesForBindReplace(
+ 			BindingTags: []int32{finalProjTag},
+ 			LockTargets: lockTargets,
+ 		}, bindCtx)
+-		applySharedLockTableFallback(builder)
++		applyLockTableFallback(builder)
+ 	}
+ 
+ 	if len(replaceOldParentPos) > 0 {
+@@ -1150,7 +1150,7 @@ func (builder *QueryBuilder) appendDedupAndMultiUpdateNodesForBindReplace(
+ 			builder.preserveLockProjection = make(map[int32]struct{})
+ 		}
+ 		builder.preserveLockProjection[lockedSourceID] = struct{}{}
+-		applySharedLockTableFallback(builder)
++		applyLockTableFallback(builder)
+ 
+ 		sharedSinkID := appendSinkNode(builder, bindCtx, lockedSourceID)
+ 		builder.preserveSinkProjection[sharedSinkID] = struct{}{}
+diff --git a/pkg/sql/plan/bind_update.go b/pkg/sql/plan/bind_update.go
+index 9d10e93413c27..fec25a3bf03f4 100644
+--- a/pkg/sql/plan/bind_update.go
++++ b/pkg/sql/plan/bind_update.go
+@@ -26,7 +26,9 @@ import (
+ 	"github.com/matrixorigin/matrixone/pkg/container/types"
+ 	indexplugin "github.com/matrixorigin/matrixone/pkg/indexplugin"
+ 	planplugin "github.com/matrixorigin/matrixone/pkg/indexplugin/plan"
++	lockpb "github.com/matrixorigin/matrixone/pkg/pb/lock"
+ 	"github.com/matrixorigin/matrixone/pkg/pb/plan"
++	"github.com/matrixorigin/matrixone/pkg/sql/colexec"
+ 	"github.com/matrixorigin/matrixone/pkg/sql/internal/materialized"
+ 	"github.com/matrixorigin/matrixone/pkg/sql/parsers/tree"
+ 	planutil "github.com/matrixorigin/matrixone/pkg/sql/util"
+@@ -2291,6 +2293,18 @@ func (builder *QueryBuilder) bindUpdate(stmt *tree.Update, bindCtx *BindContext)
+ 		}
+ 		return lockTargets[i].PrimaryColIdxInBat < lockTargets[j].PrimaryColIdxInBat
+ 	})
++	if !builder.hasExistingLockTargets() &&
++		isUnrestrictedSingleTargetUpdate(stmt, dmlCtx, updatedTargetCount) &&
++		lockTargetsCoverCompleteKeyspaces(lockTargets) {
++		if builder.fullTableUpdateLockTargets == nil {
++			builder.fullTableUpdateLockTargets = make(map[*plan.LockTarget]struct{}, len(lockTargets))
++		}
++		for _, target := range lockTargets {
++			if target.Mode == lockpb.LockMode_Exclusive {
++				builder.fullTableUpdateLockTargets[target] = struct{}{}
++			}
++		}
++	}
+ 
+ 	// Synchronous irregular indexes share the exact final row image with the
+ 	// base-table MULTI_UPDATE. Their stale entries are deleted by the immutable
+@@ -2402,7 +2416,7 @@ func (builder *QueryBuilder) bindUpdate(stmt *tree.Update, bindCtx *BindContext)
+ 			LockTargets: lockTargets,
+ 		}, bindCtx)
+ 	}
+-	applySharedLockTableFallback(builder)
++	applyLockTableFallback(builder)
+ 
+ 	dmlNode.Children = append(dmlNode.Children, lastNodeID)
+ 	lastNodeID = builder.appendNode(dmlNode, bindCtx)
+@@ -4599,6 +4613,53 @@ func updateHasMultipleSourceTables(stmt *tree.Update) bool {
+ 	return len(stmt.Tables) == 1 && tableExprContainsJoin(stmt.Tables[0])
+ }
+ 
++// isUnrestrictedSingleTargetUpdate proves the semantic precondition for the
++// large-UPDATE table-lock fast path. The proof deliberately stays narrower
++// than cardinality estimation: a predicate that happens to estimate to every
++// current row is still bounded and must preserve #26706's range-lock behavior.
++func isUnrestrictedSingleTargetUpdate(stmt *tree.Update, dmlCtx *DMLContext, updatedTargetCount int) bool {
++	if stmt == nil || dmlCtx == nil || updatedTargetCount != 1 || len(dmlCtx.tableDefs) != 1 ||
++		updateHasMultipleSourceTables(stmt) || len(stmt.OrderBy) != 0 || stmt.Limit != nil {
++		return false
++	}
++	if stmt.Where == nil {
++		return true
++	}
++	literal, ok := stmt.Where.Expr.(*tree.NumVal)
++	return ok && literal.ValType == tree.P_bool && literal.Bool()
++}
++
++// hasExistingLockTargets rejects plans that must lock another namespace before
++// the UPDATE's final base/index lock gate. Pulling only the final targets into
++// the compile-time table-lock phase would reverse that established order for
++// foreign-key checks/actions or an explicitly locking scalar subquery.
++func (builder *QueryBuilder) hasExistingLockTargets() bool {
++	for _, node := range builder.qry.Nodes {
++		if node.NodeType == plan.Node_LOCK_OP && len(node.LockTargets) > 0 {
++			return true
++		}
++	}
++	return false
++}
++
++// lockTargetsCoverCompleteKeyspaces keeps table-lock admission atomic across
++// every namespace written by the UPDATE. A partial admission can invert lock
++// order against a bounded UPDATE, and FLOAT/DOUBLE table ranges do not cover
++// infinities or every NaN payload even though their ordinary row locks work.
++func lockTargetsCoverCompleteKeyspaces(lockTargets []*plan.LockTarget) bool {
++	foundExclusive := false
++	for _, target := range lockTargets {
++		if target == nil || target.Mode != lockpb.LockMode_Exclusive {
++			continue
++		}
++		foundExclusive = true
++		if !colexec.SupportsTotalLockTableRange(makeTypeByPlan2Type(target.PrimaryColTyp)) {
++			return false
++		}
++	}
++	return foundExclusive
++}
++
+ func primaryKeyUpdated(tableDef *plan.TableDef, updateCols map[string]tree.Expr) bool {
+ 	if tableDef == nil || tableDef.Pkey == nil || len(updateCols) == 0 {
+ 		return false
+diff --git a/pkg/sql/plan/build_delete.go b/pkg/sql/plan/build_delete.go
+index d94023c69a05a..b10de132cc865 100644
+--- a/pkg/sql/plan/build_delete.go
++++ b/pkg/sql/plan/build_delete.go
+@@ -106,7 +106,7 @@ func buildDelete(stmt *tree.Delete, ctx CompilerContext, isPrepareStmt bool) (*P
+ 
+ 	reduceSinkSinkScanNodes(query)
+ 	builder.tempOptimizeForDML()
+-	applySharedLockTableFallback(builder)
++	applyLockTableFallback(builder)
+ 	query.StmtType = plan.Query_DELETE
+ 	return &Plan{
+ 		Plan: &plan.Plan_Query{
+diff --git a/pkg/sql/plan/build_insert.go b/pkg/sql/plan/build_insert.go
+index e1527f5cead01..01f9704a4e990 100644
+--- a/pkg/sql/plan/build_insert.go
++++ b/pkg/sql/plan/build_insert.go
+@@ -208,7 +208,7 @@ func buildInsert(stmt *tree.Insert, ctx CompilerContext, isReplace bool, isPrepa
+ 	query.DetectSqls = sqls
+ 	reduceSinkSinkScanNodes(query)
+ 	builder.tempOptimizeForDML()
+-	applySharedLockTableFallback(builder)
++	applyLockTableFallback(builder)
+ 
+ 	return &Plan{
+ 		Plan: &plan.Plan_Query{
+diff --git a/pkg/sql/plan/build_util.go b/pkg/sql/plan/build_util.go
+index d3c1a5fb728b9..eb2584faa227c 100644
+--- a/pkg/sql/plan/build_util.go
++++ b/pkg/sql/plan/build_util.go
+@@ -43,14 +43,15 @@ import (
+ // 	return nodeID
+ // }
+ 
+-// applySharedLockTableFallback upgrades cardinality-known shared lock targets
+-// before their first row lock is acquired. An exclusive owner can safely
+-// coarsen its own rows later, but a shared row may already have other holders;
+-// converting that ownership in the middle of a transaction is not always
+-// possible without changing Shared compatibility. Estimates that are low and
+-// transactions with many statements retain exact Shared rows up to the fixed
+-// bookkeeping-pool ceiling rather than changing lock semantics at this budget.
+-func applySharedLockTableFallback(builder *QueryBuilder) {
++// applyLockTableFallback upgrades cardinality-known lock targets before their
++// first row lock is acquired. Shared targets need this planner fallback because
++// converting already-shared rows is not always possible without changing
++// Shared compatibility. Exclusive targets normally coarsen on the owner side;
++// the only planner exception is an admitted unrestricted single-target UPDATE:
++// its target universe is the whole table, every written keyspace has a total
++// range, and no earlier lock target would have its order reversed. Bounded
++// predicates retain row/range locks even when their estimate is large.
++func applyLockTableFallback(builder *QueryBuilder) {
+ 	proc := builder.compCtx.GetProcess()
+ 	if proc == nil || proc.Base.LockService == nil {
+ 		return
+@@ -69,6 +70,10 @@ func applySharedLockTableFallback(builder *QueryBuilder) {
+ 		for _, target := range node.LockTargets {
+ 			if target.Mode == lockpb.LockMode_Shared {
+ 				target.LockTable = true
++				continue
++			}
++			if _, ok := builder.fullTableUpdateLockTargets[target]; ok {
++				target.LockTable = true
+ 			}
+ 		}
+ 	}
+diff --git a/pkg/sql/plan/query_builder.go b/pkg/sql/plan/query_builder.go
+index 5d30d429b946e..efab441553460 100644
+--- a/pkg/sql/plan/query_builder.go
++++ b/pkg/sql/plan/query_builder.go
+@@ -3755,7 +3755,7 @@ func (builder *QueryBuilder) createQuery() (*Query, error) {
+ 			}
+ 		}
+ 	}
+-	applySharedLockTableFallback(builder)
++	applyLockTableFallback(builder)
+ 
+ 	for i := range builder.qry.Steps {
+ 		rootID := builder.qry.Steps[i]
+diff --git a/pkg/sql/plan/types.go b/pkg/sql/plan/types.go
+index cc27d750ca21d..d979ee381644e 100644
+--- a/pkg/sql/plan/types.go
++++ b/pkg/sql/plan/types.go
+@@ -362,6 +362,11 @@ type QueryBuilder struct {
+ 	preserveInsertProjection    map[int32]struct{}
+ 	preserveScanProjection      map[int32]struct{}
+ 	positionalSinkScans         map[int32]struct{}
++	// fullTableUpdateLockTargets contains only the exclusive targets admitted for
++	// an unrestricted, single-target UPDATE after complete-keyspace and lock-order
++	// checks. Planner-local metadata lets the final cardinality pass choose table
++	// locks without weakening bounded UPDATE predicates into table-wide locks.
++	fullTableUpdateLockTargets map[*plan.LockTarget]struct{}
+ 	// userWindowNodes contains only WINDOW nodes produced from user
+ 	// SELECT window expressions. Internal ROW_NUMBER windows used by correlated
+ 	// LIMIT and DML deduplication must stay on their dedicated paths.

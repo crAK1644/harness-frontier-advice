@@ -1,0 +1,53 @@
+error: tests/test_annotated.py: already exists in working directory
+The next patch would create the file tests/test_annotated.py,
+which already exists!  Assume -R? [n] 
+Apply anyway? [n] 
+Skipping patch.
+1 out of 1 hunk ignored
+============================= test session starts ==============================
+collecting ... collected 19 items
+
+tests/test_annotated.py::test_validate_dict_in_context PASSED            [  5%]
+tests/test_annotated.py::test_validate_mandatory_attribute PASSED        [ 10%]
+tests/test_annotated.py::test_validate_without_context PASSED            [ 15%]
+tests/test_annotated.py::test_validate_instantiated_model PASSED         [ 21%]
+tests/test_annotated.py::test_validate_top_level PASSED                  [ 26%]
+tests/test_annotated.py::test_validate_optional PASSED                   [ 31%]
+tests/test_annotated.py::test_validate_union PASSED                      [ 36%]
+tests/test_annotated.py::test_validate_generic PASSED                    [ 42%]
+tests/test_annotated.py::test_validate_other_type PASSED                 [ 47%]
+tests/test_annotated.py::test_serialize_in_context PASSED                [ 52%]
+tests/test_annotated.py::test_serialize_in_response_context PASSED       [ 57%]
+tests/test_annotated.py::test_serialize_none PASSED                      [ 63%]
+tests/test_annotated.py::test_serialize_nested PASSED                    [ 68%]
+tests/test_annotated.py::test_serialize_nested_none PASSED               [ 73%]
+tests/test_annotated.py::test_serialize_generic PASSED                   [ 78%]
+tests/test_annotated.py::test_serialize_propagate_the_outer_context PASSED [ 84%]
+tests/test_annotated.py::test_validate_and_serialize PASSED              [ 89%]
+tests/test_annotated.py::test_markers_are_comparable PASSED              [ 94%]
+tests/test_annotated.py::test_serialize_complex_attribute PASSED         [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_annotated.py::test_validate_dict_in_context
+PASSED tests/test_annotated.py::test_validate_mandatory_attribute
+PASSED tests/test_annotated.py::test_validate_without_context
+PASSED tests/test_annotated.py::test_validate_instantiated_model
+PASSED tests/test_annotated.py::test_validate_top_level
+PASSED tests/test_annotated.py::test_validate_optional
+PASSED tests/test_annotated.py::test_validate_union
+PASSED tests/test_annotated.py::test_validate_generic
+PASSED tests/test_annotated.py::test_validate_other_type
+PASSED tests/test_annotated.py::test_serialize_in_context
+PASSED tests/test_annotated.py::test_serialize_in_response_context
+PASSED tests/test_annotated.py::test_serialize_none
+PASSED tests/test_annotated.py::test_serialize_nested
+PASSED tests/test_annotated.py::test_serialize_nested_none
+PASSED tests/test_annotated.py::test_serialize_generic
+PASSED tests/test_annotated.py::test_serialize_propagate_the_outer_context
+PASSED tests/test_annotated.py::test_validate_and_serialize
+PASSED tests/test_annotated.py::test_markers_are_comparable
+PASSED tests/test_annotated.py::test_serialize_complex_attribute
+============================== 19 passed in 0.05s ==============================
+SWE-rebench results:
+FAILED

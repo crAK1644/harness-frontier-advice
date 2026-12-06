@@ -1,0 +1,31 @@
+{
+    "task": {
+        "path": "tasks/swe-rebench-07-2026/microsoft__typescript-go-4194",
+        "source": "swe-rebench-07-2026"
+    },
+    "trial_name": "microsoft__typescript-go-4194__9aGfH3C",
+    "trials_dir": "jobs/main-reviewer_fable_med1-microsoft__typescript-go-4194",
+    "agent_timeout_multiplier": 6.9,
+    "agent": {
+        "name": "harness.agent:HarnessAgent",
+        "model_name": "qwen3.8-flash-next",
+        "kwargs": {
+            "backend": "evren",
+            "mode": "harness",
+            "arm": "reviewer",
+            "advisor_model": "claude-fable-5-2",
+            "advisor_effort": "medium",
+            "resume_from": "jobs/main-harness-microsoft__typescript-go-4194"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "kwargs": {
+            "sandbox_timeout_secs": 21600,
+            "sandbox_idle_timeout_secs": 3600
+        }
+    },
+    "job_id": "0af78cbc-4f39-4777-a889-ebfd2515f9f9"
+}
