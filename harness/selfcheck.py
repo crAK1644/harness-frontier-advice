@@ -531,6 +531,9 @@ print({json.dumps(json.dumps({"type": "result", **result}))})
 
 
 if __name__ == "__main__":
+    # The model names here are not in LiteLLM's list, so Harbor warns on every fake trial. Hide only that line.
+    from harbor.utils.logger import logger as harbor_logger
+    harbor_logger.addFilter(lambda record: "could not resolve model" not in record.getMessage())
     check_rules()
     with tempfile.TemporaryDirectory() as tmp:
         check_trials(Path(tmp).resolve())

@@ -171,7 +171,7 @@ def pertask():
     ybot = -len(ROWS) * rh - 0.05
     for i, t in enumerate(cols):
         x = lab + i * cw + cw / 2
-        out.append(rf"\node[rotate=90, anchor=east, font=\tiny] at ({x:.3f},{ybot:.3f}) {{{short(t)}}};")
+        out.append(rf"\node[rotate=90, anchor=east, font=\scriptsize] at ({x:.3f},{ybot:.3f}) {{{short(t)}}};")
     # braces over the all-solved and none-solved blocks (contiguous by construction of the sort)
     for block, text in ((all_t, f"resolved by every row ({len(all_t)})"), (none_t, f"resolved by no row ({len(none_t)})")):
         idx = sorted(cols.index(t) for t in block)
