@@ -32,7 +32,16 @@ uv pip install --python harness/.venv -r harness/requirements.txt
 PYTHONPATH=. harness/.venv/bin/python -m harness.selfcheck
 ```
 
-It ends with `selfcheck passed`. Real runs also need a Modal account (sandboxes), an EVREN or other OpenAI-compatible key (the open model) and a Claude login (the advisor). `harness/README.md` lists every command.
+It ends with `selfcheck passed`.
+
+The demo replays one real task from the logs in `jobs/`: the same moment of one Harness run, continued once with Sonnet's review and once with the placebo, with each arm's commands, the message it got and its hidden-test result. It needs only Python 3:
+
+```bash
+python3 -m harness.demo                  # kueue-11619, sample 2: the review led to a fix, the placebo did not
+python3 -m harness.demo pyscn-548 1      # any task and sample (1-3)
+```
+
+Real runs also need a Modal account (sandboxes), an EVREN or other OpenAI-compatible key (the open model) and a Claude login (the advisor). `harness/README.md` lists every command.
 
 ## What is not in this repository
 

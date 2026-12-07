@@ -29,7 +29,7 @@
 \title{Can a Better Harness and a Little Frontier Advice\\Help an Open AI Model Fix Real Code?\\[2pt]
 \large A pre-registered, placebo-controlled study on 41 SWE-rebench tasks}
 
-\author{Ayberk Karataban \\ Department of Computer Engineering \quad \texttt{ayberk.karataban@gmail.com}}
+\author{Ayberk Karataban \\ Department of Computer Engineering, Bah\c{c}e\c{s}ehir University \\ \texttt{ayberk.karataban@gmail.com}}
 
 \begin{document}
 \maketitle
@@ -177,7 +177,7 @@ Ten other tasks, from other repositories, were used only for tuning.
 
 \textbf{The open model.}
 Qwen3.8-Flash-Next~\citep{qwencard} has 180 billion parameters, but only about 6 billion of them work on each token (a ``mixture of experts''), which makes it fast and cheap to run.
-By my estimate it fits on a 128\,GB workstation at 4-bit precision; in this study, however, every run used a hosted copy on EVREN~\citep{evren}, Turkey's public AI platform, which offered it free with a quota of 15 million tokens per day (cached tokens counted at 3\%).
+By my estimate it fits on a 128\,GB workstation at 4-bit precision (each weight stored in 4 bits instead of 16); in this study, however, every run used a hosted copy on EVREN~\citep{evren}, Turkey's public AI platform, which offered it free with a quota of 15 million tokens per day (cached tokens counted at 3\%).
 I used the model card's recommended sampling settings with thinking on, which resolved 7 of the 10 tuning tasks against 3 with thinking off.
 Because EVREN was free, I report Qwen's cost at a reference price of \$0.10 per million uncached input tokens and \$0.20 per million output tokens, with cached tokens free; Sonnet's cost is at Anthropic's list price.
 
@@ -272,7 +272,7 @@ Finally, I compared against Sonnet~5.5 in its own agent rather than in mini-SWE-
 For each task I compute $d$: the reviewer's resolve rate over its three samples minus the placebo's.
 If the review has no effect, a positive $d$ is as likely as a negative one on every task.
 The test therefore flips the signs of the non-zero $d$ values in every possible way ($2^6=64$ ways here) and asks how often the sum is at least as large as the one observed.
-This share is the $p$-value; the review ``wins'' if $p<0.05$ (one-sided).
+This share is the $p$-value; the review ``wins'' if $p<0.05$ (one-sided: only a gain for the review counts, not a loss).
 I also report a bootstrap 95\% interval of the mean $d$ (the tasks resampled 10{,}000 times), which shows the range of effects compatible with the data.
 
 \textbf{Other comparisons.}
@@ -294,7 +294,7 @@ The extra advisors of RQ4 were planned after the main results were known, each f
 The code is about 4{,}400 lines of Python (agent, loop, detectors, advisor bridge, launcher and run scripts) built on mini-SWE-agent 2.4.6 and Harbor 0.25.0.
 A launcher keeps runs inside EVREN's daily quota, runs at most six at a time, and re-runs infrastructure failures.
 It installs into a Python virtual environment with two pinned packages, and the tasks run in Docker images pinned by digest.
-An offline self-check (\texttt{python -m harness.selfcheck}) runs the whole agent against a fake model, a fake sandbox and a fake advisor, with no network, keys or money, and serves as a small demo.
+An offline self-check (\texttt{python -m harness.selfcheck}) runs the whole agent against a fake model, a fake sandbox and a fake advisor, with no network, keys or money, and \texttt{python3 -m harness.demo} replays a real task from the logs: the same moment of one run continued once with Sonnet's review and once with the placebo, each with its hidden-test result.
 Appendix~\ref{app:config} gives the commands to set it up. Code, frozen pre-registration and per-run logs: \url{https://github.com/crAK1644/harness-frontier-advice}.
 
 % =================================================================================================================
@@ -328,7 +328,7 @@ On two tasks the Harness never made a submission that passed its check; there is
 \end{table}
 
 \begin{table}[t]
-  \caption{Paired comparisons, task by task. ``A only'' counts tasks that A resolved and B did not. $\Delta$ is A minus B in percentage points with a Newcombe 95\% interval; $p$ is an exact McNemar test (one-sided for the reviewer, two-sided otherwise).}
+  \caption{Paired comparisons, task by task. ``A only'' counts tasks that A resolved and B did not. $\Delta$ is A minus B in percentage points with a Newcombe 95\% interval; $p$ is an exact McNemar test (one-sided for the reviewer, two-sided otherwise). A difference is clear only if its interval excludes 0; none here does.}
   \label{tab:paired}
   \centering\footnotesize\setlength{\tabcolsep}{4.5pt}
   \begin{tabular}{@{}lrrrrrll@{}}
@@ -455,7 +455,7 @@ Figure~\ref{fig:pareto} (Appendix~\ref{app:pertask}) plots resolve rate against 
 % =================================================================================================================
 
 \begin{table}[t]
-  \caption{Advisor ablations (exploratory, planned after the main results). ``Gain'' is the sum of $d$ against the placebo, with tasks up/down and a one-sided sign-flip $p$; fixed/broke count runs against the Harness source; ``changed'' is the share of runs whose patch changed. Opus and Fable cover 39 tasks (one task's grader failed); on those, the placebo resolves 65.8\%.}
+  \caption{Advisor ablations (exploratory, planned after the main results). ``Gain'' is the sum of $d$ against the placebo, with tasks up/down and a one-sided sign-flip $p$; fixed/broke count runs against the Harness source; ``changed'' is the share of runs whose patch changed. Opus and Fable cover 39 tasks (one task's grader failed); on those, the placebo resolves 65.8\%. A gain of $+1.00$ means one more task fixed than the placebo; no $p$ is below 0.05.}
   \label{tab:explore}
   \centering\footnotesize\setlength{\tabcolsep}{3.2pt}
   \begin{tabular}{@{}llcrlcccr@{}}
@@ -515,8 +515,8 @@ Both Qwen3.8-Flash-Next and Sonnet~5.5 were released after the tasks, so either 
 Memorization would raise every arm of a comparison within one model, so it cannot create the RQ1 and RQ2 differences, though it could hide them; the absolute rates and the Sonnet comparison are not protected.
 The pre-registered probe gives Qwen only the repository name and the issue, asks it to write the fix from memory (three tries, thinking off; Sonnet was not probed), and measures how many \emph{distinctive} tokens of the real fix it recalls (tokens found in neither the issue nor the old code).
 A task is flagged if recall is at least 0.40 and above the 90th percentile of a control set of pull requests from the same repositories merged after the model's release, which it cannot have seen.
-No task was flagged: mean recall was 0.009 on the test tasks against 0.017 on the control (one-sided Mann--Whitney $p=0.93$), and the highest was 0.10.
-But a positive control, 21 older fixes that the model almost certainly trained on, scored only 0.026, no higher than the control ($p=0.43$).
+No task was flagged: mean recall was 0.009 on the test tasks against 0.017 on the control (one-sided Mann--Whitney test, which compares two groups by rank: $p=0.93$), and the highest was 0.10.
+But a positive control (cases where the probe should succeed), 21 older fixes that the model almost certainly trained on, scored only 0.026, no higher than the control ($p=0.43$).
 \textbf{So the probe cannot detect memorization at this level}: contamination is neither shown nor ruled out.
 
 % =================================================================================================================
@@ -589,17 +589,17 @@ Future work should fix the delivery defects, show the advisor new files, and use
 
 \bibitem{fireworks} Fireworks AI. Frontier AI at a fraction of the cost: open-source workers with a closed-source advisor. Blog post, 2026. \url{https://fireworks.ai/blog/frontier-open-source-worker-with-closed-source-advisor}.
 
-\bibitem{advisortool} Anthropic. Advisor tool, Claude API documentation, and ``The advisor strategy'', 2026.
+\bibitem{advisortool} Anthropic. Advisor tool, Claude API documentation, 2026. \url{https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool}; and ``The advisor strategy: Give agents an intelligence boost'', blog post, 2026. \url{https://claude.com/blog/the-advisor-strategy}.
 
 \bibitem{agentless} C.~S. Xia, Y.~Deng, S.~Dunn, and L.~Zhang. Agentless: Demystifying LLM-based software engineering agents. arXiv:2407.01489, 2024.
 
 \bibitem{complexitytrap} T.~Lindenbauer et al. The complexity trap: Simple observation masking is as efficient as LLM summarization for agent context management. DL4C workshop at NeurIPS, 2025.
 
-\bibitem{bats} Liu et al. Budget-aware tool-use enables effective agent scaling. In \emph{COLM}, 2026. arXiv:2511.17006.
+\bibitem{bats} T.~Liu et al. Budget-aware tool-use enables effective agent scaling. In \emph{COLM}, 2026. arXiv:2511.17006.
 
-\bibitem{sweeffi} Fan et al. SWE-Effi: Re-evaluating software AI agent system effectiveness under resource constraints. arXiv:2509.09853, 2025.
+\bibitem{sweeffi} Z.~Fan et al. SWE-Effi: Re-evaluating software AI agent system effectiveness under resource constraints. arXiv:2509.09853, 2025.
 
-\bibitem{coherence} Kim et al. Coherence collapse: Diagnosing why code agents fail after reaching the right code. arXiv:2603.24631, 2026.
+\bibitem{coherence} M.~Kim et al. Coherence collapse: Diagnosing why code agents fail after reaching the right code. arXiv:2603.24631, 2026.
 
 \bibitem{huang2024} J.~Huang, X.~Chen, S.~Mishra, H.~S. Zheng, A.~W. Yu, X.~Song, and D.~Zhou. Large language models cannot self-correct reasoning yet. In \emph{ICLR}, 2024.
 
@@ -681,10 +681,11 @@ Placebo: ``Before finishing, re-check your work. 1)~Re-read the issue: does your
 Both arrive inside the same wrapper: ``Your submission is on hold for one more check.'' followed by the text and the instruction to submit again.
 
 \textbf{Running the code.} From the repository root, with \texttt{uv} installed:\\
-{\footnotesize\texttt{uv venv harness/.venv --python 3.12}\\
-\texttt{uv pip install --python harness/.venv -r harness/requirements.txt}\\
-\texttt{PYTHONPATH=. harness/.venv/bin/python -m harness.selfcheck}}\\
-The self-check needs no network, keys or money and ends with ``selfcheck passed''. Real runs also need a Modal account for the sandboxes, an EVREN (or other OpenAI-compatible) key for the open model, and a Claude login for the advisor; \texttt{harness/README.md} lists every command.
+{\footnotesize\texttt{uv venv harness/.venv -{}-python 3.12}\\
+\texttt{uv pip install -{}-python harness/.venv -r harness/requirements.txt}\\
+\texttt{PYTHONPATH=. harness/.venv/bin/python -m harness.selfcheck}\\
+\texttt{python3 -m harness.demo}}\\
+The self-check needs no network, keys or money and ends with ``selfcheck passed''. The demo needs only Python; \texttt{python3 -m harness.demo pyscn-548 1} replays another task and sample. Real runs also need a Modal account for the sandboxes, an EVREN (or other OpenAI-compatible) key for the open model, and a Claude login for the advisor; \texttt{harness/README.md} lists every command.
 
 \textbf{Departures from the plan.}
 (1)~The check that a rebuilt sandbox matches the original was logged but not enforced, so eight flagged runs were graded (six on \task{pyscn-548}, two on \task{typescript-go-4194}); I kept them by a decision made after outcomes were seen and report the analysis without them (Section~\ref{sec:primary}).
