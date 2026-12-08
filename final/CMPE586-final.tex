@@ -45,7 +45,7 @@ The review did not beat the placebo: 69.2\% of tasks fixed against 66.7\% ($p=0.
 The review changed the code in 73\% of runs, against 25\% for the placebo, but rarely changed whether the hidden tests that grade each fix passed.
 Stronger advisors, more thinking effort and advice at other moments did not help measurably either.
 The harness fixed about as many tasks as the stock program while using about a third less of the hosting platform's usage quota.
-Surprisingly, the open model in the stock program (68.4\%) was not detectably worse than Sonnet~5.5 working alone (62.5\%), at about a tenth of the cost per fixed task; both models may have seen the tasks in training, so this last comparison is provisional.
+Surprisingly, the open model in the stock program (68.4\%) was not detectably worse than Sonnet~5.5 working alone (62.5\%), at about a tenth of the cost per fixed task at a reference price; both models may have seen the tasks in training, so this last comparison is provisional.
 \end{abstract}
 
 % =================================================================================================================
@@ -60,7 +60,7 @@ On the 41 tasks studied here, the SWE-rebench leaderboard~\citep{swerebench} lis
 
 \emph{Open-weight} models are the alternative: anyone can download them and run them on their own hardware, so the code never leaves the machine.
 They are usually weaker.
-On the same 41 tasks the leaderboard lists Qwen3.6-27B, an open model, at 33.2\%.
+On the same 41 tasks the leaderboard lists Qwen3.6-27B, an older open model, at 33.2\%.
 This study asks whether two cheap additions can close part of that gap.
 
 The first is a better \emph{harness}.
@@ -89,9 +89,9 @@ Everything except the RQ2 test is labeled exploratory.
 
 \textbf{Main findings.}
 (1)~The review did not beat the placebo (RQ2): 69.2\% against 66.7\%, a difference that rests on a single task ($p=0.33$).
-(2)~The review changed what the agent did far more often than the placebo, but it rarely changed the outcome; of the 11 tasks where a review had something to fix, the same 9 stayed unfixed under five different advisor settings (RQ4), and advice at earlier moments matched its placebo (RQ5).
-(3)~My harness fixed about as many tasks as the stock one but used about a third less of the platform's usage quota (RQ1).
-(4)~The gap the study set out to close did not appear: the open model in the stock harness fixed 68.4\% of tasks and Sonnet~5.5 alone 62.5\%, a difference within noise, while the open model cost about a tenth as much per fixed task (RQ3; provisional, because either model may have seen the tasks in training, Section~\ref{sec:contamination}).
+(2)~The review changed what the agent did far more often than the placebo, but it rarely changed the outcome. Of the 11 tasks where a review had something to fix, the same 9 stayed unfixed under five different advisor settings (RQ4). Advice at earlier moments matched its placebo (RQ5).
+(3)~My harness fixed about as many tasks as the stock one but used about a third less of the platform's usage quota, or about a fifth less in dollars at a reference price (RQ1).
+(4)~The gap the study set out to close did not appear: the open model in the stock harness fixed 68.4\% of tasks and Sonnet~5.5 alone 62.5\%, a difference within noise, while the open model cost about a tenth as much per fixed task at a reference price (RQ3; provisional, because either model may have seen the tasks in training, Section~\ref{sec:contamination}).
 
 % =================================================================================================================
 \section{Background}
@@ -178,7 +178,7 @@ Ten other tasks, from other repositories, were used only for tuning.
 Qwen3.8-Flash-Next~\citep{qwencard} has 180 billion parameters, but only about 6 billion of them work on each token (a ``mixture of experts''), which makes it fast and cheap to run.
 By my estimate it fits on a 128\,GB workstation at 4-bit precision (each weight stored in 4 bits instead of 16); in this study, however, every run used a hosted copy on EVREN~\citep{evren}, Turkey's public AI platform, which offered it free with a quota of 15 million tokens per day (cached tokens counted at 3\%).
 I used the model card's recommended settings for sampling (how randomly the model picks each next token) with thinking on, which resolved 7 of the 10 tuning tasks against 3 with thinking off.
-Because EVREN was free, I report Qwen's cost at a reference price of \$0.10 per million uncached input tokens and \$0.20 per million output tokens, with cached tokens free; Sonnet's cost is at Anthropic's list price.
+Because EVREN was free, I report Qwen's cost at a reference price (a hosted price listed for this model) of \$0.10 per million uncached input tokens and \$0.20 per million output tokens, with cached tokens free; Sonnet's cost is at Anthropic's list price.
 
 \subsection{Conditions}
 
@@ -394,12 +394,12 @@ The first sample alone, the backup test registered in case not all samples finis
 
 The positive sum comes from a single task, \task{pyscn-548}, where all three reviewer runs succeeded and no placebo run did (Appendix~\ref{app:pertask}).
 Bare also resolves this task, so the review repaired one bad Harness run rather than doing something the open model cannot do.
-This task also holds six of the eight runs whose rebuilt sandbox failed the check: a new test file that the agent had registered with git (the version-control tool that produces the patch) came back unregistered, with the same content, so it dropped out of the patch the reviewer saw. In all three reviewer runs Sonnet therefore reviewed three of the four changed files.
+This task also holds six of the eight runs whose rebuilt sandbox failed the check: the rebuild left a new test file out of the patch the reviewer saw, so Sonnet reviewed three of the four changed files.
 I decided to keep these runs after seeing the outcomes.
 Counting the eight flagged runs as missing gives a sum of exactly 0 ($p=0.625$), and removing any single task never brings $p$ below 0.25.
 
 \textbf{Why the test had little power.}
-The design assumed noisy runs, under which three samples per task gave about a 60\% chance of detecting a 10-point gain.
+The design assumed noisy runs, under which three samples per task gave about a 60\% chance of detecting a 10-point gain. That estimate was made for the weaker, older open model and I did not redo it after choosing Qwen3.8-Flash-Next, although tuning (7 of 10 resolved) already showed less room.
 In fact the outcomes barely varied (Figure~\ref{fig:pertask}): 19 of the 40 tasks were resolved by every condition (a missing run counted as unresolved) and 9 by none, and only 5 tasks varied at all across a condition's three samples.
 Continuing from the Harness's submission also inherits its patch, so a review can help only on the 11 tasks where that patch was wrong, and can hurt only on the 27 where it was right.
 The 95\% interval of the mean $d$ reaches $+10$ points, so a gain of up to that size remains compatible with these data.
@@ -417,9 +417,9 @@ Much of the advice is good practice (add tests, handle edge cases, cover the who
 
 \textbf{Two delivery defects affected only the reviewer arm.} I found them after all runs were graded, and did not measure their effect on outcomes.
 (1)~The filter meant to remove code from reviews had a pattern bug: it also deleted the text between two short code snippets.
-Of the 14{,}888 characters it deleted (from 120 of 197 reviews), 87\% were the review's own prose, 13\% were longer code snippets (what it was meant to remove) and none were full code blocks; in 80 of the 114 runs the agent read reviews with sentences missing.
+Most of what it deleted (87\% of 14{,}888 characters) was the review's own prose, so in 80 of the 114 runs the agent read reviews with sentences missing.
 Sonnet in fact mostly obeyed the ``no code'' instruction.
-(2)~New files that the agent had not registered with git never reached the reviewer: a new test file was missing at 128 of 197 reviews, and a new source file at 11.
+(2)~New files that the agent had not registered with git (the version-control tool that produces the patch) never reached the reviewer: a new test file was missing at 128 of 197 reviews, and a new source file at 11.
 In addition, by design, the hidden-history feature later replaced the first review with a short note in 84 of 114 reviewer runs (placebo: 20), mostly because reviewer runs went on longer (median 21 against 9 steps).
 
 \subsection{RQ1: what the harness adds}
@@ -474,56 +474,50 @@ This leaves Qwen's cached tokens free; if they cost 10\% or 25\% of the input pr
 Sonnet alone cost \$33.0 over 40 tasks (median \$0.55 per task, maximum \$6.94).
 The 197 reviews cost \$7.50 in all, about \$0.038 each.
 Per Sonnet dollar spent on reviews, the gain is $+0.40$ resolved tasks (95\% CI \ci{-0.55}{+1.56}), that is, no measurable gain.
-A reviewer run sends Anthropic a median of 245.5 lines of the repository around the edits, while Sonnet alone reads whatever it wants; the Qwen conditions send nothing to Anthropic.
+A reviewer run sends Anthropic a few hundred lines around the edits, Sonnet alone can read everything, and the Qwen conditions send nothing.
 Figure~\ref{fig:pareto} (Appendix~\ref{app:pertask}) plots resolve rate against cost.
 
 % =================================================================================================================
-\section{Ablations: other advisors, more effort, other moments (RQ4, RQ5)}
+\section{Varying the advice: advisor, effort and timing (RQ4, RQ5)}
 \label{sec:explore}
 % =================================================================================================================
 
 \begin{table}[t]
-  \caption{Advisor ablations (exploratory, planned after the main results). ``Gain'' is the sum of $d$ against the placebo, with tasks up/down and a one-sided sign-flip $p$; fixed/broke count runs against the Harness source; ``changed'' is the share of runs whose patch changed. Opus and Fable cover 39 tasks (one task's grader failed); on those, the placebo resolves 65.8\%. A gain of $+1.00$ means one more task fixed than the placebo; no $p$ is below 0.05. $k$ is the number of samples per task; ``step limit'' counts runs that hit the 150-step limit.}
+  \caption{Advisor ablations (exploratory, planned after the main results), three samples per task except Opus at xhigh (its two fresh samples, the main reading frozen before they ran; the pooled reading is in the text). ``Gain'' is the sum of $d$ against the placebo: $+1.00$ means one more task fixed than the placebo. Up/down counts the tasks where the advisor did better or worse than the placebo; $p$ is the one-sided sign-flip test, and none is below 0.05. Opus and Fable cover 39 tasks (one task's grader failed); on those, the placebo resolves 65.8\%.}
   \label{tab:explore}
-  \centering\footnotesize\setlength{\tabcolsep}{3.2pt}
-  \begin{tabular}{@{}llcrlcccr@{}}
+  \centering\footnotesize
+  \begin{tabular}{@{}llrrccr@{}}
     \toprule
-    Advisor & Effort & $k$ & Rate & Gain (up/down), $p$ & Fixed/broke & Changed & Step limit & \$/review \\
+    Advisor & Effort & Rate & Gain & Up/down & $p$ & \$/review \\
     \midrule
-    None (placebo) & -- & 3 & 66.7\% & -- & 0 / 1 & 25\% & 3/120 & -- \\
-    Sonnet 5.5 (main) & medium & 3 & 69.2\% & $+1.00$ (3/3), 0.33 & 5 / 3 & 73\% & 14/120 & 0.038 \\
-    Sonnet 5.5 & max & 3 & 67.2\% & $+0.33$ (3/3), 0.50 & 5 / 5 & 80\% & 14/119 & 0.453 \\
-    Opus 5.5 & medium & 3 & 71.8\% & $+2.33$ (3/0), 0.125 & 6 / 0 & 93\% & 20/117 & 0.081 \\
-    Opus 5.5, samples 2--3 & xhigh & 2 & 69.2\% & $+1.33$ (3/1), 0.25 & 3 / 1 & 92\% & 11/78 & \\
-    \quad all three samples & xhigh & 3 & 66.7\% & $+0.33$ (3/3), 0.50 & 4 / 4 & 93\% & 18/117 & 0.137 \\
-    Fable 5.2 & medium & 3 & 65.8\% & $0.00$ (2/2), 0.625 & 3 / 4 & 87\% & 13/117 & 0.158 \\
+    None (placebo) & -- & 66.7\% & -- & -- & -- & -- \\
+    Sonnet 5.5 (main) & medium & 69.2\% & $+1.00$ & 3/3 & 0.33 & 0.038 \\
+    Sonnet 5.5 & max & 67.2\% & $+0.33$ & 3/3 & 0.50 & 0.453 \\
+    Opus 5.5 & medium & 71.8\% & $+2.33$ & 3/0 & 0.125 & 0.081 \\
+    Opus 5.5 & xhigh & 69.2\% & $+1.33$ & 3/1 & 0.25 & 0.137 \\
+    Fable 5.2 & medium & 65.8\% & $0.00$ & 2/2 & 0.625 & 0.158 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 Was Sonnet too weak an advisor, did it think too little, or did it come too late?
-After seeing the main results I ran reviewer arms that change only the advisor's model or effort (Table~\ref{tab:explore}), plus the two pre-registered optional conditions, which give advice at other moments.
-These are the ablations of the design: each changes one part of the main reviewer arm (the advisor's model, its effort or the moment of advice) and keeps the rest.
+After seeing the main results I ran reviewer arms that change one part of the main reviewer arm and keep the rest: the advisor's model or its effort (Table~\ref{tab:explore}) and, in the two pre-registered optional conditions, the moment of advice.
+These are ablations in a loose sense, since each swaps a part rather than removing it; the strict one, an extra turn without the review's content, is the placebo itself (Sections~\ref{sec:primary} and~\ref{sec:rq1}).
+Taken in order: the harness bundle moved accuracy by $-2.6$ points against Bare, the extra turn alone by 0 tasks, the review's content by $+1.0$ task against the placebo and the best stronger advisor by $+2.33$, while more effort lowered each model's gain.
 None of these results is confirmatory, and I did not vary what the advisor sees.
 
 \textbf{Nine tasks resisted every advisor.}
-Of the 11 tasks where the Harness patch was wrong, 9 were fixed by none of the 15 reviewer samples (three for each of five advisor settings), and no advisor fixed anything beyond \task{pyscn-548} and \task{kueue-11619}.
+Of the 11 tasks where the Harness patch was wrong, 9 were fixed by no reviewer sample of any of the five advisor settings, and no advisor fixed anything beyond \task{pyscn-548} and \task{kueue-11619}.
 Eight of the nine fail in every condition, including Bare and Sonnet alone.
 Sonnet~5.5 working alone solved only one of the 11, \task{pyscn-548}, which every reviewer run also fixed.
-So the data fit the idea that a review helps only where the advisor could solve the task itself, but they cannot prove it.
+Whether the advisors could solve the nine tasks alone was not tested (Opus and Fable never ran alone), so these may simply be tasks that are hard for every model here.
 
-\textbf{A stronger model: Opus at medium effort did best, but not significantly.}
-It gained 2.33 tasks over the placebo, with three tasks up and none down; it fixed \task{pyscn-548} and \task{kueue-11619} in every sample, broke nothing, and its three samples agreed on all 39 tasks.
+\textbf{A stronger model or more effort did not help reliably.}
+Opus at medium effort did best: it gained 2.33 tasks over the placebo, with three tasks up and none down, and broke no run that had passed.
 Even so, $p=0.125$, the smallest value possible with three tasks, and as the best of five settings chosen after the fact, its estimate is biased upward.
-Fable~5.2 at medium effort was no better than the placebo (gain 0.0) at twice Opus's price per review.
-
-\textbf{More effort did not help.}
-Sonnet at max effort fixed the same two tasks as at medium but broke five runs, at 12 times the price per review; against Sonnet at medium it moved one task up and three down.
-Opus at xhigh did worse than Opus at medium on its two fresh samples (two tasks down), and its samples disagreed on four tasks where Opus at medium's agreed on all, at 1.7 times the price.
-
-\textbf{On two tasks, outcomes followed single remarks} (Appendix~\ref{app:cases}).
-On \task{kueue-11619}, success followed one optional suggestion that Opus at medium made in every sample.
-On \task{nanobot-4274}, all seven breaks came from runs whose review told the agent to edit the repository's existing tests (though nearly all such reviews came from the same advisor settings, so the remark and the advisor cannot be told apart); requests for \emph{new} tests, which appeared in 88\% of reviewed runs, came with no extra breakage.
+Fable~5.2 was no better than the placebo at twice Opus's price per review.
+More effort did not help either: Sonnet at max effort fixed the same two tasks as at medium but broke five runs, at 12 times the price, and Opus at xhigh did worse than Opus at medium at 1.7 times the price (pooled with its earlier sample: 66.7\%, gain $+0.33$, $p=0.50$).
+Appendix~\ref{app:cases} describes two tasks where one remark decided the outcome: a design hint that fixed a task, and a request to change tested behavior that broke one.
 
 \textbf{Advice at other moments matched its placebo (RQ5).}
 The two optional conditions (Sonnet~5.5 at medium, one sample per task) continue each Harness run earlier.
@@ -531,7 +525,7 @@ The \emph{rescuer} replaces the first stuck nudge with advice (placebo: the nudg
 The rescuer and its placebo both resolved 28 of 40, identical on every task.
 The planner resolved 28 and its placebo 27; the one task they differ on is a grading artifact (Appendix~\ref{app:cases}).
 Most plans came late: 33 of 39 arrived right after the first edit, through a backup trigger that fires once the code has changed.
-All four of these arms fixed one task (\task{woodpecker-6623}) that every reviewer and placebo run failed, apparently because they restarted that Harness run earlier (at step 90 or 105, where the reviewer arms restarted at step 127), and none fixed \task{pyscn-548} or \task{kueue-11619}.
+None of these four arms fixed \task{pyscn-548} or \task{kueue-11619}.
 The only fixes that came from advice itself came from reviewing a finished patch.
 
 % =================================================================================================================
@@ -555,16 +549,16 @@ But a positive control (cases where the probe should succeed), 21 older fixes th
 Three explanations fit the data.
 First, there was little room: the open model was much stronger than expected, outcomes were nearly fixed per task, and only 11 tasks could be improved by a review.
 Second, most advice targeted things the hidden tests do not measure, such as extra tests and edge cases; the review changed the patch in three of four runs but rarely in a way that mattered to the grader.
-Third, the tasks that stayed unsolved may be beyond the advisors as well: Sonnet alone solved only one of the 11 (Opus and Fable never ran alone), and five advisor settings fixed the same two at most.
+Third, the tasks that stayed unsolved may be hard for every model here: eight of the nine fail in every condition, including Sonnet alone, and five advisor settings fixed the same two at most.
 
 \textbf{What this means in practice.}
 For someone who wants a cheap, private coding agent, these results suggest starting with a strong open model in a simple harness; hiding old outputs from its input, which may explain my harness's savings (I did not test it separately), may cut the cost further.
 Paying for frontier reviews of its patches bought no measurable gain here, although the best reviewer (Opus at medium effort) leaned positive and deserves a larger test.
-For researchers, the placebo matters: without it, the 73\% of runs that the review changed would look like a strong effect.
+For researchers, the placebo showed that the extra turn alone changed no outcome, so what was tested, and found to add little, is the review's content and not the second look.
 
 \textbf{Limitations.}
 \emph{Power:} 40 tasks with nearly fixed outcomes, each continued run tied to one Harness run, hide effects below about 10 points.
-\emph{Scope:} one benchmark release, two languages, one open model, one harness and one review prompt.
+\emph{Scope:} one benchmark release, two languages, one open model, one harness and one review prompt; every run was hosted, so the local, private setup was not tested.
 \emph{Contamination} is possible and the probe could not test for it, so the absolute rates and RQ3 are provisional.
 \emph{The Sonnet comparison} changes the model, the harness and the effort at once.
 \emph{Delivery:} the review reached the agent with two defects and was later hidden by the harness's history feature; the main test measures the review as delivered, not the best a frontier reviewer could do.
@@ -577,9 +571,9 @@ For researchers, the placebo matters: without it, the 73\% of runs that the revi
 \section{Conclusion}
 % =================================================================================================================
 
-On 41 recent GitHub tasks, a pre-registered, placebo-controlled test found no measurable benefit from a frontier reviewer for one strong open model ($p=0.33$), and advice when stuck or around the first edit matched its placebo.
+On 41 recent GitHub tasks, a pre-registered, placebo-controlled test found no measurable benefit from a frontier reviewer for one strong open model ($p=0.33$); this holds for the review as delivered, which reached the agent with two defects (Section~\ref{sec:mechanism}). Advice when stuck or around the first edit matched its placebo.
 Reviews changed what the agent did in nearly three of four runs, but rarely what the hidden tests reward, and stronger or more effortful advisors did not change that.
-The harness saved about a third of the quota at no detectable cost in accuracy, and the open model was not detectably worse than Sonnet~5.5 alone, at about a tenth of its cost per fixed task at the reference price.
+The harness saved about a third of the quota at no detectable cost in accuracy, and the open model was not detectably worse than Sonnet~5.5 alone, at about a tenth of its cost per fixed task at the reference price (provisional: either model may have seen the tasks).
 Future work should fix the delivery defects, show the advisor new files, test each harness part separately, and try the best advisor (Opus at medium effort) on more tasks with more room for improvement.
 
 \begin{ack}
@@ -656,7 +650,7 @@ Future work should fix the delivery defects, show the advisor new files, test ea
 
 % =================================================================================================================
 \appendix
-\footnotesize
+\small
 \section{More results}
 \label{app:pertask}
 % =================================================================================================================
@@ -689,7 +683,9 @@ Future work should fix the delivery defects, show the advisor new files, test ea
   \end{minipage}
 \end{figure}
 
-\textbf{Pooled counts of the advisor ablations} (Table~\ref{tab:explore}): 80/120 (placebo), 83/120 (Sonnet medium), 80/119 (Sonnet max), 84/117 (Opus medium), 78/117 (Opus xhigh), 54/78 (its samples 2--3, the main reading frozen before they ran) and 77/117 (Fable).
+\textbf{Pooled counts of the advisor ablations} (Table~\ref{tab:explore}): 80/120 (placebo), 83/120 (Sonnet medium), 80/119 (Sonnet max), 84/117 (Opus medium), 54/78 (Opus xhigh, fresh samples; 78/117 pooled) and 77/117 (Fable).
+
+\textbf{By language} (Python, Go): Bare 12/19 and 14/19, Harness 14/20 and 13/20, Sonnet alone 12/20 and 13/20.
 
 % =================================================================================================================
 \section{Frozen texts and departures from the plan}
@@ -718,7 +714,7 @@ The self-check needs no network, keys or money and ends with ``selfcheck passed'
 (4)~For the optional conditions, the advisor script gained a pause for usage windows and sent daytime reviews through an API key; model, effort and prompts were unchanged.
 (5)~The contamination probe ran after the required conditions but before some ablations, not after every condition as planned; it changes nothing an agent sees.
 (6)~The two arms of a pair usually started minutes apart, but six pairs started more than an hour apart (at most 20.6 hours).
-(7)~Smaller changes: Sonnet ran on a larger subscription plan than planned, with the same model and effort; sandbox spending was higher than planned but covered by credits; the optional DeepSeek reviewer was dropped; the contamination control was changed, and the probe switched to thinking off, before scoring.
+(7)~Smaller changes: Sonnet ran on a larger subscription plan than planned, with the same model and effort; sandbox spending was higher than planned but covered by credits; the optional DeepSeek reviewer was dropped; the contamination control was changed, and the probe switched to thinking off, before scoring; the planned breakdown of the harness's savings by part was not computed.
 
 % =================================================================================================================
 \section{Case notes and review content}
